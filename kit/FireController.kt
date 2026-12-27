@@ -51,7 +51,7 @@ object FireController {
     }
 
     /** A real (not virtual) device that is a gamepad or has a button A: built-in buttons are not always reported as a gamepad. */
-    private fun connected(): String? = InputDevice.getDeviceIds().firstNotNullOfOrNull { id ->
+    private fun connected(): String? = InputDevice.getDeviceIds().toList().firstNotNullOfOrNull { id ->
         val d = InputDevice.getDevice(id) ?: return@firstNotNullOfOrNull null
         if (d.isVirtual) return@firstNotNullOfOrNull null
         val pad = d.sources and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD
