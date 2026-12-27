@@ -13,6 +13,7 @@ Every version is one commit of this repo, and an app links to exactly that commi
 |---|---|
 | 29 | `d23023f` |
 | 30 | `58b6d5c` |
+| 31 | `1d50e37` |
 
 ## In an app
 
