@@ -1,0 +1,62 @@
+// Brings the Firelight kit into an app's build. In the app's build file, after the plugins:
+//
+//   Kotlin:  extra["firelightPackage"] = "app.hearth.ember.firelight"
+//            apply(from = rootProject.file("firelight_kit/firelight.gradle"))
+//   Groovy:  ext.firelightPackage = "app.hearth.skewer.firelight"
+//            apply from: rootProject.file("firelight_kit/firelight.gradle")
+//
+// Before the app is compiled, the files in kit/ are written into the app's build folder with the app's own package in
+// their first line, so the app's code uses them as if they were its own. Nothing is copied into the app's sources.
+
+import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
+
+abstract class FirelightKit extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getKit()
+
+    /** The package the app's code imports the kit from. */
+    @Input
+    abstract Property<String> getKitPackage()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOut()
+
+    @TaskAction
+    void write() {
+        def root = out.get().asFile
+        root.deleteDir()
+        def dir = new File(root, kitPackage.get().replace('.', '/'))
+        dir.mkdirs()
+        def files = kit.get().asFile.listFiles().findAll { it.name.endsWith('.kt') }
+        if (files.isEmpty()) throw new GradleException("The Firelight kit is empty. Run: git submodule update --init firelight_kit")
+        files.each { f ->
+            def text = f.getText('UTF-8')
+            if (!text.startsWith('package app.hearth.firelight\n')) throw new GradleException("${f.name} does not start with the kit's package line")
+            new File(dir, f.name).setText('package ' + kitPackage.get() + text.substring(text.indexOf('\n')), 'UTF-8')
+        }
+    }
+}
+
+def kitFolder = new File(buildscript.sourceFile.parentFile, 'kit')
+def appPackage = project.ext.firelightPackage.toString()
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    def task = tasks.register("${variant.name}FirelightKit", FirelightKit) {
+        kit.set(kitFolder)
+        kitPackage.set(appPackage)
+    }
+    // with Android's plugin 9 Kotlin is built in and has its own source set; before that the Kotlin plugin reads the Java one
+    def builtInKotlin = androidComponents.pluginVersion.major >= 9
+    def sources = builtInKotlin ? variant.sources.kotlin : variant.sources.java
+    sources.addGeneratedSourceDirectory(task) { it.out }
+}
