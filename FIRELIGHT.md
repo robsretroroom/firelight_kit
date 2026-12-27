@@ -263,8 +263,14 @@ Every screen, in every app:
   background, glass, solid panels, edges, the cream of text and focus, the small capitals, the warm light from below,
   the bar's edge, the glow, the embers and the main action. The default orange gives Firelight exactly as the canvas
   draws it; the canvas's "Accent" boards show blue, green and violet. A grey accent makes the look grey.
+- **Flare is the one exception** (Paul's decision): a glowing red-orange, `#FF4D1C`, on Light exactly `#C73C16`. Only the
+  accent itself is colourful. The surfaces are dark grey on Dark, off-white on Light, and black with grey panels on
+  AMOLED, because its hue would turn the whole look red-brown. `firePal` recognises it by its colour (`isFlare`), and
+  `pal.tint(…)` then gives greys. Where this guide says cream, brown or warm light, read off-white, dark grey and grey
+  light (white on Light). Android's own start screen and the app icons keep their dark brown.
 - The apps' default accent stays Amber, as it is: a little more golden than the canvas, which is drawn in Firelight's
   own orange. That is meant; don't change the apps' default or their list of accents to match the canvas.
+  The list has twelve, Flare last: the apps save the accent by its position, so a new one only ever goes at the end.
 - The hint keys follow it too: the same light keys with dark letters, in the accent's tint, so they read as well as
   before (Cauldron's on-screen controls with them).
 - **Red** (`FirePal.danger`) is only for switching the device off: the whole row or button red with white text, in every
@@ -275,7 +281,7 @@ Every screen, in every app:
 - What keeps its own colour: the logos (except one in place of an icon, see below), cover art and pictures, and colours with a meaning of their own (Wildfire's
   Private, a favourite's gold star).
 - A part never writes a warm colour of its own: it takes it from `FirePal`, or, where it needs one the palette does
-  not have, passes it through `pal.tint(…)` so it follows the accent.
+  not have, passes it through `pal.tint(…)` so it follows the accent (with Flare it becomes a grey).
 - Titles use Fraunces (bundle it in every app and list it under Licences, OFL); all other text the sans.
   Serif titles get a minimum height, never a fixed one.
 - Logos are `FireMark`, white on Dark and AMOLED, dark brown on Light. Where an app names another app (a "Hearth" card, a "Connect Hearth" row, a "Use Hearth's folders" button), it shows that app's real logo with `FireMark`, in the colour the icons beside it have there, at rest and with the focus (`pal.markAsIcon(ink)`; Paul's decision); never a home-made icon that imitates it. A logo that doesn't stand in for an icon (headers, setup, splash, Starting) keeps its own colours, on focus with `pal.markOnFocus()`. All five share the family's

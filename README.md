@@ -7,7 +7,11 @@ Kotlin and Jetpack Compose.
 - `FIRELIGHT.md`: the design guide. It says how the parts are used and how the apps behave.
 - `firelight.gradle`: brings the kit into an app's build.
 
-Every version has a tag with the number in `kit/FireSpec.kt`: `v29`, `v30` and so on. A tag never changes.
+Every version is one commit of this repo, and an app links to exactly that commit:
+
+| Kit | Commit |
+|---|---|
+| 29 | `d23023f` |
 
 ## In an app
 
@@ -19,20 +23,20 @@ After cloning the app, fetch the kit:
 
 Take another version:
 
-    git -C firelight_kit fetch --tags
-    git -C firelight_kit checkout v30
+    git -C firelight_kit fetch origin
+    git -C firelight_kit checkout COMMIT
     git add firelight_kit
 
 The app's build file names the package its code imports the kit from, and applies `firelight.gradle` (see there). The
 app's own Firelight files, its fonts and its list of accents stay in the app.
 
-The ZIP files that GitHub adds to an app's release don't contain submodules. The kit's source is here, under the tag
+The ZIP files that GitHub adds to an app's release don't contain submodules. The kit's source is here, at the commit
 the app links to.
 
 ## Changing the kit
 
 The kit and the guide are changed only here, never in an app. Raise `VERSION` in `kit/FireSpec.kt`, try the change in
-an app first, and then set the new tag.
+an app first, and then add the new version to the table above.
 
 ## Licence
 

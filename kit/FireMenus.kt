@@ -57,7 +57,7 @@ fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, o
             // as high as its entries; the space it is given caps it, so a long menu grows up to the header and no more
             .wrapContentHeight(Alignment.Bottom, unbounded = false)
             // over the app's own screens a dark glass, opaque enough that the tiles behind do not show through
-            .then(if (overContent || pal.mode == FireMode.Amoled) Modifier.fireSolid(pal, shape) else Modifier.background(pal.tint(if (pal.isDark) androidx.compose.ui.graphics.Color(0xF21E0F09) else androidx.compose.ui.graphics.Color(0xF5FBF4EC)), shape).border(1.dp, pal.line, shape))
+            .then(if (overContent || pal.mode == FireMode.Amoled) Modifier.fireSolid(pal, shape) else Modifier.background(menuGlass(pal), shape).border(1.dp, pal.line, shape))
             .semantics { if (title != null) paneTitle = title }
             .padding(horizontal = 12.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -99,4 +99,10 @@ fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, content: @Composa
         verticalArrangement = Arrangement.spacedBy(2.dp),
         content = content,
     )
+}
+
+/** The glass of a Start menu over the app's own screens, a little lighter than the panels around it with Flare's grey ones. */
+private fun menuGlass(pal: FirePal): androidx.compose.ui.graphics.Color = when {
+    pal.neutral -> androidx.compose.ui.graphics.Color(if (pal.isDark) 0xF22A2A2A else 0xF5FBFAF8)
+    else -> pal.tint(androidx.compose.ui.graphics.Color(if (pal.isDark) 0xF21E0F09 else 0xF5FBF4EC))
 }

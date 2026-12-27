@@ -1,7 +1,9 @@
 package app.hearth.firelight
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import kotlin.math.abs
 
 // Firelight kit, part 2 of 26: the colours. Same file in all five apps, see FireSpec.kt.
 
@@ -10,6 +12,24 @@ enum class FireMode { Dark, Light, Amoled }
 
 /** The default accent: the warm orange of the glow and the lit embers. */
 val FireEmber = Color(0xFFFF8A3D)
+
+/** The one accent with grey surfaces: a glowing red-orange. The last one in every app's list. */
+val FireFlare = Color(0xFFFF4D1C)
+
+/** Flare on Light: a colour of its own, a little lighter than the one an app's darkening for Light gives. */
+val FireFlareLight = Color(0xFFC73C16)
+
+/** What the apps' darkening for Light makes of [FireFlare]. */
+private val flareDarkened = lerp(FireFlare, Color.Black, 0.22f)
+
+/** Whether two colours are the same but for rounding: Hearth's theme interface and the handovers send them with 8 bits. */
+private fun sameColour(a: Color, b: Color): Boolean {
+    val step = 2.5f / 255f
+    return abs(a.red - b.red) <= step && abs(a.green - b.green) <= step && abs(a.blue - b.blue) <= step
+}
+
+/** Whether [accent] is Flare: as it is, as it is on Light, or darkened for Light by an app. */
+fun isFlare(accent: Color): Boolean = sameColour(accent, FireFlare) || sameColour(accent, FireFlareLight) || sameColour(accent, flareDarkened)
 
 /**
  * Every colour a Firelight screen uses. Screens take their colours from here and nowhere else, so Light can turn focus
@@ -67,15 +87,21 @@ data class FirePal(
     val danger: Color = Color(0xFFB3261E),
     val dangerFocus: Color = Color(0xFFC62F26),
     val onDanger: Color = Color.White,
+    /** Grey surfaces instead of ones in the accent's hue: only with [FireFlare]. */
+    val neutral: Boolean = false,
 ) {
     val isDark: Boolean get() = mode != FireMode.Light
 
     /**
      * Firelight's warm colour [c] in this palette's accent: its hue turns as far as the accent's lies from Firelight's
      * orange, so the whole look follows the accent (surfaces, edges, the warm light, the cream). With the default accent
-     * it is [c] unchanged. Every warm colour a part writes itself goes through here.
+     * it is [c] unchanged, with [FireFlare] a grey as light as it. Every warm colour a part writes itself goes through here.
      */
-    fun tint(c: Color): Color = fireTint(c, hueShift, satScale)
+    fun tint(c: Color): Color = if (neutral) fireGrey(c, mode) else fireTint(c, hueShift, satScale)
+
+    /** The light from below, near its source and further out: in the accent's hue; with [FireFlare] grey, and white on Light. */
+    val lightNear: Color get() = if (neutral && !isDark) Color.White else tint(Color(0xFFE0702E))
+    val lightFar: Color get() = if (neutral && !isDark) Color.White else tint(Color(0xFF8A3A1A))
 }
 
 private fun hueOf(c: Color): FloatArray {
@@ -95,11 +121,19 @@ private fun fireTint(c: Color, shift: Float, satScale: Float): Color {
     return Color.hsl(nh, (s * satScale).coerceIn(0f, 1f), l, c.alpha)
 }
 
+/** [c] as a grey, for [FireFlare]: the near-black browns of Dark a little lighter, as its background is; light colours a warm off-white. */
+private fun fireGrey(c: Color, mode: FireMode): Color {
+    val own = hueOf(c)[2]
+    val l = if (mode == FireMode.Dark && own < 0.3f) own + 0.063f else own
+    return Color.hsl(45f, if (l >= 0.8f) 0.12f else 0f, l.coerceIn(0f, 1f), c.alpha)
+}
+
 /** Firelight's own orange, whose hue every accent is measured against. */
 private val FIRE_HUE = hueOf(FireEmber)[0]
 
 /** The palette for [mode], with [accent] tinting the glow, the embers and the primary action. */
 fun firePal(mode: FireMode, accent: Color = FireEmber): FirePal {
+    if (isFlare(accent)) return flarePal(mode)
     val base = baseFirePal(mode, accent)
     if (accent == FireEmber) return base
     val (ah, asat) = hueOf(accent).let { it[0] to it[1] }
@@ -114,6 +148,61 @@ fun firePal(mode: FireMode, accent: Color = FireEmber): FirePal {
         onFocusSub = t(base.onFocusSub), onFocusAccent = t(base.onFocusAccent), coal = t(base.coal), scrim = t(base.scrim),
         hintKey = t(base.hintKey), onHintKey = t(base.onHintKey),
         hueShift = shift, satScale = sat,
+    )
+}
+
+/** The palette with [FireFlare]: only the accent is colourful, everything else grey or off-white. */
+private fun flarePal(mode: FireMode): FirePal {
+    val accent = if (mode == FireMode.Light) FireFlareLight else FireFlare
+    val base = baseFirePal(mode, accent)
+    if (mode == FireMode.Light) return base.copy(
+        bg = Color(0xFFF1F0ED),
+        glass = Color(0x9EFFFFFF),
+        solid = Color(0xFFFAF9F6),
+        line = Color(0x23000000),
+        text = Color(0xFF1F1F1F),
+        sub = Color(0xFF5E5D5A),
+        focusFill = Color(0xFF242424),
+        onFocus = Color(0xFFF5F4F2),
+        onFocusSub = Color(0xFFC4C3BF),
+        onFocusAccent = Color(0xFFFF7A52),
+        coal = Color(0xFF8F8E8A),
+        onAccent = Color.White,
+        scrim = Color(0x99F1F0ED),
+        hintKey = Color(0xFF242423),
+        onHintKey = Color(0xFFF5F4F2),
+        mark = Color(0xFF242424),
+        markCut = Color(0xFFF1F0ED),
+        markDim = Color(0xFF5E5D5A),
+        warmth = 0.70f,
+        neutral = true,
+    )
+    val dark = base.copy(
+        bg = Color(0xFF1E1E1E),
+        glass = Color(0x9E313131),
+        solid = Color(0xFF252525),
+        line = Color(0x1EFFFFFF),
+        text = Color(0xFFF4F3F1),
+        sub = Color(0xFFB7B6B3),
+        focusFill = Color(0xFFF5F4F1),
+        onFocus = Color(0xFF1C1C1C),
+        onFocusSub = Color(0xFF5E5D5B),
+        onFocusAccent = Color(0xFFC2330C),
+        coal = Color(0xFF8E8D8A),
+        onAccent = Color(0xFF1B1B1B),
+        scrim = Color(0x9E121212),
+        hintKey = Color(0xFFEDECE9),
+        onHintKey = Color(0xFF1C1C1C),
+        mark = Color(0xFFFAF9F7),
+        markCut = Color(0xFF1E1E1E),
+        markDim = Color(0xFFB7B6B3),
+        warmth = 0.13f,
+        neutral = true,
+    )
+    if (mode == FireMode.Dark) return dark
+    // AMOLED: the same, on pure black with grey panels
+    return dark.copy(
+        bg = Color.Black, glass = Color(0xFF0F0F0F), solid = Color(0xFF0F0F0F), scrim = Color(0xB3000000), markCut = Color.Black, warmth = 0f,
     )
 }
 
