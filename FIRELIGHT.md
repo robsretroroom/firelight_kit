@@ -1,9 +1,8 @@
 # Firelight
 
-Firelight is the design of Hearth, Cauldron, Ember, Wildfire and Skewer. This file is the same in all five repositories.
-Change it in Hearth first, then copy it unchanged to the other four: `tools/check-firelight.sh` fails the build of
-an app whose copy differs from Hearth's, the same as for the Firelight kit. Skewer's build has no such check yet: compare
-its copies by hand.
+Firelight is the design of Hearth, Cauldron, Ember, Wildfire and Skewer. This file and the kit live in one
+repository, `firelight_kit`, and are changed only there. Each app links to one version of it, so an app takes a new kit
+and guide when it is ready for them (see `README.md`).
 
 The mockups and notes are on the design canvas "Kindling UI rework", page "Firelight — all four apps":
 https://claude.ai/artifact/6NdwN6kpczfkJKexAX8eSW (opens for its owner). When this file and the canvas disagree,
