@@ -264,6 +264,7 @@ Every screen, in every app:
    stay." Ember's "Show button hints" (for its keyboard) and Wildfire's "Button hints" stay; off always wins.
    **On a phone without a controller,** what a hint did for the whole page is a button in the bottom bar, with search at the
    right. What it did for one row or tile sits behind a round "⋯" beside it; a single action gets its own round button.
+   Where holding the item already opens the same menu, as with the games in Hearth and Cauldron, it needs no "⋯".
    Lists of finished things keep their X. The way back is always the round button in the header, never a button in the
    bottom bar; only Ember's keyboard, which has no header, has its "Close" there.
    Hint keys are 40 (`FireSpec.HINT_KEY`, letter 14), a comfortable finger target; 28 (`HINT_KEY_COMPACT`, letter 12)
