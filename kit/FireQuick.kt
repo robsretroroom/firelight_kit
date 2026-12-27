@@ -344,7 +344,7 @@ fun FireQuickRow(
     /** In place of [value]: a FireSwitch, a small button. */
     trailing: (@Composable () -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
-    /** Only for switching the device off (in Skewer, for now, also for "Stop the game"): the whole row red with white text. Focused it stays red, with the ring in the colour of focus. */
+    /** Only for switching the device off: the whole row red with white text. Focused it stays red, with the ring in the colour of focus. */
     danger: Boolean = false,
 ) {
     val shape = RoundedCornerShape(16.dp)

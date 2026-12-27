@@ -39,7 +39,7 @@ enum class FireButtonStyle {
     Solid,
     /** The main action of a dialog: Update, Continue, Remove. The accent; focused cream like every button. */
     Accent,
-    /** The main action of the dialog that switches the device off (in Skewer, for now, also "Stop" in the question that stops the game), and nothing else: red, stays red when focused, with a cream ring. */
+    /** The main action of the dialog that switches the device off, and nothing else: red, stays red when focused, with a cream ring. */
     Danger,
     /** The main action of a page: Play, Resume, Next. Looks as Accent. */
     Primary,

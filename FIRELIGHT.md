@@ -276,8 +276,9 @@ Every screen, in every app:
 - **Red** (`FirePal.danger`) is only for switching the device off: the whole row or button red with white text, in every
   theme and accent; focused it stays red, with the ring in the colour of focus. Everything else, also deleting, keeps the
   normal colours. In Skewer alone, for now, the "Stop the game" row in the quick menu and the "Stop" button in the
-  question after it are red too, with the kit's own parts (`danger = true` on `FireQuickRow`, `FireButtonStyle.Danger`);
-  no other app does this.
+  question after it are red too (Paul's decision). Skewer's quick menu is made of plain Android views, so it takes the
+  kit's colours for it: `danger`, on the focus `dangerFocus` with a cream ring, and `onDanger` for the words. No other
+  app does this.
 - What keeps its own colour: the logos (except one in place of an icon, see below), cover art and pictures, and colours with a meaning of their own (Wildfire's
   Private, a favourite's gold star).
 - A part never writes a warm colour of its own: it takes it from `FirePal`, or, where it needs one the palette does
