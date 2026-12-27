@@ -608,7 +608,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **A download looks the same in every app** (`FireDownloading`; on a settings row `FireSettingRow(download = …)`): the name
   and the line under it at the left, the percentage at the right ("52%", without a space), and under both a bar 4 high that
   fills in the accent. An icon or ember stands in front of all of it. While the size is not known there is no number and the
-  bar's light moves across; without animations it stands still. "Downloading" alone, without a bar, is never enough.
+  bar's light moves across; without animations the bar stays empty, so it never looks finished. "Downloading" alone, without a bar, is never enough.
   - *The app's own update:* "Version 0.3.0 is available", under it "Downloading from GitHub". The number never stands in the name.
   - *Emulators and cores:* the name, under it "Downloading".
   - *Files a person downloads:* under the name the size too, "6.2 MB of 12 MB", or "6.2 MB so far" while the whole size is not known.

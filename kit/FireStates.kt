@@ -80,7 +80,7 @@ fun fireDownloadPercent(progress: Float?): String = if (progress == null) "" els
 /**
  * A download that runs, the same in every app: [text] (its name and the line under it) at the left, the percentage at the
  * right, and under both the bar, 4 high, filled as far as it is. While the size is not known ([progress] null) there is no
- * number and the bar's light moves across; without animations it stands still. It is the inside of a row: the row brings
+ * number and the bar's light moves across; without animations the bar stays empty, so it never looks finished. It is the inside of a row: the row brings
  * its own focus, fill and padding, and an icon or ember in front of it.
  */
 @Composable
@@ -98,6 +98,7 @@ fun FireDownloading(progress: Float?, pal: FirePal, focused: Boolean, modifier: 
         }
         if (progress != null) FireBarTrack(progress, pal, track, height = 4.dp)
         // as high as the filled one: the height set here wins over the line's own 3
+        else if (!animate) Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(50)).background(track))
         else FireLoadingLine(pal, Modifier.height(4.dp).clip(RoundedCornerShape(50)).background(track), animate = animate)
     }
 }
