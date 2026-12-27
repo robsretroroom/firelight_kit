@@ -1,6 +1,19 @@
 package app.hearth.firelight
 
 import androidx.compose.foundation.background
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animate as slide
+import androidx.compose.foundation.ScrollState
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -28,7 +41,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -118,9 +130,39 @@ fun FireStatus(time: String, battery: Int?, pal: FirePal, modifier: Modifier = M
 data class FireTab(val label: String, val separator: Boolean = false)
 
 /**
+ * Where a tab row stood: how far it was scrolled, where its highlight was and on which tab. The apps build a new page, with a
+ * new tab row, for every tab; it goes on from here, so the row never jumps back to its start. Main thread only.
+ */
+private class FireTabsPlace {
+    var known = false
+    var scroll = 0
+    var active = -1
+    /** The highlight from its left to its right edge, in the row's own pixels. */
+    var from = 0f
+    var to = 0f
+    /** How many rows with these tabs are on the screen, and when the last one went. */
+    var shown = 0
+    var leftAt = 0L
+
+    /** The page was just swapped: the old row is still there, or went a moment ago. Later the row starts at rest. */
+    fun goesOn() = known && (shown > 0 || android.os.SystemClock.uptimeMillis() - leftAt < SWAP_MS)
+
+    companion object {
+        const val SWAP_MS = 500L
+        val all = HashMap<List<FireTab>, FireTabsPlace>()
+    }
+}
+
+/** How long the highlight takes to its new tab. The row scrolls beside it. */
+private const val TAB_MS = 220
+
+/**
  * The tab row: a glass pill with the tabs, the quiet L1 and R1 badges at its ends. [active] is the shown tab; with
  * [focused] true it is the focused one too (Dense focus, cream). [tabModifier] is where the app puts its own focus
  * handling and taps for each tab.
+ *
+ * When [active] changes, the highlight slides to the new tab and the row scrolls on from where it was, also when the app
+ * builds the whole page anew for it. The row remembers its place by its [tabs]. Without [animate] both change at once.
  */
 @Composable
 fun FireTabs(
@@ -139,23 +181,59 @@ fun FireTabs(
      *  sideways (Hearth's own settings wrap it in one): two scrolling rows inside each other don't work. */
     scrolls: Boolean = false,
 ) {
+    val place = remember(tabs) { FireTabsPlace.all.getOrPut(tabs) { FireTabsPlace() } }
+    val goesOn = remember(place) { place.goesOn() }
+    DisposableEffect(place) {
+        place.shown++
+        onDispose { place.shown--; place.leftAt = android.os.SystemClock.uptimeMillis() }
+    }
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         if (keys) FireTabKey("L1", pal, onL1)
         // more tabs than fit (Settings with many pages): the row scrolls, keeps the shown tab in view, and an end where
         // more tabs lie fades out, as Hearth's platform tabs do
-        val scroll = rememberScrollState()
+        val scroll = remember(place) { ScrollState(if (goesOn) place.scroll else 0) }
+        val placed = remember(place) { booleanArrayOf(goesOn) }
         LaunchedEffect(active, scroll.maxValue) {
             if (scroll.maxValue in 1 until Int.MAX_VALUE && tabs.size > 1) {
                 val to = scroll.maxValue * active / (tabs.size - 1)
-                if (animate) scroll.animateScrollTo(to) else scroll.scrollTo(to)
+                // a row that was not there before stands in its place at once
+                if (animate && placed[0]) scroll.animateScrollTo(to) else scroll.scrollTo(to)
+                placed[0] = true
             }
         }
+        LaunchedEffect(scroll) { snapshotFlow { scroll.value }.collect { place.scroll = it } }
+
+        // the tab that wears the highlight; while it slides to [active], none does and the row draws it on its way
+        var worn by remember(place) { mutableIntStateOf(if (goesOn && animate && !focused) place.active else active) }
+        var spot by remember(place) { mutableStateOf<Pair<Int, Offset>?>(null) }
+        var way by remember(place) { mutableStateOf(Offset(place.from, place.to)) }
+        val slides = worn != active && animate && !focused
+        LaunchedEffect(active, spot, slides) {
+            val to = spot?.takeIf { it.first == active }?.second ?: return@LaunchedEffect
+            if (slides && place.known) {
+                val from = Offset(place.from, place.to)
+                slide(0f, 1f, animationSpec = tween(TAB_MS, easing = FastOutSlowInEasing)) { t, _ ->
+                    way = Offset(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t)
+                    place.from = way.x; place.to = way.y
+                }
+            }
+            way = to
+            place.from = to.x; place.to = to.y
+            place.active = active
+            place.known = true
+            worn = active
+        }
+        val mark = pal.text.copy(alpha = 0.14f)
         val soft = with(LocalDensity.current) { 12.dp.toPx() }
         Row(
             (if (scrolls) Modifier.weight(1f, fill = false)
                 .fireSideFade({ (scroll.value / soft).coerceIn(0f, 1f) }, { ((scroll.maxValue - scroll.value) / soft).coerceIn(0f, 1f) })
                 .clip(RoundedCornerShape(50)).horizontalScroll(scroll) else Modifier)
-                .height(46.dp).fireGlass(pal, RoundedCornerShape(50)).padding(horizontal = 5.dp),
+                .height(46.dp).fireGlass(pal, RoundedCornerShape(50)).padding(horizontal = 5.dp)
+                .then(if (!slides) Modifier else Modifier.drawBehind {
+                    val h = 36.dp.toPx()
+                    drawRoundRect(mark, Offset(way.x, (size.height - h) / 2f), Size(way.y - way.x, h), CornerRadius(h / 2f))
+                }),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -167,10 +245,15 @@ fun FireTabs(
                     val shape = RoundedCornerShape(50)
                     Box(
                         tabModifier(i)
+                            .then(if (!on) Modifier else Modifier.onPlaced {
+                                val x = it.positionInParent().x
+                                val at = i to Offset(x, x + it.size.width)
+                                if (spot != at) spot = at
+                            })
                             .fireFocus(on && focused, FireFocusKind.Dense, 18.dp, pal, animate)
                             .height(36.dp)
                             .clip(shape)
-                            .fireFocusFill(on && focused, pal, shape, animate, if (on) Modifier.background(pal.text.copy(alpha = 0.14f), shape) else Modifier)
+                            .fireFocusFill(on && focused, pal, shape, animate, if (on && !slides) Modifier.background(mark, shape) else Modifier)
                             .padding(horizontal = if (on) 14.dp else 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {

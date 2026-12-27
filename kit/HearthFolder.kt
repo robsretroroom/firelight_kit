@@ -3,13 +3,14 @@ package app.hearth.firelight
 import org.json.JSONObject
 
 // The one Hearth folder: how every app of the suite spells it. Same file in all five apps and checked like the kit, see
-// FireSpec.kt; the rules are in docs/FIRELIGHT.md, "The Hearth folder". Only names and the format of suite.json, nothing
+// FireSpec.kt; the rules are in FIRELIGHT.md, "The Hearth folder". Only names and the format of suite.json, nothing
 // here touches a file, so it works with real paths (Hearth) and with document links (Cauldron).
 //
 //   <internal storage or SD card>/Hearth/
 //     Roms/<platform>/   the games
 //     Roms/bios/         BIOS files
-//     Saves/             Cauldron's save backups: Cauldron creates and writes it
+//     Saves/<platform>/  Cauldron's save backups: Cauldron creates and writes them
+//     Saves/Skewer/      Skewer's saves, if the player chose this folder: Skewer creates and writes it, and plays from it
 //     Backups/           each app's own backups, <app>-backup-*.json
 //     Shared/            each app's own shared file, <app>-shared.json
 //     suite.json         the marker
@@ -19,6 +20,8 @@ object HearthFolder {
     const val ROMS = "Roms"
     const val BIOS = "bios"
     const val SAVES = "Saves"
+    /** In [SAVES], beside Cauldron's folders: Skewer's own. */
+    const val SAVES_SKEWER = "Skewer"
     const val BACKUPS = "Backups"
     const val SHARED = "Shared"
     const val MARKER = "suite.json"

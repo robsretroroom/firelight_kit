@@ -3,7 +3,7 @@ package app.hearth.firelight
 import androidx.compose.ui.unit.dp
 
 // Firelight kit, part 1 of 26: the numbers.
-// The 28 files of this folder (the drawing Fire*.kt files, FireSounds.kt and HearthFolder.kt) are shared by Hearth,
+// The 30 files of this folder (the drawing Fire*.kt files, FireSounds.kt and HearthFolder.kt) are shared by Hearth,
 // Cauldron, Ember, Wildfire and Skewer. They live in the repo firelight_kit; each app links to one version of it, and its
 // build puts the app's own package into the first line (firelight.gradle). Each app's own Firelight parts and screens
 // stay in the app (firelight/hearth, firelight/cauldron, firelight/ember, firelight/wildfire) and are not shared.
@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 
 /** The measurements of the Firelight design, shared by all five apps. */
 object FireSpec {
-    const val VERSION = 30
+    const val VERSION = 31
 
     // Focus of growing items: tiles, cards, covers.
     /** How far a focused growing item grows past its edge, at most, on each side. One uniform scale: the longer side grows this much, the shorter side a little less, so text is never stretched. */
@@ -46,9 +46,13 @@ object FireSpec {
     val ROW_RADIUS = 16.dp
     val PILL_RADIUS = 999.dp
 
+    /** How strong a row that can't be changed here ("Set in Hearth") is drawn without the focus; with it, its words stand at full strength. */
+    const val LOCKED_ALPHA = 0.6f
+
+    /** A screen narrower than this (in the app's own units, however the device is held) has no button hints without a controller, see FireController.kt. */
+    val NARROW = 640.dp
+
     /** How long focus takes to settle, with animations on. */
-    /** How strong a row that can't be changed here ("Set in Hearth") is drawn; it still takes the focus. */
-    const val LOCKED_ALPHA = 0.45f
     const val FOCUS_MS = 120
     /** How long the item that lost focus takes to fade back: its fill, its text and its outline together. */
     const val FOCUS_OUT_MS = 180

@@ -1,0 +1,92 @@
+package app.hearth.firelight
+
+import android.content.Context
+import android.hardware.input.InputManager
+import android.view.InputDevice
+import android.view.KeyEvent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.Dp
+
+// Firelight kit: when the button hints show, and how a controller is noticed. Same file in all five apps, see FireSpec.kt.
+// Taken from Hearth. The rule is in FIRELIGHT.md, "When hints show".
+
+/** The setting "Controller" under Settings, Controls: Auto, On, Off, in this order. */
+enum class FireControllerMode { Auto, On, Off }
+
+/**
+ * Whether a controller is in use: one is built in or connected, or a controller's button was pressed. It stays so until the
+ * controller is gone; a touch changes nothing. Call [start] once when the app opens and [onKey] with every key event. One for
+ * each process of an app.
+ */
+object FireController {
+    var inUse by mutableStateOf(false)
+        private set
+
+    /** The name of the device that was noticed, for a line in Settings that helps to find a wrong detection. */
+    var device by mutableStateOf<String?>(null)
+        private set
+
+    private var started = false
+
+    fun start(context: Context) {
+        if (started) return
+        started = true
+        look(gone = true)
+        val input = context.applicationContext.getSystemService(Context.INPUT_SERVICE) as? InputManager ?: return
+        input.registerInputDeviceListener(object : InputManager.InputDeviceListener {
+            override fun onInputDeviceAdded(deviceId: Int) = look(gone = false)
+            override fun onInputDeviceChanged(deviceId: Int) = look(gone = false)
+            override fun onInputDeviceRemoved(deviceId: Int) = look(gone = true)
+        }, null)
+    }
+
+    /** [gone]: no controller found means there is none any more. Else what a pressed button told stays. */
+    private fun look(gone: Boolean) {
+        val found = connected()
+        if (found == null && !gone) return
+        inUse = found != null
+        device = found
+    }
+
+    /** A real (not virtual) device that is a gamepad or has a button A: built-in buttons are not always reported as a gamepad. */
+    private fun connected(): String? = InputDevice.getDeviceIds().firstNotNullOfOrNull { id ->
+        val d = InputDevice.getDevice(id) ?: return@firstNotNullOfOrNull null
+        if (d.isVirtual) return@firstNotNullOfOrNull null
+        val pad = d.sources and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD
+        if (pad || d.hasKeys(KeyEvent.KEYCODE_BUTTON_A).firstOrNull() == true) d.name else null
+    }
+
+    /**
+     * A key only a controller sends means one is in use, even if it was not seen connecting: any key from a gamepad, A, B, X, Y
+     * or Start from a real device, and the D-pad from one that is no typing keyboard (a Bluetooth keyboard's arrows don't count).
+     */
+    fun onKey(e: KeyEvent) {
+        if (inUse) return
+        val d = e.device ?: return
+        if (d.isVirtual) return
+        val pad = e.source and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD
+        val button = e.keyCode in BUTTONS
+        val arrows = e.keyCode in KeyEvent.KEYCODE_DPAD_UP..KeyEvent.KEYCODE_DPAD_RIGHT && d.keyboardType != InputDevice.KEYBOARD_TYPE_ALPHABETIC
+        if (pad || button || arrows) { inUse = true; device = d.name }
+    }
+
+    private val BUTTONS = setOf(
+        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y, KeyEvent.KEYCODE_BUTTON_START,
+    )
+}
+
+/** Whether a controller counts as in use, with the setting "Controller" in [mode]. */
+fun fireControllerInUse(mode: FireControllerMode, noticed: Boolean = FireController.inUse): Boolean = when (mode) {
+    FireControllerMode.On -> true
+    FireControllerMode.Off -> false
+    FireControllerMode.Auto -> noticed
+}
+
+/**
+ * Whether the button hints show, and the L1 and R1 badges beside tabs: always on a wide screen, where they are touch buttons
+ * too; on one narrower than [FireSpec.NARROW] only with a [controller] in use. Without them every action has a touch button.
+ * [width] is the screen's, in the units the app draws in.
+ */
+fun fireShowsHints(width: Dp, controller: Boolean): Boolean = width >= FireSpec.NARROW || controller

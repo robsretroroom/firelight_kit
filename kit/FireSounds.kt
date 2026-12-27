@@ -13,7 +13,7 @@ import kotlin.math.max
 import kotlin.math.sin
 
 // Firelight kit: the sounds. Not a drawing part. Same file in all five apps and checked like the kit, see FireSpec.kt;
-// the rules are in docs/FIRELIGHT.md, "Sounds". The listening page is the artifact "Firelight sounds":
+// the rules are in FIRELIGHT.md, "Sounds". The listening page is the artifact "Firelight sounds":
 // https://claude.ai/artifact/TrjTxRMD94F94g3YR1mUu2 (opens for its owner).
 //
 // The menu sounds are small, dark snaps, pops and ticks, in the spirit of a console's menu: the ones you hear all the time
@@ -27,7 +27,7 @@ import kotlin.math.sin
 // The kit only makes and plays the sounds. Each app decides when to play which one and whether sounds are on, as today.
 
 /**
- * Every Firelight sound. Nine menu sounds; several actions share one, as on a console. See docs/FIRELIGHT.md, "Sounds".
+ * Every Firelight sound. Nine menu sounds; several actions share one, as on a console. See FIRELIGHT.md, "Sounds".
  * [ToggleOn], [ToggleOff], [Open], [Close] and [Error] are kept so existing calls still work: they play the same as
  * [Select], [Back] and [Notify].
  */

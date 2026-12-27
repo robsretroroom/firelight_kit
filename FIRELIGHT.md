@@ -21,7 +21,7 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
 
 ## The Firelight kit
 
-26 drawing files, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire and Skewer: `firelight` beside their UI code), the same in all five apps apart
+27 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire and Skewer: `firelight` beside their UI code), the same in all five apps apart
 from the package line. Use them; do not rebuild their parts by hand. They only draw: none of them is focusable or
 decides where focus goes. Each app passes `focused` and puts its own focus handling in the modifiers, as today.
 
@@ -54,6 +54,8 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireSounds.kt` | Not a drawing part: the sounds of all five apps, `FireSound`, `FireSounds.play`, the splash sounds. See "Sounds". |
 | `HearthFolder.kt` | Not a drawing part: the names of the one Hearth folder and the format of `suite.json`. See "The Hearth folder". |
 | `FireSettings.kt` | `FireSettingsPage` (the pages behind the cards), `FireSettingRow`, `FireSettingGroup`, `FireSettingValue`, `FireSwatches`, `FireSettingBar`, `FireAboutPanel`, `fireSettingsTabs`; `FireLicences`. |
+| `FireUpdate.kt` | The app's own update (every app but Ember): `FireUpdate` with its words, `FireUpdateRow` in every state, `FireUpdateDialog`, `fireUpdateNotes` (the first three points of a release's text, and a warning before them). |
+| `FireController.kt` | Not a drawing part: `FireController` notices a controller, `FireControllerMode` is the setting, `fireShowsHints` says whether the hints show. See "When hints show". |
 | `FireSkewer.kt` | Parts made of Skewer's logo, used by Skewer alone: `FireSkewerProgress` (the logo as the progress of a build, one piece for each step), `FireSkewerPiece` (one piece as the sign of a step in a list), `fireSkewerRail` with `FireSkewerRailSpec` (the skewer standing beside a list), `fireSkewerMark` (the logo drawn into a canvas of one's own). |
 
 ### Each app's own kit
@@ -85,27 +87,28 @@ data (`FirelightShotsTest`): compare a changed layout with its board before it s
 | Cauldron — Game page (wide, tall, without the cover) | `FireGamePage` with `FireLogoBox`, `FireBigCover` (or `cover = null`) |
 | Ember — Letters, Edit tools | `FireEmberKeyboard` with `EmberLetters`, `EmberEditTools` (ember) |
 | Wildfire — Browsing | `FireWildfireHeader`, `FireWildfireSheet`, `FireBottomBar` (wildfire) |
-| Wildfire — Tabs | `FireWildfireTabs` (wildfire) |
-| Wildfire — Quick menu | `FireWildfireQuick` (wildfire) with `FireQuickRow`, `FireStepper` |
+| Wildfire — Tabs | `TabsFrame` with `Segment`, `NewTabCard` and `TabCard` (Wildfire's own) |
+| Wildfire — Quick menu | `QuickPanel` with `fireWildfirePanel` (Wildfire's own), its rows on `FireQuickRow` and `FireStepper` |
 | Setup | `FireSetupFrame` with `FireOptionCard` and the app's `…SetupSteps` |
 | Splash | `FireSplashFrame` with the app's logo animation (`HearthSplashLogo`) |
 | Tour | `FireTourVeil` and `FireTourCard` |
 | Handover (Hearth, Cauldron, Skewer) | `FireStarting` (Cauldron passes `progress` and `mark`; Skewer opens on Hearth's picture and goes on from there) |
 | Settings (every app) | `FireSettingsHome` with the app's `…SettingsCards` |
-| App icons | not code: each app's launcher icon (to be drawn) |
-| Dialog, Picker, Permission, Update | `FireScrim` and `FireDialogCard` (pickers: `FireRow` with `ember`) |
+| App icons | not code: each app's launcher icon |
+| Dialog, Picker, Permission | `FireScrim` and `FireDialogCard` (pickers: `FireRow` with `ember`) |
+| Update | `FireUpdateRow`; `FireScrim` and `FireUpdateDialog` |
 | Search | `FireSearchScreen` with `FireKeyGrid` |
 | Start menu | `FireMenuPanel` with `FireRow`, over `FireMenuScrim` |
 | Loading line and a message | `FireLoadingLine`, `FireMessage` |
 | Empty and error screens | `FireStateScreen` with `FireDimMark` or `FireCoal` |
 | Long-press menu | `FirePopupMenu` with `FireRow` |
-| Find bar | `FireWildfireFindBar` (wildfire) |
+| Find bar | `FindBarView` (Wildfire's own) with `FireField` |
 | On-screen controls | `FireTouchControl` (cauldron) |
 | Settings pages (Look and sound, Controls, System, and each app's own) | `FireSettingsPage` with `FireSettingGroup` and `FireSettingRow` (values: `FireSettingValue`, `FireSwitch`, `FireSwatches`, `FireSettingBar`), `FireAboutPanel` |
 | Licences | `FireLicences` |
 | Ember — numbers and symbols, more symbols, accents | `FireEmberKeyboard` with `EmberNumbers`, `EmberSymbols`; `FireEmberAccents` with `EmberAccentsOf` (ember) |
 | Hearth — Showcase view | `FireHearthShowcase` (hearth) |
-| Wildfire — Downloads | `FireWildfireDownloads` (wildfire) |
+| Wildfire — Downloads | `DownloadsView` in `ListWindow` (Wildfire's own), with `FireWildfireRow` and its `download` |
 | Crash screen | `FireStateScreen` with `FireCoal`: a first button named by what it does, and Copy details; nothing is sent by itself |
 | Splash — Cauldron, Wildfire | `FireSplashFrame` with the app's own logo animation |
 | Hearth home — 4:3 handheld, phone upright | `FireHearthHome` with `columns` 4 (3 below 700 units wide) or 2, `side` 16, `tileHeight` 130 or 120; `FireHeader` and `FireBottomBar` take `side` too |
@@ -113,8 +116,8 @@ data (`FirelightShotsTest`): compare a changed layout with its board before it s
 | Hearth — Running apps | `FireHearthSwitcher` with `HearthRunning` (hearth) |
 | Hearth — quick menu tabs (Quick, Game, Apps, Activity, Notifications, Shortcuts) | `FireHearthQuick` with `HearthQamGame`, `HearthQamApps`, `HearthQamActivity`, `HearthQamNotifications`, `HearthQamShortcuts` (hearth); parts `FireGameCard`, `FireInfoCard`, `FireMediaCard`, `FireNoticeRow`, `FireShortcutTile`, `FireQuickRow` (`sub`, `leading`, `trailing`) |
 | Cauldron — in-game Controls, Core options | `FireCauldronMenuPage` (cauldron) with `FireSettingGroup`, `FireSettingRow`; solid over the still game, `FireAboutPanel(solid = true)` |
-| Wildfire — New tab | `FireWildfireStart` with `WildfireSite` (wildfire) |
-| Wildfire — Bookmarks, History | `FireWildfireList` with `WildfireGroup` (wildfire) |
+| Wildfire — New tab | `StartPageView` (Wildfire's own) |
+| Wildfire — Bookmarks, History | `BookmarksView` and `HistoryView` in `ListWindow` (Wildfire's own, on `FireDialogCard`) with `FireWildfireRow` |
 | Wildfire — address suggestions | `FireWildfireSuggestions` with `WildfireSuggestion`, under `FireWildfireHeader(editing = true)` (wildfire) |
 | Wildfire — Private tab | `FireWildfireHeader(isPrivate = true)` and the line "Private: nothing is kept when you close it" at the left of the bar |
 | Setup, Tour, Splash of Cauldron, Ember, Wildfire | the same parts as Hearth's (`FireSetupFrame`, `FireTourVeil`/`FireTourCard`, `FireSplashFrame`) with each app's own steps, texts and logo |
@@ -203,16 +206,20 @@ Hearth moved first. What it found that holds for every app:
 - **Say the state, not the action** ("Connected", "On", "Off"); **don't offer what is already done** (no "Create
   folder" once it exists); **no game logo right above its own cover** (show the name as text; the logo stays on the
   game page and the pause menu).
-- **Taps on touch:** held sideways, one tap on a game selects and opens it. In Showcase held upright a tap on a cover at
-  the side only brings it to the middle; a tap on the cover resting in the middle starts its game, as A does there, and
-  holding it opens the game's menu. In Cauldron's Showcase the same. Cauldron's library stays as it is (Paul's decision): there the first tap selects a game and the second
-  starts it, so a wrong tap never starts a game.
+- **Taps on touch:** in the grid and the list of Hearth and Cauldron the first tap selects a game and the second starts
+  it, so a wrong tap never starts a game (Paul's decision); in Skewer one tap opens the game's page. In Showcase held
+  sideways one tap selects a game and opens it, in all three. In Showcase held upright a tap on a cover at the side only
+  brings it to the middle; a tap on the cover resting in the middle starts its game, as A does there, and holding it opens
+  the game's menu.
 - **After a dialog** the focus goes straight back to the item that opened it, without stopping on the first item. The
   dialog has to let go of the focus before it is given back (Hearth: `dialogLetsGo`). The same goes for a screen that
   opens from a button and returns to it. Wildfire's dialogs are built like Hearth's were; Cauldron's do not give the
   focus back.
 - **Every row of a list is a focus stop,** also one that can't be changed (greyed, "Set in Hearth"; A does nothing,
-  and "A Select" leaves the hint bar: `FireSettingRow(locked = true)`). The first stop scrolls the list to its very top, the last one to its very bottom,
+  and "A Select" leaves the hint bar: `FireSettingRow(locked = true)`). A locked row is at 60 % with a small lock at its right end;
+  with the focus its words stand at full strength, so they can be read. Only a row that Hearth sets has the lock; for the
+  accent colours it stands beside the heading (`FireSettingGroup(lock = true)`). A row locked for another reason is at 60 %
+  without it (`lock = false`), and a row that is only read stays at full strength. The first stop scrolls the list to its very top, the last one to its very bottom,
   so a heading, preview or note beyond them is seen too (`FireScrollEnds`).
 - **Swapping a page** (Settings with L1/R1, a card that opens a page): when the row with the focus goes away with its page,
   Android puts the focus on the first thing of the screen, the back arrow, until the new page asks for it. Before the
@@ -247,6 +254,18 @@ Every screen, in every app:
    works again. The same goes for an empty list, an empty search field (no Delete, Space or Clear), and a line or card that
    is only read. The word says what the button does there ("Pick up", then "Drop"). When two buttons do the same, one hint
    is enough; the other button keeps working.
+   **When hints show:** while a controller is in use, and always on a wide screen, where they are touch buttons too. On a
+   narrow screen without a controller there are none: touch buttons do their work. The L1 and R1 keys beside tabs follow
+   the same rule (`fireShowsHints`; `keys` of `FireTabs` and `FireSettingsPage`). Narrow means narrower than 640 units,
+   whichever way the device is held. A controller is in use when one is built in or connected, or when a controller's button
+   was pressed, until it is disconnected; a touch doesn't change that (`FireController`). Settings, Controls has
+   "Controller" with Auto, On and Off. The line under it is short, "Shows button hints or touch buttons"; the rest stands
+   in "About this setting": "Shows button hints or touch buttons on a narrow screen. On a wide screen the hints always
+   stay." Ember's "Show button hints" (for its keyboard) and Wildfire's "Button hints" stay; off always wins.
+   **On a phone without a controller,** what a hint did for the whole page is a button in the bottom bar, with search at the
+   right. What it did for one row or tile sits behind a round "⋯" beside it; a single action gets its own round button.
+   Lists of finished things keep their X. The way back is always the round button in the header, never a button in the
+   bottom bar; only Ember's keyboard, which has no header, has its "Close" there.
    Hint keys are 40 (`FireSpec.HINT_KEY`, letter 14), a comfortable finger target; 28 (`HINT_KEY_COMPACT`, letter 12)
    only inside Ember's keyboard and for the L1/R1 keys beside tabs.
    **With or without the band.** Hearth's bar has no band, line or glow on any screen, and neither has Cauldron's in
@@ -267,7 +286,12 @@ Every screen, in every app:
   accent itself is colourful. The surfaces are dark grey on Dark, off-white on Light, and black with grey panels on
   AMOLED, because its hue would turn the whole look red-brown. `firePal` recognises it by its colour (`isFlare`), and
   `pal.tint(…)` then gives greys. Where this guide says cream, brown or warm light, read off-white, dark grey and grey
-  light (white on Light). Android's own start screen and the app icons keep their dark brown.
+  light (white on Light). Flare doesn't change what Android draws: its start screen follows only the theme (dark
+  brown on Dark, black on AMOLED, light on Light), and each app icon keeps its own colour.
+  Some colours stay the same with every accent: "Fastest" (yellow) and "New" (green) beside a core in Cauldron, and the
+  light of its bezel, which stays amber. Skewer's frame rate overlay follows the accent. Its warnings are the exception:
+  yellow `#FFC107` and red `#F44336` with white text, the same with every accent. Paul decided this, for Skewer's overlay
+  only.
 - The apps' default accent stays Amber, as it is: a little more golden than the canvas, which is drawn in Firelight's
   own orange. That is meant; don't change the apps' default or their list of accents to match the canvas.
   The list has twelve, Flare last: the apps save the accent by its position, so a new one only ever goes at the end.
@@ -400,6 +424,9 @@ settings.
   which `FireSettingsPage` does itself). Where the "About this setting" panel is
   shown, a row's second text is one line, and values stay short ("A confirms"), so rows aren't squeezed. A row is 52 high, 54 with a line under its title, in every app (Hearth's rows; `FireSettingRow` does it). Sounds,
   vibration and animations are always under Look and sound.
+- **Switching pages:** L1, R1 or a tap on a tab plays `Tab`. The page changes at once; the tab row slides on from where it
+  was, never from its start, and the highlight slides to the new tab. Without animations everything changes at once.
+  `FireTabs` does it by itself, also when the app builds the whole page anew.
 - **An app the kit doesn't know yet** passes its own logo where the kit would draw one (Skewer did until kit 28, which has
   its logo as `FireApp.Skewer`; the slots stay until it has moved, and for its moving logo on the Starting screen): `FireStarting(mark)`, `FireSetupFrame(mark)`, which gets the flame size of the step, and
   `FireCardSpec(logo)`.
@@ -416,7 +443,7 @@ settings.
   An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). The
   hints are Hearth's: A Select, and B Back from the second step on. Only Ember's first step differs: it asks which button
   confirms, unless Hearth's button layout already says so. Its hint is "A/B Press the one you use to confirm", the press
-  goes on to the next step, and Next is there for a finger only. A step whose content may not fit scrolls that
+  goes on to the next step, and Next is there for a finger only. On a narrow screen without a controller this step is left out. A step whose content may not fit scrolls that
   content, not the words above it, as in Hearth (a `Column(Modifier.weight(1f, fill = false).verticalScroll(…))` in it).
 - **What the setup does with a choice** (every app that has the step):
   - *A question that is answered shows its answer.* After choosing between two Hearth folders the card says "Hearth folder
@@ -438,7 +465,9 @@ settings.
   buttons it goes around the buttons, not the empty strip, with the same air on every side and clear of the screen edge.
   Next to a web page (Wildfire) the hole ends at the page's edge, and a lit page gets no 12 at all: a white page would shine
   through as a bright sliver or light up the hints. The matching button in the hint bar glows too. Start skips the tour at any time, and every card
-  shows "Skip tour" in the hints. The card is 400 wide. A tour page that explains with a large picture instead of a
+  shows "Skip tour" in the hints. By touch every card has "Skip tour", except a last card with a button that only ends the
+  tour ("Start playing"). Where every button also starts something, it stays. The buttons stand in this order: "Back",
+  "Skip tour", and "Next" at the far right. The card is 400 wide. A tour page that explains with a large picture instead of a
   hole (Ember's handheld) has, on a short screen like the G2's, a card in one row across the top instead: the title,
   Skip tour and Next, so the picture and its labels keep their full size.
 - **Splash:** the same frame in Hearth, Cauldron and Wildfire: 5.2 seconds, the theme's background with the warm light,
@@ -485,8 +514,10 @@ settings.
   "Go back to a save" the skewer stands beside the list (`fireSkewerRail`), one piece for each save, the chosen one in the
   ember; the button to go back stands inside the chosen row. The Building card shows Skewer's logo in place of a line icon.
   These are Skewer's alone (Paul's decision): no other app uses them.
-- **App icons:** each white logo on a dark warm tile with the warm light from below, plus a one-colour version for
-  Android's themed icons.
+- **App icons:** each cream logo on a tile in the app's own warm colour, darker at the top: Hearth orange, Cauldron black
+  iron, Ember deep red, Wildfire violet, Skewer yellow gold. The same amber light comes from below in every app, whatever
+  accent is chosen. The logo fills about two thirds of the visible tile and stays inside Android's safe circle (66 of
+  108). Plus a one-colour version for Android's themed icons.
 
 ## The Firelight alpha
 
@@ -640,7 +671,15 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   (`focusFill`) with the focus glow in Glass and Outlined; dark brown with cream letters and the same glow in Hint keys,
   as the focus on the Light theme.
 - **Ember's layers:** the same key grid on every layer; the layer tabs in the top row, a lit ember on the active one.
-- **Update:** a dialog with the new and the current version, three short lines of what changed, Later and Update.
+- **Update** (every app but Ember, which has no internet access): one row under System, Updates does everything
+  (`FireUpdateRow`). It says "Check for updates" with the installed version under it and "Up to date" at the right. When
+  there is a new version, the same row says so with a lit ember. A opens a dialog with the new and the installed version, the
+  first three points of the release text, one line each, and Later and Update (`FireUpdateDialog`). A warning before the
+  points ("Make a backup first") stays as a line of its own. Later only closes it. The download runs in the row. Pressing it
+  always gets an answer, also when nothing is new or GitHub can't be reached. Under it: "Check automatically" (on, at the
+  start or when the app comes back, at most once a day), "Include pre-releases" (off) and "What changed". A message says
+  that there is a new version, once for each version and never over a video, the setup or the tour. The System card shows the
+  badge "Update".
 - **Licences:** two forms. An app with only its own licences shows them as Hearth does: one dialog 640 wide with the
   whole text (NOTICE.md, then LICENSE) and Close; the D-pad scrolls it. An app with many licences (Cauldron and its
   cores) uses the kit's `FireLicences`, a page under System with one row per licence and its text beside it. L1 and R1 scroll the text (the app moves `textScroll`), `sub` is the line beside the title, and
@@ -659,7 +698,8 @@ One folder for the whole suite, on internal storage or on an SD card:
 <internal storage or SD card>/Hearth/
   Roms/<platform>/   the games
   Roms/bios/         BIOS files
-  Saves/             Cauldron's save backups (Cauldron creates and writes it)
+  Saves/<platform>/  Cauldron's save backups (Cauldron creates and writes them)
+  Saves/Skewer/      Skewer's saves, if the player chose this folder (Skewer creates and writes it, and plays from it)
   Backups/           each app's own backups: hearth-backup-*.json, cauldron-backup-*.json
   Shared/            each app's own shared file: hearth-shared.json, cauldron-shared.json
   suite.json         the marker
@@ -786,7 +826,7 @@ make one.
   so a few low ones (space, Hearth's splash) stay a little softer. The apps never make a single sound louder or softer; there is only "Sound volume".
 - **No long chords in the menu.** `Launch` and `Power` are made from the same parts as `Select` and `Back` and last half a
   second. Only the splashes ring out.
-- **A change to a sound** goes in `FireSounds.kt` in Hearth first, with `FireSounds.VERSION` raised, so the apps make the
+- **A change to a sound** goes in `FireSounds.kt` in `firelight_kit`, with `FireSounds.VERSION` raised, so the apps make the
   files again.
 
 ## Behaviour stays each app's own
@@ -825,6 +865,11 @@ decides where focus is. When a change to the look seems to need a change in beha
     keeps its name.) An app without one of them doesn't have to add it: Ember has no "Follow system".
   - The switch for the menu sounds is "Interface sounds", never "UI sounds" or "Menu sounds". Ember's "Key click sound"
     keeps its name.
+  - Also the same everywhere: "Theme", as rows in the order Light, Dark, AMOLED, Follow system; "Accent colour";
+    "Vibration"; "Animations", a switch (Ember follows Android instead); "Button layout"; "Controller" (Auto, On, Off).
+    "Match Hearth" and "Use Hearth's button layout" are on the Hearth page. System has the groups Updates, Backup, Help
+    ("Show the tour", "Run the setup again") and About ("Licences" as its own row), as far as the app has them. "Run the
+    setup again" asks nothing, because nothing gets lost.
 - **Match Hearth:** off at first in every app on a new install. An update never changes it for people who already have
   the app: in Skewer, which used to start with it on, an existing install without a saved choice keeps it on.
 - **Android's "Remove animations":** treated like the app's own Animations off: focus and grow snap, splash screens
@@ -846,8 +891,10 @@ decides where focus is. When a change to the look seems to need a change in beha
   - *The background* always fills the whole screen: never put the padding on it.
 
 - **Clock:** follows the phone's 12 or 24 hour setting in every app that shows one.
-- **Button layout (Nintendo or Xbox):** each app keeps its own setting and its own mapping. The hint keys and the
-  on-screen controls show the letters that setting gives.
+- **Button layout:** "A confirms" or "B confirms", one setting for all of an app's own menus, also over a running game.
+  What the game gets is a setting of its own (Cauldron's "Game buttons", the layout of each controller in Skewer). Ember
+  sets it by a press and names the printed letter. The hint keys and the on-screen controls show the letters these settings
+  give.
 - **Screen shapes:** layouts adapt the way they do today (Hearth's compact and upright rules stay). Firelight adds
   one rule: the header, the hint bar and the 12 edge stay inside the safe area, away from cutouts and rounded corners.
 - **Focus memory:** each app keeps what it does today (see above).
@@ -862,3 +909,28 @@ decides where focus is. When a change to the look seems to need a change in beha
   Labels are added, nothing about focus changes.
 - **Kit:** shared icons, buttons, keys, dialogs, messages, setup frame and splash values move into the Firelight kit.
   They draw; each app keeps wiring its own focus, keys and actions into them.
+
+## Checklist for every app
+
+Each app's chat answers these 15 questions in its report, with the file and line. The guide chat compares the five answers
+once after every kit.
+
+1. Which row checks for updates, which one installs, and what does it say when nothing is new or there is no internet?
+2. What do the setup, Settings and the quick menu call each shared setting?
+3. Which settings pages are there, and in which order?
+4. When do the button hints show, with and without a controller, on a wide and a narrow screen?
+5. How is a controller noticed, and when does it count as gone?
+6. Does every hint and every L1 or R1 key work by touch, and does every action on a phone have a touch button?
+7. What do L1 and R1 do in Settings: sound, page, tabs, highlight?
+8. Which sound plays for A, B, moving, the end of a list and a message?
+9. Is there only one sound for one press?
+10. What still moves with animations off?
+11. Where is the focus after a dialog, after a page change and on coming back?
+12. What do locked rows say, and which rows have the lock?
+13. What does Match Hearth take over?
+14. Do all themes and Flare look right, without a colour of the app's own?
+15. What do an empty screen, an error and a download look like?
+
+**The note in every repo** (in `CLAUDE.md`, in Skewer in a part of its own in `AGENTS.md`): "Before you change anything on
+screen, read `firelight_kit/FIRELIGHT.md`. Use the kit's parts and values. Never change the kit or the guide here. If a rule
+is missing or unclear, stop and tell Paul, so he can ask the guide chat."

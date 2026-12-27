@@ -74,6 +74,8 @@ fun FireSettingsPage(
     backModifier: Modifier = Modifier,
     /** The list's scroll position, so the app can scroll it to its ends ([FireScrollEnds]). */
     listState: ScrollState = rememberScrollState(),
+    /** The L1 and R1 badges beside the tabs: only while the button hints show ([fireShowsHints]). */
+    keys: Boolean = true,
     /** Taps on the L1 and R1 badges beside the tabs. */
     onL1: (() -> Unit)? = null,
     onR1: (() -> Unit)? = null,
@@ -83,7 +85,7 @@ fun FireSettingsPage(
 ) {
     Column(modifier.fillMaxSize()) {
         FireHeader(side = side, right = { headerRight() }) { FireScreenTitle(pageName, pal, sub = "Settings", onBack = onBack, backFocused = backFocused, backModifier = backModifier, animate = animate) }
-        FireTabs(tabs, activeTab, pal, Modifier.padding(start = side, end = side, bottom = 6.dp), focused = false, animate = animate, tabModifier = tabModifier, onL1 = onL1, onR1 = onR1, scrolls = true)
+        FireTabs(tabs, activeTab, pal, Modifier.padding(start = side, end = side, bottom = 6.dp), focused = false, keys = keys, animate = animate, tabModifier = tabModifier, onL1 = onL1, onR1 = onR1, scrolls = true)
         Row(Modifier.weight(1f).padding(start = side, end = side, top = 6.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(FireSpec.GAP)) {
             Column(
                 Modifier.weight(1f).fillMaxHeight().fireGlass(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(8.dp)
@@ -107,17 +109,37 @@ fun Modifier.fireListFade(state: ScrollState, reach: Dp = 24.dp): Modifier = thi
     reach = reach,
 )
 
-/** A group's name above its rows, in small capitals. */
+/**
+ * A group's name above its rows, in small capitals. [lock]: Hearth sets what stands under it, and there is no row to put the
+ * lock on (the accent colours).
+ */
 @Composable
-fun FireSettingGroup(label: String, pal: FirePal) {
-    BasicText(label.uppercase(), Modifier.padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 4.dp), style = fireCaps(pal.sub))
+fun FireSettingGroup(label: String, pal: FirePal, lock: Boolean = false) {
+    if (!lock) {
+        BasicText(label.uppercase(), Modifier.padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 4.dp), style = fireCaps(pal.sub))
+        return
+    }
+    Row(
+        Modifier.padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BasicText(label.uppercase(), style = fireCaps(pal.sub))
+        FireIcon(FireIcons.lock, pal.sub, size = 14.dp)
+    }
 }
+
+/** The small lock of a row that Hearth sets. The line under the title says so in words, so it has no label of its own. */
+@Composable
+private fun FireLock(pal: FirePal, focused: Boolean, animate: Boolean) =
+    FireIcon(FireIcons.lock, fireInk(focused, pal.onFocusSub, pal.sub, animate), size = 18.dp)
 
 /**
  * One setting: its name, a line under it, and at the right [right] (FireSettingValue, FireSwitch, FireSwatches,
  * FireSettingBar). [ember]: a lit ember (on, ready, connected), a coal (off, not allowed, missing), or none. Dense focus.
  * The right part reads [focused] to turn dark on the cream.
- * [locked]: a row that can't be changed here ("Set in Hearth"): greyed, still a focus stop, and A does nothing.
+ * [locked]: a row that can't be changed here ("Set in Hearth"): a focus stop on which A does nothing. Without the focus it is
+ * greyed; with it everything stands at full strength, so it can be read. [lock]: the small lock at its right end, only for what
+ * Hearth sets; false where a row is locked for another reason ("No SD card found"). A row that is only read is not locked.
  * [shown]: the row whose content stands beside the list while the focus is elsewhere: a quiet fill, as the open tab's.
  * [download]: what the row stands for is being downloaded (an update): the percentage takes the place of [right], with the
  * bar under it ([FireDownloading]).
@@ -135,10 +157,11 @@ fun FireSettingRow(
     onTap: (() -> Unit)? = null,
     shown: Boolean = false,
     download: FireDownload? = null,
+    lock: Boolean = locked,
     right: @Composable RowScope.() -> Unit = {},
 ) {
     val shape = RoundedCornerShape(FireSpec.ROW_RADIUS)
-    val grey = if (locked) Modifier.alpha(FireSpec.LOCKED_ALPHA) else Modifier
+    val grey = if (locked && !focused) Modifier.alpha(FireSpec.LOCKED_ALPHA) else Modifier
     Row(
         modifier
             .fillMaxWidth()
@@ -157,7 +180,10 @@ fun FireSettingRow(
             FireDownloading(download.progress, pal, focused, Modifier.weight(1f).then(grey), animate) { SettingWords(title, sub, pal, focused, animate) }
         } else {
             SettingWords(title, sub, pal, focused, animate, Modifier.weight(1f).then(grey))
-            Row(grey, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = right)
+            Row(grey, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                right()
+                if (lock) FireLock(pal, focused, animate)
+            }
         }
     }
 }

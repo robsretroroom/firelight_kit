@@ -3,7 +3,7 @@
 The shared look of Hearth, Cauldron, Ember, Wildfire and Skewer: one design, one set of files, for Android apps in
 Kotlin and Jetpack Compose.
 
-- `kit/`: the 28 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
+- `kit/`: the 30 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
 - `FIRELIGHT.md`: the design guide. It says how the parts are used and how the apps behave.
 - `firelight.gradle`: brings the kit into an app's build.
 
