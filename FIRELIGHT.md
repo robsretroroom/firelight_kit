@@ -269,7 +269,9 @@ Every screen, in every app:
   before (Cauldron's on-screen controls with them).
 - **Red** (`FirePal.danger`) is only for switching the device off: the whole row or button red with white text, in every
   theme and accent; focused it stays red, with the ring in the colour of focus. Everything else, also deleting, keeps the
-  normal colours.
+  normal colours. In Skewer alone, for now, the "Stop the game" row in the quick menu and the "Stop" button in the
+  question after it are red too, with the kit's own parts (`danger = true` on `FireQuickRow`, `FireButtonStyle.Danger`);
+  no other app does this.
 - What keeps its own colour: the logos (except one in place of an icon, see below), cover art and pictures, and colours with a meaning of their own (Wildfire's
   Private, a favourite's gold star).
 - A part never writes a warm colour of its own: it takes it from `FirePal`, or, where it needs one the palette does
@@ -310,7 +312,7 @@ The same everywhere, through `Modifier.fireFocus`:
 - **Only the item with the focus is cream** (dark brown on Light), so it is seen at once (Paul's decision). A main button (Play,
   Resume, Next, Update, Continue; Play and Pause on a music card) is in the accent without the focus, with `onAccent` for its
   text, and turns cream with the dark text and the accent ring when it gets it, on pages and in dialogs alike. The one
-  exception is the red button that switches the device off: it stays red and gets a cream ring. The light
+  exception is what is red (switching the device off, and in Skewer stopping the game): it stays red and gets a cream ring. The light
   keys of the hint bar (A, B) are signs, not items that take the focus, and stay as they are.
 - **Losing focus is soft:** fill, text and outline of the item that lost focus fade together (`FOCUS_OUT_MS`, 180); its
   outline is at a third of its strength at once (`FOCUS_OUT_RING`), so no bare outline is left behind. The new item is
