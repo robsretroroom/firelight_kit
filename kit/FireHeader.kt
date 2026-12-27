@@ -153,7 +153,7 @@ private class FireTabsPlace {
     }
 }
 
-/** How long the highlight takes to its new tab. The row scrolls beside it. */
+/** How long the highlight takes to its new tab, and the row beside it: the same, so the highlight stays in view. */
 private const val TAB_MS = 220
 
 /**
@@ -197,7 +197,7 @@ fun FireTabs(
             if (scroll.maxValue in 1 until Int.MAX_VALUE && tabs.size > 1) {
                 val to = scroll.maxValue * active / (tabs.size - 1)
                 // a row that was not there before stands in its place at once
-                if (animate && placed[0]) scroll.animateScrollTo(to) else scroll.scrollTo(to)
+                if (animate && placed[0]) scroll.animateScrollTo(to, tween(TAB_MS, easing = FastOutSlowInEasing)) else scroll.scrollTo(to)
                 placed[0] = true
             }
         }
