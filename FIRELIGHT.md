@@ -546,6 +546,12 @@ settings.
 - **A short choice inside a row** ("Auto", "On", "Off") turns with the focus like the rest of the row: without it the chosen part is
   the text's colour at 20 % on a track at 7 %, with it the chosen part is `onFocus` with `focusFill` words on a track of
   `onFocus` at 10 %. The chosen part never takes the accent: there it would mean "on".
+- **Left and right never change a locked row of a quick menu.** A slider and a choice of three or more are locked at first:
+  left and right move the focus as everywhere else. A unlocks the row, then left and right change it and the change shows at
+  once, up and down stay in the row, A keeps it and B puts the old value back. While it is unlocked the slider has a handle,
+  the chosen part of a choice has a ring, "A to confirm" stands in the row, and the hints say Change, Confirm and Cancel. A
+  row with two options, also a switch, changes directly with A. A finger always changes the value directly. (This is not
+  the lock of a row that Hearth sets.)
 - **What throws away what the player did asks first or can be taken back.** Restarting a game asks, with the focus on Cancel, and
   offers to save first where the app itself can save (Skewer can't: only the game can). Loading a save and saving over one can be
   undone for a few seconds. Such a button never stands beside the one that is used most.
