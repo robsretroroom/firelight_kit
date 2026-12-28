@@ -462,8 +462,9 @@ settings.
   4. *Extras,* all optional things together in one step: import from other apps, root, notifications.
   5. *Look,* theme (one row) and accent, only where the app has this step and doesn't match Hearth.
   6. *Done:* says what is still missing and how to get it, when something is. Two buttons never do the same.
-  A step's name in the panel fits its title. Every step can be passed, with "Skip" while something in it is open. A backup that
-  is found is offered before anything it would replace is chosen.
+  A step's name in the panel fits its title. Every step can be passed, with "Skip" while something in it is open. The one
+  exception is Ember's "Turn on": the steps after it need Ember as the keyboard. A backup that is found is offered before
+  anything it would replace is chosen.
 - **The confirm button is learned by pressing it,** in every app with a controller: "Confirm button", "Press here, then press the
   button you use to confirm". After the press the app asks once "Which letter is on that button?", A or B. No text speaks of
   the bottom or the right button, of Nintendo or Xbox; the message is "Confirm button set". Every hint then shows the printed
