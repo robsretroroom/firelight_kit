@@ -23,6 +23,9 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import kotlin.math.PI
+import kotlin.math.floor
+import kotlin.math.sin
 
 // Firelight kit, part 6 of 26: the five logos in Firelight's one-colour style (white on Dark and AMOLED, dark brown on
 // Light), drawn from the same shapes as each app's own logo. Same file in all five apps, see FireSpec.kt.
@@ -45,19 +48,50 @@ fun FirePal.markAsIcon(ink: Color): FirePal = copy(mark = ink, markDim = ink.cop
 
 /**
  * The logo of [app], [size] wide and high. [flame] grows the flame of all five logos in the setup, from 0 (cold) to 1. Ember's two
- * sparks fly off one after the other, Wildfire's three at the end. 1 is the whole logo; setup grows it step by step. [label] is read by screen readers; null when the name stands beside it.
+ * sparks fly off one after the other, Wildfire's three at the end. 1 is the whole logo. [label] is read by screen readers; null when the name stands beside it.
+ * In a setup pass [growth] instead of [flame] (or use [FireSetupLogo]): then the flame and each app's small parts follow the steps.
  */
 @Composable
-fun FireMark(app: FireApp, pal: FirePal, size: Dp, modifier: Modifier = Modifier, flame: Float = 1f, label: String? = app.name) {
+fun FireMark(app: FireApp, pal: FirePal, size: Dp, modifier: Modifier = Modifier, flame: Float = 1f, label: String? = app.name, growth: FireGrowth? = null) {
+    val size48 = growth?.flame ?: flame
     Canvas(modifier.size(size).then(if (label != null) Modifier.semantics { contentDescription = label } else Modifier)) {
         when (app) {
-            FireApp.Hearth -> grid(48f, 48f, 0f, 0f) { hearth(pal, flame) }
-            FireApp.Cauldron -> grid(48f, 48f, 0f, 0f) { cauldron(pal, flame) }
-            FireApp.Ember -> grid(48f, 48f, 0f, 0f) { ember(pal, flame) }
-            FireApp.Wildfire -> grid(48f, 48f, 0f, 0f) { wildfire(pal, flame) }
-            FireApp.Skewer -> grid(48f, 48f, 0f, 0f) { skewer(pal, flame) } // in FireSkewer.kt
+            FireApp.Hearth -> grid(48f, 48f, 0f, 0f) { hearth(pal, size48) }
+            FireApp.Cauldron -> grid(48f, 48f, 0f, 0f) { cauldron(pal, size48, growth) }
+            FireApp.Ember -> grid(48f, 48f, 0f, 0f) { ember(pal, size48, growth) }
+            FireApp.Wildfire -> grid(48f, 48f, 0f, 0f) { wildfire(pal, size48, growth) }
+            FireApp.Skewer -> grid(48f, 48f, 0f, 0f) { skewer(pal, size48, growth) } // in FireSkewer.kt
         }
     }
+}
+
+/**
+ * How far a logo has grown in a setup of [steps] steps: [at] is 0 on the first and steps - 1 on the last, with every place
+ * between two steps while it moves. The flame grows a little with every step. The small parts (Cauldron's three bubbles, Ember's
+ * two sparks, Wildfire's three, Skewer's three pieces) come one after the other, each with a step of its own, spread evenly over
+ * any number of steps; the last always comes with the last step, so the logo is whole there. [more] only makes the flame a little
+ * larger, for the pages inside a step.
+ */
+data class FireGrowth(val at: Float, val steps: Int, val more: Float = 0f) {
+    val flame: Float get() = fireSetupFlame(at + more, steps)
+
+    /** The step (0 is the first) with which part [k] of [of] comes, counted from 1. */
+    fun stepOf(k: Int, of: Int): Int = floor(k * (steps - 1).toFloat() / of + 0.5f).toInt()
+
+    /** How far part [k] of [of] has come, from 0 (not there) to 1 (in its place). */
+    fun part(k: Int, of: Int): Float = if (steps <= 1) 1f else (at - (stepOf(k, of) - 1)).coerceIn(0f, 1f)
+}
+
+/** Slows down towards the end. */
+internal fun fireLand(t: Float): Float = (1f - t.coerceIn(0f, 1f)).let { 1f - it * it * it }
+
+/** A bubble or spark of a logo that has come [t] of its way from [from] to [to], growing to [radius] on the first half. */
+private fun DrawScope.rising(color: Color, radius: Float, from: Offset, to: Offset, t: Float) {
+    if (t <= 0f) return
+    if (t >= 1f) { drawCircle(color, radius, to); return }
+    val e = fireLand(t)
+    // a little to the side on its way, as smoke drifts
+    drawCircle(color, radius * fireLand(t * 2f), Offset(from.x + (to.x - from.x) * e + sin(e * PI.toFloat()) * 1.2f, from.y + (to.y - from.y) * e))
 }
 
 private fun p(d: String): Path = PathParser().parsePathString(d).toPath()
@@ -133,17 +167,19 @@ private fun DrawScope.hearth(pal: FirePal, amount: Float) {
     flame(pal, amount, 0f)
 }
 
-private fun DrawScope.cauldron(pal: FirePal, amount: Float) {
+private fun DrawScope.cauldron(pal: FirePal, amount: Float, growth: FireGrowth?) {
+    // in the setup the bubbles rise out of the pot, one with each step: drawn first, so the rim covers where they start
+    val rim = 15.5f
+    rising(pal.markDim, 2f, Offset(20f, rim), Offset(20f, 11f), growth?.part(1, 3) ?: 1f)
+    rising(pal.markDim, 1.5f, Offset(27f, rim), Offset(27f, 8f), growth?.part(2, 3) ?: 1f)
+    rising(pal.markDim, 1.1f, Offset(24f, rim), Offset(24f, 4f), growth?.part(3, 3) ?: 1f)
     // the whole pot (rim, body, legs) and a small fire under it (60 % of Hearth's flame) in the logo's colour, with a thin
-    // gap between them, a real hole, so they don't run together when small; the bubbles above in the quieter colour
+    // gap between them, a real hole, so they don't run together when small
     clipPath(fireCauldronGap, ClipOp.Difference) { flame(pal, amount * 0.6f, 4f) }
     drawLine(pal.mark, Offset(15f, 31f), Offset(12f, 37f), 2.4f, StrokeCap.Round)
     drawLine(pal.mark, Offset(33f, 31f), Offset(36f, 37f), 2.4f, StrokeCap.Round)
     drawPath(potRim, pal.mark)
     drawPath(potBody, pal.mark)
-    drawCircle(pal.markDim, 2f, Offset(20f, 11f))
-    drawCircle(pal.markDim, 1.5f, Offset(27f, 8f))
-    drawCircle(pal.markDim, 1.1f, Offset(24f, 4f))
 }
 
 /** [shape] with a gap kept free round the flame that stands at [foot]: a real hole, so whatever is behind the logo shows in it. */
@@ -163,22 +199,33 @@ private fun DrawScope.held(shape: Path, cut: Path, gap: Path, foot: Float, amoun
     drawPath(path, color)
 }
 
-private fun DrawScope.ember(pal: FirePal, amount: Float) {
+private fun DrawScope.ember(pal: FirePal, amount: Float, growth: FireGrowth?) {
     // the bed of coals: three coals, Hearth's flame on them, two sparks
     held(coals, coalsCut, coalsGap, 33.2f, amount, pal.mark)
     flame(pal, 1.25f * amount, -3.8f)
-    // in the setup the two sparks fly off one after the other: the big one from about half way, the small one at the end
+    if (growth != null) {
+        rising(pal.markDim, 2.1f, Offset(27f, 20f), Offset(33.6f, 12.4f), growth.part(1, 2))
+        rising(pal.markDim, 1.4f, Offset(30f, 15f), Offset(38.2f, 6.4f), growth.part(2, 2))
+        return
+    }
+    // a flame that grows without steps: the big one from about half way, the small one at the end
     val big = ((amount - 0.45f) / 0.25f).coerceIn(0f, 1f)
     val small = ((amount - 0.75f) / 0.25f).coerceIn(0f, 1f)
     if (big > 0f) drawCircle(pal.markDim, 2.1f * big, Offset(33.6f, 12.4f))
     if (small > 0f) drawCircle(pal.markDim, 1.4f * small, Offset(38.2f, 6.4f))
 }
 
-private fun DrawScope.wildfire(pal: FirePal, amount: Float) {
+private fun DrawScope.wildfire(pal: FirePal, amount: Float, growth: FireGrowth?) {
     // the treeline: two pines, Hearth's flame between them, three sparks. In the setup the pines stand from the first step,
-    // the flame grows like Hearth's and the sparks fly off at the end.
+    // the flame grows like Hearth's and a spark flies up with each step (growth); without steps they all come at the end.
     held(firePines, pinesCut, firePinesGap, FIRE_PINES_FOOT, amount, pal.mark)
     flame(pal, 1.05f * amount, 5.6f)
+    if (growth != null) {
+        rising(pal.markDim, 1.1f, Offset(23f, 26f), Offset(21.4f, 16f), growth.part(1, 3))
+        rising(pal.markDim, 1.7f, Offset(25f, 24f), Offset(26.6f, 11.8f), growth.part(2, 3))
+        rising(pal.markDim, 1.1f, Offset(24f, 22f), Offset(23f, 6.4f), growth.part(3, 3))
+        return
+    }
     val e = ((amount - 0.8f) / 0.2f).coerceIn(0f, 1f)
     if (e > 0f) {
         drawCircle(pal.markDim, 1.7f * e, Offset(26.6f, 11.8f))

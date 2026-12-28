@@ -79,6 +79,8 @@ fun FireSettingsPage(
     /** Taps on the L1 and R1 badges beside the tabs. */
     onL1: (() -> Unit)? = null,
     onR1: (() -> Unit)? = null,
+    /** Whether the bottom bar is drawn. False gives its height to the content, where it would hold nothing: no hints and no touch buttons. */
+    bar: Boolean = true,
     /** The panel at the right, usually a FireAboutPanel; null on narrow screens. */
     about: (@Composable () -> Unit)?,
     rows: @Composable ColumnScope.() -> Unit,
@@ -95,7 +97,7 @@ fun FireSettingsPage(
             )
             about?.invoke()
         }
-        FireBottomBar(pal, hints, side = side, left = barLeft)
+        if (bar) FireBottomBar(pal, hints, side = side, left = barLeft)
     }
 }
 
@@ -310,6 +312,8 @@ fun FireLicences(
     backModifier: Modifier = Modifier.focusProperties { canFocus = false },
     /** Whether the list has the focus. Without it (the focus is on the back button) the row of the shown licence is quiet. */
     listFocused: Boolean = !backFocused,
+    /** Whether the bottom bar is drawn. False gives its height to the content, where it would hold nothing: no hints and no touch buttons. */
+    bar: Boolean = true,
 ) {
     Column(modifier.fillMaxSize()) {
         FireHeader(side = side, right = { headerRight() }) {
@@ -337,6 +341,6 @@ fun FireLicences(
                 }
             }
         }
-        FireBottomBar(pal, hints, side = side)
+        if (bar) FireBottomBar(pal, hints, side = side)
     }
 }

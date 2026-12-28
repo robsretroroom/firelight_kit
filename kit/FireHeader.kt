@@ -54,6 +54,11 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainWidth
+import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
@@ -96,7 +101,8 @@ fun FireBrand(app: FireApp, title: String, pal: FirePal, modifier: Modifier = Mo
 
 /**
  * A screen's title as Hearth draws it on its own screens (Settings and its pages): a round back button (44), the title
- * in the serif, and [sub] beside it, quieter and on its baseline ("Settings" beside a page's name). Without [onBack] no
+ * in the serif, and [sub] beside it, quieter and on its baseline ("Settings" beside a page's name). Where [sub] doesn't fit in
+ * full it is left out, never cut; a title too long for the row ends in "…". Without [onBack] no
  * button. As in Hearth the button is a focus stop like the header's other buttons: the app puts its focus handling in
  * [backModifier] and passes [backFocused]; B goes back too.
  */
@@ -107,9 +113,27 @@ fun FireScreenTitle(title: String, pal: FirePal, modifier: Modifier = Modifier, 
             FireIconButton(FireIcons.back, "Back", pal, focused = backFocused, backModifier, animate = animate, onTap = onBack)
             Spacer(Modifier.width(12.dp))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.Bottom) {
-            BasicText(title, style = fireTitle(FireType.SCREEN_TITLE, pal.text), maxLines = 1)
-            if (sub != null) BasicText(sub, Modifier.padding(bottom = 5.dp), style = fireText(FireType.BODY, pal.sub), maxLines = 1)
+        TitleAndWord(
+            title = { BasicText(title, style = fireTitle(FireType.SCREEN_TITLE, pal.text), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            word = if (sub == null) null else ({ BasicText(sub, Modifier.padding(bottom = 5.dp), style = fireText(FireType.BODY, pal.sub), maxLines = 1, softWrap = false) }),
+        )
+    }
+}
+
+/** [title] and, 14 beside it at the bottom, [word]: only where the whole word has room. */
+@Composable
+private fun TitleAndWord(title: @Composable () -> Unit, word: (@Composable () -> Unit)?) {
+    Layout(content = { title(); word?.invoke() }) { parts, room ->
+        val loose = room.copy(minWidth = 0, minHeight = 0)
+        val t = parts[0].measure(loose)
+        val gap = 14.dp.roundToPx()
+        // asked first how wide it wants to be: a word that doesn't fit isn't measured, so nothing of it is drawn or read out
+        val w = parts.getOrNull(1)?.takeIf { !room.hasBoundedWidth || t.width + gap + it.maxIntrinsicWidth(Constraints.Infinity) <= room.maxWidth }?.measure(loose)
+        val width = t.width + if (w != null) gap + w.width else 0
+        val height = maxOf(t.height, w?.height ?: 0)
+        layout(room.constrainWidth(width), room.constrainHeight(height)) {
+            t.placeRelative(0, height - t.height)
+            w?.placeRelative(t.width + gap, height - w.height)
         }
     }
 }

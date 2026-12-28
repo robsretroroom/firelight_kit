@@ -123,6 +123,8 @@ fun FireSettingsHome(
     gridState: androidx.compose.foundation.ScrollState? = null,
     /** The shared three, with the app's own lines under their titles where the kit's don't fit it. */
     shared: List<FireCardSpec> = FireSettingsBottomRow,
+    /** Whether the bottom bar is drawn. False gives its height to the content, where it would hold nothing: no hints and no touch buttons. */
+    bar: Boolean = true,
 ) {
     val cards = topRow + shared
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -147,7 +149,7 @@ fun FireSettingsHome(
                     }
                 }
             }
-            FireBottomBar(pal, hints, side = side, left = { barLeft() })
+            if (bar) FireBottomBar(pal, hints, side = side, left = { barLeft() })
         }
     }
 }

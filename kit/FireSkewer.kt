@@ -7,11 +7,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -42,9 +46,29 @@ private fun DrawScope.skewerRod(pal: FirePal) {
     drawCircle(pal.markDim, 2.7f, Offset(3.6f, ROD), style = Stroke(2.2f))
 }
 
-/** Skewer's logo on its 48 grid: three pieces on a skewer over the family's flame. Only the flame grows with [amount]. */
-internal fun DrawScope.skewer(pal: FirePal, amount: Float) {
+/** The three pieces from the handle to the tip, and how round each is. */
+private val PIECES = listOf(Rect(9.6f, 5.7f, 19.6f, 19.3f) to 3f, Rect(20.1f, 6.6f, 31.9f, 18.4f) to 5.9f, Rect(32.4f, 5.7f, 42.4f, 19.3f) to 3f)
+
+/**
+ * Skewer's logo on its 48 grid: three pieces on a skewer over the family's flame. Only the flame grows with [amount]. In the
+ * setup ([growth]) the pieces slide on from the tip, one with each step; until then a thin outline keeps each place.
+ */
+internal fun DrawScope.skewer(pal: FirePal, amount: Float, growth: FireGrowth? = null) {
     skewerFlame(pal, amount)
+    if (growth != null) {
+        val come = PIECES.indices.map { growth.part(it + 1, PIECES.size) }
+        withTransform({ rotate(-14f, Offset(24f, ROD)) }) {
+            // the rod shows between the places, not through an empty one: a real hole, whatever is behind the logo
+            val empty = Path().apply { PIECES.forEachIndexed { i, (r, c) -> if (come[i] < 1f) addRoundRect(RoundRect(r, CornerRadius(c))) } }
+            clipPath(empty, ClipOp.Difference) { skewerRod(pal) }
+            PIECES.forEachIndexed { i, (r, c) ->
+                val t = come[i]
+                if (t < 1f) drawRoundRect(pal.coal, Offset(r.left + 0.3f, r.top + 0.3f), Size(r.width - 0.6f, r.height - 0.6f), CornerRadius(c - 0.3f), style = Stroke(0.6f), alpha = 1f - fireLand(t))
+                if (t > 0f) drawRoundRect(pal.mark, Offset(r.left + (1f - fireLand(t)) * (44f - r.left), r.top), r.size, CornerRadius(c), alpha = (t * 4f).coerceAtMost(1f))
+            }
+        }
+        return
+    }
     withTransform({ rotate(-14f, Offset(24f, ROD)) }) {
         skewerRod(pal)
         drawRoundRect(pal.mark, Offset(9.6f, 5.7f), Size(10f, 13.6f), CornerRadius(3f))

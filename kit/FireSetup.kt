@@ -1,5 +1,10 @@
 package app.hearth.firelight
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,16 +23,21 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.abs
 
 // Firelight kit, part 14 of 26: the frame of every setup. Same file in all five apps, see FireSpec.kt.
-// On the left a glass panel with the app's logo, whose flame grows with each step, and the steps as embers (done lit,
+// On the left a glass panel with the app's logo, which grows with each step (FireGrowth), and the steps as embers (done lit,
 // the current one lit strongly, the rest coals); on the right "STEP n OF m", the title, a sentence, the step itself
 // (often FireOptionCards, two per row), then Back and Next under it. Every step's button says "Next"; a step that can
 // be skipped says "Skip" until all its tasks are done (fireSetupNext); only the last one has its own words. Tasks inside
@@ -42,11 +52,37 @@ object FireSetupSpec {
     val LOGO_COMPACT = 64.dp
     /** The flame at the first step; it grows to full size at the last. */
     const val FLAME_START = 0.32f
+    /** How long the logo takes from one step to the next, with animations on. */
+    const val GROW_MS = 800
 }
 
 /** How big the flame is at [step] (0 = the first) of [count]. */
-fun fireSetupFlame(step: Int, count: Int): Float =
-    if (count <= 1) 1f else FireSetupSpec.FLAME_START + (1f - FireSetupSpec.FLAME_START) * step.coerceIn(0, count - 1) / (count - 1)
+fun fireSetupFlame(step: Int, count: Int): Float = fireSetupFlame(step.toFloat(), count)
+
+/** The same between two steps, while the logo moves from one to the next. */
+fun fireSetupFlame(at: Float, count: Int): Float =
+    if (count <= 1) 1f else FireSetupSpec.FLAME_START + (1f - FireSetupSpec.FLAME_START) * at.coerceIn(0f, count - 1f) / (count - 1)
+
+/** Where each app's setup logo stood last. Some apps build the frame anew for every step; it goes on from here. Main thread only. */
+private val setupPlaces = HashMap<FireApp, Float>()
+
+/**
+ * The logo of a setup's panel: it grows with [step] (0 is the first) of [steps], and back again with Back. [within] is for a step
+ * of several pages: 0 on its first, up to below 1 on its last, so the flame grows a little with each; the small parts wait for
+ * the step itself. Without [animate], and when the setup is opened, it stands at once. The frame draws it by itself.
+ */
+@Composable
+fun FireSetupLogo(app: FireApp, pal: FirePal, step: Int, steps: Int, modifier: Modifier = Modifier, size: Dp = FireSetupSpec.LOGO, within: Float = 0f, animate: Boolean = true) {
+    val to = step.toFloat()
+    val more by animateFloatAsState(within.coerceIn(0f, 1f) * 0.5f, if (animate) tween(FireSetupSpec.GROW_MS) else snap(), label = "setupPages")
+    val at = remember(app) { Animatable(setupPlaces[app]?.takeIf { animate && abs(it - to) <= 1.5f } ?: to) }
+    LaunchedEffect(app, to, animate) {
+        if (animate && abs(at.value - to) <= 1.5f) at.animateTo(to, tween(FireSetupSpec.GROW_MS, easing = LinearEasing)) { setupPlaces[app] = value }
+        else at.snapTo(to)
+        setupPlaces[app] = to
+    }
+    FireMark(app, pal, size, modifier, growth = FireGrowth(at.value, steps, more))
+}
 
 @Composable
 fun FireSetupFrame(
@@ -60,14 +96,20 @@ fun FireSetupFrame(
     /** A narrow screen (a phone held upright, 4:3), as Hearth's compactScreen: no panel at the left, less room beside the
      *  words, and the logo small ([FireSetupSpec.LOGO_COMPACT]) above the title of the first step only. */
     compact: Boolean = false,
-    /** The flame size; the app may animate it between steps (with animations on). */
-    flame: Float = fireSetupFlame(step, steps.size),
+    /** With animations on the logo moves from step to step by itself ([FireSetupLogo]). */
+    animate: Boolean = true,
+    /** For a step of several pages: how far through them, see [FireSetupLogo]. */
+    within: Float = 0f,
+    /** The small line above the title: "STEP 2 OF 5", and with pages inside a step also "1 OF 2" ([fireSetupCount]). */
+    count: String = fireSetupCount(step, steps.size),
     /** As Hearth's own setup: A Select, and B Back from the second step on. */
     hints: List<FireHint> = if (step > 0) listOf(FireHint("A", "Select"), FireHint("B", "Back")) else listOf(FireHint("A", "Select")),
-    /** The logo of an app the kit doesn't know (Skewer's own), grown by the flame size it is given. It fills the box it
+    /** The logo of an app the kit doesn't know, grown by the flame size it is given. It fills the box it
      *  is drawn in: [FireSetupSpec.LOGO] in the panel, [FireSetupSpec.LOGO_COMPACT] on a narrow screen. Null draws
      *  [app]'s from the kit. */
     mark: (@Composable (flame: Float) -> Unit)? = null,
+    /** Whether the bottom bar is drawn. False gives its height to the content, where it would hold nothing: no hints and no touch buttons. */
+    bar: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
     buttons: @Composable RowScope.() -> Unit,
 ) {
@@ -82,8 +124,8 @@ fun FireSetupFrame(
                 verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO), contentAlignment = Alignment.Center) { mark(flame) }
-                else FireMark(app, pal, FireSetupSpec.LOGO, flame = flame)
+                if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO), contentAlignment = Alignment.Center) { mark(fireSetupFlame(step, steps.size)) }
+                else FireSetupLogo(app, pal, step, steps.size, within = within, animate = animate)
                 Column {
                     steps.forEachIndexed { i, s ->
                         Row(Modifier.height(22.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -104,11 +146,12 @@ fun FireSetupFrame(
                 Modifier.weight(1f).fillMaxHeight().widthIn(max = 760.dp).padding(horizontal = if (compact) 24.dp else 40.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
             ) {
-                BasicText("STEP ${step + 1} OF ${steps.size}", style = fireCaps(pal.accent))
-                // without the panel: the logo small, above the title of the first step only (Hearth's own setup)
+                BasicText(count, style = fireCaps(pal.accent))
+                // without the panel: the logo small, above the title of the first step only (Hearth's own setup). It never grows
+                // there, so it is the whole logo
                 if (compact && step == 0) {
-                    if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO_COMPACT), contentAlignment = Alignment.Center) { mark(flame) }
-                    else FireMark(app, pal, FireSetupSpec.LOGO_COMPACT, flame = flame)
+                    if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO_COMPACT), contentAlignment = Alignment.Center) { mark(1f) }
+                    else FireMark(app, pal, FireSetupSpec.LOGO_COMPACT)
                 }
                 BasicText(title, style = fireTitle(28.sp, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(16.sp, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
@@ -116,9 +159,13 @@ fun FireSetupFrame(
                 Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
             }
         }
-        FireBottomBar(pal, hints)
+        if (bar) FireBottomBar(pal, hints)
     }
 }
+
+/** "STEP 2 OF 5"; with [pages] inside the step also where the player is in them: "STEP 3 OF 5 · 1 OF 2". */
+fun fireSetupCount(step: Int, steps: Int, page: Int = 0, pages: Int = 1): String =
+    "STEP ${step + 1} OF $steps" + if (pages > 1) "  \u00B7  ${page + 1} OF $pages" else ""
 
 /** The words of a step's forward button: "Skip" while a step that can be skipped still has tasks to do, else "Next". */
 fun fireSetupNext(skippable: Boolean, allDone: Boolean): String = if (skippable && !allDone) "Skip" else "Next"

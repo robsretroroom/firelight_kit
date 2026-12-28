@@ -90,3 +90,24 @@ fun fireControllerInUse(mode: FireControllerMode, noticed: Boolean = FireControl
  * [width] is the screen's, in the units the app draws in.
  */
 fun fireShowsHints(width: Dp, controller: Boolean): Boolean = width >= FireSpec.NARROW || controller
+
+/**
+ * Which button confirms and what is printed on it. [confirmIsB]: the button Android reports as B confirms and A goes back, else
+ * the other way round. [swapped]: the controller's print is not what Android reports, A says B and X says Y (many handhelds). Every
+ * hint and every sentence that names a button takes its letter from here, so it shows what the player sees on the button.
+ */
+data class FireLetters(val confirmIsB: Boolean = false, val swapped: Boolean = false) {
+    /** The letter printed on the button that Android reports as [code]: "A", "B", "X" or "Y"; anything else stays as it is. */
+    fun printed(code: String): String = if (!swapped) code else when (code) { "A" -> "B"; "B" -> "A"; "X" -> "Y"; "Y" -> "X"; else -> code }
+
+    val confirm: String get() = printed(if (confirmIsB) "B" else "A")
+    val back: String get() = printed(if (confirmIsB) "A" else "B")
+
+    /** The value of "Button layout" in Settings: "A confirms" or "B confirms", always with the printed letter. */
+    val value: String get() = "$confirm confirms"
+
+    companion object {
+        /** From the two answers of the setup: which button was pressed, and which letter ("A" or "B") is printed on it. */
+        fun from(confirmIsB: Boolean, printed: String) = FireLetters(confirmIsB, swapped = printed != if (confirmIsB) "B" else "A")
+    }
+}

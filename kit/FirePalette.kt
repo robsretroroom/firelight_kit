@@ -13,14 +13,20 @@ enum class FireMode { Dark, Light, Amoled }
 /** The default accent: the warm orange of the glow and the lit embers. */
 val FireEmber = Color(0xFFFF8A3D)
 
-/** The one accent with grey surfaces: a glowing red-orange. The last one in every app's list. */
-val FireFlare = Color(0xFFFF4D1C)
+/** The one accent with grey surfaces: a glowing fire orange. The last one in every app's list. */
+val FireFlare = Color(0xFFFF7A1F)
 
 /** Flare on Light: a colour of its own, a little lighter than the one an app's darkening for Light gives. */
-val FireFlareLight = Color(0xFFC73C16)
+val FireFlareLight = Color(0xFFB4510A)
 
 /** What the apps' darkening for Light makes of [FireFlare]. */
 private val flareDarkened = lerp(FireFlare, Color.Black, 0.22f)
+
+/**
+ * Flare as it was until kit 31, a red-orange, in its three forms. An app that still has that kit, or a colour saved before, sends
+ * it; it is shown in the new colour. Never draw with these.
+ */
+private val flareBefore = Color(0xFFFF4D1C).let { listOf(it, Color(0xFFC73C16), lerp(it, Color.Black, 0.22f)) }
 
 /** Whether two colours are the same but for rounding: Hearth's theme interface and the handovers send them with 8 bits. */
 private fun sameColour(a: Color, b: Color): Boolean {
@@ -28,8 +34,9 @@ private fun sameColour(a: Color, b: Color): Boolean {
     return abs(a.red - b.red) <= step && abs(a.green - b.green) <= step && abs(a.blue - b.blue) <= step
 }
 
-/** Whether [accent] is Flare: as it is, as it is on Light, or darkened for Light by an app. */
-fun isFlare(accent: Color): Boolean = sameColour(accent, FireFlare) || sameColour(accent, FireFlareLight) || sameColour(accent, flareDarkened)
+/** Whether [accent] is Flare: as it is, as it is on Light, darkened for Light by an app, or as it was until kit 31. */
+fun isFlare(accent: Color): Boolean =
+    sameColour(accent, FireFlare) || sameColour(accent, FireFlareLight) || sameColour(accent, flareDarkened) || flareBefore.any { sameColour(accent, it) }
 
 /**
  * Every colour a Firelight screen uses. Screens take their colours from here and nowhere else, so Light can turn focus
@@ -165,7 +172,7 @@ private fun flarePal(mode: FireMode): FirePal {
         focusFill = Color(0xFF242424),
         onFocus = Color(0xFFF5F4F2),
         onFocusSub = Color(0xFFC4C3BF),
-        onFocusAccent = Color(0xFFFF7A52),
+        onFocusAccent = Color(0xFFFF9A52),
         coal = Color(0xFF8F8E8A),
         onAccent = Color.White,
         scrim = Color(0x99F1F0ED),
@@ -187,7 +194,7 @@ private fun flarePal(mode: FireMode): FirePal {
         focusFill = Color(0xFFF5F4F1),
         onFocus = Color(0xFF1C1C1C),
         onFocusSub = Color(0xFF5E5D5B),
-        onFocusAccent = Color(0xFFC2330C),
+        onFocusAccent = Color(0xFFA84A08),
         coal = Color(0xFF8E8D8A),
         onAccent = Color(0xFF1B1B1B),
         scrim = Color(0x9E121212),
