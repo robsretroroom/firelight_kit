@@ -960,7 +960,9 @@ decides where focus is. When a change to the look seems to need a change in beha
 - **Clock:** follows the phone's 12 or 24 hour setting in every app that shows one.
 - **Button layout:** "A confirms" or "B confirms", always with the letter printed on the button (`FireLetters.value`), one setting
   for all of an app's own menus, also over a running game. Under it "Learn the confirm button" and "Letter on the button" (A or
-  B). While Hearth sets the layout all three are locked. Order on Controls: "Controller" first, a list, then "Button layout".
+  B). While Hearth sets the layout, "Button layout" and "Learn the confirm button" are locked. "Letter on the button"
+  is locked only when Hearth sends a letter; if it sends none, the app asks for it itself and the row stays changeable.
+  "Controller" is never locked by this. Order on Controls: "Controller" first, a list, then "Button layout".
   What the game gets is a setting of its own (Cauldron's "Game buttons", the layout of each controller in Skewer). The
   hint keys show the letters these settings give.
   - *Handed over:* Hearth's theme provider has the column `confirmLetter`, "A" or "B", the letter printed on the button that
