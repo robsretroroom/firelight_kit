@@ -103,7 +103,7 @@ data (`FirelightShotsTest`): compare a changed layout with its board before it s
 | Empty and error screens | `FireStateScreen` with `FireDimMark` or `FireCoal` |
 | Long-press menu | `FirePopupMenu` with `FireRow` |
 | Find bar | `FindBarView` (Wildfire's own) with `FireField` |
-| On-screen controls | `FireTouchControl` (cauldron) |
+| Touch controls | `FireTouchControl` (cauldron) |
 | Settings pages (Look and sound, Controls, System, and each app's own) | `FireSettingsPage` with `FireSettingGroup` and `FireSettingRow` (values: `FireSettingValue`, `FireSwitch`, `FireSwatches`, `FireSettingBar`), `FireAboutPanel` |
 | Licences | `FireLicences` |
 | Ember — numbers and symbols, more symbols, accents | `FireEmberKeyboard` with `EmberNumbers`, `EmberSymbols`; `FireEmberAccents` with `EmberAccentsOf` (ember) |
@@ -302,7 +302,7 @@ Every screen, in every app:
   own orange. That is meant; don't change the apps' default or their list of accents to match the canvas.
   The list has twelve, Flare last: the apps save the accent by its position, so a new one only ever goes at the end.
 - The hint keys follow it too: the same light keys with dark letters, in the accent's tint, so they read as well as
-  before (Cauldron's on-screen controls with them).
+  before (Cauldron's touch controls with them).
 - **Red** (`FirePal.danger`) is only for switching the device off: the whole row or button red with white text, in every
   theme and accent; focused it stays red, with the ring in the colour of focus. Everything else, also deleting, keeps the
   normal colours. In Skewer alone, for now, the "Stop the game" row in the quick menu and the "Stop" button in the
@@ -719,8 +719,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   finishes.
 - **Permissions:** first our own dialog says why (Not now, Continue), then Android asks. When the answer is no, the
   setting shows a coal and "Allow in Android settings".
-- **On-screen controls (Cauldron):** shown only on touch, in one of three styles, one setting for all games (Settings ›
-  Controls › On-screen › "Button style", three `FireIconTile`s with previews, the name and a line under it at the left and a lit ember on the chosen one (`picked`), as in pickers; in the pause menu's Controls page a row with the
+- **Touch controls (Cauldron, Skewer):** this is their name in every text, never "On-screen". In Cauldron shown only on touch,
+  in one of three styles, one setting for all games (Settings › Controls › Touch controls › "Touch controls style", three `FireIconTile`s with previews, the name and a line under it at the left and a lit ember on the chosen one (`picked`), as in pickers; in the pause menu's Controls page a row with the
   usual choice dialog). The style changes only the look, never the positions or sizes set in the layout editor.
   - **Glass** (the default): dark warm glass, a soft edge, cream letters.
   - **Hint keys:** the hint bar's light keys with dark letters; a stick's base lighter than its knob.
