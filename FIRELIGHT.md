@@ -487,8 +487,8 @@ settings.
     setup stays, and what the backup knows about the games moves over to it; the backup's folder counts only when none was
     chosen.
   - *Artwork is fetched at the end,* with the last button, not on the way and not when a key is entered: then the keys are
-    in and the backup is restored. The Artwork step says so under the key: "Missing artwork is fetched after the setup",
-    with "From your backup" before it when the key came with one. "Get artwork for new games" off means nothing is fetched.
+    in and the backup is restored. The Artwork step says so under the key: "Hearth gets missing artwork after the setup"
+    (each app with its own name), with "From your backup" before it when the key came with one. "Get artwork for new games" off means nothing is fetched.
   - *A picture whose file is gone is missing.* A backup knows where the pictures were, not the pictures. That goes for
     covers, backgrounds, logos and wide capsules. Pictures that are there stay. Restoring later, in the settings, starts
     the same search.
