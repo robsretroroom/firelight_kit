@@ -468,7 +468,8 @@ settings.
   button you use to confirm". After the press the app asks once "Which letter is on that button?", A or B. No text speaks of
   the bottom or the right button, of Nintendo or Xbox; the message is "Confirm button set". Every hint then shows the printed
   letter (`FireLetters`): when the print is not what Android reports, A and B change places, and X and Y too. With "Use Hearth's
-  button layout" both answers come from Hearth. Who never answered sees the letters Android reports, as before.
+  button layout" both answers come from Hearth. Until the question is
+  answered, the hints and the value of "Button layout" stay as they were in that app before; `confirmLetter` is empty.
 - **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done,
   then lit embers. The next one to do has brighter text than the others, never a ring: only the focus has a ring.
   An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). The
@@ -632,9 +633,12 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     other sources too" (a switch); DETAILS with "Get details for new games" (a switch), "Get missing details" and "Sources for
     details" (only read); AGAIN with "Replace artwork and details" (artwork, details or both, and for which platforms); ACCOUNTS
     AND KEYS last. A key's line says where to get it.
-  - *One game or one platform:* "Choose artwork" and "Get again", with "Artwork & details" at its right; it asks for artwork,
-    details or both. In a game's menu, on a platform's page and in the quick menu. The message is "Artwork and details updated",
-    or only the one that was asked for.
+  - *New games* get all four kinds of artwork, but only games added from then on: an update starts no search through the whole
+    library by itself. For games that are there already there is "Get missing artwork".
+  - *One game* (its menu and the quick menu): "Choose artwork" and "Get again". *One platform* (its page): "Get missing artwork",
+    "Get missing details" and "Get again". "Get again" has "Artwork & details" at its right and asks for artwork, details or both.
+    For a platform the pictures the player chose or uploaded stay; for one game they are replaced, and the choice says so first:
+    "Replaces the pictures you chose yourself too". The message is "Artwork and details updated", or only the one that was asked for.
   - An update never changes what is switched on: where one old switch did both, it sets both new ones at first.
 - **Pictures are never lost** (Hearth and Cauldron: covers, backgrounds, logos, wide capsules). How it is built is each app's
   own; these rules are the same:
