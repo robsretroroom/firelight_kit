@@ -1,6 +1,7 @@
 package app.hearth.firelight
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,12 +13,26 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -72,9 +87,92 @@ fun FireField(
 }
 
 /**
+ * A text of several lines while it is typed: the [text] and where the caret stands. Each of these gives the next one:
+ * [type] puts something in at the caret ("\n" for Enter), [delete] takes what stands before it, [move] goes one to the
+ * left (-1) or to the right (1), by whole characters. A new text starts with the caret at its end.
+ */
+data class FireLines(val text: String, val caret: Int = text.length) {
+    private val at: Int get() = caret.coerceIn(0, text.length)
+    fun type(what: String) = FireLines(text.substring(0, at) + what + text.substring(at), at + what.length)
+    fun delete(): FireLines = if (at == 0) this else move(-1).at.let { FireLines(text.removeRange(it, at), it) }
+    fun move(by: Int): FireLines = when {
+        by < 0 && at > 0 -> FireLines(text, text.offsetByCodePoints(at, -1))
+        by > 0 && at < text.length -> FireLines(text, text.offsetByCodePoints(at, 1))
+        else -> this
+    }
+}
+
+/**
+ * A field for a text of several lines (notes, a list of settings): long lines wrap, it scrolls along with the caret and
+ * fades out softly where more follows. Like [FireField] it only draws what it is given: [lines] holds the text and the
+ * caret, which shows unless [caret] is off. [onPlace]: a finger put the caret there. A field whose text can't have line
+ * breaks (a long command) uses it too, without the Enter key.
+ */
+@Composable
+fun FireLinesField(
+    lines: FireLines,
+    hint: String,
+    pal: FirePal,
+    focused: Boolean,
+    modifier: Modifier = Modifier,
+    height: Dp = 200.dp,
+    textSize: Float = 16f,
+    caret: Boolean = true,
+    animate: Boolean = true,
+    onPlace: ((Int) -> Unit)? = null,
+) {
+    val shape = RoundedCornerShape(FireSpec.ROW_RADIUS)
+    val state = rememberScrollState()
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val density = LocalDensity.current
+    val at = lines.caret.coerceIn(0, lines.text.length)
+    val ink = if (focused) pal.onFocusAccent else pal.accent
+    val place by rememberUpdatedState(onPlace)
+    // the line with the caret stays in view, clear of the soft edges
+    LaunchedEffect(lines, layout, state.maxValue, state.viewportSize) {
+        val l = layout?.takeIf { it.layoutInput.text.length == lines.text.length } ?: return@LaunchedEffect
+        val air = with(density) { 24.dp.toPx() }
+        val r = l.getCursorRect(at)
+        val top = r.top - air
+        val bottom = r.bottom + air - state.viewportSize
+        if (top < state.value) state.scrollTo(top.toInt().coerceAtLeast(0)) else if (bottom > state.value) state.scrollTo(bottom.toInt().coerceAtMost(state.maxValue))
+    }
+    Box(
+        modifier
+            .height(height)
+            .fireFocus(focused, FireFocusKind.Dense, FireSpec.ROW_RADIUS, pal, animate)
+            .clip(shape)
+            .fireFocusFill(focused, pal, shape, animate, Modifier.fireGlass(pal, shape))
+            .padding(horizontal = 18.dp, vertical = 12.dp),
+    ) {
+        BasicText(
+            lines.text.ifEmpty { hint },
+            Modifier
+                .fillMaxSize()
+                .fireListFade(state)
+                .verticalScroll(state)
+                .then(if (onPlace == null) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { p -> layout?.let { place?.invoke(it.getOffsetForPosition(p)) } } })
+                .drawWithContent {
+                    drawContent()
+                    val l = layout
+                    if (!caret || l == null) return@drawWithContent
+                    // while there is only the hint the caret stands before it
+                    val r = l.getCursorRect(if (lines.text.isEmpty()) 0 else at.coerceAtMost(l.layoutInput.text.length))
+                    val w = 2.dp.toPx()
+                    drawRect(ink, Offset(r.left.coerceIn(0f, (size.width - w).coerceAtLeast(0f)), r.top), Size(w, r.height))
+                }
+                .fillMaxWidth(),
+            style = fireText(textSize.sp, if (lines.text.isEmpty()) fireInk(focused, pal.onFocusSub, pal.sub, animate) else fireInk(focused, pal.onFocus, pal.text, animate)).copy(lineHeight = (textSize * 1.5f).sp),
+            onTextLayout = { layout = it },
+        )
+    }
+}
+
+/**
  * The shared search keys: [rows] (FireKeys.PLAIN or SHIFTED), then Shift, Space, Delete and Clear. [focused] is the
  * focused key as row and column (row FireKeys rows count for the bottom row), or null. [keyModifier] is where the app
- * wires each key's focus, by row and column.
+ * wires each key's focus, by row and column. [enter]: only for a field of several lines ([FireLinesField]), "Enter" in the
+ * room beside the last symbols, as the last column of that row; no other key moves.
  */
 @Composable
 fun FireKeyGrid(
@@ -86,6 +184,7 @@ fun FireKeyGrid(
     gap: Dp = 5.dp,
     shift: Boolean = false,
     animate: Boolean = true,
+    enter: Boolean = false,
     keyModifier: (Int, Int) -> Modifier = { _, _ -> Modifier },
     onKey: ((String) -> Unit)? = null,
 ) {
@@ -94,6 +193,11 @@ fun FireKeyGrid(
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 row.forEachIndexed { c, ch ->
                     FireKey(ch.toString(), pal, focused == (r to c), keyModifier(r, c), size = key, animate = animate, onTap = onKey?.let { { it(ch.toString()) } })
+                }
+                val free = 10 - row.length
+                if (enter && r == rows.lastIndex && free > 0) {
+                    val c = row.length
+                    FireKey("Enter", pal, focused == (r to c), keyModifier(r, c), size = key, width = key * free + gap * (free - 1), animate = animate, onTap = onKey?.let { { it("Enter") } })
                 }
             }
         }
