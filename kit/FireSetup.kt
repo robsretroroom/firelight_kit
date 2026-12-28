@@ -1,5 +1,6 @@
 package app.hearth.firelight
 
+import android.view.View
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -29,11 +30,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.util.WeakHashMap
 import kotlin.math.abs
 
 // Firelight kit, part 14 of 26: the frame of every setup. Same file in all five apps, see FireSpec.kt.
@@ -63,8 +66,11 @@ fun fireSetupFlame(step: Int, count: Int): Float = fireSetupFlame(step.toFloat()
 fun fireSetupFlame(at: Float, count: Int): Float =
     if (count <= 1) 1f else FireSetupSpec.FLAME_START + (1f - FireSetupSpec.FLAME_START) * at.coerceIn(0f, count - 1f) / (count - 1)
 
-/** Where each app's setup logo stood last. Some apps build the frame anew for every step; it goes on from here. Main thread only. */
-private val setupPlaces = HashMap<FireApp, Float>()
+/**
+ * Where the setup logo stood last in each open window. Some apps build the frame anew for every step; it goes on from here. A window
+ * opened later starts at its own step, without a movement. Main thread only.
+ */
+private val setupPlaces = WeakHashMap<View, Float>()
 
 /**
  * The logo of a setup's panel: it grows with [step] (0 is the first) of [steps], and back again with Back. [within] is for a step
@@ -75,11 +81,12 @@ private val setupPlaces = HashMap<FireApp, Float>()
 fun FireSetupLogo(app: FireApp, pal: FirePal, step: Int, steps: Int, modifier: Modifier = Modifier, size: Dp = FireSetupSpec.LOGO, within: Float = 0f, animate: Boolean = true) {
     val to = step.toFloat()
     val more by animateFloatAsState(within.coerceIn(0f, 1f) * 0.5f, if (animate) tween(FireSetupSpec.GROW_MS) else snap(), label = "setupPages")
-    val at = remember(app) { Animatable(setupPlaces[app]?.takeIf { animate && abs(it - to) <= 1.5f } ?: to) }
+    val window = LocalView.current.rootView
+    val at = remember(app) { Animatable(setupPlaces[window]?.takeIf { animate && abs(it - to) <= 1.5f } ?: to) }
     LaunchedEffect(app, to, animate) {
-        if (animate && abs(at.value - to) <= 1.5f) at.animateTo(to, tween(FireSetupSpec.GROW_MS, easing = LinearEasing)) { setupPlaces[app] = value }
+        if (animate && abs(at.value - to) <= 1.5f) at.animateTo(to, tween(FireSetupSpec.GROW_MS, easing = LinearEasing)) { setupPlaces[window] = value }
         else at.snapTo(to)
-        setupPlaces[app] = to
+        setupPlaces[window] = to
     }
     FireMark(app, pal, size, modifier, growth = FireGrowth(at.value, steps, more))
 }
