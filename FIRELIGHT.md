@@ -301,6 +301,8 @@ Every screen, in every app:
 - The apps' default accent stays Amber, as it is: a little more golden than the canvas, which is drawn in Firelight's
   own orange. That is meant; don't change the apps' default or their list of accents to match the canvas.
   The list has twelve, Flare last: the apps save the accent by its position, so a new one only ever goes at the end.
+  The heading over the colours names the one with the focus, else the chosen one: "Accent colour · Blue". Only Flare says
+  more: "Accent colour · Flare, with grey surfaces". The same in the setup and in Settings, in all five apps.
 - The hint keys follow it too: the same light keys with dark letters, in the accent's tint, so they read as well as
   before (Cauldron's touch controls with them).
 - **Red** (`FirePal.danger`) is only for switching the device off: the whole row or button red with white text, in every
