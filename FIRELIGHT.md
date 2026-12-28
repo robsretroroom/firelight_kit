@@ -447,6 +447,8 @@ settings.
   narrow screen (a phone held upright, 4:3: `compact`) there is no panel, as in Hearth: the logo stands small (64) above
   the title of the first step only, and it is the whole logo. A step
   that can be skipped says "Skip" until all its tasks are done, then "Next" (`fireSetupNext`).
+  What a step holds scrolls when it doesn't fit and follows the focus, with a soft fade where more follows; the title, Back,
+  Skip and Next always stay in view. Every edition of an app has its own pictures of the setup.
 - **The logo grows with the steps** (`FireGrowth`, `FireSetupLogo`; the frame does it by itself). In every app the flame gets a
   little larger with each step, and the small parts come one after the other, each with a step of its own: in Cauldron three
   bubbles rise out of the pot, in Ember two sparks fly up, in Wildfire three, in Skewer three pieces slide onto the skewer from
