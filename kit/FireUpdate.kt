@@ -158,7 +158,7 @@ fun FireChangesDialog(
     FireDialogCard(
         "What changed", pal, modifier, text = "$app $installed" + if (name.isNotEmpty()) " \u201C$name\u201D" else "", maxWidth = FireDialogSpec.WIDE,
         content = {
-            Column(Modifier.weight(1f, fill = false).fireListFade(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.weight(1f, fill = false).fireListFade(scroll).verticalScroll(scroll).padding(start = 5.dp, top = 2.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (notes == null || notes.lines.isEmpty()) BasicText("Nothing is written down for this version", style = fireText(FireType.BODY, pal.sub))
                 else Points(notes.lines, pal, maxLines = 4)
             }
