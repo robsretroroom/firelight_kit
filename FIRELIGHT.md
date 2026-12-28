@@ -685,6 +685,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Pickers:** a dialog with list rows (`Dense` focus) and a lit ember on the current choice.
 - **Sliders:** Hearth's slider dialog (left and right change the value, tap or drag on touch).
 - **Text:** the shared keys (below). A field shows a 2 accent caret.
+  *A text of several lines* (notes, a list of settings) has a higher field (`FireLinesField`): long lines wrap, it scrolls
+  along with the caret and fades out softly where more follows. Only there the keys have "Enter", beside the last symbols
+  (`FireKeyGrid(enter = true)`), and a real keyboard's Enter makes a new line. Start stays "Done". L2 and R2 move the caret,
+  and a finger puts it where it taps. A long text without line breaks (a launch command) uses the same field without Enter.
 - **Messages at the bottom:** one line on a solid pill, centred, 12 above the hint bar, 3 seconds, never takes focus,
   only one at a time (a new one replaces the old). A lit ember for done, a coal for failed. One that says what to do may
   stay for 5 seconds. Never show one right before another app takes over the screen: nobody can read it.
