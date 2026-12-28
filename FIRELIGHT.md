@@ -622,7 +622,9 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   action has no button in the accent, and a button that deletes something on the side stays quiet.
 - **Choosing artwork** (Hearth and Cauldron, "Artwork for <game>"): the window opens on the tab "In use", with the cover, the wide
   capsule, the background and the logo side by side (two by two on a phone held upright) and "None yet" for a missing one; A
-  opens that kind's tab. The window stays open after a choice, so all four are set in one go; only Done or B closes it. The
+  opens that kind's tab. L1 and R1 switch its tabs from anywhere in the window, round and round, with the quiet badges at both
+  ends; the focus goes to the first picture, or stays on the tab while the list is loading. The sources have no button of their
+  own. The window stays open after a choice, so all four are set in one go; only Done or B closes it. The
   picture in use always stands first, with a check mark (`FirePictureTile`), with every source, every time the window opens and
   wherever it came from (uploaded, another source, from before); it is not in the list a second time. While the window is open
   the order doesn't jump. The focus is only the frame; "Saving…" lies over a new one until it is there. An ember behind each kind
