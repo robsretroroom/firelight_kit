@@ -468,8 +468,9 @@ settings.
   button you use to confirm". After the press the app asks once "Which letter is on that button?", A or B. No text speaks of
   the bottom or the right button, of Nintendo or Xbox; the message is "Confirm button set". Every hint then shows the printed
   letter (`FireLetters`): when the print is not what Android reports, A and B change places, and X and Y too. With "Use Hearth's
-  button layout" both answers come from Hearth. Until the question is
-  answered, the hints and the value of "Button layout" stay as they were in that app before; `confirmLetter` is empty.
+  button layout" the button comes from Hearth, and the letter too when Hearth sends one; if it sends none, the app asks for
+  it. Until the question is answered, the hints and the value of "Button layout" stay as they were in that app before;
+  `confirmLetter` is empty.
 - **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done,
   then lit embers. The next one to do has brighter text than the others, never a ring: only the focus has a ring.
   An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). The
