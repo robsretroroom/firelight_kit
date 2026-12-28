@@ -756,6 +756,11 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   (`focusFill`) with the focus glow in Glass and Outlined; dark brown with cream letters and the same glow in Hint keys,
   as the focus on the Light theme.
 - **Ember's layers:** the same key grid on every layer; the layer tabs in the top row, a lit ember on the active one.
+- **Key popups** (Ember, only by touch): the letter, digit or symbol under the finger stands larger above its key until the
+  finger lifts, on a lighter surface with a thin accent edge, never in the focus' light. At the sides it moves in; over the
+  top row it reaches past the keyboard's edge, and the app behind neither moves nor loses its touches. Not on Shift, Space,
+  Delete, Enter and the other keys that do something, and never in a password field. It goes when the accents of a held
+  letter come. It comes and goes at once, without a movement. A switch "Key popups" in Settings, on by default.
 - **Update** (every app but Ember, which has no internet access): one row under System, Updates does everything
   (`FireUpdateRow`). It says "Check for updates" with the installed version under it and "Up to date" at the right. When
   there is a new version, the same row says so with a lit ember. A opens a dialog with the new and the installed version, the
