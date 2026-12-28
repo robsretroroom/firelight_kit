@@ -828,6 +828,10 @@ spell them by hand.
   search gets what is missing. A picture there is deleted only when no backup names it any more. A test fails when a new
   setting is in neither the backup nor the list of what belongs to the device. A row never says something is backed up
   that isn't.
+- **Weekly backup** ("Keeps the newest ten", on at first): only when something changed since the newest backup; what belongs
+  only to this device doesn't count as a change. "Back up now" always makes one. The clock can be wrong: the backup just
+  written is never one of those that go, and a last backup in the future counts as due. Without a Hearth folder Hearth saves
+  to `Documents/Hearth`; the other apps make no weekly backup then.
 - **The SD card is out:** "Hearth folder not found". Nothing is deleted, nothing is made elsewhere instead, and games on
   that card stay in the library.
 - **Where it is:** Hearth answers on `content://<Hearth's package>.theme/current`, the same row that gives the theme:
