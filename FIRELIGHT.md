@@ -538,7 +538,8 @@ settings.
 - **The quick menu's symbol** (`FireIcons.quickMenu`, a screen with the panel open) always means the quick menu, and
   nothing else uses it. The sliders are for settings.
 - **What a quick menu says and does,** in Hearth, Wildfire and Skewer: L1 and R1 switch the tabs, and the hints show it. B goes
-  first to the tab that is open, so the focus never lands on another one, and from there it closes; Select closes at once. The
+  first to the tab that is open, so the focus never lands on another one, and from there it closes; Select closes at once.
+  The hint for B says so: "Back" on a row, "Close" on the tabs. The
   line under a title says something useful (the battery, the game, the page), never where the menu was opened from. The first
   focus is on something that does something, never on a card that is only read. The game's name is the title where the tab is
   about a game. What is used most comes first, the way into the app's settings last. The same names as in Settings and in the
@@ -547,8 +548,9 @@ settings.
   the text's colour at 20 % on a track at 7 %, with it the chosen part is `onFocus` with `focusFill` words on a track of
   `onFocus` at 10 %. The chosen part never takes the accent: there it would mean "on".
 - **Left and right never change a locked row of a quick menu.** A slider and a choice of three or more are locked at first:
-  left and right move the focus as everywhere else. A unlocks the row, then left and right change it and the change shows at
-  once, up and down stay in the row, A keeps it and B puts the old value back. While it is unlocked the slider has a handle,
+  left and right move the focus as everywhere else. A unlocks the row, then left and right change it, up and down stay in
+  the row, A keeps it and B puts the old value back. A slider shows its effect at once. A choice of three or more counts only
+  with the second A, so nothing in between is switched on the way. While it is unlocked the slider has a handle,
   the chosen part of a choice has a ring, "A to confirm" stands in the row, and the hints say Change, Confirm and Cancel. A
   row with two options, also a switch, changes directly with A. A finger always changes the value directly. (This is not
   the lock of a row that Hearth sets.)
