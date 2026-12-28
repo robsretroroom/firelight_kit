@@ -481,6 +481,7 @@ settings.
   confirms with the first press, unless Hearth's button layout already says so. Its hint is "A/B Press the one you use to confirm", the press
   goes on to the next step, and Next is there for a finger only. On a narrow screen without a controller this step is left out. A step whose content may not fit scrolls that
   content, not the words above it, as in Hearth (a `Column(Modifier.weight(1f, fill = false).verticalScroll(…))` in it).
+- **Two cards in a row are equally high,** also when only one of them needs more lines.
 - **What the setup does with a choice** (every app that has the step):
   - *A question that is answered shows its answer.* After choosing between two Hearth folders the card says "Hearth folder
     chosen", "On internal storage. Press to change", and the focus goes on to Next. After "Not now" it keeps asking. The
@@ -512,6 +513,8 @@ settings.
 - **Android's start screen** (the window Android shows while an app loads): Firelight's background, never grey. It shows the app's logo,
   or no logo where the app's own splash follows on every start (Cauldron, Skewer). It follows the theme chosen in the app
   (`setSplashScreenTheme`): dark brown, black on AMOLED, light with a dark logo on Light.
+- **The way back out of a game** (Cauldron's pause menu, Skewer's quick menu) goes to where it was started: "Back to
+  Hearth" with Hearth's logo, else "Back to library" with the books (`FireIcons.library`).
 - **Handover:** Hearth's and Cauldron's Starting screens are laid out the same on the same background; only the logo
   changes, and Cauldron's loading line appears under it: `loading = true`, a line with a light moving along it and no
   fill level, because cores and games don't report how far they are (never a made-up fill); a plain line without animations. Cauldron passes its moving logo to `FireStarting` as `mark`, in
@@ -771,6 +774,7 @@ One folder for the whole suite, on internal storage or on an SD card:
   Saves/<platform>/  Cauldron's save backups (Cauldron creates and writes them)
   Saves/Skewer/      Skewer's saves, if the player chose this folder (Skewer creates and writes it, and plays from it)
   Backups/           each app's own backups: hearth-backup-*.json, cauldron-backup-*.json
+  Backups/Artwork/<app>/  the pictures the player chose or uploaded, as files (`HearthFolder.artwork`)
   Shared/            each app's own shared file: hearth-shared.json, cauldron-shared.json
   suite.json         the marker
 ```
@@ -798,6 +802,12 @@ spell them by hand.
   folder, not even an empty one.
 - **Copying and moving games** (only when the player asked for it): nothing is overwritten, there is a check for room
   first, a copy is compared with the original before it counts, and only then may a moved file go. It can be stopped.
+- **Backups hold everything the player can't get back otherwise:** every setting except what belongs only to this device
+  (such as access to folders), and every picture the player chose or uploaded, as a file in `Backups/Artwork/<app>/`, each
+  only once. Pictures an app found by itself are not in it. Restoring brings the player's pictures back first, then the
+  search gets what is missing. A picture there is deleted only when no backup names it any more. A test fails when a new
+  setting is in neither the backup nor the list of what belongs to the device. A row never says something is backed up
+  that isn't.
 - **The SD card is out:** "Hearth folder not found". Nothing is deleted, nothing is made elsewhere instead, and games on
   that card stay in the library.
 - **Where it is:** Hearth answers on `content://<Hearth's package>.theme/current`, the same row that gives the theme:

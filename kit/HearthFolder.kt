@@ -12,6 +12,7 @@ import org.json.JSONObject
 //     Saves/<platform>/  Cauldron's save backups: Cauldron creates and writes them
 //     Saves/Skewer/      Skewer's saves, if the player chose this folder: Skewer creates and writes it, and plays from it
 //     Backups/           each app's own backups, <app>-backup-*.json
+//     Backups/Artwork/<app>/  the pictures the player chose or uploaded, as files
 //     Shared/            each app's own shared file, <app>-shared.json
 //     suite.json         the marker
 
@@ -23,6 +24,8 @@ object HearthFolder {
     /** In [SAVES], beside Cauldron's folders: Skewer's own. */
     const val SAVES_SKEWER = "Skewer"
     const val BACKUPS = "Backups"
+    /** In [BACKUPS]: a folder for each app with the pictures the player chose or uploaded, see [artwork]. */
+    const val ARTWORK = "Artwork"
     const val SHARED = "Shared"
     const val MARKER = "suite.json"
 
@@ -42,8 +45,11 @@ object HearthFolder {
     /** The volume of the internal storage, as in Android's document links ("primary:Hearth/Roms"). An SD card has its own, such as "1234-5678". */
     const val PRIMARY = "primary"
 
-    /** What the name of an app's backups starts with: "hearth-backup-". [app] is "hearth", "cauldron", "ember" or "wildfire". */
+    /** What the name of an app's backups starts with: "hearth-backup-". [app] is "hearth", "cauldron", "ember", "wildfire" or "skewer". */
     fun backupPrefix(app: String) = "$app-backup-"
+
+    /** Where an app keeps the pictures the player chose or uploaded, seen from the Hearth folder: "Backups/Artwork/hearth". [app] as in [backupPrefix]. */
+    fun artwork(app: String) = "$BACKUPS/$ARTWORK/$app"
 
     /** Where the games are when they are not in Roms: a volume and the path on it, without slashes at the ends. */
     data class Games(val volume: String, val path: String) {

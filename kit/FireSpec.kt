@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 
 /** The measurements of the Firelight design, shared by all five apps. */
 object FireSpec {
-    const val VERSION = 32
+    const val VERSION = 33
 
     // Focus of growing items: tiles, cards, covers.
     /** How far a focused growing item grows past its edge, at most, on each side. One uniform scale: the longer side grows this much, the shorter side a little less, so text is never stretched. */

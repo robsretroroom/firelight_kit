@@ -30,7 +30,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -184,7 +186,9 @@ fun fireSetupNext(skippable: Boolean, allDone: Boolean): String = if (skippable 
 data class FireSetupTask(val done: Boolean, val next: Boolean = false)
 
 /**
- * A choice of a setup step: a title and a line under it. Grow focus. Two per row, FireSpec.GAP apart.
+ * A choice of a setup step: a title and a line under it. Grow focus. Two per row, FireSpec.GAP apart. The title takes up
+ * to two lines, the text up to three. Two cards in a row are equally high: `Row(Modifier.height(IntrinsicSize.Max))` with
+ * `Modifier.weight(1f).fillMaxHeight()` on each card.
  * With [task] it is a task of the step: a coal before the title until it is done, then a lit ember. The next task has
  * brighter text than the others, never a ring: only the focus has a ring. [quiet] draws an alternative beside the tasks
  * ("Use root instead") as dim as a task that isn't next, without an ember.
@@ -203,10 +207,15 @@ fun FireOptionCard(title: String, sub: String, pal: FirePal, focused: Boolean, m
             .padding(horizontal = 20.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (task != null) FireEmberDot(task.done, pal)
-            BasicText(title, style = fireText(17f.spx(), fireInk(focused, pal.onFocus, if (dim) pal.sub else pal.text, animate), FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        val style = fireText(17f.spx(), fireInk(focused, pal.onFocus, if (dim) pal.sub else pal.text, animate), FontWeight.SemiBold)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (task != null) {
+                // the ember stands beside the title's first line, also when there is a second
+                val line = rememberTextMeasurer().measure("A", style).size.height
+                Box(Modifier.height(with(LocalDensity.current) { line.toDp() }), contentAlignment = Alignment.Center) { FireEmberDot(task.done, pal) }
+            }
+            BasicText(title, style = style, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        BasicText(sub, style = fireText(FireType.SMALL, fireInk(focused, pal.onFocusSub, if (dim) pal.sub.copy(alpha = 0.75f) else pal.sub, animate)), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        BasicText(sub, style = fireText(FireType.SMALL, fireInk(focused, pal.onFocusSub, if (dim) pal.sub.copy(alpha = 0.75f) else pal.sub, animate)), maxLines = 3, overflow = TextOverflow.Ellipsis)
     }
 }

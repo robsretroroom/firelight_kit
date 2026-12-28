@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -48,7 +49,7 @@ object FireMessageSpec {
 
 /**
  * The loading line under the header, 3 high. With a known [progress] (0 to 1) it fills that far; without one it moves
- * across with animations on, and stands still at full width with them off. No spinners anywhere.
+ * across inside the line with animations on, and stands still at full width with them off. No spinners anywhere.
  */
 @Composable
 fun FireLoadingLine(pal: FirePal, modifier: Modifier = Modifier, progress: Float? = null, animate: Boolean = true) {
@@ -65,7 +66,8 @@ fun FireLoadingLine(pal: FirePal, modifier: Modifier = Modifier, progress: Float
         val h = size.height
         when {
             progress != null -> drawRect(pal.accent, size = Size(w * progress.coerceIn(0f, 1f), h))
-            moving -> drawRect(pal.accent, topLeft = Offset(w * x, 0f), size = Size(w * 0.4f, h))
+            // the light comes in and goes out at the line's ends, never beside them: in a dialog it would stick out of the window
+            moving -> clipRect { drawRect(pal.accent, topLeft = Offset(w * x, 0f), size = Size(w * 0.4f, h)) }
             else -> drawRect(pal.accent.copy(alpha = 0.6f), size = Size(w, h))
         }
     }
