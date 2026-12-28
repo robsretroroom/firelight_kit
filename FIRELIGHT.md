@@ -541,8 +541,8 @@ settings.
   the text's colour at 20 % on a track at 7 %, with it the chosen part is `onFocus` with `focusFill` words on a track of
   `onFocus` at 10 %. The chosen part never takes the accent: there it would mean "on".
 - **What throws away what the player did asks first or can be taken back.** Restarting a game asks, with the focus on Cancel, and
-  offers to save first. Loading a save and saving over one can be undone for a few seconds. Such a button never stands beside the
-  one that is used most.
+  offers to save first where the app itself can save (Skewer can't: only the game can). Loading a save and saving over one can be
+  undone for a few seconds. Such a button never stands beside the one that is used most.
 - **The quick menu moves** (`FireQuickSlide`, `FireQuickMotion`, `fireQuickPlace`): it slides in from the right, or from below
   held upright, in about a quarter of a second, and out the same way; the dark behind it fades along. A finger can pull it
   shut by its outer edge (`FireQuickGrip`: a faint handle 3 by 36, the text colour at 20 %, 45 % while held) and, held
