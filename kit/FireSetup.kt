@@ -84,8 +84,11 @@ fun FireSetupLogo(app: FireApp, pal: FirePal, step: Int, steps: Int, modifier: M
     val window = LocalView.current.rootView
     val at = remember(app) { Animatable(setupPlaces[window]?.takeIf { animate && abs(it - to) <= 1.5f } ?: to) }
     LaunchedEffect(app, to, animate) {
-        if (animate && abs(at.value - to) <= 1.5f) at.animateTo(to, tween(FireSetupSpec.GROW_MS, easing = LinearEasing)) { setupPlaces[window] = value }
-        else at.snapTo(to)
+        // nothing to do where it stands right already: no animation that only ends where it began
+        if (at.value != to) {
+            if (animate && abs(at.value - to) <= 1.5f) at.animateTo(to, tween(FireSetupSpec.GROW_MS, easing = LinearEasing)) { setupPlaces[window] = value }
+            else at.snapTo(to)
+        }
         setupPlaces[window] = to
     }
     FireMark(app, pal, size, modifier, growth = FireGrowth(at.value, steps, more))
