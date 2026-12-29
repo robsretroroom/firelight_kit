@@ -711,6 +711,9 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   number selected beside them.
 - **Marking several** in a list (files, games): in place of the icon stands a lit ember when marked and a coal when not. No fill
   behind the row. Names that aren't marked are in `sub`; the focus looks as always. Pictures keep the check mark.
+- **View (Hearth, Cauldron, Skewer):** the second row of the Start menu, below "Settings", and the first row in Settings, Library.
+  It shows the current view and opens a window with Grid, List and Showcase (in Hearth also Cards), with a lit ember on the
+  current one. The bottom bar has no button for it.
 - **The buttons of a window are never squashed.** They always have their full height (`FireDialogCard` measures them first). What
   stands above them gives way and scrolls, with the soft fade: `weight(1f, fill = false)`, never a guessed height for the list.
 - **Two tests in every app** guard this: (1) every window opens on the smallest screen, and every button in it has its full height;
