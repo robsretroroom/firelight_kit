@@ -34,7 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 17 of 26: the hint bar at the bottom of every screen and the button badges. Same file in all five
+// Firelight kit, part 17 of 26: the hint bar at the bottom of every screen and the button badges. Same file in all six
 // apps, see FireSpec.kt.
 
 /**
@@ -121,7 +121,7 @@ fun Modifier.fireBarFade(): Modifier = this.drawWithContent {
  * pixels of the list lie beyond the top and the bottom edge; an edge fades out over [reach] as soon as there is more
  * there, fully once there is at least [reach] more.
  */
-fun Modifier.fireEdgeFade(above: () -> Int, below: () -> Int, reach: Dp = 24.dp): Modifier = this.drawWithContent {
+fun Modifier.fireEdgeFade(above: () -> Int, below: () -> Int, reach: Dp = FireSpec.LIST_FADE): Modifier = this.drawWithContent {
     val h = reach.toPx()
     val a = (above() / h).coerceIn(0f, 1f)
     val b = (below() / h).coerceIn(0f, 1f)

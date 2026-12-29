@@ -1,8 +1,9 @@
 # Firelight
 
-Firelight is the design of Hearth, Cauldron, Ember, Wildfire and Skewer. This file and the kit live in one
+Firelight is the design of Hearth, Cauldron, Ember, Wildfire, Skewer and Woodpile. This file and the kit live in one
 repository, `firelight_kit`, and are changed only there. Each app links to one version of it, so an app takes a new kit
-and guide when it is ready for them (see `README.md`).
+and guide when it is ready for them (see `README.md`). `CHANGES.md` says what is new in each kit and what an app has to do
+itself; read it before taking a new one.
 
 The mockups and notes are on the design canvas "Kindling UI rework", page "Firelight — all four apps":
 https://claude.ai/artifact/6NdwN6kpczfkJKexAX8eSW (opens for its owner). When this file and the canvas disagree,
@@ -17,11 +18,11 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
 - Nothing moves on its own in the background. Animation only answers something the player does or marks a moment:
   focus, page changes, splash, setup, tours, the handover from Hearth to Cauldron or Skewer.
 - Every element stays where it is in the apps today. Firelight changes the look, not the places.
-- The five apps look like one family: same header, same hint bar, same focus, same settings layout, same setup.
+- The six apps look like one family: same header, same hint bar, same focus, same settings layout, same setup.
 
 ## The Firelight kit
 
-27 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire and Skewer: `firelight` beside their UI code), the same in all five apps apart
+27 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer and Woodpile: `firelight` beside their UI code), the same in all six apps apart
 from the package line. Use them; do not rebuild their parts by hand. They only draw: none of them is focusable or
 decides where focus goes. Each app passes `focused` and puts its own focus handling in the modifiers, as today.
 
@@ -29,12 +30,12 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 |---|---|
 | `FireSpec.kt` | Every measurement: focus (GROW 4, RING 1, GLOW 8, INNER_RING 2, REACH 12), GAP 24, EDGE 12, header and hint bar 56, corner radii, focus time. |
 | `FirePalette.kt` | `FirePal`, every colour of Dark, Light and AMOLED; `firePal(mode, accent)`; `fireModeOf(name, isDark)` for Hearth's theme names. |
-| `FireFocus.kt` | `Modifier.fireFocus(...)`: the one focus look of all five apps, `Grow` or `Dense`; `fireFocusFill` and `fireInk` fade the fill and the text with it; `fireLongName` scrolls a cut-off name by. |
+| `FireFocus.kt` | `Modifier.fireFocus(...)`: the one focus look of all six apps, `Grow` or `Dense`; `fireFocusFill` and `fireInk` fade the fill and the text with it; `fireLongName` scrolls a cut-off name by. |
 | `FireSurfaces.kt` | `fireGlass`, `fireSolid`, `FireBackdrop` (background, artwork, warm light), `FireEmberDot`. |
 | `FireHints.kt` | `FireHintRow`: hints that are measured and dropped by priority, never guessed. |
-| `FireMarks.kt` | `FireMark`: the five logos in one colour, with the flame size for setup. `markAsIcon(ink)` gives the palette for a logo in place of an icon (a "Hearth" card or row), `markOnFocus()` for any other logo on the cream of focus. |
+| `FireMarks.kt` | `FireMark`: the six logos in one colour, with the flame size for setup. `markAsIcon(ink)` gives the palette for a logo in place of an icon (a "Hearth" card or row), `markOnFocus()` for any other logo on the cream of focus. |
 | `FireType.kt` | Text sizes, `fireTitle`/`fireText`/`fireCaps`, `LocalFireSerif`, `FireFontScale` (caps Android's font size at 1.3; only Ember and Skewer follow it for now, see "Text size"). |
-| `FireIcons.kt` | `FireIcons` (one shared set: Hearth's icons plus those of the quick menus, games and the browser) and `FireIcon`. |
+| `FireIcons.kt` | `FireIcons` (one shared set: Hearth's icons plus those of the quick menus, games, the browser, files and the player) and `FireIcon`. |
 | `FireButtons.kt` | `FireButton` (Glass, Solid, Quiet, Accent for a dialog's main action, Primary for a page's main action, both in the accent), `FireIconButton`, `FireRow`. |
 | `FireKeys.kt` | Hearth's key rows and sizes, `FireKey`. |
 | `FireDialog.kt` | `FireScrim`, `FireDialogCard`. |
@@ -51,9 +52,9 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireField.kt` | `FireField` (search, address, find), `FireKeyGrid`, `FireSearchScreen`. |
 | `FireGamePage.kt` | `FireGamePage`, held upright `FireGameUpright`, `FireGameWords` under the covers of Showcase held upright, `FireBanner` for the picture held sideways with `onArt`, `FireArtLabel` and `fireHalos` for the words on it, `FireLogoBox` with `FireLogoSpec`, `FireBigCover`, `FireFact`. |
 | `FireStarting.kt` | `FireStarting`: the Starting screen of the handover. |
-| `FireSounds.kt` | Not a drawing part: the sounds of all five apps, `FireSound`, `FireSounds.play`, the splash sounds. See "Sounds". |
+| `FireSounds.kt` | Not a drawing part: the sounds of all six apps, `FireSound`, `FireSounds.play`, the splash sounds. See "Sounds". |
 | `HearthFolder.kt` | Not a drawing part: the names of the one Hearth folder and the format of `suite.json`. See "The Hearth folder". |
-| `FireSettings.kt` | `FireSettingsPage` (the pages behind the cards), `FireSettingRow`, `FireSettingGroup`, `FireSettingValue`, `FireSwatches`, `FireSettingBar`, `FireAboutPanel`, `fireSettingsTabs`; `FireLicences`. |
+| `FireSettings.kt` | `FireSettingsPage` (the pages behind the cards), `fireListFade` and `fireAirScroll` (the soft edge of a list, and the room the row with the focus keeps from it), `FireSettingRow`, `FireSettingGroup`, `FireSettingValue`, `FireSwatches`, `FireSettingBar`, `FireAboutPanel`, `fireSettingsTabs`; `FireLicences`. |
 | `FireUpdate.kt` | The app's own update (every app but Ember): `FireUpdate` with its words, `FireUpdateRow` in every state, `FireUpdateDialog`, `fireUpdateNotes` (the first three points of a release's text, and a warning before them). |
 | `FireController.kt` | Not a drawing part: `FireController` notices a controller, `FireControllerMode` is the setting, `fireShowsHints` says whether the hints show. See "When hints show". |
 | `FireSkewer.kt` | Parts made of Skewer's logo, used by Skewer alone: `FireSkewerProgress` (the logo as the progress of a build, one piece for each step), `FireSkewerPiece` (one piece as the sign of a step in a list), `fireSkewerRail` with `FireSkewerRailSpec` (the skewer standing beside a list), `fireSkewerMark` (the logo drawn into a canvas of one's own). |
@@ -303,7 +304,7 @@ Every screen, in every app:
   The list has twelve, Flare last: the apps save the accent by its position, so a new one only ever goes at the end.
   The heading over the colours names the one with the focus, else the chosen one: "Accent colour · Blue". Only Flare says
   more: "Accent colour · Flare, with grey surfaces". While Hearth sets the colour it says "Accent colour · Set in
-  Hearth", with the lock, whichever colour has the focus. The same in the setup and in Settings, in all five apps.
+  Hearth", with the lock, whichever colour has the focus. The same in the setup and in Settings, in all six apps.
 - The hint keys follow it too: the same light keys with dark letters, in the accent's tint, so they read as well as
   before (Cauldron's touch controls with them).
 - **Red** (`FirePal.danger`) is only for switching the device off: the whole row or button red with white text, in every
@@ -318,11 +319,11 @@ Every screen, in every app:
   not have, passes it through `pal.tint(…)` so it follows the accent (with Flare it becomes a grey).
 - Titles use Fraunces (bundle it in every app and list it under Licences, OFL); all other text the sans.
   Serif titles get a minimum height, never a fixed one.
-- Logos are `FireMark`, white on Dark and AMOLED, dark brown on Light. Where an app names another app (a "Hearth" card, a "Connect Hearth" row, a "Use Hearth's folders" button), it shows that app's real logo with `FireMark`, in the colour the icons beside it have there, at rest and with the focus (`pal.markAsIcon(ink)`; Paul's decision); never a home-made icon that imitates it. A logo that doesn't stand in for an icon (headers, setup, splash, Starting) keeps its own colours, on focus with `pal.markOnFocus()`. All five share the family's
-  flame, in `mark`, its heart a real hole (`fireFlame`). Ember's is the bed of coals: three coals and the flame on them in `mark`, two sparks in
+- Logos are `FireMark`, white on Dark and AMOLED, dark brown on Light. Where an app names another app (a "Hearth" card, a "Connect Hearth" row, a "Use Hearth's folders" button), it shows that app's real logo with `FireMark`, in the colour the icons beside it have there, at rest and with the focus (`pal.markAsIcon(ink)`; Paul's decision); never a home-made icon that imitates it. A logo that doesn't stand in for an icon (headers, setup, splash, Starting) keeps its own colours, on focus with `pal.markOnFocus()`. All six share the family's flame, in `mark`, its heart a real hole (`fireFlame`). Ember's is the bed of coals: three coals and the flame on them in `mark`, two sparks in
   `markDim`. Wildfire's is the treeline: two pines and the flame between them in `mark`, three sparks in `markDim`. Cauldron's pot (rim, body and legs) and the small fire under it (60 % of Hearth's flame) are `mark`, with a
   thin gap between them; the bubbles above it are `markDim`. Skewer's is three pieces (a square, a ball, a
-  square) in `mark` on a skewer in `markDim`, tilted over the family's flame. Each app's own animated logo (splash, setup,
+  square) in `mark` on a skewer in `markDim`, tilted over the family's flame. Woodpile's is five logs, three below and two
+  on them, with the flame on top, all in `mark`; the middle of each log is a real hole. Each app's own animated logo (splash, setup,
   handover) keeps its code and timing but takes `FirePal.mark` and `markDim`, and `fireFlame` for the flame.
 - **Every gap in a logo is a real hole, never painted:** the heart of the flame, the gap between the flame and the coals,
   the pines or the pot. So glass, artwork and cards show through, whatever their colour. This holds for the apps' own
@@ -362,7 +363,7 @@ The same everywhere, through `Modifier.fireFocus`:
 
 ## Embers
 
-One sign for on and off in all five apps: a **lit ember** (`FireEmberDot`, lit) means on, ready, done or the current
+One sign for on and off in all six apps: a **lit ember** (`FireEmberDot`, lit) means on, ready, done or the current
 step; an **unlit coal** means off, missing or still to come. Platforms with no emulator, switches that are off and
 setup steps still to come are coals.
 
@@ -455,7 +456,8 @@ settings.
 - **The logo grows with the steps** (`FireGrowth`, `FireSetupLogo`; the frame does it by itself). In every app the flame gets a
   little larger with each step, and the small parts come one after the other, each with a step of its own: in Cauldron three
   bubbles rise out of the pot, in Ember two sparks fly up, in Wildfire three, in Skewer three pieces slide onto the skewer from
-  its tip (the places still empty show as thin outlines). Hearth has only its flame. The kit spreads the parts over any number of
+  its tip (the places still empty show as thin outlines), in Woodpile five logs are stacked, with the same outlines.
+  Hearth has only its flame. The kit spreads the parts over any number of
   steps, and the logo is always whole on the last one. Back takes the last part away again. 0.8 seconds, at once with
   animations off. Pages inside a step only make the flame a little larger.
 - **What a setup asks, and in which order:** only what the app needs or what is hard to find later. Everything else is in
@@ -510,7 +512,7 @@ settings.
   "Skip tour", and "Next" at the far right. The card is 400 wide. A tour page that explains with a large picture instead of a
   hole (Ember's handheld) has, on a short screen like the G2's, a card in one row across the top instead: the title,
   Skip tour and Next, so the picture and its labels keep their full size.
-- **Splash:** the same frame in Hearth, Cauldron and Wildfire: 5.2 seconds, the theme's background with the warm light,
+- **Splash:** the same frame in Hearth, Cauldron, Wildfire, Skewer and Woodpile (Ember has none): 5.2 seconds, the theme's background with the warm light,
   the logo 210 wide, the name 32 in the serif, "by Rob's Retro Room" 12 under it, the same fade in and out. Each app
   keeps its own logo animation inside that frame. A tap skips it; without animations it is not shown.
 - **Android's start screen** (the window Android shows while an app loads): Firelight's background, never grey. It shows the app's logo,
@@ -576,9 +578,9 @@ settings.
   "Go back to a save" the skewer stands beside the list (`fireSkewerRail`), one piece for each save, the chosen one in the
   ember; the button to go back stands inside the chosen row. The Building card shows Skewer's logo in place of a line icon.
   These are Skewer's alone (Paul's decision): no other app uses them.
-- **App icons:** each cream logo on a flat tile in the app's own warm colour, one plain colour without a darker top or a
+- **App icons:** each cream logo on a flat tile in the app's own colour, one plain colour without a darker top or a
   light from below: Hearth orange `#D4550A`, Cauldron black iron `#2B2523`, Ember deep red `#A30A24`, Wildfire violet
-  `#74258A`, Skewer dark gold `#B07A00`, whatever accent is chosen. The logo fills about two thirds of the visible tile and
+  `#74258A`, Skewer dark gold `#B07A00`, Woodpile moss green `#4A6130`, whatever accent is chosen. The logo fills about two thirds of the visible tile and
   stays inside Android's safe circle (66 of 108). Plus a one-colour version for Android's themed icons. An app that also
   carries ready-made pictures of its icon (`mipmap-*dpi`) renews them with every change of the icon: some file managers show
   those for an APK.
@@ -597,7 +599,7 @@ While the screens move to Firelight, the work is built as separate apps that ins
 
 ## Android versions
 
-Hearth, Cauldron, Wildfire and Skewer need Android 12 (minSdk 31); Ember stays on Android 8 (minSdk 26) and never uses glass.
+Hearth, Cauldron, Wildfire, Skewer and Woodpile need Android 12 (minSdk 31); Ember stays on Android 8 (minSdk 26) and never uses glass.
 `NewApi` is fatal in lint in Hearth, Cauldron and Wildfire: a call to anything newer stops the build.
 
 ## The same everywhere
@@ -613,7 +615,8 @@ Eight rules for every screen. Each app checks its own screens against them.
    page, Showcase, the game menu, the Continue card, the focused row of a list) are in the serif; never the plain font.
    The other rows of a list and the names in search results stay in the plain font, as in Hearth's list view.
 5. **Scrolling lists are clipped and faded.** A list that scrolls is cut off at its panel's edge with a soft fade
-   (`fireSideFade` for a row that scrolls sideways), never hard and never over other parts of the screen.
+   (`fireSideFade` for a row that scrolls sideways), never hard and never over other parts of the screen. The row with the focus
+   always stands clear of the fade: 26 of room above and below it (`FireSpec.LIST_AIR`) while more of the list lies there.
 6. **Hint keys can be tapped, never focused.** Every button badge, in the hint bar and beside tab rows (L1, R1), does
    the same as its button when tapped, and the controller's focus never lands on it.
 7. **Cover corners** (Hearth and Cauldron): 14 in the grid, held sideways in Showcase and on the Continue card
@@ -691,7 +694,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   every row has a lit ember or a coal, A changes it and the dialog stays open, with Cancel and Done (also Start) and the
   number selected beside them.
 - **Sliders:** Hearth's slider dialog (left and right change the value, tap or drag on touch).
-- **Text:** the shared keys (below). A field shows a 2 accent caret.
+- **Text:** the shared keys (below). A field shows a 2 accent caret, also while the focus is on the app's own keys (`typing`). A text
+  longer than the field then shows its end, with a soft fade at the left.
   *A text of several lines* (notes, a list of settings) has a higher field (`FireLinesField`): long lines wrap, it scrolls
   along with the caret and fades out softly where more follows. Only there the keys have "Enter", beside the last symbols
   (`FireKeyGrid(enter = true)`), and a real keyboard's Enter makes a new line. Start stays "Done". L2 and R2 move the caret,
@@ -738,7 +742,11 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *The app's own update:* "Version 0.3.0 is available", under it "Downloading from GitHub". The number never stands in the name.
   - *Emulators and cores:* the name, under it "Downloading".
   - *Files a person downloads:* under the name the size too, "6.2 MB of 12 MB", or "6.2 MB so far" while the whole size is not known.
+  - *Copying and moving files* (Woodpile): "Copying 12 of 340", under it "1.2 GB of 4 GB" and the name of the file. A single
+    file has its name in the title: "Copying Speedrun.mp4". The bar and the percentage count the whole job, and are full only
+    when the copies have been compared. "Stop" is always beside it.
   - *Not downloads,* and so not drawn like this: jobs that are counted ("12 of 340", with the loading line under the header),
+    except copying and moving files in Woodpile,
     the start of a game, the loading of a web page, and Skewer's builds.
 - **Downloads (Wildfire):** list rows, each running one drawn as above; a lit ember when done; a message when one
   finishes.
@@ -801,7 +809,7 @@ One folder for the whole suite, on internal storage or on an SD card:
   suite.json         the marker
 ```
 
-The names and the format are in `HearthFolder.kt`, the same in all five apps and checked by the build like the kit. Never
+The names and the format are in `HearthFolder.kt`, the same in all six apps and checked by the build like the kit. Never
 spell them by hand.
 
 **suite.json**, format 1. `games` is only there when the games are not in `Roms`: a volume as in Android's document links
@@ -821,9 +829,13 @@ spell them by hand.
 - **Changing suite.json:** keep the fields you do not know, write a new file first and rename it. Never rewrite one with a
   higher format, but do use the folder.
 - **Each app writes only its own files.** No app moves, renames or deletes another app's files, and no app deletes a
-  folder, not even an empty one.
+  folder, not even an empty one. Woodpile may do both, but only when the person asks for it, for exactly the files and folders
+  they marked, and with a question first. In `Saves` and `Backups` the question says which app needs them. By itself Woodpile
+  changes nothing there. `suite.json` and the `Hearth` folder itself can't be moved, renamed, replaced or deleted.
 - **Copying and moving games** (only when the player asked for it): nothing is overwritten, there is a check for room
   first, a copy is compared with the original before it counts, and only then may a moved file go. It can be stopped.
+  Woodpile asks when a name is taken, with the focus on "Keep both". It replaces a file only when the person chooses that, and
+  the old one goes into its trash.
 - **Backups hold everything the player can't get back otherwise:** every setting except what belongs only to this device
   (such as access to folders), and every picture the player chose or uploaded, as a file in `Backups/Artwork/<app>/`, each
   only once. Pictures an app found by itself are not in it. Restoring brings the player's pictures back first, then the
@@ -845,7 +857,7 @@ spell them by hand.
 
 ## Sounds
 
-Nine menu sounds for all five apps, in the spirit of a console's menu (the Switch was the model): small, dark snaps, pops
+Nine menu sounds for all six apps, in the spirit of a console's menu (the Switch was the model): small, dark snaps, pops
 and ticks instead of notes, in a small, close room. The ones you hear all the time are the shortest; starting something and power off add one short note. Up for forward (A), down for back (B). Like Firelight's look: warm, low, rounded, felt
 more than heard. The listening page is the artifact "Firelight sounds: the smaller set", voice F:
 https://claude.ai/artifact/3JKvognY7ACNNQuhrCXgTo (opens for its owner).
@@ -888,7 +900,7 @@ whether sounds are on, as today; the kit never plays anything by itself.
 | `Launch` | a game or app starts; Hearth's part of the handover: A's pop with one short note behind it |
 | `Power` | power off, reboot: B's pop with one short, low note behind it |
 | `Key`, `KeyDelete`, `KeySpace`, `KeyEnter` | typing in Ember and on Hearth's search keyboard |
-| `SplashHearth`, `SplashWildfire`, `SplashCauldron` | each app's splash after the setup |
+| `SplashHearth`, `SplashWildfire`, `SplashCauldron`, `SplashWoodpile` | each app's splash after the setup |
 | `OpenCauldron` | Cauldron's short splash each time it opens |
 | `AnswerCauldron` | Cauldron's part of the handover from Hearth |
 
@@ -921,7 +933,8 @@ make one.
   grounded: five low, even taps as the stones are set, a deep chord that glows up as the flame lights. Wildfire is wide
   and open: an open fifth for each peak of the W, a wide sweep up as the fire opens, three high notes drifting away with the
   embers. Cauldron is playful: bubbles pop with a little lift in their note, and the flare is a bubbling run into a
-  bright chord. The previews are the artifacts "The Firelight splashes" and "The Firelight handover".
+  bright chord. Woodpile is light: its five logs knock a little tune as they land, and the fire is a bright chord with sparks
+  that go on crackling. The previews are the artifacts "The Firelight splashes" and "The Firelight handover".
 - **The handover:** Hearth plays `Launch` as it hands the game over. Cauldron plays `AnswerCauldron` when its handover
   animation starts: three soft bubbles, the first as its pot lands (0.95 s), Cauldron answering Hearth. Both are equally
   loud: Cauldron uses `hearthVolume` (0 to 100, `FireSounds.volume = hearthVolume / 100f`; 0 when Hearth's sounds are off, and
@@ -1027,7 +1040,7 @@ decides where focus is. When a change to the look seems to need a change in beha
 
 ## Checklist for every app
 
-Each app's chat answers these 17 questions in its report, with the file and line. The guide chat compares the five answers
+Each app's chat answers these 17 questions in its report, with the file and line. The guide chat compares the six answers
 once after every kit.
 
 1. Which row checks for updates, which one installs, and what does it say when nothing is new or there is no internet?

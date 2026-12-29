@@ -1,10 +1,11 @@
 # Firelight kit
 
-The shared look of Hearth, Cauldron, Ember, Wildfire and Skewer: one design, one set of files, for Android apps in
+The shared look of Hearth, Cauldron, Ember, Wildfire, Skewer and Woodpile: one design, one set of files, for Android apps in
 Kotlin and Jetpack Compose.
 
 - `kit/`: the 30 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
 - `FIRELIGHT.md`: the design guide. It says how the parts are used and how the apps behave.
+- `CHANGES.md`: what is new in each kit, and what an app has to do itself when it takes it.
 - `firelight.gradle`: brings the kit into an app's build.
 
 Every version is one commit of this repo, and an app links to exactly that commit:
@@ -40,8 +41,8 @@ the app links to.
 
 ## Changing the kit
 
-The kit and the guide are changed only here, never in an app. Raise `VERSION` in `kit/FireSpec.kt`, try the change in
-an app first, and then add the new version to the table above.
+The kit and the guide are changed only here, never in an app. Raise `VERSION` in `kit/FireSpec.kt`, give the new
+version its section in `CHANGES.md`, try the change in an app first, and then add it to the table above.
 
 ## Licence
 

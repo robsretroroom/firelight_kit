@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Firelight kit, part 25 of 26: the pages behind the settings cards, and the licences. Same file in all five apps, see
+// Firelight kit, part 25 of 26: the pages behind the settings cards, and the licences. Same file in all six apps, see
 // FireSpec.kt. Header as Hearth's: a back button (a focus stop through the app's backModifier), the page's name in the serif and "Settings" beside it; the
 // clock and battery at the right when the app shows them (headerRight: FireStatus; Ember keeps Android's status bar and
 // shows none). Under it the pages as tabs with L1 and R1 (all of the app's own, a line, then Look and sound, Controls,
@@ -105,11 +105,25 @@ fun FireSettingsPage(
  * The soft ends of a list that scrolls inside a panel: where more of it lies above or below, its edge fades out over
  * [reach] instead of being cut hard. At the very top or bottom nothing fades.
  */
-fun Modifier.fireListFade(state: ScrollState, reach: Dp = 24.dp): Modifier = this.fireEdgeFade(
+fun Modifier.fireListFade(state: ScrollState, reach: Dp = FireSpec.LIST_FADE): Modifier = this.fireEdgeFade(
     above = { state.value },
     below = { state.maxValue - state.value },
     reach = reach,
 )
+
+/**
+ * How far a list has to scroll (below 0: back) so that the row with the focus keeps [air] free above and below it, usually
+ * [FireSpec.LIST_AIR]: then it stands clear of the soft edge. The row is [size] high and starts [offset] below the list's upper edge, the
+ * list shows [room]; all in the same unit. A row too high for that stands in the middle, one higher than the list at its start.
+ * Only the sum: each app keeps its own way of following the focus and asks this for the distance.
+ */
+fun fireAirScroll(offset: Float, size: Float, room: Float, air: Float): Float = when {
+    size > room -> offset
+    size + 2 * air > room -> offset - (room - size) / 2
+    offset < air -> offset - air
+    offset + size > room - air -> offset + size - (room - air)
+    else -> 0f
+}
 
 /**
  * A group's name above its rows, in small capitals. [lock]: Hearth sets what stands under it, and there is no row to put the

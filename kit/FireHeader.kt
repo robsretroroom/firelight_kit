@@ -68,7 +68,7 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 
-// Firelight kit, part 18 of 26: the header of every screen and the tab row. Same file in all five apps, see FireSpec.kt.
+// Firelight kit, part 18 of 26: the header of every screen and the tab row. Same file in all six apps, see FireSpec.kt.
 
 /** The header, FireSpec.HEADER high, 28 from the sides: [left] takes the room, [right] sits at the end. */
 @Composable

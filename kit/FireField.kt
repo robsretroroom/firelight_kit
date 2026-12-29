@@ -27,24 +27,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // Firelight kit, part 22 of 26: the text field (search, Wildfire's address and find bar) and the search screen with the
-// shared keys (Hearth, Cauldron, Wildfire). Same file in all five apps, see FireSpec.kt.
+// shared keys (Hearth, Cauldron, Wildfire). Same file in all six apps, see FireSpec.kt.
 
 /**
  * A text field as a pill: [icon] at the left, what was typed (or [hint]), the accent caret while [focused], and [trailing]
  * at the right ("3 results"). The field only draws what it is given; the app keeps its own text handling.
+ * [typing]: while someone types here with the app's own keys, so the focus is on a key and not on the field. Then the caret shows
+ * too, also while the field is empty, and a text longer than the field shows its end, where one types, with a soft fade at the left.
  */
 @Composable
 fun FireField(
@@ -57,6 +63,7 @@ fun FireField(
     height: Dp = 44.dp,
     textSize: Float = 16f,
     animate: Boolean = true,
+    typing: Boolean = false,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(50)
@@ -73,17 +80,38 @@ fun FireField(
         if (icon != null) FireIcon(icon, fireInk(focused, pal.onFocusAccent, pal.text, animate), size = 18.dp, stroke = 2f)
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             val empty = text.isEmpty()
-            BasicText(
+            val caret = if (focused) pal.onFocusAccent else pal.accent
+            if (typing && empty) Box(Modifier.padding(end = 1.dp).size(2.dp, (textSize + 6).dp).background(caret))
+            if (typing && !empty) FireTextEnd(text, fireText(textSize.sp, fireInk(focused, pal.onFocus, pal.text, animate)), Modifier.weight(1f, fill = false))
+            else BasicText(
                 if (empty) hint else text,
                 Modifier.weight(1f, fill = false),
                 style = fireText(textSize.sp, if (empty) (fireInk(focused, pal.onFocusSub, pal.sub, animate)) else (fireInk(focused, pal.onFocus, pal.text, animate))),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (focused && !empty) Box(Modifier.padding(start = 1.dp).size(2.dp, (textSize + 6).dp).background(pal.onFocusAccent))
+            if ((focused || typing) && !empty) Box(Modifier.padding(start = 1.dp).size(2.dp, (textSize + 6).dp).background(caret))
         }
         trailing?.invoke(this)
     }
+}
+
+/** One line of text that shows its end when it is longer than its room, with a soft fade at the left where it goes on. */
+@Composable
+private fun FireTextEnd(text: String, style: TextStyle, modifier: Modifier) {
+    var over by remember { mutableStateOf(false) }
+    BasicText(
+        text,
+        modifier.fireSideFade({ if (over) 1f else 0f }, { 0f }, FireSpec.LIST_FADE).clipToBounds().layout { m, c ->
+            val p = m.measure(c.copy(minWidth = 0, maxWidth = Constraints.Infinity))
+            val w = p.width.coerceIn(c.minWidth, c.maxWidth)
+            over = p.width > w
+            layout(w, p.height) { p.place(w - p.width.coerceAtLeast(w), 0) }
+        },
+        style = style,
+        maxLines = 1,
+        softWrap = false,
+    )
 }
 
 /**

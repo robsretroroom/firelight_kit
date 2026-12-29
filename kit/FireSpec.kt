@@ -4,14 +4,14 @@ import androidx.compose.ui.unit.dp
 
 // Firelight kit, part 1 of 26: the numbers.
 // The 30 files of this folder (the drawing Fire*.kt files, FireSounds.kt and HearthFolder.kt) are shared by Hearth,
-// Cauldron, Ember, Wildfire and Skewer. They live in the repo firelight_kit; each app links to one version of it, and its
+// Cauldron, Ember, Wildfire, Skewer and Woodpile. They live in the repo firelight_kit; each app links to one version of it, and its
 // build puts the app's own package into the first line (firelight.gradle). Each app's own Firelight parts and screens
 // stay in the app (firelight/hearth, firelight/cauldron, firelight/ember, firelight/wildfire) and are not shared.
 // Change the shared files only in that repo, and raise VERSION with every new version.
 
-/** The measurements of the Firelight design, shared by all five apps. */
+/** The measurements of the Firelight design, shared by all six apps. */
 object FireSpec {
-    const val VERSION = 34
+    const val VERSION = 35
 
     // Focus of growing items: tiles, cards, covers.
     /** How far a focused growing item grows past its edge, at most, on each side. One uniform scale: the longer side grows this much, the shorter side a little less, so text is never stretched. */
@@ -31,6 +31,11 @@ object FireSpec {
     val GAP = 24.dp
     /** The least space between a growing item and the header, the hint bar or a screen edge. Also the padding of every grid and list, so a list does not cut the glow of its first or last row. */
     val EDGE = 12.dp
+
+    /** How far the soft edge of a list that scrolls inside a panel reaches (fireEdgeFade, fireListFade). */
+    val LIST_FADE = 24.dp
+    /** The room above and below the row with the focus while more of such a list lies there, so it stands clear of [LIST_FADE]. See fireAirScroll. */
+    val LIST_AIR = 26.dp
 
     /** Height of the header row and of the hint bar. */
     val HEADER = 56.dp

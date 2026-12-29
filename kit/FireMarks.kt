@@ -27,12 +27,12 @@ import kotlin.math.PI
 import kotlin.math.floor
 import kotlin.math.sin
 
-// Firelight kit, part 6 of 26: the five logos in Firelight's one-colour style (white on Dark and AMOLED, dark brown on
-// Light), drawn from the same shapes as each app's own logo. Same file in all five apps, see FireSpec.kt.
+// Firelight kit, part 6 of 26: the six logos in Firelight's one-colour style (white on Dark and AMOLED, dark brown on
+// Light), drawn from the same shapes as each app's own logo. Same file in all six apps, see FireSpec.kt.
 // Each app's own animated logo (splash, setup, handover) keeps its own code and timing; it only takes its colours from
 // FirePal.mark and markDim, and draws the flame with [fireFlame], whose heart is a real hole.
 
-enum class FireApp { Hearth, Cauldron, Ember, Wildfire, Skewer }
+enum class FireApp { Hearth, Cauldron, Ember, Wildfire, Skewer, Woodpile }
 
 /**
  * The palette for a logo that stands on the cream of focus (a focused card, row or button): the logo turns dark like the
@@ -47,7 +47,7 @@ fun FirePal.markOnFocus(): FirePal = copy(mark = onFocus, markDim = onFocusSub, 
 fun FirePal.markAsIcon(ink: Color): FirePal = copy(mark = ink, markDim = ink.copy(alpha = ink.alpha * 0.6f))
 
 /**
- * The logo of [app], [size] wide and high. [flame] grows the flame of all five logos in the setup, from 0 (cold) to 1. Ember's two
+ * The logo of [app], [size] wide and high. [flame] grows the flame of all six logos in the setup, from 0 (cold) to 1. Ember's two
  * sparks fly off one after the other, Wildfire's three at the end. 1 is the whole logo. [label] is read by screen readers; null when the name stands beside it.
  * In a setup pass [growth] instead of [flame] (or use [FireSetupLogo]): then the flame and each app's small parts follow the steps.
  */
@@ -61,6 +61,7 @@ fun FireMark(app: FireApp, pal: FirePal, size: Dp, modifier: Modifier = Modifier
             FireApp.Ember -> grid(48f, 48f, 0f, 0f) { ember(pal, size48, growth) }
             FireApp.Wildfire -> grid(48f, 48f, 0f, 0f) { wildfire(pal, size48, growth) }
             FireApp.Skewer -> grid(48f, 48f, 0f, 0f) { skewer(pal, size48, growth) } // in FireSkewer.kt
+            FireApp.Woodpile -> grid(48f, 48f, 0f, 0f) { woodpile(pal, size48, growth) }
         }
     }
 }
@@ -68,7 +69,7 @@ fun FireMark(app: FireApp, pal: FirePal, size: Dp, modifier: Modifier = Modifier
 /**
  * How far a logo has grown in a setup of [steps] steps: [at] is 0 on the first and steps - 1 on the last, with every place
  * between two steps while it moves. The flame grows a little with every step. The small parts (Cauldron's three bubbles, Ember's
- * two sparks, Wildfire's three, Skewer's three pieces) come one after the other, each with a step of its own, spread evenly over
+ * two sparks, Wildfire's three, Skewer's three pieces, Woodpile's five logs) come one after the other, each with a step of its own, spread evenly over
  * any number of steps; the last always comes with the last step, so the logo is whole there. [more] only makes the flame a little
  * larger, for the pages inside a step.
  */
@@ -108,7 +109,7 @@ private fun DrawScope.grid(gw: Float, gh: Float, gx: Float, gy: Float, block: Dr
     }) { block() }
 }
 
-/** The family's flame, on a 48 grid: the same in all five logos. */
+/** The family's flame, on a 48 grid: the same in all six logos. */
 internal val fireFlameOuter by lazy { p("M24,37c-4.4,0 -7,-2.8 -7,-6.4c0,-3 2,-5 3.7,-7c0.6,1.6 1.5,2.4 2.5,3c0,-3.2 1.6,-6.4 4,-8.6c0.4,4 4.8,6.2 4.8,12.2c0,3.8 -3,6.8 -8,6.8z") }
 internal val fireFlameInner by lazy { p("M24,37c-2.2,0 -3.6,-1.4 -3.6,-3.2c0,-1.9 1.4,-3 2.2,-4.2c0.5,0.9 1.2,1.3 1.7,1.7c0.4,-1.4 1.3,-2.4 2,-3.3c0.9,2 1.3,3.2 1.3,4.8c0,2.4 -1.8,4.2 -3.6,4.2z") }
 /** The flame as it is drawn: its heart is a real hole, never painted, so whatever is behind the logo shows in it. */
@@ -213,6 +214,36 @@ private fun DrawScope.ember(pal: FirePal, amount: Float, growth: FireGrowth?) {
     val small = ((amount - 0.75f) / 0.25f).coerceIn(0f, 1f)
     if (big > 0f) drawCircle(pal.markDim, 2.1f * big, Offset(33.6f, 12.4f))
     if (small > 0f) drawCircle(pal.markDim, 1.4f * small, Offset(38.2f, 6.4f))
+}
+
+/** Woodpile's five logs, the three below first: the middle of each end. Its splash lands them one after the other. */
+internal val fireLogs = listOf(Offset(11.6f, 40f), Offset(24f, 40f), Offset(36.4f, 40f), Offset(17.8f, 29.4f), Offset(30.2f, 29.4f))
+/** Each log is a ring: how far its line lies from the middle, and how wide the line is. The middle is a real hole. */
+internal const val FIRE_LOG = 4.4f
+internal const val FIRE_LOG_LINE = 2.4f
+
+/** The flame on top of Woodpile's logs. [wide] and [high] are its size, 1 and 1 at rest, from its foot. */
+internal fun DrawScope.fireLogFlame(pal: FirePal, wide: Float = 1f, high: Float = wide) {
+    if (wide <= 0f || high <= 0f) return
+    withTransform({
+        translate(24f, 22.5f)
+        scale(0.95f * wide, 0.95f * high, pivot = Offset.Zero)
+        translate(-24.4f, -37f)
+    }) { drawPath(fireFlame, pal.mark) }
+}
+
+private fun DrawScope.woodpile(pal: FirePal, amount: Float, growth: FireGrowth?) {
+    // a stack of logs with the family's flame on top. In the setup a log rolls into its place with each step; until then a thin
+    // outline keeps it
+    fireLogs.forEachIndexed { i, at ->
+        val t = growth?.part(i + 1, fireLogs.size) ?: 1f
+        val e = fireLand(t)
+        if (t < 1f) drawCircle(pal.coal, FIRE_LOG + FIRE_LOG_LINE / 2 - 0.3f, at, alpha = 1f - e, style = Stroke(0.6f))
+        // from the side it lies on; the one in the middle from above
+        val from = if (at.x == 24f) Offset(0f, -5f) else Offset(if (at.x < 24f) -7f else 7f, 0f)
+        if (t > 0f) drawCircle(pal.mark, FIRE_LOG, at + from * (1f - e), alpha = (t * 4f).coerceAtMost(1f), style = Stroke(FIRE_LOG_LINE))
+    }
+    fireLogFlame(pal, amount)
 }
 
 private fun DrawScope.wildfire(pal: FirePal, amount: Float, growth: FireGrowth?) {

@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 8 of 26: the shared icons, line icons on a 24 grid. Same file in all five apps, see FireSpec.kt.
+// Firelight kit, part 8 of 26: the shared icons, line icons on a 24 grid. Same file in all six apps, see FireSpec.kt.
 // These are Hearth's icons; Cauldron's FlintIcons and Wildfire's Icons are copies of them and move here.
 
 object FireIcons {
@@ -90,6 +90,30 @@ object FireIcons {
     val bookmark = listOf("M6 3h12v18l-6-4-6 4z")
     val zoom = listOf("M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14", "M20 20l-3.5-3.5M8 11h6M11 8v6")
     val translate = listOf("M4 5h8M8 3v2M5 11c2 0 5-2 6-6M7 7c1 2 3 4 6 4", "M13 21l4-10 4 10M14.5 18h5")
+    // files, and what is done with them
+    val archive = listOf("M5 4h14v16H5zM12 4v3M12 9v2M12 13v4")
+    val video = listOf("M4 5h16v14H4zM8 5v14M16 5v14M4 12h16")
+    val music = listOf("M9 18V6l10-2v12", "M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0", "M13 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0")
+    val document = listOf("M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6")
+    val app = listOf("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 13v7M13 16.500h7")
+    val save = listOf("M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6")
+    val trash = listOf("M4 7h16", "M9 7V4h6v3", "M6 7l1 13h10l1-13")
+    val copy = listOf("M9 9h11v11H9zM15 9V4H4v11h5")
+    val move = listOf("M4 12h15M13 6l6 6-6 6")
+    val rename = listOf("M4 20l1-4L16 5l3 3L8 19zM14 7l3 3")
+    val share = listOf("M12 15V3", "M7 8l5-5 5 5", "M5 13v6h14v-6")
+    val openWith = listOf("M5 5h6M5 5v14h14v-6M14 5h5v5M19 5l-8 8")
+    /** What takes the most room. */
+    val biggest = listOf("M4 14v6h6M20 10V4h-6M4 20l7-7M20 4l-7 7")
+    /** The folders of the system itself, open only with root. */
+    val root = listOf("M12 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 8v5M12 13l-6 7M12 13l6 7M12 13v7")
+    val key = listOf("M4 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0", "M10 13l9-9", "M16 7l2 2", "M14 9l2 2")
+    /** On to the next page or the next step; [back] is its counterpart. */
+    val forward = listOf("M9 5l7 7-7 7")
+    // the player
+    val pause = listOf("M8 5v14M16 5v14")
+    val next = listOf("M17 5v14", "M5 5l9 7-9 7z")
+    val previous = listOf("M7 5v14", "M19 5l-9 7 9 7z")
 }
 
 /** One icon from [FireIcons]. [label] is what TalkBack says; leave it null when a word beside the icon says it. */

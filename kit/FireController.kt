@@ -9,7 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.Dp
 
-// Firelight kit: when the button hints show, and how a controller is noticed. Same file in all five apps, see FireSpec.kt.
+// Firelight kit: when the button hints show, and how a controller is noticed. Same file in all six apps, see FireSpec.kt.
 // Taken from Hearth. The rule is in FIRELIGHT.md, "When hints show".
 
 /** The setting "Controller" under Settings, Controls: Auto, On, Off, in this order. */

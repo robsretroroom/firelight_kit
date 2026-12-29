@@ -27,7 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 20 of 26: settings as cards, the first page of Settings in all five apps. Same file in all five
+// Firelight kit, part 20 of 26: settings as cards, the first page of Settings in all six apps. Same file in all six
 // apps, see FireSpec.kt. First what the app does (its own cards, as many as it has), then the same three in every app.
 // A card opens its pages; L1 and R1 switch between them. Sounds, vibration and animations are under Look and sound.
 

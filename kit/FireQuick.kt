@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 // Firelight kit, part 21 of 26: the quick menus (Hearth's, Wildfire's) and the switches and sliders of settings.
-// Same file in all five apps, see FireSpec.kt.
+// Same file in all six apps, see FireSpec.kt.
 
 object FireQuickSpec {
     val PANEL_WIDTH = 450.dp

@@ -15,7 +15,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Firelight kit, part 24 of 26: the Starting screen of the handover from Hearth to Cauldron or Skewer. Same file in all five
+// Firelight kit, part 24 of 26: the Starting screen of the handover from Hearth to Cauldron or Skewer. Same file in all six
 // apps, see FireSpec.kt. Hearth's and Cauldron's are laid out exactly the same on the same background, so when
 // Cauldron opens nothing moves: only the logo changes, and Cauldron's loading line appears in the free room.
 // Cauldron passes its moving logo as [mark] (Hearth's flame at first, then its pot). [loading] true shows the line with a

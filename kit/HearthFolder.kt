@@ -2,7 +2,7 @@ package app.hearth.firelight
 
 import org.json.JSONObject
 
-// The one Hearth folder: how every app of the suite spells it. Same file in all five apps and checked like the kit, see
+// The one Hearth folder: how every app of the suite spells it. Same file in all six apps and checked like the kit, see
 // FireSpec.kt; the rules are in FIRELIGHT.md, "The Hearth folder". Only names and the format of suite.json, nothing
 // here touches a file, so it works with real paths (Hearth) and with document links (Cauldron).
 //
@@ -45,7 +45,7 @@ object HearthFolder {
     /** The volume of the internal storage, as in Android's document links ("primary:Hearth/Roms"). An SD card has its own, such as "1234-5678". */
     const val PRIMARY = "primary"
 
-    /** What the name of an app's backups starts with: "hearth-backup-". [app] is "hearth", "cauldron", "ember", "wildfire" or "skewer". */
+    /** What the name of an app's backups starts with: "hearth-backup-". [app] is "hearth", "cauldron", "ember", "wildfire", "skewer" or "woodpile". */
     fun backupPrefix(app: String) = "$app-backup-"
 
     /** Where an app keeps the pictures the player chose or uploaded, seen from the Hearth folder: "Backups/Artwork/hearth". [app] as in [backupPrefix]. */
