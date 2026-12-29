@@ -269,7 +269,8 @@ Every screen, in every app:
    stay, and every button keeps working without its hint. If those two still don't fit, the app's button shows only its icon.
    On a 4:3 screen Wildfire has no download button: its bar is full, and downloads are in its menu.
    **On a phone without a controller** the three game apps have the same row: "Apps", "Random" or "Builds", then "Search" and
-   "Menu" (`FireTouchBar`). Then Skewer's header has neither of the two. Wildfire keeps its row for the web page, Woodpile its Trash in the header.
+   "Menu" (`FireTouchBar`). Then the search isn't in the header too. The menu has no button in the header of these
+   three apps: it is "Start Menu" in the bar, or "Menu" in this row. Wildfire keeps its row for the web page, Woodpile its Trash in the header.
    **The ember in Wildfire's address bar** means that the page loads, on every screen. A download never shows there.
    **When hints show:** while a controller is in use, and always on a wide screen, where they are touch buttons too. On a
    narrow screen without a controller there are none: touch buttons do their work. The L1 and R1 keys beside tabs follow
