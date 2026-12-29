@@ -332,6 +332,10 @@ Every screen, in every app:
   not have, passes it through `pal.tint(…)` so it follows the accent (with Flare it becomes a grey).
 - Titles use Fraunces (bundle it in every app and list it under Licences, OFL); all other text the sans.
   Serif titles get a minimum height, never a fixed one.
+- **One size for each kind of text,** the same in all apps. An app takes it from the kit (`FireType`) and writes no number of its own:
+  screen title 30; title of a window or of a card 24; title of an options menu 22; a game's name on its page 44, with more than 26 letters 32, on a compact screen 28;
+  in Showcase held sideways 36; in a list 21 in the serif with the focus, 17 in the plain font without; a row 16, the quiet line under it 13; other text 15; hints 14; small capitals 12.
+- **Plain text** has the weight Medium, also in quiet lines, a row's title SemiBold, and no extra space between the letters: `fireText`, never Material's own text style.
 - Logos are `FireMark`, white on Dark and AMOLED, dark brown on Light. Where an app names another app (a "Hearth" card, a "Connect Hearth" row, a "Use Hearth's folders" button), it shows that app's real logo with `FireMark`, in the colour the icons beside it have there, at rest and with the focus (`pal.markAsIcon(ink)`; Paul's decision); never a home-made icon that imitates it. A logo that doesn't stand in for an icon (headers, setup, splash, Starting) keeps its own colours, on focus with `pal.markOnFocus()`. All six share the family's flame, in `mark`, its heart a real hole (`fireFlame`). Ember's is the bed of coals: three coals and the flame on them in `mark`, two sparks in
   `markDim`. Wildfire's is the treeline: two pines and the flame between them in `mark`, three sparks in `markDim`. Cauldron's pot (rim, body and legs) and the small fire under it (60 % of Hearth's flame) are `mark`, with a
   thin gap between them; the bubbles above it are `markDim`. Skewer's is three pieces (a square, a ball, a
@@ -751,13 +755,19 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   focus, `Grow`), optionally a second one.
 - **Errors:** the same layout with a coal in place of the logo. The title says what happened, the sentence what to do;
   buttons Try again and Back. The raw error only behind a Details button. Never a stack trace on screen.
-- **Search (Hearth, Cauldron, Skewer):** the field takes the header's place. Hearth's own keys, shared by all three:
+- **Search (Hearth, Cauldron, Skewer, Woodpile):** the field takes the header's place. Hearth's own keys, shared by all four:
   keys on the left, results beside them (below them on a screen held upright). Wildfire uses Android's keyboard everywhere.
   Ember is for typing into web pages and other apps.
   - *Which keyboard.* Held upright, a finger gets Android's keyboard: when the search (or any other text field) was opened by
     touch, or when its field is touched, even if a controller is connected or built in. Opened with a controller's button, the
     app's own keys stand there, because Android's keyboard can't be used with a controller. Held sideways: the app's own keys,
     except on a narrow screen without a controller.
+  - *The same in all four,* and in a search of the settings. The header: the round back arrow, the field, clock and battery; held upright the field is in the header too, without a title. The focus starts on Q.
+    The results always stand in their box. While nothing is typed, or nothing is found, it shows the app's logo, a serif title and one sentence.
+  - *On the keys:* L1 Shift, R1 Results, A Type, X Delete, Y Space, B Back, Select Clear. R1 is only there with results; Delete, Space and Clear only once something is typed. Shift is L1 on every page for typing.
+  - *On a result:* A does the same as in the library, also with "Open game page first", and the hint says "Play" or "Open" to match. X opens the options, L1 goes back to the keys, B closes the search.
+  - *Order:* names that begin with the typed letters come first, then the others, each from A to Z.
+  - Woodpile keeps its button for the place ("Everywhere") and its own words.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
   bar, held upright right above the Menu button, 12 from it and in line with the right edge of the content. 360 wide, as
   high as the entries; a longer menu grows upwards, at most to the header (`FireMenuPanel` at the bottom end of that
