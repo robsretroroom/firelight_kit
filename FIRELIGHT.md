@@ -832,8 +832,8 @@ spell them by hand.
   only to this device doesn't count as a change. "Back up now" always makes one. The clock can be wrong: the backup just
   written is never one of those that go, and a last backup in the future counts as due. Without a Hearth folder Hearth saves
   to `Documents/Hearth`; the other apps make no weekly backup then.
-- **The SD card is out:** "Hearth folder not found". Nothing is deleted, nothing is made elsewhere instead, and games on
-  that card stay in the library.
+- **The SD card is out:** "Hearth folder not found". Nothing is deleted, nothing is made elsewhere instead, not even in
+  `Documents/Hearth`, and games on that card stay in the library.
 - **Where it is:** Hearth answers on `content://<Hearth's package>.theme/current`, the same row that gives the theme:
   `folder` is the Hearth folder and `romRoot` the folder of the games, full paths, empty when there is none. A change is
   announced on that address. An app without Hearth finds or makes the folder by the rules above.
