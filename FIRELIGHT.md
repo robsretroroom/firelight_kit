@@ -832,8 +832,11 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   first three points of the release text, one line each, and Later and Update (`FireUpdateDialog`). A warning before the
   points ("Make a backup first") stays as a line of its own. Later only closes it. The download runs in the row. Pressing it
   always gets an answer, also when nothing is new or GitHub can't be reached. Under it: "Check automatically", "At most once a day" (on, at the
-  start or when the app comes back), "Include pre-releases", "Test versions count too" (off) and "What changed"
-  (`FireUpdateWords`). "What changed" always opens inside the app and shows the points of the installed version
+  start or when the app comes back), "Include pre-releases", "Test versions count too" and "What changed"
+  (`FireUpdateWords`). "Include pre-releases" is off at first, but on while the installed version is a test version itself; once the
+  player has set the switch, that choice counts. **The highest version counts,** never the first one in GitHub's list: that list
+  puts rc9 before rc10 of the same day. The same when Hearth installs Cauldron or Skewer. A test in every app checks it: rc9 finds
+  rc10 of the same day, a test version finds the full one, and an older version is never offered. "What changed" always opens inside the app and shows the points of the installed version
   (`FireChangesDialog`), without the internet; Skewer's page with all its versions stays. A message says
   that there is a new version, once for each version and never over a video, the setup or the tour. The System card shows the
   badge "Update".
