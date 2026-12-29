@@ -247,7 +247,7 @@ Every screen, in every app:
    from below there. No swipe from the screen's edge opens it: that swipe is Android's back. The button is on every
    screen where Select opens the menu.
 2. **Content** in the middle, 28 from the sides (16 on compact screens, as Hearth's `sidePad()`), at least `FireSpec.EDGE` (12) below the header and above the bar.
-3. **Hint bar**, 56 high: touch buttons on the left (Apps, view, Search settings), the controller hints on the right
+3. **Hint bar**, 56 high: the app's own button on the left, the controller hints on the right
    in a `FireHintRow`. Every hint is also a touch target, the key and the word beside it, but **the controller never
    stops on a hint**: it has the button itself. The same goes for the L1/R1 keys beside tabs.
    **A hint is only there while its button does something.** While a button is greyed or a row is locked, its hint leaves
@@ -255,6 +255,18 @@ Every screen, in every app:
    works again. The same goes for an empty list, an empty search field (no Delete, Space or Clear), and a line or card that
    is only read. The word says what the button does there ("Pick up", then "Drop"). When two buttons do the same, one hint
    is enough; the other button keeps working.
+   **The left has one button of the app's own,** on its main screen: Hearth "Apps", Cauldron "Random" (opens the page of a
+   game picked by chance, and never starts it), Skewer "Builds" (its Builds page), Wildfire its downloads (only the icon),
+   Woodpile "Trash", and in a folder its view. While Skewer builds, or a file downloads in Wildfire, an ember and the percent stand
+   in it ("Builds 62%", "40%"); Skewer's header no longer shows them. Settings and windows have no such button. Ember has none.
+   **Spacing:** 20 between two hints, 8 from a key to its word, 4 between two keys that belong together ("L2 R2"), and to the
+   edge the same as the header: 28, on compact screens 16. **Order:** L and R keys, A, X, Y, B, Select, Start.
+   **Not enough room:** first the gaps shrink, down to 12. Then hints go: Select, the L and R keys, B, Y, X. A and Start always
+   stay, and every button keeps working without its hint. If those two still don't fit, the app's button shows only its icon.
+   On a 4:3 screen Wildfire has no download button: its bar is full, and downloads are in its menu.
+   **On a phone without a controller** the three game apps have the same row: "Apps", "Random" or "Builds", then "Search" and
+   "Menu". Then Skewer's header has neither of the two. Wildfire keeps its row for the web page, Woodpile its Trash in the header.
+   **The ember in Wildfire's address bar** means that the page loads, on every screen. A download never shows there.
    **When hints show:** while a controller is in use, and always on a wide screen, where they are touch buttons too. On a
    narrow screen without a controller there are none: touch buttons do their work. The L1 and R1 keys beside tabs follow
    the same rule (`fireShowsHints`; `keys` of `FireTabs` and `FireSettingsPage`). Narrow means narrower than 640 units,
