@@ -687,7 +687,9 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
        fetching the artwork again by hand does.
     6. If the player chooses or removes a picture while a search is running, the player's choice counts.
     7. If every source answered and none has the picture, drop the entry, so it isn't searched for at every start.
-- **Pickers:** a dialog with list rows (`Dense` focus) and a lit ember on the current choice.
+- **Pickers:** a dialog with list rows (`Dense` focus) and a lit ember on the current choice. Where several can be chosen,
+  every row has a lit ember or a coal, A changes it and the dialog stays open, with Cancel and Done (also Start) and the
+  number selected beside them.
 - **Sliders:** Hearth's slider dialog (left and right change the value, tap or drag on touch).
 - **Text:** the shared keys (below). A field shows a 2 accent caret.
   *A text of several lines* (notes, a list of settings) has a higher field (`FireLinesField`): long lines wrap, it scrolls
