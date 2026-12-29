@@ -726,6 +726,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   high as the entries; a longer menu grows upwards, at most to the header (`FireMenuPanel` at the bottom end of that
   space). `FireMenuScrim` dims the rest and leaves "Start Menu" or the button lit, with a ring around the key or button.
   Glass over the app's own screens, solid over a game or a web page. List rows with an icon. Start or B closes it.
+- **Icons in rows** (menus, lists, settings) have the colour of the row's words, and the accent's dark tone with the focus
+  (`pal.onFocusAccent`), as `FireRow` draws them. They never have the accent colour without the focus.
 - **Closing by touch, without a crash:** never put the click that closes a dialog or menu on `FireScrim` with the
   dialog or menu inside it, nor on any box around `FireDialogCard` or `FireMenuPanel`. Both set a `paneTitle`, and
   Compose crashes with "merge function called on unmergeable property PaneTitle" (Hearth did, opening its Start menu).
