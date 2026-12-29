@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 
 /** The measurements of the Firelight design, shared by all six apps. */
 object FireSpec {
-    const val VERSION = 36
+    const val VERSION = 37
 
     // Focus of growing items: tiles, cards, covers.
     /** How far a focused growing item grows past its edge, at most, on each side. One uniform scale: the longer side grows this much, the shorter side a little less, so text is never stretched. */
@@ -45,6 +45,10 @@ object FireSpec {
     val HINT_KEY = 40.dp
     /** A hint key where room is short: inside Ember's keyboard. */
     val HINT_KEY_COMPACT = 28.dp
+
+    /** Between two hints of a bar, and the least of it: a bar short of room closes its gaps before it leaves a hint out. */
+    val HINT_GAP = 20.dp
+    val HINT_GAP_LEAST = 12.dp
 
     val TILE_RADIUS = 22.dp
     val CARD_RADIUS = 20.dp

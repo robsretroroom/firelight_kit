@@ -32,6 +32,18 @@ object FireType {
     val CARD_TITLE = 24.sp
     /** On a card too narrow for [CARD_TITLE]: two side by side on a phone held upright. */
     val CARD_TITLE_NARROW = 18.sp
+    /** The title of a Start menu, and of the options of a game or a file. */
+    val MENU_TITLE = 22.sp
+    /** A screen's title that is too long for [SCREEN_TITLE], on the page for a text: still the serif, only smaller. */
+    val SCREEN_TITLE_LONG = 22.sp
+    // a game's name where it is the title, in the serif: on its page (see fireGameTitle), in Showcase held sideways, and in a list with the focus
+    val GAME_TITLE = 44.sp
+    val GAME_TITLE_LONG = 32.sp
+    val GAME_TITLE_COMPACT = 28.sp
+    val SHOWCASE_TITLE = 36.sp
+    val LIST_NAME_FOCUSED = 21.sp
+    /** The other names of that list, in the plain font. */
+    val LIST_NAME = 17.sp
     val SPLASH_NAME = 32.sp
     val ROW = 16.sp
     val BODY = 15.sp
@@ -46,6 +58,10 @@ object FireType {
 @Composable
 fun fireTitle(size: TextUnit, color: Color, weight: FontWeight = FontWeight.SemiBold): TextStyle =
     TextStyle(fontFamily = LocalFireSerif.current, fontSize = size, fontWeight = weight, color = color, letterSpacing = (-0.01).em)
+
+/** How big a game's name stands on its page: 44, 32 with more than 26 letters, 28 on a compact screen. */
+fun fireGameTitle(name: String, compact: Boolean = false): TextUnit =
+    if (compact) FireType.GAME_TITLE_COMPACT else if (name.length > 26) FireType.GAME_TITLE_LONG else FireType.GAME_TITLE
 
 /** Everything that is not a title. */
 @Composable

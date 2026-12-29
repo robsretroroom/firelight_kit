@@ -77,7 +77,8 @@ fun FireDialogCard(
     maxWidth: Dp = FireDialogSpec.MAX_WIDTH,
     buttonsTop: Dp = 24.dp,
     content: (@Composable ColumnScope.() -> Unit)? = null,
-    buttons: @Composable RowScope.() -> Unit,
+    /** Null for a window without any: choosing closes it, and so do B, Back and a tap beside it ([FireViewWindow]). */
+    buttons: (@Composable RowScope.() -> Unit)?,
 ) {
     val screenH = LocalConfiguration.current.screenHeightDp.dp
     Column(
@@ -102,7 +103,7 @@ fun FireDialogCard(
                 content()
             }
         }
-        Row(
+        if (buttons != null) Row(
             Modifier.fillMaxWidth().padding(top = buttonsTop),
             horizontalArrangement = Arrangement.spacedBy(FireDialogSpec.BUTTON_GAP, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
