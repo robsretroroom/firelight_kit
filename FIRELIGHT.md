@@ -121,7 +121,7 @@ data (`FirelightShotsTest`): compare a changed layout with its board before it s
 | Wildfire — New tab | `StartPageView` (Wildfire's own) |
 | Wildfire — Bookmarks, History | `BookmarksView` and `HistoryView` in `ListWindow` (Wildfire's own, on `FireDialogCard`) with `FireWildfireRow` |
 | Wildfire — address suggestions | `FireWildfireSuggestions` with `WildfireSuggestion`, under `FireWildfireHeader(editing = true)` (wildfire) |
-| Wildfire — Private tab | `FireWildfireHeader(isPrivate = true)` and the line "Private: nothing is kept when you close it" at the left of the bar |
+| Wildfire — Private tab | `FireWildfireHeader(isPrivate = true)`; the bar is the same as in a normal tab. "Private: nothing is kept when you close it" stands on the start page of a new private tab |
 | Setup, Tour, Splash of Cauldron, Ember, Wildfire | the same parts as Hearth's (`FireSetupFrame`, `FireTourVeil`/`FireTourCard`, `FireSplashFrame`) with each app's own steps, texts and logo |
 | Light and AMOLED of every board | the same layout with `firePal(FireMode.Light)` or `firePal(FireMode.Amoled)`; nothing else changes |
 
