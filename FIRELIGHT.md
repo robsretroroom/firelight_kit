@@ -432,7 +432,10 @@ settings.
   and R1 badges (`onL1`, `onR1`); a list in a panel fades at an end where more of it lies (`fireListFade`). Tabs that don't
   fit scroll, keep the shown one in view and fade at an end where more lie, as Hearth's platform tabs (`FireTabs(scrolls = true)`,
   which `FireSettingsPage` does itself). Where the "About this setting" panel is
-  shown, a row's second text is one line, and values stay short ("A confirms"), so rows aren't squeezed. A row is 52 high, 54 with a line under its title, in every app (Hearth's rows; `FireSettingRow` does it). Sounds,
+  shown, a row's second text is one line, and values stay short ("A confirms"), so rows aren't squeezed.
+  The panel never takes the focus and doesn't scroll, so its text always has to fit: at most about 170 characters, fewer
+  when buttons stand under it. A test in each app checks every text the panel can show, also one that comes from elsewhere,
+  with its buttons, on the smallest screen that shows the panel. A row is 52 high, 54 with a line under its title, in every app (Hearth's rows; `FireSettingRow` does it). Sounds,
   vibration and animations are always under Look and sound.
 - **Switching pages:** L1, R1 or a tap on a tab plays `Tab`. The page changes at once; the tab row slides on from where it
   was, never from its start, and the highlight slides to the new tab. Without animations everything changes at once.
@@ -491,9 +494,13 @@ settings.
   - *A question that is answered shows its answer.* After choosing between two Hearth folders the card says "Hearth folder
     chosen", "On internal storage. Press to change", and the focus goes on to Next. After "Not now" it keeps asking. The
     other folder is still there, so finding two is no reason to ask again.
-  - *Restoring a backup never ends the setup.* The setup goes on with its next step. The folder of the games chosen in the
-    setup stays, and what the backup knows about the games moves over to it; the backup's folder counts only when none was
-    chosen.
+  - *Restoring a backup never ends the setup.* The setup goes on with its next step. When the step with the backup still has
+    something to set, it stays on that step. The focus then stands on what comes next, never on nothing and never on the
+    backup's card again. The folder of the games chosen in the setup stays, and what the backup knows about the games moves
+    over to it; the backup's folder counts only when none was chosen.
+  - *What was set by hand in this setup stays* when a backup is restored: Match Hearth, "Use Hearth's button layout" and the
+    confirm button. Learning the confirm button by hand also keeps "Use Hearth's button layout" off. Whatever nobody touched
+    comes from the backup.
   - *Artwork is fetched at the end,* with the last button, not on the way and not when a key is entered: then the keys are
     in and the backup is restored. The Artwork step says so under the key: "Hearth gets missing artwork after the setup"
     (each app with its own name), with "From your backup" before it when the key came with one. "Get artwork for new games" off means nothing is fetched.
