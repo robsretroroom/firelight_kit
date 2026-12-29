@@ -709,6 +709,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Pickers:** a dialog with list rows (`Dense` focus) and a lit ember on the current choice. Where several can be chosen,
   every row has a lit ember or a coal, A changes it and the dialog stays open, with Cancel and Done (also Start) and the
   number selected beside them.
+- **Marking several** in a list (files, games): in place of the icon stands a lit ember when marked and a coal when not. No fill
+  behind the row. Names that aren't marked are in `sub`; the focus looks as always. Pictures keep the check mark.
 - **The buttons of a window are never squashed.** They always have their full height (`FireDialogCard` measures them first). What
   stands above them gives way and scrolls, with the soft fade: `weight(1f, fill = false)`, never a guessed height for the list.
 - **Two tests in every app** guard this: (1) every window opens on the smallest screen, and every button in it has its full height;
