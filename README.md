@@ -1,12 +1,24 @@
 # Firelight kit
 
-The shared look of Hearth, Cauldron, Ember, Wildfire, Skewer and Woodpile: one design, one set of files, for Android apps in
-Kotlin and Jetpack Compose.
+The shared look of the Firelight apps: one design, one set of files, for Android apps in Kotlin and Jetpack Compose.
+
+| App | What it is |
+| --- | --- |
+| [Hearth](https://github.com/robsretroroom/hearth_frontend) | Launcher and library for retro games |
+| [Cauldron](https://github.com/robsretroroom/cauldron_emulator) | Emulator for classic systems |
+| [Skewer](https://github.com/robsretroroom/skewer_native) | Runs Switch games you dumped yourself, a fork of Peanuts Native |
+| [Ember](https://github.com/robsretroroom/ember_keyboard) | On-screen keyboard |
+| [Wildfire](https://github.com/robsretroroom/wildfire_browser) | Web browser |
+| [Woodpile](https://github.com/robsretroroom/woodpile_files) | File app |
+
+## What is in here
 
 - `kit/`: the 30 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
 - `FIRELIGHT.md`: the design guide. It says how the parts are used and how the apps behave.
 - `CHANGES.md`: what is new in each kit, and what an app has to do itself when it takes it.
 - `firelight.gradle`: brings the kit into an app's build.
+
+## Versions
 
 Every version is one commit of this repo, and an app links to exactly that commit:
 
