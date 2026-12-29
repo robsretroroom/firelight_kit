@@ -289,11 +289,11 @@ Every screen, in every app:
    only inside Ember's keyboard and for the L1/R1 keys beside tabs.
    **With or without the band.** Hearth's bar has no band, line or glow on any screen, and neither has Cauldron's in
    the library, the game page, the settings and the setup. Cauldron keeps the band over a running game (pause menu,
-   its pages), and Ember stays as it is. Wildfire has no band at all: the header, the find
+   its pages). Ember's settings and setup have none either; only its keyboard stays as it is. Wildfire has no band at all: the header, the find
    bar, the sides and the hints are one frame around the page, also with "With the cursor". An app without the band provides
    `LocalFireBand` = false once at its root (`ProvideFire`); a screen that needs the band there passes `band = true`.
    A list that scrolls down to a bar without a band ends in `Modifier.fireBarFade()`, not in a hard cut. The boards
-   show it the same way: without the band on these screens, with it over a game and on Ember.
+   show it the same way: without the band on these screens, with it only over a game.
 
 ## Colours, type and logos
 
