@@ -185,7 +185,7 @@ fun FireSetupFrame(
                 if (!oneLine) Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
             }
         }
-        if (!oneLine) { if (bar) FireBottomBar(pal, hints, side = 16.dp) }
+        if (!oneLine) { if (bar) FireBottomBar(pal, hints, side = FireSetupSpec.WORDS_COMPACT) }
         else if (compact) FireSetupBar(pal, hints, start = FireSetupSpec.WORDS_COMPACT, side = FireSetupSpec.WORDS_COMPACT, buttons = buttons)
         else FireSetupBar(pal, if (bar) hints else emptyList(), buttons = buttons)
     }

@@ -22,7 +22,7 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
 
 ## The Firelight kit
 
-27 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer and Woodpile: `firelight` beside their UI code), the same in all six apps apart
+28 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer and Woodpile: `firelight` beside their UI code), the same in all six apps apart
 from the package line. Use them; do not rebuild their parts by hand. They only draw: none of them is focusable or
 decides where focus goes. Each app passes `focused` and puts its own focus handling in the modifiers, as today.
 
@@ -32,24 +32,25 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FirePalette.kt` | `FirePal`, every colour of Dark, Light and AMOLED; `firePal(mode, accent)`; `fireModeOf(name, isDark)` for Hearth's theme names. |
 | `FireFocus.kt` | `Modifier.fireFocus(...)`: the one focus look of all six apps, `Grow` or `Dense`; `fireFocusFill` and `fireInk` fade the fill and the text with it; `fireLongName` scrolls a cut-off name by. |
 | `FireSurfaces.kt` | `fireGlass`, `fireSolid`, `FireBackdrop` (background, artwork, warm light), `FireEmberDot`. |
-| `FireHints.kt` | `FireHintRow`: hints that are measured and dropped by priority, never guessed. |
+| `FireHints.kt` | `FireHintRow`: hints that are measured, never guessed: the gaps close first, then hints go by priority. `fireInOrder` puts them in the order of every bar. |
 | `FireMarks.kt` | `FireMark`: the six logos in one colour, with the flame size for setup. `markAsIcon(ink)` gives the palette for a logo in place of an icon (a "Hearth" card or row), `markOnFocus()` for any other logo on the cream of focus. |
-| `FireType.kt` | Text sizes, `fireTitle`/`fireText`/`fireCaps`, `LocalFireSerif`, `FireFontScale` (caps Android's font size at 1.3; only Ember and Skewer follow it for now, see "Text size"). |
+| `FireType.kt` | Text sizes, `fireGameTitle`, `fireTitle`/`fireText`/`fireCaps`, `LocalFireSerif`, `FireFontScale` (caps Android's font size at 1.3; only Ember and Skewer follow it for now, see "Text size"). |
 | `FireIcons.kt` | `FireIcons` (one shared set: Hearth's icons plus those of the quick menus, games, the browser, files and the player) and `FireIcon`. |
 | `FireButtons.kt` | `FireButton` (Glass, Solid, Quiet, Accent for a dialog's main action, Primary for a page's main action, both in the accent), `FireIconButton`, `FireRow`. |
 | `FireKeys.kt` | Hearth's key rows and sizes, `FireKey`. |
-| `FireDialog.kt` | `FireScrim`, `FireDialogCard`. |
+| `FireDialog.kt` | `FireScrim`, `FireDialogCard` (without buttons for a window where choosing closes it). |
+| `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
 | `FireStates.kt` | `FireLoadingLine`, `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
 | `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item). |
-| `FireSetup.kt` | `FireSetupFrame`, `FireOptionCard`, `fireSetupFlame`. |
+| `FireSetup.kt` | `FireSetupFrame`, `FireSetupBar` (its last line, for a step an app draws itself), `FireOptionCard`, `fireSetupFlame`. |
 | `FireSplash.kt` | `FireSplashSpec` (Hearth's timing and sizes) and `FireSplashFrame`; each app's logo animation goes inside. |
 | `FireTour.kt` | `FireTourVeil` (dimmed layer with a hole 12 larger than the item) and `FireTourCard`. |
-| `FireBar.kt` | `FireBottomBar` (touch buttons at the left, hints at the right; on the warm band or, with `band = false`, straight on the background; `item` draws each hint the app's own way, for example with its tour target and a tappable word, while the bar still places and drops them), `LocalFireBand`, `fireBarFade`, `fireSideFade`, `FireHints`, `FireHintItem`, `FireHintKey`. |
+| `FireBar.kt` | `FireBarButton` (the app's own button, with ember and percent while something runs), `FireTouchBar` (the row on a phone without a controller), `FireBottomBar` (the own button at the left, hints at the right; on the warm band or, with `band = false`, straight on the background; `item` draws each hint the app's own way, for example with its tour target and a tappable word, while the bar still places and drops them), `LocalFireBand`, `fireBarFade`, `fireSideFade`, `FireHints`, `FireHintItem`, `FireHintKey`. |
 | `FireHeader.kt` | `FireCameraStrip` and `FireCamera` (the strip beside the camera on a screen held upright), `fireCameraSides`, `Modifier.fireClearOfCamera` and `FIRE_CAMERA_GAP` (sideways), `FireHeader`, `FireBrand` (logo and serif title), `FireStatus` (clock and battery), `FireTabs`, `FireScrollTabs` and `FireScrollTabLabel` (the scrolling tab row of Hearth and Cauldron). |
 | `FireTiles.kt` | `FireTile`, `FireContinueTile`, `FireIconTile` (an icon or picture over a bar with the name) with `fireLightOutline`, `FirePictureTile` (a picture to choose, with the check mark), `FireCover`, `FireMissingCover`. |
 | `FireCards.kt` | `FireCard`, `FireSettingsHome` (the first page of Settings), `FireSettingsBottomRow`. A card about another app ("Hearth") shows that app's own logo: `FireCardSpec(mark = FireApp.Hearth)`, never a line icon made to look like it. |
 | `FireQuick.kt` | `FireQuickPanel`, its movement (`FireQuickSlide`, `FireQuickMotion`, `fireQuickPlace`, `fireQuickPull`, `FireQuickGrip`), `FireQuickTabs`, `FireSliderCard`, `FireToggleTile`, `FireQuickRow`, `FireSwitch`, `FireStepper`, `FireBarTrack`. |
-| `FireField.kt` | `FireField` (search, address, find), `FireKeyGrid`, `FireSearchScreen`. |
+| `FireField.kt` | `FireField` (search, address, find), `FireKeyGrid`, `FireSearchScreen` with `fireSearchHints`, `fireSearchOrder`, `fireSearchKey` and `FireSearchEmpty`. |
 | `FireGamePage.kt` | `FireGamePage`, held upright `FireGameUpright`, `FireGameWords` under the covers of Showcase held upright, `FireBanner` for the picture held sideways with `onArt`, `FireArtLabel` and `fireHalos` for the words on it, `FireLogoBox` with `FireLogoSpec`, `FireBigCover`, `FireFact`. |
 | `FireStarting.kt` | `FireStarting`: the Starting screen of the handover. |
 | `FireSounds.kt` | Not a drawing part: the sounds of all six apps, `FireSound`, `FireSounds.play`, the splash sounds. See "Sounds". |
@@ -265,7 +266,7 @@ Every screen, in every app:
    stay, and every button keeps working without its hint. If those two still don't fit, the app's button shows only its icon.
    On a 4:3 screen Wildfire has no download button: its bar is full, and downloads are in its menu.
    **On a phone without a controller** the three game apps have the same row: "Apps", "Random" or "Builds", then "Search" and
-   "Menu". Then Skewer's header has neither of the two. Wildfire keeps its row for the web page, Woodpile its Trash in the header.
+   "Menu" (`FireTouchBar`). Then Skewer's header has neither of the two. Wildfire keeps its row for the web page, Woodpile its Trash in the header.
    **The ember in Wildfire's address bar** means that the page loads, on every screen. A download never shows there.
    **When hints show:** while a controller is in use, and always on a wide screen, where they are touch buttons too. On a
    narrow screen without a controller there are none: touch buttons do their work. The L1 and R1 keys beside tabs follow
@@ -472,7 +473,8 @@ settings.
   the steps as embers, at Hearth's sizes (panel 236, logo 124, title 28, text 16, the words in the middle); on the right
   "STEP n OF m" on every step, also the first and the last, the title, a sentence, the step (choices as option cards, two per
   row). Back, Skip and Next stand in the line of the hints, starting under the words, at the same place in every step. On a
-  narrow screen they stand under the step. Where buttons and hints don't both fit, the hints give way. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
+  4:3 screen with a controller too, there in line with the words (24 from the edge). Only on a phone held upright, and on a
+  narrow screen without hints, they stand under the step. Where buttons and hints don't both fit, the hints give way, B first. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
   (`fireSetupCount`). B goes back, every step says "Next", only the last button has its own words. On a
   narrow screen (a phone held upright, 4:3: `compact`) there is no panel, as in Hearth: the logo stands small (64) above
   the title of the first step only, and it is the whole logo. A step
@@ -729,7 +731,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   behind the row. Names that aren't marked are in `sub`; the focus looks as always. Pictures keep the check mark.
 - **View (Hearth, Cauldron, Skewer):** the second row of the Start menu, below "Settings", and the first row in Settings, Library.
   It shows the current view and opens a window with Grid, List and Showcase (in Hearth also Cards), with a lit ember on the
-  current one. The bottom bar has no button for it.
+  current one and coals on the others (`FireViewWindow`; words and icons from `FireView`). It has no buttons: choosing closes it, and
+  so do B, Back and a tap beside it. The bottom bar has no button for it.
 - **The buttons of a window are never squashed.** They always have their full height (`FireDialogCard` measures them first). What
   stands above them gives way and scrolls, with the soft fade: `weight(1f, fill = false)`, never a guessed height for the list.
 - **Two tests in every app** guard this: (1) every window opens on the smallest screen, and every button in it has its full height;

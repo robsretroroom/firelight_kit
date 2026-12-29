@@ -13,7 +13,7 @@ The shared look of the Firelight apps: one design, one set of files, for Android
 
 ## What is in here
 
-- `kit/`: the 30 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
+- `kit/`: the 31 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
 - `FIRELIGHT.md`: the design guide. It says how the parts are used and how the apps behave.
 - `CHANGES.md`: what is new in each kit, and what an app has to do itself when it takes it.
 - `firelight.gradle`: brings the kit into an app's build.
