@@ -276,8 +276,8 @@ Every screen, in every app:
    only inside Ember's keyboard and for the L1/R1 keys beside tabs.
    **With or without the band.** Hearth's bar has no band, line or glow on any screen, and neither has Cauldron's in
    the library, the game page, the settings and the setup. Cauldron keeps the band over a running game (pause menu,
-   its pages), and Ember stays as it is. Wildfire has no band over web pages or on its start page: the page stands in one
-   frame. Only hints that lie over a page ("With the cursor") keep the band. An app without the band provides
+   its pages), and Ember stays as it is. Wildfire has no band at all: the header, the find
+   bar, the sides and the hints are one frame around the page, also with "With the cursor". An app without the band provides
    `LocalFireBand` = false once at its root (`ProvideFire`); a screen that needs the band there passes `band = true`.
    A list that scrolls down to a bar without a band ends in `Modifier.fireBarFade()`, not in a hard cut. The boards
    show it the same way: without the band on these screens, with it over a game and on Ember.
@@ -761,7 +761,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Long-press:** each app keeps its own long-press and decides what is in its menu; where long-press already means
   something (Ember's accents, selecting text on a web page) it keeps that meaning. Where an app shows a menu, it uses
   the shared look: a small solid card next to the item, list rows, focus on the first row.
-- **Find bar (Wildfire):** a solid bar under the header, the same field as search, "3 of 12", up and down, Close.
+- **Find bar (Wildfire):** in the frame, under the header, without a band or a line of its own, the same field as search, "3 of 12",
+  up and down, Close.
 - **A download looks the same in every app** (`FireDownloading`; on a settings row `FireSettingRow(download = …)`): the name
   and the line under it at the left, the percentage at the right ("52%", without a space), and under both a bar 4 high that
   fills in the accent. An icon or ember stands in front of all of it. While the size is not known there is no number and the
