@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -48,12 +49,16 @@ import kotlin.math.abs
 // On the left a glass panel with the app's logo, which grows with each step (FireGrowth), and the steps as embers (done lit,
 // the current one lit strongly, the rest coals); on the right "STEP n OF m", the title, a sentence, the step itself
 // (often FireOptionCards, two per row). Back, Skip and Next stand in the line of the hints, under the words, at the same place in every
-// step; on a narrow screen under the step. Every step's button says "Next"; a step that can
+// step; on a phone, where both don't fit in one line, under the step. Every step's button says "Next"; a step that can
 // be skipped says "Skip" until all its tasks are done (fireSetupNext); only the last one has its own words. Tasks inside
 // a step (FireOptionCard with task) are coals until done, then lit embers; the next one has brighter text, never a ring. B goes back; focus starts on the first option, or on Next. The frame only draws: the steps,
 // what they do and their focus stay each app's own. Hints as Hearth's: A Select, and B Back from the second step on.
 
 object FireSetupSpec {
+    /** A narrow screen at least this wide (4:3 with a controller) has the buttons in the line of the hints too; a phone held upright doesn't. */
+    val ONE_LINE = 440.dp
+    /** From the edge to the words on a narrow screen, and to the buttons in the line of the hints. */
+    val WORDS_COMPACT = 24.dp
     /** From the panel to the words, and the buttons under them. */
     val WORDS = 40.dp
     // Hearth's own setup: a 236 wide panel, a 124 logo, the title 28 and the text 16, the words in the middle
@@ -131,7 +136,10 @@ fun FireSetupFrame(
     content: @Composable ColumnScope.() -> Unit,
     buttons: @Composable RowScope.() -> Unit,
 ) {
-    Column(modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
+    // held sideways, and on a 4:3 screen while the hints show, one line holds the buttons and the hints
+    val oneLine = !compact || (bar && hints.isNotEmpty() && maxWidth >= FireSetupSpec.ONE_LINE)
+    Column(Modifier.fillMaxSize()) {
         Row(Modifier.weight(1f)) {
             if (!compact) Column(
                 Modifier
@@ -161,7 +169,7 @@ fun FireSetupFrame(
                 }
             }
             Column(
-                Modifier.weight(1f).fillMaxHeight().widthIn(max = 760.dp).padding(horizontal = if (compact) 24.dp else FireSetupSpec.WORDS, vertical = 14.dp),
+                Modifier.weight(1f).fillMaxHeight().widthIn(max = 760.dp).padding(horizontal = if (compact) FireSetupSpec.WORDS_COMPACT else FireSetupSpec.WORDS, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
             ) {
                 BasicText(count, style = fireCaps(pal.accent))
@@ -174,38 +182,48 @@ fun FireSetupFrame(
                 BasicText(title, style = fireTitle(28.sp, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(16.sp, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
                 content()
-                if (compact) Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
+                if (!oneLine) Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
             }
         }
-        if (!compact) FireSetupBar(pal, if (bar) hints else emptyList(), buttons) else if (bar) FireBottomBar(pal, hints)
+        if (!oneLine) { if (bar) FireBottomBar(pal, hints, side = FireSetupSpec.WORDS_COMPACT) }
+        else if (compact) FireSetupBar(pal, hints, start = FireSetupSpec.WORDS_COMPACT, side = FireSetupSpec.WORDS_COMPACT, buttons = buttons)
+        else FireSetupBar(pal, if (bar) hints else emptyList(), buttons = buttons)
+    }
     }
 }
 
 /**
- * The last line of a setup held sideways: the buttons, starting under the words, and the hints at the right. Buttons that need more
- * room begin further left, and when both don't fit the hints give way.
+ * The last line of a setup held sideways: the [buttons], beginning at [start] under the words, and the hints at the right, [side] from the
+ * edge. Buttons that need more room begin further left. The hints take what is left: they close their gaps, then B and the others give
+ * way, and where not even A has room there are none. [FireSetupFrame] draws it by itself; an app uses it for a step it draws on its own
+ * (Ember's "Try it yourself").
  */
 @Composable
-private fun FireSetupBar(pal: FirePal, hints: List<FireHint>, buttons: @Composable RowScope.() -> Unit) {
+fun FireSetupBar(
+    pal: FirePal,
+    hints: List<FireHint>,
+    modifier: Modifier = Modifier,
+    start: Dp = FireSpec.EDGE + FireSetupSpec.PANEL_WIDTH + FireSetupSpec.WORDS,
+    side: Dp = 28.dp,
+    buttons: @Composable RowScope.() -> Unit,
+) {
     Layout(
         contents = listOf<@Composable () -> Unit>(
             { Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons) },
-            { FireHints(hints, pal) },
+            { FireHintRow(hints, orNone = true) { FireHintItem(it, pal) } },
         ),
-        modifier = Modifier.fillMaxWidth().height(FireSpec.BAR).fireBarBand(pal, LocalFireBand.current),
+        modifier = modifier.fillMaxWidth().height(FireSpec.BAR).fireBarBand(pal, LocalFireBand.current),
     ) { (left, right), c ->
-        val side = 28.dp.roundToPx()
+        val edge = side.roundToPx()
         val height = c.maxHeight
-        val b = left.map { it.measure(Constraints(maxWidth = (c.maxWidth - 2 * side).coerceAtLeast(0), maxHeight = height)) }
+        val b = left.map { it.measure(Constraints(maxWidth = (c.maxWidth - 2 * edge).coerceAtLeast(0), maxHeight = height)) }
         val width = b.maxOfOrNull { it.width } ?: 0
-        val x = minOf((FireSpec.EDGE + FireSetupSpec.PANEL_WIDTH + FireSetupSpec.WORDS).roundToPx(), c.maxWidth - side - width)
-        // measured with all the room there is: this is what the hints need
-        val h = right.map { it.measure(Constraints(maxHeight = height)) }
-        val need = h.maxOfOrNull { it.width } ?: 0
-        val fits = x + width + 20.dp.roundToPx() + need + side <= c.maxWidth
+        val x = minOf(start.roundToPx(), c.maxWidth - edge - width)
+        val room = c.maxWidth - x - width - 20.dp.roundToPx() - edge
+        val h = if (room <= 0) emptyList() else right.map { it.measure(Constraints(maxWidth = room, maxHeight = height)) }
         layout(c.maxWidth, height) {
             b.forEach { it.place(x, (height - it.height) / 2) }
-            if (fits) h.forEach { it.place(c.maxWidth - side - it.width, (height - it.height) / 2) }
+            h.forEach { it.place(c.maxWidth - edge - it.width, (height - it.height) / 2) }
         }
     }
 }

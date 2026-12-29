@@ -27,16 +27,25 @@ fun firePriority(key: String): Int = when (key) {
     "X" -> 1
     "Y" -> 2
     "B" -> 3
-    "R1", "R2", "L2/R2" -> 4
+    "R1", "R2", "L1/R1", "L2/R2" -> 4
     "L1", "L2" -> 5
     "Select" -> 6
     else -> 3
 }
 
 /**
- * A row of hints that measures them, instead of guessing their width from the number of letters: it drops the hints
- * with the highest [FireHint.priority] until the rest fit the width it is given, and keeps their order. So a larger
- * font, another language or wider badges can never push the hints into the buttons beside them.
+ * Hints in the order they stand in every bar: the L and R keys, A, X, Y, B, Select, Start. Two of the same kind keep the order they
+ * came in. It goes by the role of a button, as [firePriority]: an app that swaps the confirm button (Nintendo layout) passes [role].
+ */
+fun fireInOrder(hints: List<FireHint>, role: (FireHint) -> String = { it.key }): List<FireHint> = hints.sortedBy {
+    when (role(it).substringBefore('/')) { "A" -> 1; "X" -> 2; "Y" -> 3; "B" -> 4; "Select" -> 5; "Start" -> 6; else -> 0 }
+}
+
+/**
+ * A row of hints that measures them, instead of guessing their width from the number of letters. Where they don't fit, the gaps
+ * close from [spacing] down to [least]; then it drops the hints with the highest [FireHint.priority] until the rest fit the width
+ * it is given, and keeps their order. So a larger font, another language or wider badges can never push the hints into the buttons
+ * beside them.
  *
  * [item] draws one hint (badge and word); it should be a single row.
  */
@@ -44,21 +53,29 @@ fun firePriority(key: String): Int = when (key) {
 fun FireHintRow(
     hints: List<FireHint>,
     modifier: Modifier = Modifier,
-    spacing: Dp = 18.dp,
+    spacing: Dp = FireSpec.HINT_GAP,
+    least: Dp = FireSpec.HINT_GAP_LEAST,
+    /** Draws nothing at all where not even the hints that always stay fit, instead of letting them run over. */
+    orNone: Boolean = false,
     item: @Composable (FireHint) -> Unit,
 ) {
     SubcomposeLayout(modifier) { constraints ->
-        val gap = spacing.roundToPx()
         val loose = Constraints(maxWidth = constraints.maxWidth, maxHeight = constraints.maxHeight)
         val slots = hints.mapIndexed { i, h -> subcompose(i) { Box { item(h) } }.map { it.measure(loose) } }
         val widths = slots.map { s -> s.sumOf { it.width } }
         val keep = hints.indices.toMutableList()
-        fun total(): Int = keep.sumOf { widths[it] } + gap * maxOf(0, keep.size - 1)
-        while (keep.isNotEmpty() && total() > constraints.maxWidth) {
+        val full = spacing.roundToPx()
+        // the widest gap the hints that are left can have; without a bound they get all they want
+        fun gap(): Int = if (keep.size < 2 || !constraints.hasBoundedWidth) full else minOf(full, (constraints.maxWidth - keep.sumOf { widths[it] }).floorDiv(keep.size - 1))
+        fun fits(): Boolean = !constraints.hasBoundedWidth || if (keep.size < 2) keep.sumOf { widths[it] } <= constraints.maxWidth else gap() >= minOf(least.roundToPx(), full)
+        while (keep.isNotEmpty() && !fits()) {
             val drop = keep.maxByOrNull { hints[it].priority } ?: break
             if (hints[drop].priority <= 0) break
             keep.removeAt(keep.indexOf(drop))
         }
+        if (orNone && !fits()) keep.clear()
+        val gap = maxOf(0, gap())
+        fun total(): Int = keep.sumOf { widths[it] } + gap * maxOf(0, keep.size - 1)
         val height = keep.maxOfOrNull { i -> slots[i].maxOfOrNull { it.height } ?: 0 } ?: 0
         val width = minOf(total(), constraints.maxWidth)
         layout(maxOf(width, constraints.minWidth), maxOf(height, constraints.minHeight)) {

@@ -6,6 +6,41 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit 37
+
+**New**
+- **`FireBarButton`**, the app's own button at the left of the bar, with the breathing ember and the percent while something runs. Where
+  room is short it leaves its word out by itself.
+- **`FireTouchBar`** with `FireTouchItem`: own button, Search and Menu on a phone without a controller. 82 high with its room; what
+  scrolls above it ends in `fireBarFade()`.
+- **Hints:** `fireInOrder` (L and R keys, A, X, Y, B, Select, Start). `FireHintRow` closes its gaps from 20 to 12 before it leaves a hint
+  out; its `spacing` is 20 now when an app names none. "L1/R1" goes as early as "L2/R2".
+- **`FireView`** and **`FireViewWindow`**: the views of a library, their words, their icons, the window "View".
+- **`FireSearchScreen`**, the same search for four apps, with `fireSearchHints`, `fireSearchOrder`, `FireSearchEmpty` and
+  `fireSearchKey`. The arrow stands at the left instead of the logo.
+- **Text sizes** in `FireType`: `MENU_TITLE`, `SCREEN_TITLE_LONG`, `GAME_TITLE`, `GAME_TITLE_LONG`, `GAME_TITLE_COMPACT`,
+  `SHOWCASE_TITLE`, `LIST_NAME_FOCUSED`, `LIST_NAME`, and `fireGameTitle(name, compact)`. `FireScreenTitle(size)` for a long title.
+- **Setup:** on a 4:3 screen with hints the buttons stand in the line of the hints. `FireSetupBar` can be used on its own.
+- **Windows without buttons:** `FireDialogCard(buttons = null)`.
+- **Icons:** `rows`, `showcase`, `random`, `download`.
+
+**What each app does itself**
+- *Everyone:* the hints of every screen through `fireInOrder`; an app that swaps A and B passes the role of the button. The side of the
+  bar is the header's: 28, on compact screens 16. No text size of its own where `FireType` has a name for it. Own copies of the new
+  icons go. The check that compares the pictures names every changed picture with its number of changed pixels.
+- *Hearth:* `FireBarButton` "Apps" and `FireTouchBar`; its `HintItems` with 12 and 6 goes. Search, window "View", text sizes. Coals in its
+  pickers. Its setup is its own code: on 4:3 the buttons move to the line of the hints there too.
+- *Cauldron:* "Random" in both bars; its `HintItems` goes. Search, window "View", text sizes, `fireText` instead of Material's text.
+- *Skewer:* "Builds" in both bars instead of the percent in the header. Search, window "View", text sizes. Own copies: `rows`, `showcase`.
+- *Wildfire:* the button for its downloads, only on a wide screen. Own copy: `download`.
+- *Woodpile:* "Trash" as `FireBarButton`. Search, Shift on L1.
+- *Ember:* its copy of the setup's bar goes.
+
+**What changes in pictures:** every bar whose hints change their order or their gaps, every library, the search, the window "View", the
+setup on 4:3 with hints, and the texts whose size changes.
+
+**In the guide:** the bottom bar, the search, the sizes of text, the setup on 4:3, the window "View".
+
 ## Kit 36
 
 **New**

@@ -26,6 +26,11 @@ object FireIcons {
     val search = listOf("M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0", "M20 20l-4-4")
     val cards = listOf("M9 5h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "M3.5 8v8M20.5 8v8")
     val list = listOf("M4 6h16M4 12h16M4 18h16")
+    /** The views of a library: [grid], these two, and Hearth's [cards]. See FireView. */
+    val rows = listOf("M9 6h11M9 12h11M9 18h11", "M4.5 6h.01M4.5 12h.01M4.5 18h.01")
+    val showcase = listOf("M3 6h9v12H3z", "M15 8h2.5v8H15z", "M20.5 9.5v5")
+    /** Any one of them: a die. */
+    val random = listOf("M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01")
     val calendar = listOf("M6.5 5h11A2.5 2.5 0 0 1 20 7.5v10a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-10A2.5 2.5 0 0 1 6.5 5z", "M4 10h16M9 3v4M15 3v4")
     val tag = listOf("M4 12V5h7l9 9-7 7z", "M8.5 8.5h.01")
     val developer = listOf("M8 8l-4 4 4 4M16 8l4 4-4 4")
@@ -97,6 +102,7 @@ object FireIcons {
     val document = listOf("M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6")
     val app = listOf("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 13v7M13 16.500h7")
     val save = listOf("M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6")
+    val download = listOf("M12 4v11", "M7 10l5 5 5-5", "M5 20h14")
     val trash = listOf("M4 7h16", "M9 7V4h6v3", "M6 7l1 13h10l1-13")
     val copy = listOf("M9 9h11v11H9zM15 9V4H4v11h5")
     val move = listOf("M4 12h15M13 6l6 6-6 6")

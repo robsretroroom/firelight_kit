@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -26,6 +27,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
@@ -37,6 +39,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -44,7 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // Firelight kit, part 22 of 26: the text field (search, Wildfire's address and find bar) and the search screen with the
-// shared keys (Hearth, Cauldron, Wildfire). Same file in all six apps, see FireSpec.kt.
+// shared keys (Hearth, Cauldron, Skewer, Woodpile). Same file in all six apps, see FireSpec.kt.
 
 /**
  * A text field as a pill: [icon] at the left, what was typed (or [hint]), the accent caret while [focused], and [trailing]
@@ -242,9 +245,38 @@ fun FireKeyGrid(
 }
 
 /**
- * The search screen of Hearth, Cauldron and Wildfire: the field in the header's place, the keys at the left and the
- * results beside them ([results], usually FireRows in a list), the bar at the bottom. [upright] puts the results under
- * the keys. With no controller on a narrow screen the app shows the phone's keyboard instead and passes [keys] false.
+ * The hints of every search with the app's own keys. On the keys: L1 Shift, A Type, B Back, and once something is [typed] X Delete,
+ * Y Space and Select Clear, with results ([found]) also R1 Results. [onResult]: L1 Keys, A [open] ("Play" or "Open", as in the
+ * library), X Options where there are [options], B Back. [tap] gets the key of a hint a finger taps.
+ */
+fun fireSearchHints(typed: Boolean, found: Boolean, onResult: Boolean, open: String = "Open", options: Boolean = true, tap: ((String) -> Unit)? = null): List<FireHint> {
+    fun h(key: String, word: String) = FireHint(key, word, onClick = tap?.let { { it(key) } })
+    return if (onResult) listOfNotNull(h("L1", "Keys"), h("A", open), if (options) h("X", "Options") else null, h("B", "Back"))
+    else listOfNotNull(
+        h("L1", "Shift"), if (found) h("R1", "Results") else null, h("A", "Type"),
+        if (typed) h("X", "Delete") else null, if (typed) h("Y", "Space") else null, h("B", "Back"), if (typed) h("Select", "Clear") else null,
+    )
+}
+
+/** What a search found, in its order: the names that begin with what was [typed] first, then the others, each from A to Z. */
+fun <T> fireSearchOrder(found: List<T>, typed: String, name: (T) -> String): List<T> {
+    val t = typed.trim()
+    return found.sortedWith(compareBy({ !name(it).startsWith(t, ignoreCase = true) }, { name(it).lowercase() }))
+}
+
+/** What stands in the box of the results while there are none: nothing typed yet, or nothing found. */
+data class FireSearchEmpty(val title: String, val text: String)
+
+/** The small screens below 800 wide have the smaller keys. */
+fun fireSearchKey(width: Dp): Dp = if (width < 800.dp) FireKeys.KEY_SMALL else FireKeys.KEY
+
+/**
+ * The search screen of Hearth, Cauldron, Skewer and Woodpile, the same in all four: the round back arrow and the field in the
+ * header's place, clock and battery at its right ([headerRight]), the keys at the left and the box with the results beside them
+ * ([results], usually FireRows in a list, under [count]), the bar with [fireSearchHints] at the bottom. [upright] puts the results
+ * under the keys. The focus starts on Q. [empty] stands in the box instead of the results: the app's logo, a title, a sentence.
+ *
+ * With Android's keyboard [keys] is false and [field] draws the app's real text field, in the same place.
  */
 @Composable
 fun FireSearchScreen(
@@ -258,31 +290,62 @@ fun FireSearchScreen(
     upright: Boolean = false,
     headerRight: @Composable () -> Unit = {},
     keyGrid: @Composable () -> Unit,
-    hints: List<FireHint> = listOf(FireHint("A", "Type"), FireHint("X", "Delete"), FireHint("Y", "Space"), FireHint("R1", "Results"), FireHint("B", "Back")),
+    hints: List<FireHint> = fireSearchHints(query.isNotEmpty(), found = true, onResult = false),
+    /** The round arrow; it is a focus stop like the header's other buttons, see [FireScreenTitle]. */
+    onBack: (() -> Unit)? = null,
+    backFocused: Boolean = false,
+    backModifier: Modifier = Modifier,
+    /** While the focus is on a key: the field shows its caret. */
+    typing: Boolean = true,
+    /** A finger on the field, for Android's keyboard on a screen held upright. */
+    fieldModifier: Modifier = Modifier,
+    field: (@Composable (Modifier) -> Unit)? = null,
+    empty: FireSearchEmpty? = null,
+    /** 28; 16 on compact screens. */
+    side: Dp = 28.dp,
+    animate: Boolean = true,
+    /** Draws the bar the app's own way; null draws the kit's with [hints]. */
+    bar: (@Composable () -> Unit)? = null,
     results: @Composable () -> Unit,
 ) {
     Column(modifier.fillMaxSize()) {
-        FireHeader(right = { headerRight() }) {
-            FireMark(app, pal, 30.dp, label = null)
-            FireField(query, hint, pal, focused = false, modifier = Modifier.weight(1f, fill = false).width(640.dp), height = 42.dp)
+        FireHeader(side = side, right = { headerRight() }) {
+            FireIconButton(FireIcons.back, "Back", pal, focused = backFocused, backModifier, animate = animate, onTap = onBack)
+            if (field != null) field(Modifier.weight(1f).height(42.dp))
+            else FireField(query, hint, pal, focused = false, modifier = Modifier.weight(1f).then(fieldModifier), height = 42.dp, animate = animate, typing = keys && typing)
         }
         val body: @Composable (Modifier) -> Unit = { m ->
             Column(m.fireGlass(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(10.dp)) {
-                BasicText(count.uppercase(), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = fireCaps(pal.sub))
-                results()
+                if (empty != null) FireSearchNone(app, empty, pal)
+                else {
+                    BasicText(count.uppercase(), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = fireCaps(pal.sub))
+                    results()
+                }
             }
         }
         if (upright || !keys) {
-            Column(Modifier.weight(1f).padding(horizontal = 28.dp, vertical = FireSpec.EDGE), verticalArrangement = Arrangement.spacedBy(FireSpec.GAP)) {
-                if (keys) keyGrid()
+            Column(Modifier.weight(1f).padding(horizontal = side, vertical = FireSpec.EDGE), verticalArrangement = Arrangement.spacedBy(FireSpec.GAP)) {
+                if (keys) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { keyGrid() }
                 body(Modifier.weight(1f).fillMaxWidth())
             }
         } else {
-            Row(Modifier.weight(1f).padding(horizontal = 28.dp, vertical = FireSpec.EDGE), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+            Row(Modifier.weight(1f).padding(horizontal = side, vertical = FireSpec.EDGE), horizontalArrangement = Arrangement.spacedBy(FireSpec.GAP)) {
                 keyGrid()
                 body(Modifier.weight(1f).fillMaxSize())
             }
         }
-        FireBottomBar(pal, hints)
+        if (bar != null) bar() else FireBottomBar(pal, hints, side = side)
+    }
+}
+
+/** The app's logo, a title and a sentence in the middle of the box. On a low screen the logo gives way. */
+@Composable
+private fun FireSearchNone(app: FireApp, empty: FireSearchEmpty, pal: FirePal) {
+    BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (this@BoxWithConstraints.maxHeight >= 190.dp) Box(Modifier.padding(bottom = 6.dp).alpha(0.45f)) { FireMark(app, pal, 56.dp, label = null) }
+            BasicText(empty.title, style = fireTitle(FireType.CARD_TITLE, pal.text).copy(textAlign = TextAlign.Center), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            BasicText(empty.text, style = fireText(FireType.BODY, pal.sub).copy(textAlign = TextAlign.Center), maxLines = 3, overflow = TextOverflow.Ellipsis)
+        }
     }
 }

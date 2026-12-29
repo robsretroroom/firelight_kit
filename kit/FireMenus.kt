@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 // Firelight kit, part 13 of 26: the Start menu panel and the small menu next to an item. Same file in all six apps,
 // see FireSpec.kt. Both only draw: what is in them, when they open (long-press, Options, Start) and where focus goes
@@ -62,7 +61,7 @@ fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, o
             .padding(horizontal = 12.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        if (title != null) BasicText(title, Modifier.padding(start = 16.dp, top = 4.dp, bottom = 12.dp), style = fireTitle(22.sp, pal.text))
+        if (title != null) BasicText(title, Modifier.padding(start = 16.dp, top = 4.dp, bottom = 12.dp), style = fireTitle(FireType.MENU_TITLE, pal.text))
         content()
     }
 }

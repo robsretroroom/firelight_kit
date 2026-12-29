@@ -4,6 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -86,7 +90,7 @@ fun FireHintItem(hint: FireHint, pal: FirePal, modifier: Modifier = Modifier, ke
 /** The hints of a bar, measured, dropped by priority when they do not fit. */
 @Composable
 fun FireHints(hints: List<FireHint>, pal: FirePal, modifier: Modifier = Modifier, keySize: Dp = FireSpec.HINT_KEY) {
-    FireHintRow(hints, modifier, spacing = 20.dp) { FireHintItem(it, pal, keySize = keySize) }
+    FireHintRow(hints, modifier) { FireHintItem(it, pal, keySize = keySize) }
 }
 
 /**
@@ -165,8 +169,110 @@ fun Modifier.fireSideFade(start: () -> Float, end: () -> Float, reach: Dp = 34.d
 }
 
 /**
- * The bar at the bottom of every screen, FireSpec.BAR high: [left] for touch buttons (Apps, the view button, Search
- * settings), then the hints on the right (each drawn by [item]). With [band] it sits on a warm band with a thin warm line and a soft glow
+ * The app's own button at the left of the bar on its main screen: Hearth "Apps", Cauldron "Random", Skewer "Builds", Wildfire its
+ * downloads, Woodpile "Trash". 42 high, the [icon] and the word. While something runs, [work] puts the breathing ember in the icon's
+ * place and [progress] (0 to 1) the percent behind the word: "Builds 62%". [short] leaves the word out: only the icon, or the ember
+ * with its percent (Wildfire). Where the bar has no room for the word it goes by itself, and last the percent, so there is always
+ * at least the icon or the ember. It only draws; the focus is the app's.
+ */
+@Composable
+fun FireBarButton(
+    label: String,
+    icon: List<String>,
+    pal: FirePal,
+    focused: Boolean,
+    modifier: Modifier = Modifier,
+    short: Boolean = false,
+    work: FireWork? = null,
+    progress: Float? = null,
+    animate: Boolean = true,
+    onTap: (() -> Unit)? = null,
+) {
+    val shape = RoundedCornerShape(50)
+    val fg = fireInk(focused, pal.onFocus, pal.text, animate)
+    val percent = if (work == null) "" else fireDownloadPercent(progress)
+    // from the longest to nothing: the first that fits is drawn
+    val words = (if (short) listOf(percent) else listOf(listOf(label, percent).filter { it.isNotEmpty() }.joinToString(" "), percent)).filter { it.isNotEmpty() }.distinct()
+    Layout(
+        contents = listOf<@Composable () -> Unit>(
+            { if (work != null) FireWorkEmber(work, pal, animate = animate) else FireIcon(icon, fg, size = 18.dp) },
+            { words.forEach { BasicText(it, style = fireText(FireType.BUTTON, fg, FontWeight.SemiBold), maxLines = 1, softWrap = false) } },
+        ),
+        modifier = modifier
+            .fireFocus(focused, FireFocusKind.Dense, 21.dp, pal, animate)
+            .height(42.dp)
+            .clip(shape)
+            .fireFocusFill(focused, pal, shape, animate, Modifier.fireGlass(pal, shape))
+            .fireTap(label, onTap)
+            .clearAndSetSemantics { contentDescription = listOf(label, percent).filter { it.isNotEmpty() }.joinToString(", ") },
+    ) { (sign, texts), c ->
+        val loose = Constraints(maxHeight = c.maxHeight)
+        val icons = sign.map { it.measure(loose) }
+        val i = icons.maxOfOrNull { it.width } ?: 0
+        val gap = (if (work == null) 8.dp else 12.dp).roundToPx()
+        val pad = 18.dp.roundToPx()
+        val text = texts.firstOrNull { !c.hasBoundedWidth || pad * 2 + i + gap + it.maxIntrinsicWidth(c.maxHeight) <= c.maxWidth }?.measure(loose)
+        val width = maxOf(42.dp.roundToPx(), c.minWidth, if (text == null) 0 else pad * 2 + i + gap + text.width)
+        layout(width, c.maxHeight) {
+            var x = if (text == null) (width - i) / 2 else (width - i - gap - text.width) / 2
+            icons.forEach { it.place(x, (c.maxHeight - it.height) / 2) }
+            x += i + gap
+            text?.place(x, (c.maxHeight - text.height) / 2)
+        }
+    }
+}
+
+/** One button of [FireTouchBar]. [work] and [progress] as in [FireBarButton]. */
+data class FireTouchItem(val label: String, val icon: List<String>, val work: FireWork? = null, val progress: Float? = null, val onTap: (() -> Unit)? = null)
+
+/**
+ * The bar of a library on a phone without a controller: the app's own button, Search and Menu, equally wide, the icon over the word
+ * (Hearth "Apps", Cauldron "Random", Skewer "Builds"). [FireTouchSpec.HEIGHT] high with the room around it. [focused] is the button
+ * with the focus; [itemModifier] takes the app's focus and the places of its tour and its Start menu.
+ */
+@Composable
+fun FireTouchBar(items: List<FireTouchItem>, pal: FirePal, modifier: Modifier = Modifier, focused: Int? = null, animate: Boolean = true, itemModifier: (Int) -> Modifier = { Modifier }) {
+    Row(
+        modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items.forEachIndexed { i, b ->
+            val on = focused == i
+            val shape = RoundedCornerShape(50)
+            val percent = if (b.work == null) "" else fireDownloadPercent(b.progress)
+            Column(
+                itemModifier(i)
+                    .weight(1f)
+                    .fireFocus(on, FireFocusKind.Dense, FireTouchSpec.BUTTON / 2, pal, animate)
+                    .height(FireTouchSpec.BUTTON)
+                    .clip(shape)
+                    .fireFocusFill(on, pal, shape, animate, Modifier.fireGlass(pal, shape))
+                    .fireTap(b.label, b.onTap)
+                    .clearAndSetSemantics { contentDescription = listOf(b.label, percent).filter { it.isNotEmpty() }.joinToString(", ") },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
+            ) {
+                // the ember stands in a box as high as the icon, so the words of all three keep one line
+                Box(Modifier.height(20.dp), contentAlignment = Alignment.Center) {
+                    if (b.work != null) FireWorkEmber(b.work, pal, animate = animate) else FireIcon(b.icon, fireInk(on, pal.onFocus, pal.text, animate), size = 20.dp)
+                }
+                BasicText(listOf(b.label, percent).filter { it.isNotEmpty() }.joinToString(" "), style = fireText(FireType.CAPS, fireInk(on, pal.onFocusSub, pal.sub, animate)), maxLines = 1)
+            }
+        }
+    }
+}
+
+object FireTouchSpec {
+    val BUTTON = 56.dp
+    /** The buttons with the room above (10) and below (16) them. */
+    val HEIGHT = 82.dp
+}
+
+/**
+ * The bar at the bottom of every screen, FireSpec.BAR high: [left] for the app's own button ([FireBarButton]), then the hints on the
+ * right (each drawn by [item]), in the order of [fireInOrder]. Short of room the hints close their gaps and then give way, see
+ * [FireHintRow]. [left] never takes the room of those that always stay (A and Start); a [FireBarButton] then leaves its word out. With
+ * [band] the bar sits on a warm band with a thin warm line and a soft glow
  * above it; without, straight on the background (see [LocalFireBand] and [fireBarFade]).
  */
 @Composable
@@ -174,7 +280,7 @@ fun FireBottomBar(
     pal: FirePal,
     hints: List<FireHint>,
     modifier: Modifier = Modifier,
-    /** 28 from the sides; 16 on compact screens. */
+    /** The same as the header's: 28 from the sides, 16 on compact screens. */
     side: androidx.compose.ui.unit.Dp = 28.dp,
     band: Boolean = LocalFireBand.current,
     /**
@@ -184,18 +290,27 @@ fun FireBottomBar(
     item: @Composable (FireHint) -> Unit = { FireHintItem(it, pal) },
     left: @Composable RowScope.() -> Unit = {},
 ) {
-    Row(
+    SubcomposeLayout(
         modifier
             .fillMaxWidth()
             .height(FireSpec.BAR)
             .fireBarBand(pal, band)
             .padding(horizontal = side),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        left()
-        Spacer(Modifier.weight(1f).width(20.dp))
-        FireHintRow(hints, spacing = 20.dp, item = item)
+    ) { c ->
+        val loose = Constraints(maxWidth = c.maxWidth, maxHeight = c.maxHeight)
+        val between = 20.dp.roundToPx()
+        // only measured, never placed: how much room the hints need that always stay
+        val stay = hints.filter { it.priority <= 0 }.map { it.copy(onClick = null) }
+        val least = if (stay.isEmpty()) 0 else between + (subcompose("stay") { FireHintRow(stay, Modifier.clearAndSetSemantics { }, spacing = FireSpec.HINT_GAP_LEAST) { FireHintItem(it, pal) } }.maxOfOrNull { it.measure(Constraints(maxHeight = c.maxHeight)).width } ?: 0)
+        val own = subcompose("left") { Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = left) }
+            .map { it.measure(loose.copy(maxWidth = (c.maxWidth - least).coerceAtLeast(0))) }
+        val used = own.maxOfOrNull { it.width } ?: 0
+        val row = subcompose("hints") { FireHintRow(hints, item = item) }
+            .map { it.measure(loose.copy(maxWidth = (c.maxWidth - if (used > 0) used + between else 0).coerceAtLeast(0))) }
+        layout(c.maxWidth, c.maxHeight) {
+            own.forEach { it.place(0, (c.maxHeight - it.height) / 2) }
+            row.forEach { it.place(c.maxWidth - it.width, (c.maxHeight - it.height) / 2) }
+        }
     }
 }
 

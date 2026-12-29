@@ -107,14 +107,14 @@ fun FireBrand(app: FireApp, title: String, pal: FirePal, modifier: Modifier = Mo
  * [backModifier] and passes [backFocused]; B goes back too.
  */
 @Composable
-fun FireScreenTitle(title: String, pal: FirePal, modifier: Modifier = Modifier, sub: String? = null, onBack: (() -> Unit)? = null, backFocused: Boolean = false, backModifier: Modifier = Modifier, animate: Boolean = true) {
+fun FireScreenTitle(title: String, pal: FirePal, modifier: Modifier = Modifier, sub: String? = null, onBack: (() -> Unit)? = null, backFocused: Boolean = false, backModifier: Modifier = Modifier, animate: Boolean = true, /** [FireType.SCREEN_TITLE_LONG] for a title too long for the header. */ size: androidx.compose.ui.unit.TextUnit = FireType.SCREEN_TITLE) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) {
             FireIconButton(FireIcons.back, "Back", pal, focused = backFocused, backModifier, animate = animate, onTap = onBack)
             Spacer(Modifier.width(12.dp))
         }
         TitleAndWord(
-            title = { BasicText(title, style = fireTitle(FireType.SCREEN_TITLE, pal.text), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            title = { BasicText(title, style = fireTitle(size, pal.text), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             word = if (sub == null) null else ({ BasicText(sub, Modifier.padding(bottom = 5.dp), style = fireText(FireType.BODY, pal.sub), maxLines = 1, softWrap = false) }),
         )
     }
