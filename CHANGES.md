@@ -6,6 +6,35 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit 36
+
+**New**
+- **Setup held sideways:** `FireSetupFrame` puts Back, Skip and Next in the line of the hints, starting under the words. The step gets
+  the room they had. `bar = false` leaves only the hints out there. On a narrow screen (`compact`) nothing changes.
+- **Windows:** `FireDialogCard` always gives its buttons their full height; title, text and content get what is left. A long text without
+  content scrolls by itself.
+- **`fireListFade`** also for `LazyListState` and `LazyGridState`.
+- **`FireWorkEmber`** with `rememberFireWork`: an ember that breathes while something works.
+- **`FireLicences`** fades its list and its text.
+
+**What each app does itself**
+- *Everyone:* a list inside a window takes `Modifier.weight(1f, fill = false)` with its fade and its scroll; a guessed height goes.
+  Own sums for the fade of a lazy list go. The two tests from the guide ("Two tests in every app"). Texts of "About this setting"
+  have to fit, with a test. In the setup: down from the step leads to the buttons, up from the buttons back to the step.
+- *Hearth:* its setup is its own code: the buttons move to the line of the hints there too. The window "Launch variant" and the others
+  with `dlgMax`. Lists at `firePanel()`, the upright Showcase.
+- *Cauldron:* the lists in its windows and in Showcase. Setup from the kit.
+- *Ember:* its setup and tour, its licences, `FireSpec.LIST_AIR` instead of its own 26. Setup from the kit.
+- *Wildfire:* the frame round the page with the ember, the downloads, its windows and lists. Setup from the kit.
+- *Skewer:* its lists in the controller pages, the build screen, the second screen and the home screen. Setup from the kit.
+- *Woodpile:* its own `fireListFade` for lazy lists goes. Setup from the kit.
+
+**What changes in pictures:** every step of the setup held sideways; windows and lists that were squashed or cut hard; the licences where
+they scroll.
+
+**In the guide:** the setup's buttons, the ember that breathes, no band in Wildfire, the buttons of windows, the two tests, when a
+list scrolls, downloads in Wildfire.
+
 ## Kit 35
 
 **New**

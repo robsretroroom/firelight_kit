@@ -1,5 +1,6 @@
 package app.hearth.firelight
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -18,24 +19,34 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 // Firelight kit, part 12 of 26: loading, downloads, messages, empty and error screens. Same file in all six apps, see FireSpec.kt.
 
@@ -71,6 +82,48 @@ fun FireLoadingLine(pal: FirePal, modifier: Modifier = Modifier, progress: Float
             else -> drawRect(pal.accent.copy(alpha = 0.6f), size = Size(w, h))
         }
     }
+}
+
+/** What [FireWorkEmber] shows: it works, it is done, or it failed. */
+enum class FireWork { Working, Done, Failed }
+
+/**
+ * An ember for something that works, such as a web page that loads: it breathes slowly between half lit and fully lit, never down to
+ * a coal, which would read as off or failed. Without animations it is still and half lit. Done is fully lit, failed a coal; both only
+ * for a moment ([rememberFireWork]). As big as [FireEmberDot].
+ */
+@Composable
+fun FireWorkEmber(work: FireWork, pal: FirePal, modifier: Modifier = Modifier, size: Dp = 8.dp, animate: Boolean = true) {
+    if (work != FireWork.Working) { FireEmberDot(work == FireWork.Done, pal, modifier, size); return }
+    val lit = if (animate) rememberInfiniteTransition(label = "fireWork").animateFloat(
+        0.5f, 1f, infiniteRepeatable(tween(1100, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "fireWorkLit",
+    ).value else 0.5f
+    Box(modifier.size(size).drawBehind {
+        val r = this.size.minDimension / 2f
+        drawCircle(pal.emberGlow.copy(alpha = pal.emberGlow.alpha * 0.35f * lit), r * (1f + lit))
+        drawCircle(lerp(pal.coal, pal.ember, lit), r)
+    })
+}
+
+/**
+ * What to show while something works, or null for nothing (then what stood there before comes back). It appears only when the work
+ * takes longer than 0.3 seconds, so quick work doesn't flicker, and the end shows for a second. [failed] counts at the end.
+ * One for each thing that works: with several tabs inside `key(tab)`.
+ */
+@Composable
+fun rememberFireWork(working: Boolean, failed: Boolean = false): FireWork? {
+    var shown by remember { mutableStateOf<FireWork?>(null) }
+    LaunchedEffect(working) {
+        if (working) {
+            if (shown == null) delay(300)
+            shown = FireWork.Working
+        } else if (shown != null) {
+            shown = FireWork.Done
+            delay(1000)
+            shown = null
+        }
+    }
+    return if (shown == FireWork.Done && failed) FireWork.Failed else if (shown == FireWork.Working && !working) (if (failed) FireWork.Failed else FireWork.Done) else shown
 }
 
 /** A download that runs: how far it is, 0 to 1, or null while its size is not known. For [FireSettingRow]. */

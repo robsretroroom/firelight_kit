@@ -184,6 +184,23 @@ fun FireBottomBar(
     item: @Composable (FireHint) -> Unit = { FireHintItem(it, pal) },
     left: @Composable RowScope.() -> Unit = {},
 ) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .height(FireSpec.BAR)
+            .fireBarBand(pal, band)
+            .padding(horizontal = side),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        left()
+        Spacer(Modifier.weight(1f).width(20.dp))
+        FireHintRow(hints, spacing = 20.dp, item = item)
+    }
+}
+
+/** The warm band of a bottom bar, with its thin line and the soft glow above it; nothing without [band]. */
+internal fun Modifier.fireBarBand(pal: FirePal, band: Boolean): Modifier {
     val fill = pal.tint(when (pal.mode) {
         FireMode.Dark -> Color(0x8C140804)
         FireMode.Light -> Color(0xBFFFF6EC)
@@ -194,29 +211,17 @@ fun FireBottomBar(
         FireMode.Light -> Color(0x38C25A28)
         FireMode.Amoled -> Color(0x24FFAA6E)
     })
-    Row(
-        modifier
-            .fillMaxWidth()
-            .height(FireSpec.BAR)
-            .drawBehind {
-                if (!band) return@drawBehind
-                if (pal.mode != FireMode.Amoled) {
-                    val h = 18.dp.toPx()
-                    drawRect(
-                        Brush.verticalGradient(0f to Color.Transparent, 1f to pal.tint(Color(0xFFFF7832)).copy(alpha = if (pal.isDark) 0.10f else 0.06f), startY = -h, endY = 0f),
-                        topLeft = Offset(0f, -h),
-                        size = Size(size.width, h),
-                    )
-                }
-                drawRect(fill)
-                drawRect(edge, size = Size(size.width, 1.dp.toPx()))
-            }
-            .padding(horizontal = side),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        left()
-        Spacer(Modifier.weight(1f).width(20.dp))
-        FireHintRow(hints, spacing = 20.dp, item = item)
+    return this.drawBehind {
+        if (!band) return@drawBehind
+        if (pal.mode != FireMode.Amoled) {
+            val h = 18.dp.toPx()
+            drawRect(
+                Brush.verticalGradient(0f to Color.Transparent, 1f to pal.tint(Color(0xFFFF7832)).copy(alpha = if (pal.isDark) 0.10f else 0.06f), startY = -h, endY = 0f),
+                topLeft = Offset(0f, -h),
+                size = Size(size.width, h),
+            )
+        }
+        drawRect(fill)
+        drawRect(edge, size = Size(size.width, 1.dp.toPx()))
     }
 }

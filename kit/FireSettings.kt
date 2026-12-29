@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -110,6 +111,31 @@ fun Modifier.fireListFade(state: ScrollState, reach: Dp = FireSpec.LIST_FADE): M
     below = { state.maxValue - state.value },
     reach = reach,
 )
+
+/** The same for a list that only draws what is on screen (LazyColumn). */
+fun Modifier.fireListFade(state: LazyListState, reach: Dp = FireSpec.LIST_FADE): Modifier = this.fireEdgeFade(
+    above = { if (state.firstVisibleItemIndex > 0) FAR else state.firstVisibleItemScrollOffset },
+    below = {
+        val i = state.layoutInfo
+        val last = i.visibleItemsInfo.lastOrNull()
+        if (last == null) 0 else if (last.index < i.totalItemsCount - 1) FAR else maxOf(0, last.offset + last.size + i.afterContentPadding - i.viewportEndOffset)
+    },
+    reach = reach,
+)
+
+/** The same for a grid that only draws what is on screen (LazyVerticalGrid). */
+fun Modifier.fireListFade(state: LazyGridState, reach: Dp = FireSpec.LIST_FADE): Modifier = this.fireEdgeFade(
+    above = { if (state.firstVisibleItemIndex > 0) FAR else state.firstVisibleItemScrollOffset },
+    below = {
+        val i = state.layoutInfo
+        val seen = i.visibleItemsInfo
+        if (seen.isEmpty()) 0 else if (seen.last().index < i.totalItemsCount - 1) FAR else maxOf(0, seen.maxOf { it.offset.y + it.size.height } + i.afterContentPadding - i.viewportEndOffset)
+    },
+    reach = reach,
+)
+
+/** More of a list than any fade reaches, in pixels. */
+private const val FAR = 100_000
 
 /**
  * How far a list has to scroll (below 0: back) so that the row with the focus keeps [air] free above and below it, usually
@@ -329,13 +355,14 @@ fun FireLicences(
     /** Whether the bottom bar is drawn. False gives its height to the content, where it would hold nothing: no hints and no touch buttons. */
     bar: Boolean = true,
 ) {
+    val listScroll = rememberScrollState()
     Column(modifier.fillMaxSize()) {
         FireHeader(side = side, right = { headerRight() }) {
             FireScreenTitle("Licences", pal, sub = sub, onBack = onBack, backFocused = backFocused, backModifier = backModifier, animate = animate)
         }
         Row(Modifier.weight(1f).padding(start = side, end = side, top = 6.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(FireSpec.GAP)) {
             Column(
-                Modifier.weight(1f).fillMaxHeight().fireGlass(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(8.dp).verticalScroll(rememberScrollState()),
+                Modifier.weight(1f).fillMaxHeight().fireGlass(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(8.dp).fireListFade(listScroll).verticalScroll(listScroll),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 licences.forEachIndexed { i, l ->
@@ -351,7 +378,7 @@ fun FireLicences(
                 ) {
                     BasicText(l.name, style = fireTitle(FireType.CARD_TITLE, pal.text))
                     BasicText(l.owner, style = fireText(FireType.SMALL, pal.sub))
-                    BasicText(l.text, Modifier.weight(1f).verticalScroll(textScroll), style = fireText(14.sp, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
+                    BasicText(l.text, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(14.sp, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
                 }
             }
         }

@@ -39,7 +39,7 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireButtons.kt` | `FireButton` (Glass, Solid, Quiet, Accent for a dialog's main action, Primary for a page's main action, both in the accent), `FireIconButton`, `FireRow`. |
 | `FireKeys.kt` | Hearth's key rows and sizes, `FireKey`. |
 | `FireDialog.kt` | `FireScrim`, `FireDialogCard`. |
-| `FireStates.kt` | `FireLoadingLine`, `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimMark`, `FireCoal`. |
+| `FireStates.kt` | `FireLoadingLine`, `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
 | `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item). |
 | `FireSetup.kt` | `FireSetupFrame`, `FireOptionCard`, `fireSetupFlame`. |
 | `FireSplash.kt` | `FireSplashSpec` (Hearth's timing and sizes) and `FireSplashFrame`; each app's logo animation goes inside. |
@@ -269,17 +269,18 @@ Every screen, in every app:
    The focus stays visible there too: no hints doesn't mean no focus.
    Lists of finished things keep their X. The way back out of a screen is always the round button in the header, never
    a button in the bottom bar; only Ember's keyboard, which has no header, has its "Close" there. In the setup "Back" stands
-   beside "Next", under the step. Wildfire's bar over a web page keeps its "Back", which goes to the previous web page.
+   beside "Next", in the line of the hints. Wildfire's bar over a web page keeps its "Back", which goes to the previous web page.
    A bar that would hold nothing, no hints and no touch buttons, can be left out, so the content gets its room (`bar = false`
    on `FireSettingsPage`, `FireSettingsHome`, `FireSetupFrame` and `FireLicences`).
    Hint keys are 40 (`FireSpec.HINT_KEY`, letter 14), a comfortable finger target; 28 (`HINT_KEY_COMPACT`, letter 12)
    only inside Ember's keyboard and for the L1/R1 keys beside tabs.
    **With or without the band.** Hearth's bar has no band, line or glow on any screen, and neither has Cauldron's in
    the library, the game page, the settings and the setup. Cauldron keeps the band over a running game (pause menu,
-   its pages), Wildfire keeps it over web pages, and Ember stays as it is. An app without the band provides
+   its pages), and Ember stays as it is. Wildfire has no band over web pages or on its start page: the page stands in one
+   frame. Only hints that lie over a page ("With the cursor") keep the band. An app without the band provides
    `LocalFireBand` = false once at its root (`ProvideFire`); a screen that needs the band there passes `band = true`.
    A list that scrolls down to a bar without a band ends in `Modifier.fireBarFade()`, not in a hard cut. The boards
-   show it the same way: without the band on these screens, with it over a game and on Wildfire and Ember.
+   show it the same way: without the band on these screens, with it over a game and on Ember.
 
 ## Colours, type and logos
 
@@ -367,6 +368,11 @@ One sign for on and off in all six apps: a **lit ember** (`FireEmberDot`, lit) m
 step; an **unlit coal** means off, missing or still to come. Platforms with no emulator, switches that are off and
 setup steps still to come are coals.
 
+**An ember that breathes** slowly between half lit and fully lit means "working on it" (`FireWorkEmber`). It never goes down to a
+coal. Without animations it is still and half lit. When the work is done it is fully lit for a second; if it failed, it is a coal
+for a moment. It appears only when the work takes longer than 0.3 seconds (`rememberFireWork`). Wildfire shows it while a web page
+loads, in place of the loading line.
+
 **Something the player entered** (an API key, an account): once it is set and in use, a lit ember stands right before the
 word "Set" at the right end of its row (`FireSettingValue` with `ember = true`), the same for a key typed in and one from a
 backup. Without one the row says "Not set", with no ember, not even a coal: a key is optional, nothing is missing. A key the
@@ -449,7 +455,8 @@ settings.
 - **Setup:** one frame in every app: a glass panel on the left with the logo, which grows with each step, and
   the steps as embers, at Hearth's sizes (panel 236, logo 124, title 28, text 16, the words in the middle); on the right
   "STEP n OF m" on every step, also the first and the last, the title, a sentence, the step (choices as option cards, two per
-  row), then Back and Next under it. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
+  row). Back, Skip and Next stand in the line of the hints, starting under the words, at the same place in every step. On a
+  narrow screen they stand under the step. Where buttons and hints don't both fit, the hints give way. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
   (`fireSetupCount`). B goes back, every step says "Next", only the last button has its own words. On a
   narrow screen (a phone held upright, 4:3: `compact`) there is no panel, as in Hearth: the logo stands small (64) above
   the title of the first step only, and it is the whole logo. A step
@@ -624,6 +631,8 @@ Eight rules for every screen. Each app checks its own screens against them.
 5. **Scrolling lists are clipped and faded.** A list that scrolls is cut off at its panel's edge with a soft fade
    (`fireSideFade` for a row that scrolls sideways), never hard and never over other parts of the screen. The row with the focus
    always stands clear of the fade: 26 of room above and below it (`FireSpec.LIST_AIR`) while more of the list lies there.
+   `fireListFade` takes the state of every kind of list. A list only scrolls when the row with the focus would not stand clear,
+   never a little with every step. A list that scrolls also leaves room at its sides for the focus to grow and glow (12).
 6. **Hint keys can be tapped, never focused.** Every button badge, in the hint bar and beside tab rows (L1, R1), does
    the same as its button when tapped, and the controller's focus never lands on it.
 7. **Cover corners** (Hearth and Cauldron): 14 in the grid, held sideways in Showcase and on the Continue card
@@ -700,6 +709,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Pickers:** a dialog with list rows (`Dense` focus) and a lit ember on the current choice. Where several can be chosen,
   every row has a lit ember or a coal, A changes it and the dialog stays open, with Cancel and Done (also Start) and the
   number selected beside them.
+- **The buttons of a window are never squashed.** They always have their full height (`FireDialogCard` measures them first). What
+  stands above them gives way and scrolls, with the soft fade: `weight(1f, fill = false)`, never a guessed height for the list.
+- **Two tests in every app** guard this: (1) every window opens on the smallest screen, and every button in it has its full height;
+  (2) every list that scrolls in the source has a fade, or stands on a short list of exceptions, each with its reason.
 - **Sliders:** Hearth's slider dialog (left and right change the value, tap or drag on touch).
 - **Text:** the shared keys (below). A field shows a 2 accent caret, also while the focus is on the app's own keys (`typing`). A text
   longer than the field then shows its end, with a soft fade at the left.
@@ -715,7 +728,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   takes focus. Cauldron uses it for closing: B always goes back one step; only on the library (or the setup's first step
   at the very first start) the first B shows "Press [B] again to close Cauldron", and a second B within 3 seconds closes
   it; on touch the words alone, "Swipe back again to close Cauldron". Home and Return to Hearth leave without it.
-- **Loading:** a 3 high accent line under the header. A whole-screen load shows the app's logo in `markDim` with
+- **Loading:** a 3 high accent line under the header (a web page in Wildfire: the ember that breathes, see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
 - **Empty screens:** centred: the logo in `markDim`, a serif title, one sentence, one button that fixes it (it takes
   focus, `Grow`), optionally a second one.
@@ -758,7 +771,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     except copying and moving files in Woodpile,
     the start of a game, the loading of a web page, and Skewer's builds.
 - **Downloads (Wildfire):** list rows, each running one drawn as above; a lit ember when done; a message when one
-  finishes.
+  finishes. A on one that runs is "Pause", on a paused or broken one "Continue", which goes on where it stopped. Where the server
+  can't do that, the button says "Start again". After a lost connection it goes on by itself. X is "Remove", and asks first while the
+  file isn't complete: "What is loaded so far is deleted". The line under a paused one: "Paused · 6.2 MB of 12 MB". A file
+  counts as done only when its size is right. The list is still there after a restart.
 - **Permissions:** first our own dialog says why (Not now, Continue), then Android asks. When the answer is no, the
   setting shows a coal and "Allow in Android settings".
 - **Touch controls (Cauldron, Skewer):** this is their name in every text, never "On-screen". In Cauldron shown only on touch,

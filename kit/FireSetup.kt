@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,11 +31,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,12 +47,15 @@ import kotlin.math.abs
 // Firelight kit, part 14 of 26: the frame of every setup. Same file in all six apps, see FireSpec.kt.
 // On the left a glass panel with the app's logo, which grows with each step (FireGrowth), and the steps as embers (done lit,
 // the current one lit strongly, the rest coals); on the right "STEP n OF m", the title, a sentence, the step itself
-// (often FireOptionCards, two per row), then Back and Next under it. Every step's button says "Next"; a step that can
+// (often FireOptionCards, two per row). Back, Skip and Next stand in the line of the hints, under the words, at the same place in every
+// step; on a narrow screen under the step. Every step's button says "Next"; a step that can
 // be skipped says "Skip" until all its tasks are done (fireSetupNext); only the last one has its own words. Tasks inside
 // a step (FireOptionCard with task) are coals until done, then lit embers; the next one has brighter text, never a ring. B goes back; focus starts on the first option, or on Next. The frame only draws: the steps,
 // what they do and their focus stay each app's own. Hints as Hearth's: A Select, and B Back from the second step on.
 
 object FireSetupSpec {
+    /** From the panel to the words, and the buttons under them. */
+    val WORDS = 40.dp
     // Hearth's own setup: a 236 wide panel, a 124 logo, the title 28 and the text 16, the words in the middle
     val PANEL_WIDTH = 236.dp
     val LOGO = 124.dp
@@ -120,7 +126,7 @@ fun FireSetupFrame(
      *  is drawn in: [FireSetupSpec.LOGO] in the panel, [FireSetupSpec.LOGO_COMPACT] on a narrow screen. Null draws
      *  [app]'s from the kit. */
     mark: (@Composable (flame: Float) -> Unit)? = null,
-    /** Whether the bottom bar is drawn. False gives its height to the content, where it would hold nothing: no hints and no touch buttons. */
+    /** Whether the hints are drawn. False on a narrow screen leaves the bar out; otherwise its line stays, with the buttons alone. */
     bar: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
     buttons: @Composable RowScope.() -> Unit,
@@ -155,7 +161,7 @@ fun FireSetupFrame(
                 }
             }
             Column(
-                Modifier.weight(1f).fillMaxHeight().widthIn(max = 760.dp).padding(horizontal = if (compact) 24.dp else 40.dp, vertical = 14.dp),
+                Modifier.weight(1f).fillMaxHeight().widthIn(max = 760.dp).padding(horizontal = if (compact) 24.dp else FireSetupSpec.WORDS, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
             ) {
                 BasicText(count, style = fireCaps(pal.accent))
@@ -168,10 +174,39 @@ fun FireSetupFrame(
                 BasicText(title, style = fireTitle(28.sp, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(16.sp, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
                 content()
-                Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
+                if (compact) Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
             }
         }
-        if (bar) FireBottomBar(pal, hints)
+        if (!compact) FireSetupBar(pal, if (bar) hints else emptyList(), buttons) else if (bar) FireBottomBar(pal, hints)
+    }
+}
+
+/**
+ * The last line of a setup held sideways: the buttons, starting under the words, and the hints at the right. Buttons that need more
+ * room begin further left, and when both don't fit the hints give way.
+ */
+@Composable
+private fun FireSetupBar(pal: FirePal, hints: List<FireHint>, buttons: @Composable RowScope.() -> Unit) {
+    Layout(
+        contents = listOf<@Composable () -> Unit>(
+            { Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons) },
+            { FireHints(hints, pal) },
+        ),
+        modifier = Modifier.fillMaxWidth().height(FireSpec.BAR).fireBarBand(pal, LocalFireBand.current),
+    ) { (left, right), c ->
+        val side = 28.dp.roundToPx()
+        val height = c.maxHeight
+        val b = left.map { it.measure(Constraints(maxWidth = (c.maxWidth - 2 * side).coerceAtLeast(0), maxHeight = height)) }
+        val width = b.maxOfOrNull { it.width } ?: 0
+        val x = minOf((FireSpec.EDGE + FireSetupSpec.PANEL_WIDTH + FireSetupSpec.WORDS).roundToPx(), c.maxWidth - side - width)
+        // measured with all the room there is: this is what the hints need
+        val h = right.map { it.measure(Constraints(maxHeight = height)) }
+        val need = h.maxOfOrNull { it.width } ?: 0
+        val fits = x + width + 20.dp.roundToPx() + need + side <= c.maxWidth
+        layout(c.maxWidth, height) {
+            b.forEach { it.place(x, (height - it.height) / 2) }
+            if (fits) h.forEach { it.place(c.maxWidth - side - it.width, (height - it.height) / 2) }
+        }
     }
 }
 

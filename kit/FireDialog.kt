@@ -14,8 +14,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,8 +63,9 @@ fun FireScrim(pal: FirePal, modifier: Modifier = Modifier, light: Boolean = fals
 }
 
 /**
- * The one dialog card, as Hearth's: at most [maxWidth] wide ([FireDialogSpec]), never taller than the screen (the content
- * scrolls inside), 22 of padding, the title 24 in the serif. Pickers put FireRows in [content]; sliders and text fields go
+ * The one dialog card, as Hearth's: at most [maxWidth] wide ([FireDialogSpec]), never taller than the screen. The buttons always
+ * keep their full height; what stands above them gives way, so a list in [content] scrolls inside, with `Modifier.weight(1f, fill = false)`,
+ * fireListFade and its scroll, never with a guessed height. A long [text] without [content] scrolls by itself. 22 of padding, the title 24 in the serif. Pickers put FireRows in [content]; sliders and text fields go
  * there too. [buttonsTop] is the space above the buttons; each dialog may set its own.
  */
 @Composable
@@ -86,14 +89,18 @@ fun FireDialogCard(
             .semantics { paneTitle = title }
             .padding(FireDialogSpec.PADDING),
     ) {
-        BasicText(title, style = fireTitle(FireType.DIALOG_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (text != null) {
-            Spacer(Modifier.height(10.dp))
-            BasicText(text, style = fireText(FireType.BODY, pal.sub))
-        }
-        if (content != null) {
-            Spacer(Modifier.height(16.dp))
-            content()
+        // measured after the buttons: it gets what they leave
+        Column(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+            BasicText(title, style = fireTitle(FireType.DIALOG_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (text != null) {
+                Spacer(Modifier.height(10.dp))
+                val scroll = rememberScrollState()
+                BasicText(text, if (content == null) Modifier.weight(1f, fill = false).fireListFade(scroll).verticalScroll(scroll) else Modifier, style = fireText(FireType.BODY, pal.sub))
+            }
+            if (content != null) {
+                Spacer(Modifier.height(16.dp))
+                content()
+            }
         }
         Row(
             Modifier.fillMaxWidth().padding(top = buttonsTop),
