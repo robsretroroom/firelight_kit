@@ -1,4 +1,4 @@
-# Kit 40: the guide's agreed text for points 4 and 5
+# Kit 40: the guide's agreed text
 
 Paul said yes to these words on 30 December 2026. They go into `FIRELIGHT.md` when kit 40 is built; then this file goes. The list itself is in `STATUS.md`.
 
@@ -31,6 +31,11 @@ What the guide says there today about `textScroll`, `sub`, `onBack`, `backModifi
   - *Help:* Show the tour, Run the setup again, then logs and tests.
 
 "Run the setup again" still asks nothing, because nothing gets lost: that sentence stays.
+
+## Under "Handover from Roost", after "Nothing shows between the apps"
+
+The app says so only when Android's own change between the two windows is over, 600 milliseconds after its card is there at the latest: until then the
+picture could go dark for a moment.
 
 ## Follows from it
 

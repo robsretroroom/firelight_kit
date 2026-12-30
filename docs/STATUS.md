@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 14:55. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 15:00. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -57,6 +57,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
   setting" doesn't say why a row is locked.
+- Roost: a sound when the screen goes off (Paul, 30 December). Suggested, his yes is open: `Back` (unlocking plays `Select`), also over a game, "Interface
+  sounds" as its switch, silent when the screen goes off by itself. With a sentence in the guide's sounds.
 - Skewer: a slider, or a row with a picture or an icon, that is greyed for another reason stays greyed with the focus (`RowsPage.kt`, `val m`).
 - Skewer: which mods and cheats were off in a backup is remembered, so one that is installed only after the restore comes in switched off too. It changes
   restoring: stop before the release and report here first. (Paul, 30 December; he told Skewer himself)
@@ -77,7 +79,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   Paul for the next versions of Skewer and Hearth, **on one condition: nobody may notice anything but that the dark moment is gone.** So the game
   starts no later, no sound moves, nothing jumps or slides, and Android's bars stay away. If a fix can't keep to that, it stays out.
   - From Roost: `SHOWS` only after `onEnterAnimationComplete` (600 ms at most, and before Skewer's card fades), so Roost's card covers
-    the whole change; the game loads on meanwhile. Skewer; the guide's sentence on `SHOWS`.
+    the whole change; the game loads on meanwhile. Skewer; Cauldron follows it too. The guide's sentence is agreed and in `KIT-40.md`.
   - From Hearth, in Hearth and Skewer: a real "hold" animation for both windows in place of the scale-up, and behind them Hearth's background colour
     (`makeCustomAnimation` with a colour, Android 13 and newer). Only Paul's device can show whether Android takes it;
     where it doesn't, the start has to look as it does today.
