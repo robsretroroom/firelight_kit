@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 08:18. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 08:30. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 38 (`86fb70b`).** After it only the guide changed. Next: kit 39, only when Paul says "build kit 39".
 
@@ -13,7 +13,7 @@ Up to date on 30 December 2026, 08:18. How this chat works is in `CLAUDE.md`.
 | Wildfire | 0.3.0-rc11 | 38 | yes |
 | Woodpile | 0.3.0-rc4 | 38 | yes |
 | Ember | 0.3.0-rc14 | 38 | yes |
-| Skewer | 0.3.0-rc10 is being released | 38 | not yet |
+| Skewer | 0.3.0-rc10 | 38 | yes |
 | Roost | 0.3.0-rc2; rc3 with kit 38 is not out yet | 37 | rc3 not yet |
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
@@ -25,7 +25,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    - Kit: `FireSetupFrame` still puts them under the step on a compact screen narrower than 440. That branch goes, and `ONE_LINE` with it.
    - Test: 360 and 411 wide, three buttons, with and without hints, font at 1.3, with the keyboard open (the line stands above it and the
      focus stays), clear of Android's own bar.
-   - Apps: Hearth has changed its own code already (`00c7365`, goes out with its next version). Skewer's own way in `SetupScreen.kt` goes.
+   - Apps: Hearth (`00c7365`) and Skewer (`4f07636`) have changed their own code already; it goes out with their next version.
      Ember's step "Try it" follows. Woodpile corrects the line in its `docs/checklist.md`.
 2. **The two files in every app** (`CLAUDE.md` with Paul's rules, `docs/STATUS.md`), so a new chat can take over an app. The messages are given; each app
    makes them with its next version. `docs/FIRELIGHT-MOVE.md` goes then. Until 0.3.0 is on `main`, a new chat is told the branch.
