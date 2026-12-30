@@ -13,6 +13,7 @@ picture that changes without being named here is a fault: stop and tell Paul.
   of a page on a narrow screen without a controller. `end` holds a round button for search. `icon` stands over the word.
 - **`fireLicenceText`** (`FireLicenceText.kt`): joins the lines of a paragraph, so a licence fills any width. `FireLicences` and `FireLicencePage` do it by
   themselves; a text that an app has joined already comes out as it is.
+- `size` of `FireIconButton`: 56 for the search button at the end of a `FireWideRow`.
 - `reach` of `FireHintRow`; `FireBottomBar` uses it: a hint's touch area is as high as the bar.
 
 **Changed**

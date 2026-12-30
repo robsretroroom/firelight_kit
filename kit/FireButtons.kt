@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 // Firelight kit: buttons and list rows. Same file in every app, see FireSpec.kt.
@@ -118,6 +119,8 @@ fun FireIconButton(
     modifier: Modifier = Modifier,
     style: FireButtonStyle = FireButtonStyle.Glass,
     animate: Boolean = true,
+    /** 56 at the end of a [FireWideRow]. */
+    size: Dp = 44.dp,
     onTap: (() -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(50)
@@ -132,9 +135,9 @@ fun FireIconButton(
     val fg = fireInk(focused, pal.onFocus, if (style == FireButtonStyle.Accent) pal.onAccent else pal.text, animate)
     Box(
         modifier
-            .fireFocus(focused, FireFocusKind.Dense, 22.dp, pal, animate)
-            .height(44.dp)
-            .width(44.dp)
+            .fireFocus(focused, FireFocusKind.Dense, size / 2, pal, animate)
+            .height(size)
+            .width(size)
             .clip(shape)
             .then(fill)
             .fireTap(label, onTap),
