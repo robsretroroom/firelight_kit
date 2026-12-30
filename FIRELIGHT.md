@@ -731,6 +731,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   number selected beside them.
 - **Marking several** in a list (files, games): in place of the icon stands a lit ember when marked and a coal when not. No fill
   behind the row. Names that aren't marked are in `sub`; the focus looks as always. Pictures keep the check mark.
+- **Settings** is the first row of the menu in Hearth, Cauldron, Skewer, Woodpile and Wildfire. In Wildfire the focus starts on
+  Reload while a page is open, because that is used most.
 - **View (Hearth, Cauldron, Skewer):** the second row of the Start menu, below "Settings", and the first row in Settings, Library.
   It shows the current view and opens a window with Grid, List and Showcase (in Hearth also Cards), with a lit ember on the
   current one and coals on the others (`FireViewWindow`; words and icons from `FireView`). It has no buttons: choosing closes it, and
