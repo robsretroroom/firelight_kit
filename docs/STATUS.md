@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 13:00. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 13:20. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -30,6 +30,13 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    (`Words.short` in its `Kinds.kt`). `FireScreenTitle` in `kit/FireHeader.kt` gets a switch for it, off at first: every other title still ends in
    "…". The guide's text under "Long names", agreed by Paul on 30 December, goes in with the kit: "A file's name as a screen's title is cut in the
    middle, so its ending stays: "Screenshot_…-112403.png"."
+3. **Three new icons in `kit/FireIcons.kt`** (set A, picked by Paul on 30 December for Hearth's quick menu; line icons, 24 grid, drawn at 20 with stroke 2):
+   - `switches`, Quick settings, for the bolt: `"M6 3.2h12a3.5 3.5 0 0 1 0 7H6a3.5 3.5 0 0 1 0-7z", "M6 13.8h12a3.5 3.5 0 0 1 0 7H6a3.5 3.5 0 0 1 0-7z",
+     "M17.3 6.7a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0", "M5.3 17.3a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0"`
+   - `pulse`, Activity, for the hourglass: `"M2.5 12h4l3-8 5 16 3-8h4"`
+   - `jump`, Shortcuts, for the four squares: `"M14.5 4.5l6 6-6 6", "M20.5 10.5H10a6.5 6.5 0 0 0-6.5 6.5v2.5"`
+   - Suggested to Paul, his yes is open: `activity` (the clock), `bolt` and `grid` stay for their other uses; Wildfire's tab "Quick settings" takes
+     `switches` too; Skewer's tabs stay; one sentence in the guide at "What a quick menu says and does". Hearth's message names the commit and the names.
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
