@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 12:35. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 12:50. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); All are out except Roost rc4. **After this round Paul moves to another account:** before that, every report is
 checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work branch. Next: kit 40, only when Paul says "build kit 40".
@@ -49,6 +49,11 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 1. **Long titles of setting rows:** on a narrow screen (`FireSpec.NARROW`) the title takes a second line instead of being cut with "…". Wide screens
    stay as they are. In `SettingWords` in `kit/FireSettings.kt`, and in the guide under "Long names". Ember's own row for its setup
    (`WholeToggleRow`, rc15) can go then. (Paul, 30 December)
+
+**For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; suggested to Paul):
+- Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
+  setting" doesn't say why a row is locked.
+- Skewer: a slider, or a row with a picture or an icon, that is greyed for another reason stays greyed with the focus (`RowsPage.kt`, `val m`).
 
 ## Open
 
