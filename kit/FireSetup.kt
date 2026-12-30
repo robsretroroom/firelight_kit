@@ -158,13 +158,7 @@ fun FireSetupFrame(
     }
     if (compact && upright) {
         FireSetupUpright(
-            modifier,
-            logo = { logo(FireSetupSpec.LOGO_UPRIGHT) },
-            dots = {
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    steps.indices.forEach { i -> Box(Modifier.size(10.dp), contentAlignment = Alignment.Center) { FireEmberDot(i <= step, pal, size = if (i == step) 10.dp else 8.dp, strong = i == step) } }
-                }
-            },
+            app, pal, steps.size, step, modifier, animate, within, mark,
             words = { Column(Modifier.fillMaxWidth().padding(horizontal = FireSetupSpec.WORDS_COMPACT), verticalArrangement = Arrangement.spacedBy(8.dp), content = words) },
             buttons = { FireSetupBar(start = FireWideSpec.EDGE, end = FireWideSpec.EDGE, buttons = buttons) },
         )
@@ -210,11 +204,32 @@ fun FireSetupFrame(
 }
 
 /**
- * A step held upright: the [logo] and the [dots] at the top in the middle, the [words] right above the [buttons]. The words take what they need; the logo gets
- * smaller for them, then it goes, then the dots go too, and only then does the step scroll.
+ * A step held upright: the logo and an ember for each step at the top in the middle, the [words] right above the [buttons]. The words take what they need; the
+ * logo gets smaller for them, then it goes, then the embers go too, and only then does the step scroll. [FireSetupFrame] draws it by itself; an app uses it
+ * for a step it draws on its own (Ember's "Try it yourself"), with its room at the sides in [words] and [FireSetupBar] as [buttons].
  */
 @Composable
-private fun FireSetupUpright(modifier: Modifier, logo: @Composable () -> Unit, dots: @Composable () -> Unit, words: @Composable () -> Unit, buttons: @Composable () -> Unit) {
+fun FireSetupUpright(
+    app: FireApp,
+    pal: FirePal,
+    steps: Int,
+    step: Int,
+    modifier: Modifier = Modifier,
+    animate: Boolean = true,
+    within: Float = 0f,
+    mark: (@Composable (flame: Float) -> Unit)? = null,
+    words: @Composable () -> Unit,
+    buttons: @Composable () -> Unit,
+) {
+    val logo: @Composable () -> Unit = {
+        if (mark != null) Box(contentAlignment = Alignment.Center) { mark(fireSetupFlame(step, steps)) }
+        else FireSetupLogo(app, pal, step, steps, size = FireSetupSpec.LOGO_UPRIGHT, within = within, animate = animate)
+    }
+    val dots: @Composable () -> Unit = {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            repeat(steps) { i -> Box(Modifier.size(10.dp), contentAlignment = Alignment.Center) { FireEmberDot(i <= step, pal, size = if (i == step) 10.dp else 8.dp, strong = i == step) } }
+        }
+    }
     Layout(contents = listOf<@Composable () -> Unit>(logo, dots, words, buttons), modifier = modifier.fillMaxSize()) { (l, d, t, b), c ->
         val wide = c.copy(minWidth = c.maxWidth, minHeight = 0)
         val below = b.map { it.measure(wide) }

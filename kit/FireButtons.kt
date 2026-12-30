@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -276,7 +277,8 @@ fun FireWideButton(
         BasicText(label, style = fireText(FireType.CAPS, if (main) ink else fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 1, overflow = TextOverflow.Ellipsis)
     } else Row(box, Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
         // on the cream of the focus the key is dark, or it would be gone
-        if (key != null) FireHintKey(key, if (focused) pal.copy(hintKey = pal.onFocus, onHintKey = pal.focusFill) else pal, size = FireSpec.HINT_KEY_COMPACT)
+        // a screen reader says only the word
+        if (key != null) Box(Modifier.clearAndSetSemantics { }) { FireHintKey(key, if (focused) pal.copy(hintKey = pal.onFocus, onHintKey = pal.focusFill) else pal, size = FireSpec.HINT_KEY_COMPACT) }
         BasicText(label, Modifier.weight(1f, false), style = fireText(FireType.BUTTON, ink, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

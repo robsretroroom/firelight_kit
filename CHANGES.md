@@ -20,7 +20,7 @@ picture that changes without being named here is a fault: stop and tell Paul.
 - **`FireSetupFrame`**: the buttons are the large row on every screen. `hints` and `bar` are gone: the setup has no hints. `compact` and the new **`upright`**
   have to be given. Held upright the logo (112) and the embers stand at the top of every step, the words right above the buttons. The panel reaches down
   to the bottom. `buttons` takes `FireWideButton`s and is no `RowScope` any more.
-- **`FireSetupBar`**: only the buttons, with `start` and `end`.
+- **`FireSetupBar`**: only the buttons, with `start` and `end`. **`FireSetupUpright`** is the frame held upright alone, for a step an app draws itself.
 - `FireBottomBar`: nothing looks different, but a tap beside or above a hint counts too.
 
 **What each app does itself**
@@ -30,7 +30,7 @@ picture that changes without being named here is a fault: stop and tell Paul.
   New pictures of the setup: every step in 16:9, and a step with cards also in 4:3, square, on a phone sideways and upright, by touch and with a controller.
 - *Hearth:* its own `SetupPage` like the kit's frame. The last step: Back, "Use as home app", "Start Hearth".
 - *Hearth, Cauldron, Ember:* an open window shows its own hints in the bar. *Hearth, Cauldron:* windows end above the bar.
-- *Ember:* "Back" on the last step too. "Try it yourself" with `FireSetupBar`. The first step without its hint.
+- *Ember:* "Back" on the last step too. "Try it yourself" with `FireSetupBar`, held upright with `FireSetupUpright`. The first step without its hint.
 - *Woodpile, Skewer:* the actions at the bottom of their pages held upright as `FireWideRow`. *Woodpile:* "Next" is the main button (`main`) on every step.
 - *Skewer:* "Update anyway" in the accent, as in the other apps.
 - *Cauldron, Woodpile, Roost:* A is called "Next" in the tour. *Cauldron:* a test picture of "Update without a backup?".
