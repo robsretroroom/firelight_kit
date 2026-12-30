@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 15:40. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 15:55. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -72,6 +72,10 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 - Hearth: the same names in the quick menu as in a game's options: "Launch method" (not "Launch variant") and "Hide this game" (not "Hide game"). (Paul,
   30 December)
 - Cauldron: API keys show as dots while typing, as in Hearth. Only what is seen changes, not the key and not the backup. (Paul, 30 December)
+- **A backup right before every update** (Paul, 30 December): Hearth, Cauldron, Skewer, Wildfire and Woodpile, not Ember and Roost. It touches backups:
+  all five stop before the release and report here first. **Going back by going forward,** for all seven: a bad version is answered by the last good one
+  under a higher number; no downgrade button (Android 14 and newer allow it only with root, and an older version may not read the newer data; Cauldron's
+  database would start empty). Goes into every app's `CLAUDE.md` (Skewer: `AGENTS.md`). The guide's text for both is with Paul; his yes is open.
 - **To say in the messages for kit 40, because it replaces what stands on the apps' own pages** (all seven compared on 30 December, 15:10):
   - Ember: "The licences are a window of Ember's own, not the kit's `FireLicences`" ends with point 4; its idea on long titles is decided (point 1).
   - Wildfire: "the licences look like Hearth's" ends with point 4.
@@ -112,6 +116,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 
 ## Decided against
 
+- A button in the settings to go back to an older version (Paul, 30 December; why: see the backup before every update).
 - Skewer's start screen held longer for games that start fast.
 - Wildfire's "Settings" at the end of its quick menu: it stays the first row (Paul, 30 December). The guide's sentence for
   this exception is agreed and in `KIT-40.md`.
