@@ -54,8 +54,10 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 - **Roost's README** on `main` points to `firelight-kit` for the code. With the full 0.3.0 those links change to `main`.
 - **Skewer:** Spyro is too dark (movies and loading screens). The cause isn't found.
 - **Hearth:** the test picture `real_touch_phone_side` wobbles by 3 pixels. Only watch it; never loosen the check.
-- **Google's check of developers:** from 2027 on Google wants to block apps from developers it hasn't checked, also from GitHub (told by Woodpile's
-  chat, not looked up here yet). It concerns all seven apps, so it is decided here.
+- **Google's check of developers:** from January 2027 it spreads to all countries, over several months, first in seven app stores and then for every
+  source, GitHub too. An app that isn't registered then needs Android's longer way to install it, or ADB. Registering for everyone costs 25 dollars
+  once and Paul's ID; a free account reaches only few devices. It concerns all seven apps and is Paul's decision, before the full versions.
+  Source: https://developer.android.com/blog/posts/android-developer-verification-2027
 - **The order of the full versions** isn't decided.
 
 ## Decided against
