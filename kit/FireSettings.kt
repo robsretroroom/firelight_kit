@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -385,7 +386,7 @@ fun FireLicences(
                 ) {
                     BasicText(l.name, style = fireTitle(FireType.CARD_TITLE, pal.text))
                     BasicText(l.owner, style = fireText(FireType.SMALL, pal.sub))
-                    BasicText(l.text, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(FireType.LICENCE, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
+                    BasicText(remember(l.text) { fireLicenceText(l.text) }, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(FireType.LICENCE, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
                 }
             }
         }
@@ -422,7 +423,7 @@ fun FireLicencePage(
         ) {
             BasicText(licence.name, style = fireTitle(FireType.CARD_TITLE, pal.text))
             BasicText(licence.owner, style = fireText(FireType.SMALL, pal.sub))
-            BasicText(licence.text, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(FireType.LICENCE, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
+            BasicText(remember(licence.text) { fireLicenceText(licence.text) }, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(FireType.LICENCE, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
         }
         if (bar) FireBottomBar(pal, hints, side = side)
     }

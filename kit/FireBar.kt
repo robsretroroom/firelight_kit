@@ -305,7 +305,7 @@ fun FireBottomBar(
         val own = subcompose("left") { Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = left) }
             .map { it.measure(loose.copy(maxWidth = (c.maxWidth - least).coerceAtLeast(0))) }
         val used = own.maxOfOrNull { it.width } ?: 0
-        val row = subcompose("hints") { FireHintRow(hints, item = item) }
+        val row = subcompose("hints") { FireHintRow(hints, reach = FireSpec.BAR, item = item) }
             .map { it.measure(loose.copy(maxWidth = (c.maxWidth - if (used > 0) used + between else 0).coerceAtLeast(0))) }
         layout(c.maxWidth, c.maxHeight) {
             own.forEach { it.place(0, (c.maxHeight - it.height) / 2) }

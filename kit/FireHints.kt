@@ -1,8 +1,10 @@
 package app.hearth.firelight
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -57,6 +59,11 @@ fun FireHintRow(
     least: Dp = FireSpec.HINT_GAP_LEAST,
     /** Draws nothing at all where not even the hints that always stay fit, instead of letting them run over. */
     orNone: Boolean = false,
+    /**
+     * How high the touch area of each hint with an [FireHint.onClick] is: [FireSpec.BAR] in a bottom bar. It reaches halfway to the hints beside
+     * it. It lies behind the hints and changes neither their look nor the row's size. 0: only what [item] itself takes.
+     */
+    reach: Dp = 0.dp,
     item: @Composable (FireHint) -> Unit,
 ) {
     SubcomposeLayout(modifier) { constraints ->
@@ -79,8 +86,18 @@ fun FireHintRow(
         fun total(): Int = keep.sumOf { widths[it] } + gap * maxOf(0, keep.size - 1)
         val height = keep.maxOfOrNull { i -> slots[i].maxOfOrNull { it.height } ?: 0 } ?: 0
         val width = minOf(total(), constraints.maxWidth)
+        var left = 0
+        val areas = if (reach <= 0.dp) emptyList() else keep.flatMap { i ->
+            val from = left - gap / 2
+            left += widths[i] + gap
+            val tap = hints[i].onClick
+            if (tap == null) emptyList() else subcompose("tap$i") { Box(Modifier.pointerInput(tap) { detectTapGestures { tap() } }) }
+                .map { from to it.measure(Constraints.fixed((left - gap / 2 - from).coerceAtLeast(0), reach.roundToPx())) }
+        }
         layout(maxOf(width, constraints.minWidth), maxOf(height, constraints.minHeight)) {
             var x = 0
+            // the touch areas first, so they lie behind: a hint that takes a tap itself keeps it
+            areas.forEach { (at, p) -> p.place(at, (height - p.height) / 2) }
             keep.forEach { i ->
                 slots[i].forEach { p ->
                     p.place(x, (height - p.height) / 2)

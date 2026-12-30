@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -47,21 +45,27 @@ import kotlin.math.abs
 // Firelight kit: the frame of every setup. Same file in every app, see FireSpec.kt.
 // On the left a glass panel with the app's logo, which grows with each step (FireGrowth), and the steps as embers (done lit,
 // the current one lit strongly, the rest coals); on the right "STEP n OF m", the title, a sentence, the step itself
-// (often FireOptionCards, two per row). Back, Skip and Next stand in the last line, the one of the hints, at the same place in every
-// step and on every screen; where both don't fit, the hints give way. Every step's button says "Next"; a step that can
+// (often FireOptionCards, two per row). Below it stands one large row (FireWideRow): Back, then Skip or Next, at the same place in every step, the same
+// on every screen, with and without a controller. The setup has no hints. Held upright the logo and the embers stand at the top and the words right
+// above the buttons. Every step's button says "Next"; a step that can
 // be skipped says "Skip" until all its tasks are done (fireSetupNext); only the last one has its own words. Tasks inside
 // a step (FireOptionCard with task) are coals until done, then lit embers; the next one has brighter text, never a ring. B goes back; focus starts on the first option, or on Next. The frame only draws: the steps,
-// what they do and their focus stay each app's own. Hints as Hearth's: A Select, and B Back from the second step on.
+// what they do and their focus stay each app's own.
 
 object FireSetupSpec {
-    /** From the edge to the words on a narrow screen, and to the buttons in the line of the hints. */
+    /** From the edge to the words on a narrow screen; on 4:3 to the buttons too. */
     val WORDS_COMPACT = 24.dp
     /** From the panel to the words, and the buttons under them. */
     val WORDS = 40.dp
     // Hearth's own setup: a 236 wide panel, a 124 logo, the title 28 and the text 16, the words in the middle
     val PANEL_WIDTH = 236.dp
     val LOGO = 124.dp
-    /** The logo on a narrow screen, above the first step's title. */
+    /** Held upright: the logo at the top of every step, and the least it may shrink to where the step needs the room; smaller, it is left out. */
+    val LOGO_UPRIGHT = 112.dp
+    val LOGO_UPRIGHT_LEAST = 56.dp
+    /** From the top to the logo held upright, where there is room. */
+    val TOP_UPRIGHT = 56.dp
+    /** The logo on 4:3, above the first step's title. */
     val LOGO_COMPACT = 64.dp
     /** The flame at the first step; it grows to full size at the last. */
     const val FLAME_START = 0.32f
@@ -104,6 +108,12 @@ fun FireSetupLogo(app: FireApp, pal: FirePal, step: Int, steps: Int, modifier: M
     FireMark(app, pal, size, modifier, growth = FireGrowth(at.value, steps, more))
 }
 
+/**
+ * One step of a setup. [compact]: a narrow screen, without the panel. [upright]: it is held upright (a phone); only together with [compact].
+ * [buttons] are [FireWideButton]s: Back from the second step on, then Skip or Next; of three, the additional one stands in the middle.
+ * What [content] holds scrolls by itself where it doesn't fit: a `Column(Modifier.weight(1f, fill = false).verticalScroll(...))`, never one that
+ * fills the height, or the logo held upright has no room.
+ */
 @Composable
 fun FireSetupFrame(
     app: FireApp,
@@ -111,114 +121,132 @@ fun FireSetupFrame(
     steps: List<String>,
     step: Int,
     title: String,
+    /** A narrow screen (a phone held upright, 4:3): no panel at the left and less room beside the words. */
+    compact: Boolean,
+    /** Held upright: the logo and the steps at the top, the words and the step near the thumb. Not on 4:3, where the logo stands small
+     *  ([FireSetupSpec.LOGO_COMPACT]) above the title of the first step only. An open keyboard doesn't change it. */
+    upright: Boolean,
     modifier: Modifier = Modifier,
     text: String? = null,
-    /** A narrow screen (a phone held upright, 4:3), as Hearth's compactScreen: no panel at the left, less room beside the
-     *  words, and the logo small ([FireSetupSpec.LOGO_COMPACT]) above the title of the first step only. */
-    compact: Boolean = false,
     /** With animations on the logo moves from step to step by itself ([FireSetupLogo]). */
     animate: Boolean = true,
     /** For a step of several pages: how far through them, see [FireSetupLogo]. */
     within: Float = 0f,
     /** The small line above the title: "STEP 2 OF 5", and with pages inside a step also "1 OF 2" ([fireSetupCount]). */
     count: String = fireSetupCount(step, steps.size),
-    /** As Hearth's own setup: A Select, and B Back from the second step on. */
-    hints: List<FireHint> = if (step > 0) listOf(FireHint("A", "Select"), FireHint("B", "Back")) else listOf(FireHint("A", "Select")),
     /** The logo of an app the kit doesn't know, grown by the flame size it is given. It fills the box it
-     *  is drawn in: [FireSetupSpec.LOGO] in the panel, [FireSetupSpec.LOGO_COMPACT] on a narrow screen. Null draws
+     *  is drawn in: [FireSetupSpec.LOGO] in the panel, [FireSetupSpec.LOGO_UPRIGHT] or less held upright, [FireSetupSpec.LOGO_COMPACT] on 4:3. Null draws
      *  [app]'s from the kit. */
     mark: (@Composable (flame: Float) -> Unit)? = null,
-    /** Whether the hints are drawn. Without them the last line stays, with the buttons alone. */
-    bar: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
-    buttons: @Composable RowScope.() -> Unit,
+    buttons: @Composable () -> Unit,
 ) {
-    // one line holds the buttons and the hints on every screen, also while no hints show: so the buttons stand at the same place in every step,
-    // and keep it, and the focus, when a controller's first press brings the hints
-    Column(modifier.fillMaxSize()) {
-        Row(Modifier.weight(1f)) {
-            if (!compact) Column(
-                Modifier
-                    .padding(start = FireSpec.EDGE, top = FireSpec.EDGE, bottom = FireSpec.EDGE)
-                    .width(FireSetupSpec.PANEL_WIDTH)
-                    .fillMaxHeight()
-                    .fireGlass(pal, RoundedCornerShape(24.dp)),
-                verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO), contentAlignment = Alignment.Center) { mark(fireSetupFlame(step, steps.size)) }
-                else FireSetupLogo(app, pal, step, steps.size, within = within, animate = animate)
-                Column {
-                    steps.forEachIndexed { i, s ->
-                        Row(Modifier.height(22.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.width(10.dp), contentAlignment = Alignment.Center) {
-                                FireEmberDot(i <= step, pal, size = if (i == step) 10.dp else 8.dp, strong = i == step)
-                            }
-                            BasicText(
-                                s,
-                                style = fireText(FireType.SETUP_STEP, when { i == step -> pal.text; i < step -> pal.sub; else -> pal.sub.copy(alpha = 0.55f) }, if (i == step) FontWeight.Bold else FontWeight.Medium),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+    val words: @Composable ColumnScope.() -> Unit = {
+        BasicText(count, style = fireCaps(pal.accent))
+        // on 4:3: the logo small, above the title of the first step only (Hearth's own setup). It never grows there, so it is the whole logo
+        if (compact && !upright && step == 0) {
+            if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO_COMPACT), contentAlignment = Alignment.Center) { mark(1f) }
+            else FireMark(app, pal, FireSetupSpec.LOGO_COMPACT)
+        }
+        BasicText(title, style = fireTitle(FireType.SETUP_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(FireType.SETUP_TEXT, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
+        content()
+    }
+    val logo: @Composable (Dp) -> Unit = { size ->
+        if (mark != null) Box(Modifier.size(size), contentAlignment = Alignment.Center) { mark(fireSetupFlame(step, steps.size)) }
+        else FireSetupLogo(app, pal, step, steps.size, size = size, within = within, animate = animate)
+    }
+    if (compact && upright) {
+        FireSetupUpright(
+            modifier,
+            logo = { logo(FireSetupSpec.LOGO_UPRIGHT) },
+            dots = {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    steps.indices.forEach { i -> Box(Modifier.size(10.dp), contentAlignment = Alignment.Center) { FireEmberDot(i <= step, pal, size = if (i == step) 10.dp else 8.dp, strong = i == step) } }
+                }
+            },
+            words = { Column(Modifier.fillMaxWidth().padding(horizontal = FireSetupSpec.WORDS_COMPACT), verticalArrangement = Arrangement.spacedBy(8.dp), content = words) },
+            buttons = { FireSetupBar(start = FireWideSpec.EDGE, end = FireWideSpec.EDGE, buttons = buttons) },
+        )
+        return
+    }
+    Row(modifier.fillMaxSize()) {
+        if (!compact) Column(
+            Modifier
+                .padding(start = FireSpec.EDGE, top = FireSpec.EDGE, bottom = FireSpec.EDGE)
+                .width(FireSetupSpec.PANEL_WIDTH)
+                .fillMaxHeight()
+                .fireGlass(pal, RoundedCornerShape(24.dp)),
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            logo(FireSetupSpec.LOGO)
+            Column {
+                steps.forEachIndexed { i, s ->
+                    Row(Modifier.height(22.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.width(10.dp), contentAlignment = Alignment.Center) {
+                            FireEmberDot(i <= step, pal, size = if (i == step) 10.dp else 8.dp, strong = i == step)
                         }
+                        BasicText(
+                            s,
+                            style = fireText(FireType.SETUP_STEP, when { i == step -> pal.text; i < step -> pal.sub; else -> pal.sub.copy(alpha = 0.55f) }, if (i == step) FontWeight.Bold else FontWeight.Medium),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
-            Column(
-                Modifier.weight(1f).fillMaxHeight().widthIn(max = 760.dp).padding(horizontal = if (compact) FireSetupSpec.WORDS_COMPACT else FireSetupSpec.WORDS, vertical = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-            ) {
-                BasicText(count, style = fireCaps(pal.accent))
-                // without the panel: the logo small, above the title of the first step only (Hearth's own setup). It never grows
-                // there, so it is the whole logo
-                if (compact && step == 0) {
-                    if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO_COMPACT), contentAlignment = Alignment.Center) { mark(1f) }
-                    else FireMark(app, pal, FireSetupSpec.LOGO_COMPACT)
-                }
-                BasicText(title, style = fireTitle(FireType.SETUP_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(FireType.SETUP_TEXT, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
-                content()
-            }
         }
-        if (compact) FireSetupBar(pal, if (bar) hints else emptyList(), start = FireSetupSpec.WORDS_COMPACT, side = FireSetupSpec.WORDS_COMPACT, buttons = buttons)
-        else FireSetupBar(pal, if (bar) hints else emptyList(), buttons = buttons)
+        val side = if (compact) FireSetupSpec.WORDS_COMPACT else FireSetupSpec.WORDS
+        Column(Modifier.weight(1f).fillMaxHeight()) {
+            Column(
+                Modifier.weight(1f).fillMaxWidth().padding(start = side, end = side, top = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+                content = words,
+            )
+            FireSetupBar(start = side, end = side, buttons = buttons)
+        }
     }
 }
 
 /**
- * The last line of a setup: the [buttons], beginning at [start] under the words, and the hints at the right, [side] from the
- * edge. Buttons that need more room begin further left. The hints take what is left: they close their gaps, then B and the others give
- * way, and where not even A has room there are none. [FireSetupFrame] draws it by itself; an app uses it for a step it draws on its own
- * (Ember's "Try it yourself").
+ * A step held upright: the [logo] and the [dots] at the top in the middle, the [words] right above the [buttons]. The words take what they need; the logo gets
+ * smaller for them, then it goes, then the dots go too, and only then does the step scroll.
  */
 @Composable
-fun FireSetupBar(
-    pal: FirePal,
-    hints: List<FireHint>,
-    modifier: Modifier = Modifier,
-    start: Dp = FireSpec.EDGE + FireSetupSpec.PANEL_WIDTH + FireSetupSpec.WORDS,
-    side: Dp = 28.dp,
-    buttons: @Composable RowScope.() -> Unit,
-) {
-    Layout(
-        contents = listOf<@Composable () -> Unit>(
-            { Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons) },
-            { FireHintRow(hints, orNone = true) { FireHintItem(it, pal) } },
-        ),
-        modifier = modifier.fillMaxWidth().height(FireSpec.BAR).fireBarBand(pal, LocalFireBand.current),
-    ) { (left, right), c ->
-        val edge = side.roundToPx()
-        val height = c.maxHeight
-        val b = left.map { it.measure(Constraints(maxWidth = (c.maxWidth - 2 * edge).coerceAtLeast(0), maxHeight = height)) }
-        val width = b.maxOfOrNull { it.width } ?: 0
-        val x = minOf(start.roundToPx(), c.maxWidth - edge - width)
-        val room = c.maxWidth - x - width - 20.dp.roundToPx() - edge
-        val h = if (room <= 0) emptyList() else right.map { it.measure(Constraints(maxWidth = room, maxHeight = height)) }
-        layout(c.maxWidth, height) {
-            b.forEach { it.place(x, (height - it.height) / 2) }
-            h.forEach { it.place(c.maxWidth - edge - it.width, (height - it.height) / 2) }
+private fun FireSetupUpright(modifier: Modifier, logo: @Composable () -> Unit, dots: @Composable () -> Unit, words: @Composable () -> Unit, buttons: @Composable () -> Unit) {
+    Layout(contents = listOf<@Composable () -> Unit>(logo, dots, words, buttons), modifier = modifier.fillMaxSize()) { (l, d, t, b), c ->
+        val wide = c.copy(minWidth = c.maxWidth, minHeight = 0)
+        val below = b.map { it.measure(wide) }
+        val base = c.maxHeight - below.sumOf { it.height }
+        val air = 14.dp.roundToPx()
+        val step = t.map { it.measure(wide.copy(maxHeight = (base - air).coerceAtLeast(0))) }
+        // what is left above the words
+        val rest = base - air / 2 - step.sumOf { it.height }
+        val between = 28.dp.roundToPx()
+        val room = 12.dp.roundToPx()
+        val row = d.map { it.measure(Constraints()) }
+        val dot = row.maxOfOrNull { it.height } ?: 0
+        val big = minOf(FireSetupSpec.LOGO_UPRIGHT.roundToPx(), rest - room - between - dot - between)
+        val mark = if (big >= FireSetupSpec.LOGO_UPRIGHT_LEAST.roundToPx()) l.map { it.measure(Constraints.fixed(big, big)) } else emptyList()
+        val tall = if (mark.isEmpty()) dot else big + between + dot
+        val y = minOf(FireSetupSpec.TOP_UPRIGHT.roundToPx(), (rest - tall) / 2)
+        layout(c.maxWidth, c.maxHeight) {
+            mark.forEach { it.place((c.maxWidth - it.width) / 2, y) }
+            if (rest >= room + dot + between / 2) row.forEach { it.place((c.maxWidth - it.width) / 2, y + tall - dot) }
+            step.forEach { it.place(0, base - air / 2 - it.height) }
+            below.forEach { it.place(0, base) }
         }
     }
+}
+
+/**
+ * The buttons of a setup's step, one large row ([FireWideRow]) with its room above and below, [start] and [end] from the sides.
+ * [FireSetupFrame] draws it by itself; an app uses it for a step it draws on its own (Ember's "Try it yourself").
+ */
+@Composable
+fun FireSetupBar(modifier: Modifier = Modifier, start: Dp = FireSetupSpec.WORDS, end: Dp = start, buttons: @Composable () -> Unit) {
+    FireWideRow(modifier.padding(start = start, end = end, top = FireWideSpec.TOP, bottom = FireWideSpec.EDGE), FireWideApart.Middle, buttons = buttons)
 }
 
 /** "STEP 2 OF 5"; with [pages] inside the step also where the player is in them: "STEP 3 OF 5 · 1 OF 2". */

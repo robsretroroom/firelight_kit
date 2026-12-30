@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,12 +20,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 
 // Firelight kit: buttons and list rows. Same file in every app, see FireSpec.kt.
@@ -181,5 +184,96 @@ fun FireRow(
             if (sub != null) BasicText(sub, style = fireText(FireType.SMALL, fgSub), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (trailing != null) trailing()
+    }
+}
+
+object FireWideSpec {
+    val BUTTON = 56.dp
+    val GAP = 8.dp
+    /** From the sides and the bottom of a narrow screen. */
+    val EDGE = 16.dp
+    /** Above the row, to what stands over it. */
+    val TOP = 10.dp
+}
+
+/** Which button of a [FireWideRow] gets a row of its own where the words don't fit beside each other. */
+enum class FireWideApart {
+    /** The setup: of three buttons the middle one, above the others. Back and Next always stay beside each other. */
+    Middle,
+    /** The actions of a page: the last, which is the main one, below the others. */
+    Last,
+}
+
+/**
+ * The large row of buttons at the bottom: in every step of a setup ([FireSetupBar]), and for the actions of a page on a narrow screen without a
+ * controller. The [buttons], [FireWideButton]s, are 56 high and equally wide, together as wide as the row; one alone takes all of it. The main one stands
+ * last. Where not every word fits, [apart] gets a row of its own. [end] is a round button at the right end, as high as the row (Search).
+ * The room around the row comes with [modifier]: 16 at the sides and below ([FireWideSpec.EDGE]).
+ */
+@Composable
+fun FireWideRow(modifier: Modifier = Modifier, apart: FireWideApart = FireWideApart.Last, end: (@Composable () -> Unit)? = null, buttons: @Composable () -> Unit) {
+    Layout(contents = listOf<@Composable () -> Unit>(buttons, { end?.invoke() }), modifier = modifier.fillMaxWidth()) { (all, last), c ->
+        val w = c.maxWidth
+        val h = FireWideSpec.BUTTON.roundToPx()
+        val gap = FireWideSpec.GAP.roundToPx()
+        val round = last.map { it.measure(Constraints.fixed(h, h)) }
+        val room = (w - round.size * (h + gap)).coerceAtLeast(0)
+        fun one(n: Int, r: Int) = ((r - gap * (n - 1)) / n).coerceAtLeast(0)
+        val fits = all.isEmpty() || one(all.size, room).let { o -> all.all { it.maxIntrinsicWidth(h) <= o } }
+        val alone = when {
+            fits || all.size < 2 -> null
+            apart == FireWideApart.Last -> all.last()
+            all.size > 2 -> all[all.size / 2]
+            else -> null
+        }
+        // from the top: what stands on each line; the round button stands on the line that is not the one of its own
+        val rest = all.filter { it !== alone }
+        val lines = if (alone == null) listOf(rest) else if (apart == FireWideApart.Last) listOf(rest, listOf(alone)) else listOf(listOf(alone), rest)
+        val placed = lines.map { l -> val r = if (l === rest) room else w; l.map { it.measure(Constraints.fixed(one(l.size, r), h)) } }
+        layout(w, lines.size * h + (lines.size - 1) * gap) {
+            lines.forEachIndexed { i, l ->
+                val y = i * (h + gap)
+                var x = 0
+                placed[i].forEach { it.placeRelative(x, y); x += it.width + gap }
+                if (l === rest) round.forEach { it.placeRelative(w - h, y) }
+            }
+        }
+    }
+}
+
+/**
+ * A large button of a [FireWideRow]: 56 high, as wide as its place. [main]: the page's main action, in the accent. With [icon] it stands over the word, as in
+ * [FireTouchBar] (Copy, Move, Share, Delete). [key]: the controller's key that does the same, before the word: the one that goes back, in the setup's "Back",
+ * only while a controller is in use, with the printed letter ([FireLetters]).
+ */
+@Composable
+fun FireWideButton(
+    label: String,
+    pal: FirePal,
+    focused: Boolean,
+    modifier: Modifier = Modifier,
+    main: Boolean = false,
+    icon: List<String>? = null,
+    key: String? = null,
+    animate: Boolean = true,
+    onTap: (() -> Unit)? = null,
+) {
+    val shape = RoundedCornerShape(50)
+    val ink = fireInk(focused, pal.onFocus, if (main) pal.onAccent else pal.text, animate)
+    val box = modifier
+        .fireFocus(focused, FireFocusKind.Dense, FireWideSpec.BUTTON / 2, pal, animate)
+        .fillMaxWidth()
+        .height(FireWideSpec.BUTTON)
+        .clip(shape)
+        .fireFocusFill(focused, pal, shape, animate, if (main) Modifier.background(pal.accent, shape) else Modifier.fireGlass(pal, shape))
+        .fireTap(label, onTap)
+        .padding(horizontal = 10.dp)
+    if (icon != null) Column(box, Arrangement.spacedBy(3.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+        FireIcon(icon, ink, size = 20.dp)
+        BasicText(label, style = fireText(FireType.CAPS, if (main) ink else fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    } else Row(box, Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+        // on the cream of the focus the key is dark, or it would be gone
+        if (key != null) FireHintKey(key, if (focused) pal.copy(hintKey = pal.onFocus, onHintKey = pal.focusFill) else pal, size = FireSpec.HINT_KEY_COMPACT)
+        BasicText(label, Modifier.weight(1f, false), style = fireText(FireType.BUTTON, ink, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

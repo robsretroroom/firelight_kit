@@ -38,13 +38,13 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireMarks.kt` | `FireMark`: the seven logos in one colour, with the flame size for setup. `markAsIcon(ink)` gives the palette for a logo in place of an icon (a "Hearth" card or row), `markOnFocus()` for any other logo on the cream of focus. |
 | `FireType.kt` | Text sizes, `fireGameTitle`, `fireTitle`/`fireText`/`fireCaps`, `LocalFireSerif`, `FireFontScale` (caps Android's font size at 1.3; only Ember and Skewer follow it for now, see "Text size"). |
 | `FireIcons.kt` | `FireIcons` (one shared set: Hearth's icons plus those of the quick menus, games, the browser, files and the player) and `FireIcon`. |
-| `FireButtons.kt` | `FireButton` (Glass, Solid, Quiet, Accent for a dialog's main action, Primary for a page's main action, both in the accent), `FireIconButton`, `FireRow`. |
+| `FireButtons.kt` | `FireButton` (Glass, Solid, Quiet, Accent for a dialog's main action, Primary for a page's main action, both in the accent), `FireIconButton`, `FireRow`; `FireWideRow` with `FireWideButton`: the large row at the bottom, in the setup and for the actions of a page. |
 | `FireKeys.kt` | Hearth's key rows and sizes, `FireKey`. |
 | `FireDialog.kt` | `FireScrim`, `FireDialogCard` (without buttons for a window where choosing closes it). |
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
 | `FireStates.kt` | `FireLoadingLine` (`byClock = true` where two apps show it one after the other, so its light doesn't jump), `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimIcon`, `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
 | `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item). |
-| `FireSetup.kt` | `FireSetupFrame`, `FireSetupBar` (its last line, for a step an app draws itself), `FireOptionCard`, `fireSetupFlame`. |
+| `FireSetup.kt` | `FireSetupFrame`, `FireSetupBar` (its buttons, for a step an app draws itself), `FireOptionCard`, `fireSetupFlame`. |
 | `FireSplash.kt` | `FireSplashSpec` (Hearth's timing and sizes) and `FireSplashFrame`; each app's logo animation goes inside. |
 | `FireTour.kt` | `FireTourVeil` (dimmed layer with a hole 12 larger than the item; `hole = FireTourSpec.HOLE_ROW`, 2, for a row of a list) and `FireTourCard`. |
 | `FireBar.kt` | `FireBarButton` (the app's own button, with ember and percent while something runs), `FireTouchBar` (the row on a phone without a controller), `FireBottomBar` (the own button at the left, hints at the right; on the warm band or, with `band = false`, straight on the background; `item` draws each hint the app's own way, for example with its tour target and a tappable word, while the bar still places and drops them), `LocalFireBand`, `fireBarFade`, `fireSideFade`, `FireHints`, `FireHintItem`, `FireHintKey`. |
@@ -58,6 +58,7 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireRoost.kt` | Roost's logo (`FireRooster`, `FireRoosterMark`) and the parts of its lockscreen: `FireHoldHint` with `FireHoldSpec` (a hint that is held), `FireClock`, `FireHoldLight`, `FirePressEmbers`, `FireGameCard`. `FireStartingCard`, the Starting screen of a game started from Roost, is Cauldron's and Skewer's too. |
 | `FireSounds.kt` | Not a drawing part: the sounds of every app, `FireSound`, `FireSounds.play`, the splash sounds. See "Sounds". |
 | `HearthFolder.kt` | Not a drawing part: the names of the one Hearth folder and the format of `suite.json`. See "The Hearth folder". |
+| `FireLicenceText.kt` | `fireLicenceText`: joins the lines of a licence's paragraphs, so it fills any width. `FireLicences` does it by itself. |
 | `FireSettings.kt` | `FireSettingsPage` (the pages behind the cards), `fireListFade` and `fireAirScroll` (the soft edge of a list, and the room the row with the focus keeps from it), `FireSettingRow`, `FireSettingGroup`, `FireSettingValue`, `FireSwatches`, `FireSettingBar`, `FireAboutPanel`, `fireSettingsTabs`; `FireLicences` and `FireLicencePage`. |
 | `FireAbout.kt` | `FireAboutDialog`, the window behind "About Hearth", and `FireAboutWords`, the words of the group About. |
 | `FireUpdate.kt` | The app's own update (every app but Ember): `FireUpdate` with its words, `FireUpdateRow` in every state, `FireUpdateDialog`, `FireChangesDialog` ("What changed"), `fireUpdateNotes` (the first three points of a release's text, and a warning before them). |
@@ -260,6 +261,11 @@ Every screen, in every app:
 3. **Hint bar**, 56 high: the app's own button on the left, the controller hints on the right
    in a `FireHintRow`. Every hint is also a touch target, the key and the word beside it, but **the controller never
    stops on a hint**: it has the button itself. The same goes for the L1/R1 keys beside tabs.
+   **A hint's touch area is as high as the bar (56)** and reaches halfway to the next hint (`FireBottomBar` does it for every hint with an
+   `onClick`). Nothing looks different.
+   **An open window shows its own hints in the bar,** bright, in place of the page's: "A Select" and "B Back", or "A Close" when Close is its
+   only button. The page's old hints never stand dimmed behind it, because those buttons do nothing then. The window and its dimmed layer
+   end above the bar. Menus that open from the bar keep it as it is.
    **A hint is only there while its button does something.** While a button is greyed or a row is locked, its hint leaves
    the bar: no "A Select" on a locked row, no "Undo" while there is nothing to undo. It is back as soon as the button
    works again. The same goes for an empty list, an empty search field (no Delete, Space or Clear), and a line or card that
@@ -290,6 +296,11 @@ Every screen, in every app:
    **On a phone without a controller,** what a hint did for the whole page is a button in the bottom bar, with search at the right (the three game apps have
    it in the middle, see their row above). What it did for one row or tile sits behind a round "⋯" beside it; a single action gets its own round button.
    Where holding the item already opens the same menu, as with the games in Hearth and Cauldron, it needs no "⋯".
+   **Action buttons at the bottom of a page** on a narrow screen without a controller are one large row, as in the setup (`FireWideRow` with
+   `FireWideButton`): 56 high, equally wide, 8 between them, 16 from the edges. The main action stands at the right, in the accent colour; one
+   that can't be undone never has the accent. Where the words don't fit beside each other, the main action gets a row of its own below the
+   others. A round button for search is as high as the row and stands at its right end. Wildfire's row under a web page stays as it is, and
+   so does the row of the three game apps.
    The focus stays visible there too: no hints doesn't mean no focus.
    Lists of finished things keep their X. The way back out of a screen is always the round button in the header, never
    a button in the bottom bar; only Ember's keyboard, which has no header, has its "Close" there. In the setup "Back" stands
@@ -494,10 +505,10 @@ settings.
   that can be skipped says "Skip" until all its tasks are done, then "Next" (`fireSetupNext`).
   What a step holds scrolls when it doesn't fit and follows the focus, with a soft fade where more follows; the title, Back,
   Skip and Next always stay in view. Every edition of an app has its own pictures of the setup.
-  **The buttons of the setup are one large row, the same on every screen, with and without a controller** (Paul's decision; from kit 41 on,
-  and so are the three paragraphs below it): "Back", then "Skip" or "Next". They are 56 high and equally wide, with 8 between them, 16 above
+  **The buttons of the setup are one large row, the same on every screen, with and without a controller** (Paul's decision): "Back", then "Skip" or "Next". They are 56 high and equally wide, with 8 between them, 16 above
   the bottom edge, and together as wide as the words. Held upright they are 16 from the sides. They show words alone, no icons. A single
-  button takes the whole row. Three stand beside each other where their words fit; else the third gets a row of its own above. They never
+  button takes the whole row. Three stand beside each other where their words fit, the main one at the right; else the one in the middle gets a
+  row of its own above the other two. They never
   stand under the step, and they stay in the same place in every step.
   **The setup has no hints,** on wide screens too. While a controller is in use, the key that goes back stands in the button "Back", with the
   letter printed on it (28, `HINT_KEY_COMPACT`). Nothing else changes when the controller's first press comes. The focus is always visible.
@@ -534,10 +545,9 @@ settings.
   `confirmLetter` is empty.
 - **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done,
   then lit embers. The next one to do has brighter text than the others, never a ring: only the focus has a ring.
-  An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). The
-  hints are Hearth's: A Select, and B Back from the second step on. Ember's first step differs: it asks which button
-  confirms with the first press, unless Hearth's button layout already says so. Its hint is "A/B Press the one you use to confirm", the press
-  goes on to the next step, and Next is there for a finger only. On a narrow screen without a controller this step is left out. A step whose content may not fit scrolls that
+  An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). Ember's
+  first step asks which button confirms with the first press, unless Hearth's button layout already says so; its text says so, and no
+  hint repeats it. The press goes on to the next step, and Next is there for a finger only. On a narrow screen without a controller this step is left out. A step whose content may not fit scrolls that
   content, not the words above it, as in Hearth (a `Column(Modifier.weight(1f, fill = false).verticalScroll(…))` in it).
 - **Two cards in a row are equally high,** also when only one of them needs more lines.
 - **What the setup does with a choice** (every app that has the step):
@@ -569,7 +579,8 @@ settings.
   shows "Skip tour" in the hints. The one exception is a card that explains the menu itself: there Start may open it, as the card
   says, and that ends the tour. By touch every card has "Skip tour", except a last card with a button that only ends the
   tour ("Start playing"). Where every button also starts something, it stays. The buttons stand in this order: "Back",
-  "Skip tour", and "Next" at the far right. The card is 400 wide. A tour page that explains with a large picture instead of a
+  "Skip tour", and "Next" at the far right. In the hints A is always called "Next", also on the first card; only a last card names what A
+  does there, such as "Start playing". The card is 400 wide. A tour page that explains with a large picture instead of a
   hole (Ember's handheld) has, on a short screen like the G2's, a card in one row across the top instead: the title,
   Skip tour and Next, so the picture and its labels keep their full size.
 - **Splash:** the same frame in Hearth, Cauldron, Wildfire, Skewer, Woodpile and Roost (Ember has none): 5.2 seconds, the theme's background with the warm light,

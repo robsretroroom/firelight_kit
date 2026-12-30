@@ -6,6 +6,40 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit 41
+
+**New**
+- **`FireWideRow`** and **`FireWideButton`** (`FireButtons.kt`): one large row of buttons, 56 high, equally wide. In every step of a setup, and for the actions
+  of a page on a narrow screen without a controller. `end` holds a round button for search. `icon` stands over the word.
+- **`fireLicenceText`** (`FireLicenceText.kt`): joins the lines of a paragraph, so a licence fills any width. `FireLicences` and `FireLicencePage` do it by
+  themselves; a text that an app has joined already comes out as it is.
+- `reach` of `FireHintRow`; `FireBottomBar` uses it: a hint's touch area is as high as the bar.
+
+**Changed**
+- **`FireSetupFrame`**: the buttons are the large row on every screen. `hints` and `bar` are gone: the setup has no hints. `compact` and the new **`upright`**
+  have to be given. Held upright the logo (112) and the embers stand at the top of every step, the words right above the buttons. The panel reaches down
+  to the bottom. `buttons` takes `FireWideButton`s and is no `RowScope` any more.
+- **`FireSetupBar`**: only the buttons, with `start` and `end`.
+- `FireBottomBar`: nothing looks different, but a tap beside or above a hint counts too.
+
+**What each app does itself**
+- *Everyone:* the setup's buttons as `FireWideButton`: Back first, the main one last, with three the additional one in the middle. `key` on Back while a
+  controller is in use, with the printed letter. No hints in the setup. Cards one per row held upright, two on 4:3 and wide. A step's content never fills
+  the height (`weight(1f, fill = false)`). Focus and what the buttons do stay. `onClick` for every hint of a bar. The own joining of licence lines goes.
+  New pictures of the setup: every step in 16:9, and a step with cards also in 4:3, square, on a phone sideways and upright, by touch and with a controller.
+- *Hearth:* its own `SetupPage` like the kit's frame. The last step: Back, "Use as home app", "Start Hearth".
+- *Hearth, Cauldron, Ember:* an open window shows its own hints in the bar. *Hearth, Cauldron:* windows end above the bar.
+- *Ember:* "Back" on the last step too. "Try it yourself" with `FireSetupBar`. The first step without its hint.
+- *Woodpile, Skewer:* the actions at the bottom of their pages held upright as `FireWideRow`. *Woodpile:* "Next" is the main button (`main`) on every step.
+- *Skewer:* "Update anyway" in the accent, as in the other apps.
+- *Cauldron, Woodpile, Roost:* A is called "Next" in the tour. *Cauldron:* a test picture of "Update without a backup?".
+- *Woodpile, Roost:* the font's copyright in the licences is 2020. *Wildfire:* its 4:3 test pictures of windows with the bar.
+
+**What changes in pictures:** every step of the setup; windows in Hearth, Cauldron and Ember; the bottom of Woodpile's and Skewer's pages held upright;
+the tour's hints in three apps; licences in Roost and Ember.
+
+**In the guide:** the setup's buttons, the setup held upright, a hint's touch area, the hints of a window, action buttons, the tour's "Next".
+
 ## Kit 40
 
 **New**
