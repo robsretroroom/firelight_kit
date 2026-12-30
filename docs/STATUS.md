@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 08:15. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 08:18. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 38 (`86fb70b`).** After it only the guide changed. Next: kit 39, only when Paul says "build kit 39".
 
@@ -27,7 +27,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
      focus stays), clear of Android's own bar.
    - Apps: Hearth has changed its own code already (`00c7365`, goes out with its next version). Skewer's own way in `SetupScreen.kt` goes.
      Ember's step "Try it" follows. Woodpile corrects the line in its `docs/checklist.md`.
-2. **The two files in every app** (`CLAUDE.md` with Paul's rules, `docs/STATUS.md`), so a new chat can take over an app: one message for all.
+2. **The two files in every app** (`CLAUDE.md` with Paul's rules, `docs/STATUS.md`), so a new chat can take over an app. The messages are given; each app
+   makes them with its next version. `docs/FIRELIGHT-MOVE.md` goes then. Until 0.3.0 is on `main`, a new chat is told the branch.
 
 ## Open
 

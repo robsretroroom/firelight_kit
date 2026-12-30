@@ -75,7 +75,7 @@ screen; the apps build those places from the smaller parts.
 
 ## From the canvas to the code
 
-Each app also has `docs/FIRELIGHT-MOVE.md` (its own screens, in the order to move them) and a bridge from its own
+Each app of the first four also has a bridge from its own
 drawing parts to the kit (`…Bridge.kt` in its Firelight folder).
 
 Every board of the canvas page "Firelight — all four apps" has a layout that draws it. To build a screen, call its
@@ -177,7 +177,7 @@ of pixels.
   `real_<screen>`. Then the picture comparison guards the real screen too, not only the kit's layout. A screen that
   cannot be drawn without the device (the live game, a web page, a system service) gets its parts drawn instead.
 - **Parts without their own board** (a dialog, a list or an editor the canvas does not show): build them only from
-  the kit's parts and `FirePal`, following the closest board, as the app's `FIRELIGHT-MOVE.md` names it ("Dialog,
+  the kit's parts and `FirePal`, following the closest board in the table above ("Dialog,
   Picker", "Settings pages", "Long-press menu"). No new colours, sizes, surfaces or kinds of focus.
 - **When nothing fits:** if a part needs a new part of the kit, a layout the canvas does not show, or anything that
   is not on the canvas or in this file, stop and ask first. Do not invent it.
