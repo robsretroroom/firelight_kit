@@ -293,7 +293,7 @@ Every screen, in every app:
    The focus stays visible there too: no hints doesn't mean no focus.
    Lists of finished things keep their X. The way back out of a screen is always the round button in the header, never
    a button in the bottom bar; only Ember's keyboard, which has no header, has its "Close" there. In the setup "Back" stands
-   beside "Next", in the line of the hints. Wildfire's bar over a web page keeps its "Back", which goes to the previous web page.
+   beside "Next". Wildfire's bar over a web page keeps its "Back", which goes to the previous web page.
    A bar that would hold nothing, no hints and no touch buttons, can be left out, so the content gets its room (`bar = false`
    on `FireSettingsPage`, `FireSettingsHome`, `FireSetupFrame` and `FireLicences`).
    Hint keys are 40 (`FireSpec.HINT_KEY`, letter 14), a comfortable finger target; 28 (`HINT_KEY_COMPACT`, letter 12)
@@ -489,21 +489,23 @@ settings.
 - **Setup:** one frame in every app: a glass panel on the left with the logo, which grows with each step, and
   the steps as embers, at Hearth's sizes (`FireSetupSpec`; title 28, text 16), the words in the middle; on the right
   "STEP n OF m" on every step, also the first and the last, the title, a sentence, the step (choices as option cards, two per
-  row). Back, Skip and Next stand in the line of the hints, starting under the words, at the same place in every step. On a
-  4:3 screen they stand there too, in line with the words (24 from the edge). With and without hints, so they and the focus
-  stay where they are when the controller's first press brings the hints. They never stand under the step: there they would jump up and down
-  with what the step holds (Paul's decision). Where buttons and hints don't both fit, the hints give way, B first. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
-  (`fireSetupCount`). B goes back, every step says "Next", only the last button has its own words. On a
-  narrow screen (a phone held upright, 4:3: `compact`) there is no panel, as in Hearth: the logo stands small (64) above
-  the title of the first step only, and it is the whole logo. A step
+  row). A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
+  (`fireSetupCount`). B goes back, every step says "Next", only the last button has its own words. A step
   that can be skipped says "Skip" until all its tasks are done, then "Next" (`fireSetupNext`).
   What a step holds scrolls when it doesn't fit and follows the focus, with a soft fade where more follows; the title, Back,
   Skip and Next always stay in view. Every edition of an app has its own pictures of the setup.
-  **On a phone held upright** (from kit 41 on; until then as on 4:3) Back, Skip and Next are as large as the buttons of the library's
-  touch row (`FireTouchBar`): 56 high, equally wide, together as wide as the screen, 16 from the sides and from the bottom, 8 between
-  them. They show words alone, no icons. A single button takes the whole width; a third one gets a row of its own above the other two.
-  Colours and focus are those of every button. No hints show there, also with a controller, because the buttons take the whole line. So
-  nothing moves when the controller's first press comes (Paul's decision).
+  **The buttons of the setup are one large row, the same on every screen, with and without a controller** (Paul's decision; from kit 41 on,
+  and so are the three paragraphs below it): "Back", then "Skip" or "Next". They are 56 high and equally wide, with 8 between them, 16 above
+  the bottom edge, and together as wide as the words. Held upright they are 16 from the sides. They show words alone, no icons. A single
+  button takes the whole row. Three stand beside each other where their words fit; else the third gets a row of its own above. They never
+  stand under the step, and they stay in the same place in every step.
+  **The setup has no hints,** on wide screens too. While a controller is in use, the key that goes back stands in the button "Back", with the
+  letter printed on it (28, `HINT_KEY_COMPACT`). Nothing else changes when the controller's first press comes. The focus is always visible.
+  **Held upright** the logo stands at the top in the middle of every step, 112 high, and grows as in the panel. The steps stand below it as a
+  row of embers. The words and the cards stand right above the buttons, near the thumb, with one card per row. Where a step needs the room,
+  the logo gets smaller first, then it goes; only then does the step scroll.
+  **On 4:3 and square screens** there is no panel either, and the logo stays small (64), above the title of the first step only, where it is
+  the whole logo. There are two cards per row, as on a wide screen.
 - **The logo grows with the steps** (`FireGrowth`, `FireSetupLogo`; the frame does it by itself). In every app the flame gets a
   little larger with each step, and the small parts come one after the other, each with a step of its own: in Cauldron three
   bubbles rise out of the pot, in Ember two sparks fly up, in Wildfire three, in Skewer three pieces slide onto the skewer from
