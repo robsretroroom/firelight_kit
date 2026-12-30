@@ -6,6 +6,37 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit 38
+
+**New**
+- **Roost**, the seventh app: `FireApp.Roost` everywhere a logo is drawn, `FireSound.SplashRoost`, and `FireRoost.kt` with its logo, the hint
+  that is held, the big clock, the light behind a hold, the embers of a combination and the game's card.
+- **`FireStartingCard`**, the Starting screen of a game started from Roost: the same in Roost, Cauldron and Skewer.
+- **Names for every text size** in `FireType` (setup, tour, tiles, tabs, Starting, a file with the focus, the clock). No size changes.
+- **`fireBlur`** (Hearth's blur without Coil) and **`FireVeil`** (the veil over a picture of one's own).
+- **`FireTourVeil(hole = FireTourSpec.HOLE_ROW)`** for a tour that explains a row of a list.
+- **`FireLoadingLine(byClock = true)`**: its light doesn't jump when another app goes on with it. **`FireHintItem(gap)`**.
+
+**Put right**
+- **`FireSetupFrame`** on 4:3: Back, Skip and Next stand in the last line with and without hints. Before, the first press on a controller moved
+  them, and the one with the focus lost it.
+- **`FireSetupBar`** leaves a hint out that doesn't fit; before, it squeezed A until its word was gone.
+- The default hints of the settings, the cards and the licences stand in the order of every bar, and the search's have "Results" only with
+  something typed.
+
+**What each app does itself**
+- *Everyone:* sizes of its own get their name from `FireType`. A tour that explains a row of a list takes `HOLE_ROW`. The page for typing a
+  text starts on Q. The test for updates (every app but Ember). The new colour of the icon, also in the ready-made pictures.
+- *Hearth:* its way round `FireSetupBar` goes; its own setup on 4:3 like the kit's; the link to Roost; `backgroundBlur` in the theme provider.
+- *Cauldron, Skewer:* `FireStartingCard` for a start from Roost. *Cauldron, Roost:* Hearth's `backgroundBlur` while they match Hearth.
+- *Roost:* its folder `ui/roost` goes as far as the kit has the parts.
+
+**What changes in pictures:** the setup on 4:3 without hints (the buttons move to the last line), and pictures made with the kit's default hints
+(their order). The new sizes' names, the blur and the veil change nothing.
+
+**In the guide:** "Roost, the lockscreen", "Handover from Roost", the setup on 4:3, the Background blur from Hearth, sheets over other apps, the names of
+the text sizes, the colours of the icons.
+
 ## Kit 37
 
 **New**

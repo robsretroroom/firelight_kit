@@ -10,10 +10,11 @@ The shared look of the Firelight apps: one design, one set of files, for Android
 | [Ember](https://github.com/robsretroroom/ember_keyboard) | On-screen keyboard |
 | [Wildfire](https://github.com/robsretroroom/wildfire_browser) | Web browser |
 | [Woodpile](https://github.com/robsretroroom/woodpile_files) | File app |
+| [Roost](https://github.com/robsretroroom/roost_lockscreen) | Lockscreen for rooted handhelds |
 
 ## What is in here
 
-- `kit/`: the 31 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
+- `kit/`: the 32 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
 - `FIRELIGHT.md`: the design guide. It says how the parts are used and how the apps behave.
 - `CHANGES.md`: what is new in each kit, and what an app has to do itself when it takes it.
 - `firelight.gradle`: brings the kit into an app's build.

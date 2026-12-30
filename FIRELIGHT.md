@@ -1,13 +1,14 @@
 # Firelight
 
-Firelight is the design of Hearth, Cauldron, Ember, Wildfire, Skewer and Woodpile. This file and the kit live in one
+Firelight is the design of seven apps: Hearth, Cauldron, Ember, Wildfire, Skewer, Woodpile and Roost. This file and the kit live in one
 repository, `firelight_kit`, and are changed only there. Each app links to one version of it, so an app takes a new kit
 and guide when it is ready for them (see `README.md`). `CHANGES.md` says what is new in each kit and what an app has to do
 itself; read it before taking a new one.
 
 The mockups and notes are on the design canvas "Kindling UI rework", page "Firelight — all four apps" (its old name; it shows Hearth, Cauldron, Ember and Wildfire):
 https://claude.ai/artifact/6NdwN6kpczfkJKexAX8eSW (opens for its owner). When this file and the canvas disagree,
-this file wins. Skewer came later and has a canvas of its own, "Skewer in Firelight".
+this file wins. Skewer came later and has a canvas of its own, "Skewer in Firelight", and so has Roost: "Roost for the guide chat". For Roost the
+section "Roost, the lockscreen" counts.
 
 ## The idea
 
@@ -19,11 +20,11 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
   focus, page changes, splash, setup, tours, the handover from Hearth to Cauldron or Skewer.
 - Firelight changes the look. Elements stay where each app has them, except where this guide gives one place or one way for
   all apps; then the guide counts.
-- The six apps look like one family: same header, same hint bar, same focus, same settings layout, same setup.
+- The seven apps look like one family: same header, same hint bar, same focus, same settings layout, same setup.
 
 ## The Firelight kit
 
-28 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer and Woodpile: `firelight` beside their UI code), the same in all six apps apart
+29 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer, Woodpile and Roost: `firelight` beside their UI code), the same in every app apart
 from the package line. Use them; do not rebuild their parts by hand. They only draw: none of them is focusable or
 decides where focus goes. Each app passes `focused` and puts its own focus handling in the modifiers, as today.
 
@@ -31,21 +32,21 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 |---|---|
 | `FireSpec.kt` | Every measurement: focus (GROW 4, RING 1, GLOW 8, INNER_RING 2, REACH 12), GAP 24, EDGE 12, header and hint bar 56, corner radii, focus time. |
 | `FirePalette.kt` | `FirePal`, every colour of Dark, Light and AMOLED; `firePal(mode, accent)`; `fireModeOf(name, isDark)` for Hearth's theme names. |
-| `FireFocus.kt` | `Modifier.fireFocus(...)`: the one focus look of all six apps, `Grow` or `Dense`; `fireFocusFill` and `fireInk` fade the fill and the text with it; `fireLongName` scrolls a cut-off name by. |
-| `FireSurfaces.kt` | `fireGlass`, `fireSolid`, `FireBackdrop` (background, artwork, warm light), `FireEmberDot`. |
+| `FireFocus.kt` | `Modifier.fireFocus(...)`: the one focus look of every app, `Grow` or `Dense`; `fireFocusFill` and `fireInk` fade the fill and the text with it; `fireLongName` scrolls a cut-off name by. |
+| `FireSurfaces.kt` | `fireGlass`, `fireSolid`, `FireBackdrop` (background, artwork, warm light), `FireEmberDot`, `fireBlur` (the blur of every background), `FireVeil` with `FirePictureSpec` (the veil over a picture of one's own). |
 | `FireHints.kt` | `FireHintRow`: hints that are measured, never guessed: the gaps close first, then hints go by priority. `fireInOrder` puts them in the order of every bar. |
-| `FireMarks.kt` | `FireMark`: the six logos in one colour, with the flame size for setup. `markAsIcon(ink)` gives the palette for a logo in place of an icon (a "Hearth" card or row), `markOnFocus()` for any other logo on the cream of focus. |
+| `FireMarks.kt` | `FireMark`: the seven logos in one colour, with the flame size for setup. `markAsIcon(ink)` gives the palette for a logo in place of an icon (a "Hearth" card or row), `markOnFocus()` for any other logo on the cream of focus. |
 | `FireType.kt` | Text sizes, `fireGameTitle`, `fireTitle`/`fireText`/`fireCaps`, `LocalFireSerif`, `FireFontScale` (caps Android's font size at 1.3; only Ember and Skewer follow it for now, see "Text size"). |
 | `FireIcons.kt` | `FireIcons` (one shared set: Hearth's icons plus those of the quick menus, games, the browser, files and the player) and `FireIcon`. |
 | `FireButtons.kt` | `FireButton` (Glass, Solid, Quiet, Accent for a dialog's main action, Primary for a page's main action, both in the accent), `FireIconButton`, `FireRow`. |
 | `FireKeys.kt` | Hearth's key rows and sizes, `FireKey`. |
 | `FireDialog.kt` | `FireScrim`, `FireDialogCard` (without buttons for a window where choosing closes it). |
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
-| `FireStates.kt` | `FireLoadingLine`, `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
+| `FireStates.kt` | `FireLoadingLine` (`byClock = true` where two apps show it one after the other, so its light doesn't jump), `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
 | `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item). |
 | `FireSetup.kt` | `FireSetupFrame`, `FireSetupBar` (its last line, for a step an app draws itself), `FireOptionCard`, `fireSetupFlame`. |
 | `FireSplash.kt` | `FireSplashSpec` (Hearth's timing and sizes) and `FireSplashFrame`; each app's logo animation goes inside. |
-| `FireTour.kt` | `FireTourVeil` (dimmed layer with a hole 12 larger than the item) and `FireTourCard`. |
+| `FireTour.kt` | `FireTourVeil` (dimmed layer with a hole 12 larger than the item; `hole = FireTourSpec.HOLE_ROW`, 2, for a row of a list) and `FireTourCard`. |
 | `FireBar.kt` | `FireBarButton` (the app's own button, with ember and percent while something runs), `FireTouchBar` (the row on a phone without a controller), `FireBottomBar` (the own button at the left, hints at the right; on the warm band or, with `band = false`, straight on the background; `item` draws each hint the app's own way, for example with its tour target and a tappable word, while the bar still places and drops them), `LocalFireBand`, `fireBarFade`, `fireSideFade`, `FireHints`, `FireHintItem`, `FireHintKey`. |
 | `FireHeader.kt` | `FireCameraStrip` and `FireCamera` (the strip beside the camera on a screen held upright), `fireCameraSides`, `Modifier.fireClearOfCamera` and `FIRE_CAMERA_GAP` (sideways), `FireHeader`, `FireBrand` (logo and serif title), `FireStatus` (clock and battery), `FireTabs`, `FireScrollTabs` and `FireScrollTabLabel` (the scrolling tab row of Hearth and Cauldron). |
 | `FireTiles.kt` | `FireTile`, `FireContinueTile`, `FireIconTile` (an icon or picture over a bar with the name) with `fireLightOutline`, `FirePictureTile` (a picture to choose, with the check mark), `FireCover`, `FireMissingCover`. |
@@ -53,8 +54,9 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireQuick.kt` | `FireQuickPanel`, its movement (`FireQuickSlide`, `FireQuickMotion`, `fireQuickPlace`, `fireQuickPull`, `FireQuickGrip`), `FireQuickTabs`, `FireSliderCard`, `FireToggleTile`, `FireQuickRow`, `FireSwitch`, `FireStepper`, `FireBarTrack`. |
 | `FireField.kt` | `FireField` (search, address, find), `FireLinesField` (a text of several lines), `FireKeyGrid`, `FireSearchScreen` with `fireSearchHints`, `fireSearchOrder`, `fireSearchKey` and `FireSearchEmpty`. |
 | `FireGamePage.kt` | `FireGamePage`, held upright `FireGameUpright`, `FireGameWords` under the covers of Showcase held upright, `FireBanner` for the picture held sideways with `onArt`, `FireArtLabel` and `fireHalos` for the words on it, `FireLogoBox` with `FireLogoSpec`, `FireBigCover`, `FireFact`. |
-| `FireStarting.kt` | `FireStarting`: the Starting screen of the handover. |
-| `FireSounds.kt` | Not a drawing part: the sounds of all six apps, `FireSound`, `FireSounds.play`, the splash sounds. See "Sounds". |
+| `FireStarting.kt` | `FireStarting`: the Starting screen of the handover. For a start from Roost see `FireRoost.kt`. |
+| `FireRoost.kt` | Roost's logo (`FireRooster`, `FireRoosterMark`) and the parts of its lockscreen: `FireHoldHint` with `FireHoldSpec` (a hint that is held), `FireClock`, `FireHoldLight`, `FirePressEmbers`, `FireGameCard`. `FireStartingCard`, the Starting screen of a game started from Roost, is Cauldron's and Skewer's too. |
+| `FireSounds.kt` | Not a drawing part: the sounds of every app, `FireSound`, `FireSounds.play`, the splash sounds. See "Sounds". |
 | `HearthFolder.kt` | Not a drawing part: the names of the one Hearth folder and the format of `suite.json`. See "The Hearth folder". |
 | `FireSettings.kt` | `FireSettingsPage` (the pages behind the cards), `fireListFade` and `fireAirScroll` (the soft edge of a list, and the room the row with the focus keeps from it), `FireSettingRow`, `FireSettingGroup`, `FireSettingValue`, `FireSwatches`, `FireSettingBar`, `FireAboutPanel`, `fireSettingsTabs`; `FireLicences`. |
 | `FireUpdate.kt` | The app's own update (every app but Ember): `FireUpdate` with its words, `FireUpdateRow` in every state, `FireUpdateDialog`, `FireChangesDialog` ("What changed"), `fireUpdateNotes` (the first three points of a release's text, and a warning before them). |
@@ -99,6 +101,8 @@ data (`FirelightShotsTest`): compare a changed layout with its board before it s
 | Splash | `FireSplashFrame` with the app's logo animation (`HearthSplashLogo`) |
 | Tour | `FireTourVeil` and `FireTourCard` |
 | Handover (Hearth, Cauldron, Skewer) | `FireStarting` (Cauldron passes `progress` and `mark`; Skewer opens on Hearth's picture and goes on from there) |
+| Handover from Roost (Roost, Cauldron, Skewer) | `FireStartingCard` |
+| Roost — Lockscreen | `FireClock`, `FireGameCard`, `FireHoldHint` in a `FireBottomBar`, `FireHoldLight` behind them |
 | Settings (every app) | `FireSettingsHome` with the app's `…SettingsCards` |
 | App icons | not code: each app's launcher icon |
 | Dialog, Picker, Permission | `FireScrim` and `FireDialogCard` (pickers: `FireRow` with `ember`) |
@@ -323,7 +327,7 @@ Every screen, in every app:
   The list has twelve, Flare last: the apps save the accent by its position, so a new one only ever goes at the end.
   The heading over the colours names the one with the focus, else the chosen one: "Accent colour · Blue". Only Flare says
   more: "Accent colour · Flare, with grey surfaces". While Hearth sets the colour it says "Accent colour · Set in
-  Hearth", with the lock, whichever colour has the focus. The same in the setup and in Settings, in all six apps.
+  Hearth", with the lock, whichever colour has the focus. The same in the setup and in Settings, in every app.
 - The hint keys follow it too: the same light keys with dark letters, in the accent's tint, so they read as well as
   before (Cauldron's touch controls with them).
 - **Red** (`FirePal.danger`) is only for switching the device off: the whole row or button red with white text, in every
@@ -339,15 +343,18 @@ Every screen, in every app:
 - Titles use Fraunces (bundle it in every app and list it under Licences, OFL); all other text the sans.
   Serif titles get a minimum height, never a fixed one.
 - **One size for each kind of text,** the same in all apps. An app takes it from the kit (`FireType`) and writes no number of its own:
-  screen title 30; title of a window or of a card 24; title of an options menu 22; a game's name on its page 44, with more than 26 letters 32, on a 4:3 screen 28, held upright 30;
+  screen title 30; title of a window or of a card 24; title of an options menu 22; a game's name on its page 44, with more than 26 letters 32, on a 4:3 screen 28, held upright 30 (`GAME_TITLE_UPRIGHT`);
   in Showcase held sideways 36; in a list 21 in the serif with the focus, 17 in the plain font without; a row 16, the quiet line under it 13; other text 15; hints 14; small capitals 12.
+  Every place has its name in `FireType`: the setup (`SETUP_TITLE`, `SETUP_TEXT`, `SETUP_STEP`, `SETUP_CHOICE`), the tour, the tiles, the
+  Starting screen, a file's name with the focus (`FILE_NAME_FOCUSED`, 18), and Roost's clock (`CLOCK_WORDS` 72, `CLOCK_NUMBERS` 140).
 - **Plain text** has the weight Medium, also in quiet lines, a row's title SemiBold, longer texts to read Normal (a game's summary, the
   sentence of a setup step, a tour, the licences), and no extra space between the letters: `fireText`, never Material's own text style.
-- Logos are `FireMark`, white on Dark and AMOLED, dark brown on Light. Where an app names another app (a "Hearth" card, a "Connect Hearth" row, a "Use Hearth's folders" button), it shows that app's real logo with `FireMark`, in the colour the icons beside it have there, at rest and with the focus (`pal.markAsIcon(ink)`; Paul's decision); never a home-made icon that imitates it. A logo that doesn't stand in for an icon (headers, setup, splash, Starting) keeps its own colours, on focus with `pal.markOnFocus()`. All six share the family's flame, in `mark`, its heart a real hole (`fireFlame`). Ember's is the bed of coals: three coals and the flame on them in `mark`, two sparks in
+- Logos are `FireMark`, white on Dark and AMOLED, dark brown on Light. Where an app names another app (a "Hearth" card, a "Connect Hearth" row, a "Use Hearth's folders" button), it shows that app's real logo with `FireMark`, in the colour the icons beside it have there, at rest and with the focus (`pal.markAsIcon(ink)`; Paul's decision); never a home-made icon that imitates it. A logo that doesn't stand in for an icon (headers, setup, splash, Starting) keeps its own colours, on focus with `pal.markOnFocus()`. All seven share the family's flame, in `mark`, its heart a real hole (`fireFlame`). Ember's is the bed of coals: three coals and the flame on them in `mark`, two sparks in
   `markDim`. Wildfire's is the treeline: two pines and the flame between them in `mark`, three sparks in `markDim`. Cauldron's pot (rim, body and legs) and the small fire under it (60 % of Hearth's flame) are `mark`, with a
   thin gap between them; the bubbles above it are `markDim`. Skewer's is three pieces (a square, a ball, a
   square) in `mark` on a skewer in `markDim`, tilted over the family's flame. Woodpile's is five logs, three below and two
-  on them, with the flame on top, all in `mark`; the middle of each log is a real hole. Each app's own animated logo (splash, setup,
+  on them, with the flame on top, all in `mark`; the middle of each log is a real hole. Roost's is a rooster, always with its comb, which is the family's flame: head and comb in `mark`,
+  beak and wattle in `markDim`, the eye a real hole. It sleeps in its logo and wakes in the setup, the splash and while it unlocks. Each app's own animated logo (splash, setup,
   handover) keeps its code and timing but takes `FirePal.mark` and `markDim`, and `fireFlame` for the flame.
 - **Every gap in a logo is a real hole, never painted:** the heart of the flame, the gap between the flame and the coals,
   the pines or the pot. So glass, artwork and cards show through, whatever their colour. This holds for the apps' own
@@ -357,9 +364,11 @@ Every screen, in every app:
 
 - **Glass** (`fireGlass`): tiles, panels and bars over content the app draws itself.
 - **Solid** (`fireSolid`): over the game, over a web page, inside the keyboard, and for tour cards. Never glass there.
-- **Background** (`FireBackdrop`): always the whole screen. Artwork is blurred the way Hearth does it, with Coil's
-  `BlurTransformation` and the Background blur setting (0 to 30, the same slider in every app), never with
-  `Modifier.blur`. A game's own page shows its picture sharp. Cauldron's pause menu blurs a still of the game taken
+- **Background** (`FireBackdrop`): always the whole screen. Artwork is blurred the way Hearth does it, with `fireBlur` (or Coil's
+  `BlurTransformation`, which gives the same picture) and the Background blur setting (0 to 30, 12 at first, the same slider in every app), never with
+  `Modifier.blur`. While an app matches Hearth, Hearth's blur counts there too and the slider says "Set in Hearth"; Hearth hands it over as
+  `backgroundBlur`, a whole number from 0 to 30, beside the theme. An older Hearth without it: the app's own value. A person's own picture
+  lies under a veil in the background's colour, 42 % on Dark and AMOLED, 72 % on Light (`FireVeil`). A game's own page shows its picture sharp. Cauldron's pause menu blurs a still of the game taken
   when it pauses, never the live game.
 - **A background that follows the focus** (Showcase): it changes 0.3 s after the focus rests and fades in 0.3 s from the old picture
   straight to the new one, never through the plain room. Without animations it changes at once.
@@ -387,7 +396,7 @@ The same everywhere, through `Modifier.fireFocus`:
 
 ## Embers
 
-One sign for on and off in all six apps: a **lit ember** (`FireEmberDot`, lit) means on, ready, done or the current
+One sign for on and off in every app: a **lit ember** (`FireEmberDot`, lit) means on, ready, done or the current
 step; an **unlit coal** means off, missing or still to come. Platforms with no emulator, switches that are off and
 setup steps still to come are coals.
 
@@ -444,7 +453,7 @@ settings.
   pause menu instead. The box keeps its height with or without a logo, so nothing below it moves.
 - **Settings:** the first page is cards, one card per page, as many as the app needs (Hearth has eight). The canvas
   shows six as a start: what the app does (Hearth: Library, Artwork, Emulators; Cauldron: Library, Playing, Hearth;
-  Ember: Typing, Try it, Hearth; Wildfire: Privacy, Sites, Hearth), then the same three in every app: Look
+  Ember: Typing, Try it, Hearth; Wildfire: Privacy, Sites, Hearth; Roost: Lockscreen, Combination, Hearth), then the same three in every app: Look
   and sound, Controls, System. Every app gets one card per page (Paul's decision); which pages, and so which cards, ask him before settling them. A card opens
   its page; L1 and R1 switch pages; B goes from a page back to the cards. The header is Hearth's: a round back button
   (a focus stop, as Hearth's header buttons: the app makes it one through `backModifier`), "Settings" on the cards and the page's name with "Settings" beside it on a page (`FireScreenTitle`; the word is left out where it doesn't fit in full), and
@@ -479,8 +488,8 @@ settings.
   the steps as embers, at Hearth's sizes (`FireSetupSpec`; title 28, text 16), the words in the middle; on the right
   "STEP n OF m" on every step, also the first and the last, the title, a sentence, the step (choices as option cards, two per
   row). Back, Skip and Next stand in the line of the hints, starting under the words, at the same place in every step. On a
-  4:3 screen with a controller too, there in line with the words (24 from the edge). Only on a phone held upright, and on a
-  narrow screen without hints, they stand under the step. Where buttons and hints don't both fit, the hints give way, B first. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
+  4:3 screen too, there in line with the words (24 from the edge), with and without hints, so they and the focus stay where they are when
+  the controller's first press brings the hints. Only on a phone held upright they stand under the step. Where buttons and hints don't both fit, the hints give way, B first. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
   (`fireSetupCount`). B goes back, every step says "Next", only the last button has its own words. On a
   narrow screen (a phone held upright, 4:3: `compact`) there is no panel, as in Hearth: the logo stands small (64) above
   the title of the first step only, and it is the whole logo. A step
@@ -491,7 +500,7 @@ settings.
   little larger with each step, and the small parts come one after the other, each with a step of its own: in Cauldron three
   bubbles rise out of the pot, in Ember two sparks fly up, in Wildfire three, in Skewer three pieces slide onto the skewer from
   its tip (the places still empty show as thin outlines), in Woodpile five logs are stacked, with the same outlines.
-  Hearth has only its flame. The kit spreads the parts over any number of
+  In Roost the rooster wakes: its eye opens step by step and its beak on the last. Hearth has only its flame. The kit spreads the parts over any number of
   steps, and the logo is always whole on the last one. Back takes the last part away again. 0.8 seconds, at once with
   animations off. Pages inside a step only make the flame a little larger.
 - **What a setup asks, and in which order:** only what the app needs or what is hard to find later. Everything else is in
@@ -539,7 +548,7 @@ settings.
     covers, backgrounds, logos and wide capsules. Pictures that are there stay. Restoring later, in the settings, starts
     the same search.
 - **Tours:** a solid card beside the item, with a hole 12 larger than the item. Only where the tour explains a row of a list,
-  the hole is 2 larger instead of 12, so it doesn't reach into the next row. The list itself and its focus stay as they are.
+  the hole is 2 larger instead of 12, so it doesn't reach into the next row (`FireTourSpec.HOLE_ROW`). The list itself and its focus stay as they are.
   The real focus sits on the card's
   button, so the veil draws the focus glow and a thin ring (1.5) round the item, only outside its edge, as Hearth's tour
   does (`FireTourVeil`; several items at once with its list form). The hole always takes the **whole** element the step names (the outermost focusable item, with its
@@ -552,10 +561,10 @@ settings.
   "Skip tour", and "Next" at the far right. The card is 400 wide. A tour page that explains with a large picture instead of a
   hole (Ember's handheld) has, on a short screen like the G2's, a card in one row across the top instead: the title,
   Skip tour and Next, so the picture and its labels keep their full size.
-- **Splash:** the same frame in Hearth, Cauldron, Wildfire, Skewer and Woodpile (Ember has none): 5.2 seconds, the theme's background with the warm light,
+- **Splash:** the same frame in Hearth, Cauldron, Wildfire, Skewer, Woodpile and Roost (Ember has none): 5.2 seconds, the theme's background with the warm light,
   the logo 210 wide, the name 32 in the serif, "by Rob's Retro Room" 12 under it, the same fade in and out. Each app
   keeps its own logo animation inside that frame. A tap skips it. The splash plays each time the setup is finished, also after "Run the setup again" in Settings. Not when the setup is left early,
-  and not without animations.
+  and not without animations. In Roost only when "Try it now" has worked.
 - **Android's start screen** (the window Android shows while an app loads): Firelight's background, never grey. It shows the app's logo,
   or no logo where the app's own splash follows on every start (Cauldron, Skewer). It follows the theme chosen in the app
   (`setSplashScreenTheme`): dark brown, black on AMOLED, light with a dark logo on Light.
@@ -578,6 +587,14 @@ settings.
   waits for the animation; without animations the end picture shows at once. No launch window or slide shows between the
   apps. Skewer's answer is one short sound as the skewer lands (1.45 s): a small wooden knock, then a soft sizzle, at
   `hearthVolume`. It is one of Skewer's own sounds, not in `FireSounds.kt`, because no other app plays it.
+- **Handover from Roost:** Hearth starts the game for Roost and tells Cauldron and Skewer so: `hearthStart` = `roost`, and as addresses to
+  read, with the right to read them, `hearthCover` and `hearthArt` where there is one; `title`, `hearthMode`, `hearthAccentBase` and
+  `hearthVolume` as always. Roost, Cauldron and Skewer then show the same screen, `FireStartingCard`: the lockscreen's card in the
+  middle on the softly blurred artwork, else the blurred cover, else the warm room, with "STARTING" and the loading line. Nothing moves
+  when one app takes over from the other: no logo, no sound of the app, no slide. When the game shows, the card fades over it in a
+  quarter of a second, at once without animations. What Skewer has to say while it takes long stands as a quiet line under the card.
+  A start that fails shows the app's usual message. An app that doesn't know `hearthStart` shows Hearth's picture as before, and a
+  start from Hearth itself stays as it is.
 - **Tiles with an icon or a picture** (`FireIconTile`: apps, running apps, sites): the picture on top on its own
   background, a quiet bar with the name below. Focused, only the bar flips. A one-colour icon beside the name flips with
   the text (`fireLightOutline` tells it); coloured icons stay as they are.
@@ -627,6 +644,46 @@ settings.
   carries ready-made pictures of its icon (`mipmap-*dpi`) renews them with every change of the icon: some file managers show
   those for an APK.
 
+## Roost, the lockscreen
+
+Roost is a lockscreen for rooted handhelds. It uses the kit like every other app; this section holds what only a lockscreen needs. Its
+logo, clock, card and hints are in `FireRoost.kt`.
+
+- **What is on it:** the rooster at the top left; the date and the time in the lower left; at the lower right the game played last, when
+  Hearth names one; in the bar "Hold to unlock" and, with a game, "Hold to play". No app's own button, no Start menu, no search.
+- **The time** in words (72, up to three lines) or in numbers (140), on narrow screens 48 and 96 (`FireClock`). In words, exactly on five
+  minutes "Quarter to ten"; one or two minutes later "Just past quarter to ten"; three or four later "Nearly ten to ten"; on the full
+  hour "Ten o'clock", near it without "o'clock": "Just past ten". With words the header shows the exact time and the battery at the right,
+  with numbers only the battery, so the time is never there twice.
+- **Holding a button** (`FireHoldHint`): an accent ring goes round the key, 52 across and 3 thick, full after 0.9 seconds and empty again in
+  0.3. The word stands 12 from the key, held or not, so nothing moves. A finger on the hint does the same. The app counts by the clock,
+  never by frames: right after waking a full hold would count as too short. A short pause of the window doesn't end a hold. Without
+  animations the ring still fills, because it says how long to hold; everything else changes at once. Other apps hold a button like this only
+  where a press by mistake would do harm, and Paul is asked first.
+- **Light while holding:** the warm light rises for A, the game's own colours for X (`FireHoldLight`), and the rooster wakes.
+- **Only a press that begins on the lockscreen counts there,** and the press that unlocks never reaches the app behind it: Roost leaves only
+  when the button is let go.
+- **Starting the last game:** the card glides to the middle in half a second, grows to 1.4 and says "STARTING"; from there on see "Handover
+  from Roost". Hearth starts the game, so the emulator, the play time and "last played" are Hearth's own.
+- **Button combination:** 4 to 8 presses of the D-pad, A, B, X, Y, L1, R1, L2 and R2, kept by the button's place, not its letter. One ember of
+  14 for each press (`FirePressEmbers`); it never shows which button it was. No focus shows while it is entered, because every button
+  belongs to it; what comes next stands under the embers ("At least 2 more", "Press Start to confirm"). To set it, Start confirms and it is entered
+  twice. To unlock, the last press is enough, and a wrong one clears itself. Holding B starts over, or leaves when nothing is entered; Select
+  leaves too. The settings card is called "Combination", its page "Button combination".
+- **A message on the lockscreen** ("The game didn't open") stands in the free left half of the bar, so it covers neither the time nor the
+  card; on narrow screens under the header.
+- **A picture of one's own** is named as in Hearth ("Choose an image", "Remove image", "Background blur"), in the group "Background" on the page
+  Lockscreen.
+- **Settings:** its own pages are Lockscreen, Button combination and Hearth, then the shared three. Roost opens on its settings, so its tour has
+  five steps: the first has no hole and says how to unlock, the others point at the cards Lockscreen, Combination, Hearth and System.
+- **Nobody is ever locked out.** Android's own lockscreen is only turned off after "Try it now" has worked, and comes back when Roost is turned
+  off. With an Android PIN Roost stays off. What Roost blocks while it is locked (which buttons, is decided in Roost's chat) is watched by
+  something outside Roost: when Roost hangs, crashes, loses root or is turned off, everything is free again within seconds. The power menu always
+  works. After five wrong tries "Forgot your combination?" appears; ten minutes later, with the screen on, Roost unlocks and removes it.
+- **An app that turns itself off** says so: a notification with the reason and what it put back, and the same reason in its settings.
+- **Sounds:** `Select` when it unlocks, `Notify` for a wrong combination, `Launch` once for a game. None on waking, and none for each press of the
+  combination, so nobody can listen to it.
+
 ## The Firelight alphas
 
 The separate alpha apps (version 0.2.9.9, packages ending in `.firelight`) were for the time of the move. Hearth, Cauldron, Ember
@@ -634,7 +691,7 @@ and Wildfire can still build them (`-Pfirelight=true`); they are never released.
 
 ## Android versions
 
-Hearth, Cauldron, Wildfire, Skewer and Woodpile need Android 12 (minSdk 31); Ember stays on Android 8 (minSdk 26) and never uses glass.
+Hearth, Cauldron, Wildfire, Skewer, Woodpile and Roost need Android 12 (minSdk 31); Ember stays on Android 8 (minSdk 26) and never uses glass.
 `NewApi` is fatal in lint in Hearth, Cauldron and Wildfire: a call to anything newer stops the build.
 
 ## The same everywhere
@@ -783,6 +840,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   Glass over the app's own screens, solid over a game or a web page. List rows with an icon. Start or B closes it.
 - **Icons in rows** (menus, lists, settings) have the colour of the row's words, and the accent's dark tone with the focus
   (`pal.onFocusAccent`), as `FireRow` draws them. They never have the accent colour without the focus.
+- **A sheet over other apps** that lets touches through is made 20 % see-through by Android. One that has to hide what is behind it takes the
+  touches itself, and must go by itself when the app hangs.
 - **Closing by touch, without a crash:** never put the click that closes a dialog or menu on `FireScrim` with the
   dialog or menu inside it, nor on any box around `FireDialogCard` or `FireMenuPanel`. Both set a `paneTitle`, and
   Compose crashes with "merge function called on unmergeable property PaneTitle" (Hearth did, opening its Start menu).
@@ -874,7 +933,7 @@ One folder for the whole suite, on internal storage or on an SD card:
   suite.json         the marker
 ```
 
-The names and the format are in `HearthFolder.kt`, part of the kit and so the same in all six apps. Never
+The names and the format are in `HearthFolder.kt`, part of the kit and so the same in every app. Never
 spell them by hand.
 
 **suite.json**, format 1. `games` is only there when the games are not in `Roms`: a volume as in Android's document links
@@ -910,7 +969,7 @@ spell them by hand.
 - **Weekly backup** ("Keeps the newest ten", on at first): only when something changed since the newest backup; what belongs
   only to this device doesn't count as a change. "Back up now" always makes one. The clock can be wrong: the backup just
   written is never one of those that go, and a last backup in the future counts as due. Without a Hearth folder Hearth saves
-  to `Documents/Hearth`; the other apps make no weekly backup then.
+  to `Documents/Hearth`; the other apps make no weekly backup then. Roost has no backup yet.
 - **The SD card is out:** after the lock screen or a restart Android needs a moment to get the card ready. So Hearth waits quietly
   and notices by itself when the card is there. Only when it is still missing after 30 seconds it says "Hearth folder not
   found", once, not again after every lock screen; Settings show "Not found" meanwhile. Nothing is deleted, nothing is made elsewhere instead, not even in
@@ -924,7 +983,7 @@ spell them by hand.
 
 ## Sounds
 
-Nine menu sounds for all six apps, in the spirit of a console's menu (the Switch was the model): small, dark snaps, pops
+Nine menu sounds for every app, in the spirit of a console's menu (the Switch was the model): small, dark snaps, pops
 and ticks instead of notes, in a small, close room. The ones you hear all the time are the shortest; starting something and power off add one short note. Up for forward (A), down for back (B). Like Firelight's look: warm, low, rounded, felt
 more than heard. The listening page is the artifact "Firelight sounds: the smaller set", voice F:
 https://claude.ai/artifact/3JKvognY7ACNNQuhrCXgTo (opens for its owner).
@@ -967,7 +1026,7 @@ whether sounds are on, as today; the kit never plays anything by itself.
 | `Launch` | a game or app starts; Hearth's part of the handover: A's pop with one short note behind it |
 | `Power` | power off, reboot: B's pop with one short, low note behind it |
 | `Key`, `KeyDelete`, `KeySpace`, `KeyEnter` | typing in Ember and on the apps' own keys (search and text fields) |
-| `SplashHearth`, `SplashWildfire`, `SplashCauldron`, `SplashWoodpile` | each app's splash after the setup |
+| `SplashHearth`, `SplashWildfire`, `SplashCauldron`, `SplashWoodpile`, `SplashRoost` | each app's splash after the setup |
 | `OpenCauldron` | Cauldron's short splash each time it opens |
 | `AnswerCauldron` | Cauldron's part of the handover from Hearth |
 
@@ -978,7 +1037,7 @@ make one.
 - **The only sounds.** Firelight's sounds replace every older sound and sound style: Hearth's and Wildfire's "Sound style"
   (Ember wood, Hearth glow, Chime) and Cauldron's "Sound pack" go, with their settings. The setting that turns sounds on
   and off stays. Ember's key sounds replace Android's keyboard clicks; its "Key click sound" setting stays, off at first.
-- **Launch plays once.** The app that starts the game plays it: Hearth when it hands a game to Cauldron, Cauldron only
+- **Launch plays once.** The app that starts the game plays it: Roost from its lockscreen, Hearth when it hands a game to Cauldron, Cauldron only
   when the game is started from its own library. Cauldron answers Hearth's with its bubbles, never with a second launch.
 - **One press, one sound.** When a press does several things, only what says most is heard: a menu entry that starts a
   game sounds like a start (`Launch`), not like the menu closing. The focus that jumps along when a dialog, a menu or a
@@ -1001,7 +1060,7 @@ make one.
   and open: an open fifth for each peak of the W, a wide sweep up as the fire opens, three high notes drifting away with the
   embers. Cauldron is playful: bubbles pop with a little lift in their note, and the flare is a bubbling run into a
   bright chord. Woodpile is light: its five logs knock a little tune as they land, and the fire is a bright chord with sparks
-  that go on crackling. The previews are the artifacts "The Firelight splashes" and "The Firelight handover".
+  that go on crackling. Roost is short and clear: three rising notes, as the eye opens, the comb grows and the rooster crows once. The previews are the artifacts "The Firelight splashes" and "The Firelight handover".
 - **The handover:** Hearth plays `Launch` as it hands the game over. Cauldron plays `AnswerCauldron` when its handover
   animation starts: three soft bubbles, the first as its pot lands (0.95 s), Cauldron answering Hearth. Both are equally
   loud: Cauldron uses `hearthVolume` (0 to 100, `FireSounds.volume = hearthVolume / 100f`; 0 when Hearth's sounds are off, and
@@ -1111,7 +1170,7 @@ decides where focus is. When a change to the look seems to need a change in beha
 ## Checklist for every app
 
 Only before a full release: each app's chat answers these 17 questions, with the file and line, and the guide chat compares the
-six answers. The report of a test version has ten lines at most and leaves them out.
+answers. The report of a test version has ten lines at most and leaves them out.
 
 1. Which row checks for updates, which one installs, and what does it say when nothing is new or there is no internet?
 2. What do the setup, Settings and the quick menu call each shared setting?
