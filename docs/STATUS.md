@@ -1,9 +1,9 @@
 # Status
 
-Up to date on 30 December 2026, 10:40. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 10:50. How this chat works is in `CLAUDE.md`.
 
-**Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); Hearth, Wildfire and Woodpile are out. Still to come: Cauldron rc23,
-Skewer rc11, Ember rc15, Roost rc4. **After this round Paul moves to another account:** before that, every report is
+**Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); Hearth, Wildfire, Woodpile and Ember are out. Still to come:
+Cauldron rc23, Skewer rc11, Roost rc4. **After this round Paul moves to another account:** before that, every report is
 checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work branch. Next: kit 40, only when Paul says "build kit 40".
 
 ## The apps
@@ -14,7 +14,7 @@ checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work bran
 | Cauldron | 0.3.0-rc22 | 38 | yes |
 | Wildfire | 0.3.0-rc12 | 39 | yes |
 | Woodpile | 0.3.0-rc5 | 39 | yes |
-| Ember | 0.3.0-rc14 | 38 | yes |
+| Ember | 0.3.0-rc15 | 39 | yes |
 | Skewer | 0.3.0-rc10 | 38 | yes |
 | Roost | 0.3.0-rc3 | 38 | yes |
 
@@ -58,6 +58,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   source, GitHub too. An app that isn't registered then needs Android's longer way to install it, or ADB. Registering for everyone costs 25 dollars
   once and Paul's ID; a free account reaches only few devices. It concerns all seven apps and is Paul's decision, before the full versions.
   Source: https://developer.android.com/blog/posts/android-developer-verification-2027
+- **An idea for the next kit, not decided:** on a narrow screen a setting row's title takes a second line instead of being cut with "…". Ember rc15
+  draws its own row for that in the setup (`WholeToggleRow`), which could go then.
 - **Order of the full versions (decided):** Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Each one only on Paul's word.
 - **Android's SDK (decided):** Paul allows every app chat, new ones too, to download it into its own workspace, outside the repo.
 - **Decided for single apps, to be written into their own status pages:** Woodpile 0.3.0 without network or cloud files, editing, and files behind
