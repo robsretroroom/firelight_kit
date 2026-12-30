@@ -1,9 +1,10 @@
 # Status
 
-Up to date on 30 December 2026, 12:50. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 12:45. How this chat works is in `CLAUDE.md`.
 
-**Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); All are out except Roost rc4. **After this round Paul moves to another account:** before that, every report is
-checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work branch. Next: kit 40, only when Paul says "build kit 40".
+**Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
+`docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
+Next: kit 40, only when Paul says "build kit 40".
 
 ## The apps
 
@@ -15,34 +16,9 @@ checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work bran
 | Woodpile | 0.3.0-rc5 | 39 | yes |
 | Ember | 0.3.0-rc15 | 39 | yes |
 | Skewer | 0.3.0-rc11 | 39 | yes |
-| Roost | 0.3.0-rc3 | 38 | yes |
+| Roost | 0.3.0-rc4 | 39 | yes |
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
-
-## What kit 39 brings, until the apps have it
-
-1. **The setup's Back, Skip and Next stand in the last line on every screen,** also on a phone held upright: under the step they would stand
-   at another height in every step. In the guide already.
-   - Kit: `FireSetupFrame` still puts them under the step on a compact screen narrower than 440. That branch goes, and `ONE_LINE` with it.
-   - Test: 360 and 411 wide, three buttons, with and without hints, font at 1.3, with the keyboard open (the line stands above it and the
-     focus stays), clear of Android's own bar.
-   - Apps: Hearth (`00c7365`) and Skewer (`4f07636`) have changed their own code already; it goes out with their next version.
-     Ember's step "Try it" follows. Woodpile corrects the line in its `docs/checklist.md`.
-2. **The two files in every app** (`CLAUDE.md` with Paul's rules, `docs/STATUS.md`), so a new chat can take over an app. The messages are given; each app
-   makes them with its next version. `docs/FIRELIGHT-MOVE.md` goes then. Until 0.3.0 is on `main`, a new chat is told the branch.
-3. **A smooth start from Roost.** Paul's film showed the status bar for three frames, a jump of the card, and a dark flash when Skewer changes to
-   the game's own screen.
-   - Roost: its sheet with the card stays on top until the app says that its card is drawn on the game's own screen. At most 5 seconds, and the
-     watcher runs as long as the sheet is there. Only when Hearth says that the app knows the card; any other app as today.
-   - Skewer and Cauldron: once `FireStartingCard` is drawn on the game's own screen, or the start failed, a broadcast to the package
-     `app.hearth.roost`, action `app.hearth.roost.CARD_SHOWS`. Roost listens only while a game starts.
-   - Hearth: `card` (Boolean) in the Bundle of `call("last")`, and its small screen hides Android's bars from its first moment.
-   - Skewer: "Preparing shaders" stands under the card only after 1.5 seconds, as in Cauldron.
-   - The black at a game's own beginning stays: nothing lies over a running game.
-4. **Skewer: "Stop the game" always in sight.** On the quick menu's tab Game, "Back to Hearth" (or "Back to library") and a red "Stop" stand side by
-   side in a last line that doesn't scroll, under a thin line. The focus still opens on Resume; up from there goes to "Back to Hearth", right
-   from it to "Stop". The question stays, with the focus on "Keep playing".
-   - Kit: the icon `stop`, a filled square with round corners. In the guide: where the red "Stop" stands.
 
 ## List for kit 40
 
@@ -57,7 +33,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 
 ## Open
 
-- **To try on the device:** "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
+- **To try on the device, with Hearth rc25, Roost rc4, Cauldron rc23 and Skewer rc11:** "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
   then a start from Roost ("Hold to play") up to the game, with Roost's card in Cauldron and Skewer.
 - **Roost:** after one restart no app got the buttons any more; the cause isn't known. If it comes back, Paul copies the log before he
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
@@ -70,8 +46,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   Source: https://developer.android.com/blog/posts/android-developer-verification-2027
 - **Order of the full versions (decided):** Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Each one only on Paul's word.
 - **Android's SDK (decided):** Paul allows every app chat, new ones too, to download it into its own workspace, outside the repo.
-- **Decided for single apps, to be written into their own status pages:** Woodpile 0.3.0 without network or cloud files, editing, and files behind
-  a password. Wildfire: saved addresses go into the backup only by a switch that is off at first; an error page of its own after 0.3.0.
+- **Still to be pasted into Roost's chat:** the decisions of 30 December (SDK, order, Google's check) and the three points on locked rows above.
+  The other six have written them down. Two answers for Roost wait for Paul too: the About text on GitHub, and Home leaving "Try it now".
 
 ## Decided against
 
