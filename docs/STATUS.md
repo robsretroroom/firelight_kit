@@ -24,27 +24,27 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 
 ## List for kit 41
 
-1. The text of a licence keeps the line breaks of its file, so on a narrow screen many lines hold only a word or two. All apps but Roost join the lines of a
-   paragraph themselves (`licenceParagraphs`; Skewer's is the fullest rule): the kit could do it for all. Only looks, holds up no version. Not decided.
+Paul agreed to all of it (30 December). Built only when he says "build kit 41"; then one more test version of all seven apps, before the full versions.
+
+1. **Licences:** the kit joins the lines of a paragraph for every app (Skewer's rule is the fullest), and the apps' own `licenceParagraphs` go.
 2. **The setup on every screen (Paul's decision, 30 December):** Back and Skip or Next as one large row, equally wide, 56 high, as wide as the words (held upright 16
    from the sides), 16 from the bottom, the same with and without a controller. No hints in the setup; with a controller the key of "back" stands in the button "Back".
    Held upright: the logo (112) and the steps as embers at the top of every step, the words and cards near the thumb, one card per row. The guide has it.
    What the apps do: all seven take the kit's new frame, leave out the setup's hints, and make new pictures of each step on every screen shape, by touch and with a
    controller. Hearth draws its setup itself (`SetupPage`, `ScreensMain.kt`) and changes it there. Hearth and Ember: one card per row held upright. Ember: also its own
    steps "Try it yourself" and the confirm button, whose hint goes. Woodpile: "Next" in the accent colour on every step. Ember: "Back" on the last step.
+3. **Action buttons at the bottom of a page** on a narrow screen without a controller: the same large row as in the setup, the main action at the right.
+   Woodpile and Skewer.
+4. **A hint's touch area** is as high as the bar; nothing looks different. All apps.
+5. **An open window shows its own hints,** bright, never the page's old ones behind it: Hearth, Cauldron, Ember. Tall windows end above the bar: Hearth, Cauldron.
+6. **In a tour A is always called "Next":** Cauldron, Woodpile, Roost.
+7. **Test pictures:** Wildfire's 4:3 pictures of windows leave the bar out, though the app has it (`Window` in `FirelightShotsTest`).
 
-## For later decisions
-
-Paul decides these later (30 December). Nothing here is agreed, so no kit and no app builds any of it. From the review of all bars and setups in the test
-pictures of all seven apps; Paul has the picture and the list.
-
-- The same large row for the action buttons at the bottom of Woodpile's and Skewer's pages on a phone held upright; the main action always at the right.
-- A hint's touch area as high as the bar: on a phone held sideways a key is only 32 to 35 dp.
-- For the apps: Hearth, Cauldron and Ember keep the page's old hints, dimmed, behind an open window; the others show the window's own. Windows run over the bar in Hearth and Cauldron. Wildfire's app is right, only its 4:3 test pictures of windows leave the bar out (`Window` in `FirelightShotsTest`). "A" is "Select" in some tours and "Next" in others.
+The guide's text for 3 to 6 waits for Paul's yes. The small faults below go along.
 
 ## For the apps' next versions
 
-Small things found while checking the round with kit 40. None of them holds up anything; no version is made for them alone.
+Small things found while checking the round with kit 40. They go along with the test versions for kit 41.
 
 - Woodpile and Roost name the font's copyright as 2018 in their licences; the font itself and the other apps say 2020.
 - Ember: two headings in the licences run into their text ("PREAMBLE The goals"). Skewer's rule has it right.
