@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 17:50. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 17:40. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 40 (`56e4fca`),** tried in Ember on `kit-40-test` (197 tests passed, none of Ember's own pictures changed). The seven apps still have
 kit 39; Paul has the messages for kit 40. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
@@ -16,7 +16,7 @@ Wildfire and Woodpile stop before the release: they change backups.
 | Hearth | 0.3.0-rc25 | 39 | yes |
 | Cauldron | 0.3.0-rc23 | 39 | yes |
 | Wildfire | 0.3.0-rc12; rc13 (`1042f1c`) is built and waits for Paul's word | 40 in rc13 | yes, also rc13 |
-| Woodpile | 0.3.0-rc5; rc6 (`9dc13a1`) is built and waits for Paul's word | 40 in rc6 | yes, also rc6 |
+| Woodpile | 0.3.0-rc5; rc6 (`9dc13a1`, checked) first gets the fix of the line breaks in its licences, then goes out | 40 in rc6 | yes, also rc6 |
 | Ember | 0.3.0-rc15 | 39 | yes |
 | Skewer | 0.3.0-rc11 | 39 | yes |
 | Roost | 0.3.0-rc4 | 39 | yes |
@@ -26,7 +26,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 ## List for kit 41
 
 1. The text of a licence keeps the line breaks of its file, so on a narrow screen every other line holds one word (seen in Woodpile's rc6). Wildfire and
-   Cauldron join the lines of a paragraph themselves (`licenceParagraphs`): the kit could do it for all. Only looks, holds up no version. Not decided.
+   Cauldron, and on Paul's wish Woodpile before its rc6 is released, join the lines of a paragraph themselves (`licenceParagraphs`): the kit could do it for all. Only looks, holds up no version. Not decided.
 
 ## The next round, with kit 40
 
