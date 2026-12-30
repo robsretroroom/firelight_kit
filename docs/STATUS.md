@@ -113,8 +113,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 ## Decided against
 
 - Skewer's start screen held longer for games that start fast.
-- Wildfire's "Settings" at the end of its quick menu: it stays the first row (Paul, 30 December). The guide says "last" for every quick menu; a sentence
-  for this exception is with Paul.
+- Wildfire's "Settings" at the end of its quick menu: it stays the first row (Paul, 30 December). The guide's sentence for
+  this exception is agreed and in `KIT-40.md`.
 - "A bit less brown" for everything. Flare as the default accent.
 - Building all apps by themselves when the kit changes.
 

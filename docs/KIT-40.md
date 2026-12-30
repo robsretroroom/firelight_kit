@@ -52,6 +52,10 @@ picture could go dark for a moment.
 
 The table's rows "Empty and error screens" and "Crash screen" name `FireDimIcon` or `FireDimMark` in place of `FireCoal`.
 
+## At "What a quick menu says and does", after "the way into the app's settings last"
+
+Wildfire is the exception: "Settings" is the first row of "This page", and on a page the focus starts below it, on what is used most.
+
 ## Follows from it
 
 - The line on dialogs no longer names licences as an example for long texts.
