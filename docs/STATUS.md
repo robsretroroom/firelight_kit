@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 14:25. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 14:45. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -70,6 +70,10 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 
 - **To try on the device, with Hearth rc25, Roost rc4, Cauldron rc23 and Skewer rc11:** "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
   then a start from Roost ("Hold to play") up to the game, with Roost's card in Cauldron and Skewer.
+- **A start from Roost still shows a very short black frame sometimes,** with the same game too (Paul, 30 December, after rc25/rc4). Read in the code, not
+  proven on a device: (1) Cauldron and Skewer send `SHOWS` when their second frame *begins*, not when the first is on the glass, and Roost looks every
+  50 ms, so its card can go too early; (2) Cauldron's game view joins an opaque window with a black background, which Android can answer with a
+  black frame; (3) in Cauldron the card fades at the game's first frame, but the auto save is only loaded after it. Paul is asked where the black shows.
 - **Roost:** after one restart no app got the buttons any more; the cause isn't known. If it comes back, Paul copies the log before he
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
 - **Roost's README** on `main` points to `firelight-kit` for the code. With the full 0.3.0 those links change to `main`.
