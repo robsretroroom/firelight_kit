@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 08:30. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 09:05. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 38 (`86fb70b`).** After it only the guide changed. Next: kit 39, only when Paul says "build kit 39".
 
@@ -14,7 +14,7 @@ Up to date on 30 December 2026, 08:30. How this chat works is in `CLAUDE.md`.
 | Woodpile | 0.3.0-rc4 | 38 | yes |
 | Ember | 0.3.0-rc14 | 38 | yes |
 | Skewer | 0.3.0-rc10 | 38 | yes |
-| Roost | 0.3.0-rc2; rc3 with kit 38 is not out yet | 37 | rc3 not yet |
+| Roost | 0.3.0-rc3 | 38 | yes |
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
 
@@ -32,9 +32,11 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 
 ## Open
 
-- **To try on the device:** a start from Roost ("Hold to play") up to the game, with Roost's card in Cauldron and Skewer.
+- **To try on the device:** "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
+  then a start from Roost ("Hold to play") up to the game, with Roost's card in Cauldron and Skewer.
 - **Roost:** after one restart no app got the buttons any more; the cause isn't known. If it comes back, Paul copies the log before he
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
+- **Roost's README** is on `firelight-kit`; `main` still has an empty one. Its push to `main` needs Paul's word.
 - **Skewer:** Spyro is too dark (movies and loading screens). The cause isn't found.
 - **Hearth:** the test picture `real_touch_phone_side` wobbles by 3 pixels. Only watch it; never loosen the check.
 
