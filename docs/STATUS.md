@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 13:20. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 13:30. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -39,6 +39,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
      too; no other app changes. Hearth's message names the kit's commit and the three names.
    - The guide's text at "What a quick menu says and does", agreed too: "The same tab has the same icon in every app: two switches for Quick settings
      (`switches`), a pulse for Activity (`pulse`), a jump arrow for Shortcuts (`jump`). The clock (`activity`) means time and history."
+4. **"About" differs from app to app** (Paul, 30 December): where the version, the copyright, the source code and the licences stand, what the rows are
+   called, and whether the licences are one long text or a page. One rule for all seven is suggested to Paul; his yes is open.
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
