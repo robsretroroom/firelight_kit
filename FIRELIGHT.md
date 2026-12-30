@@ -557,7 +557,8 @@ settings.
   buttons it goes around the buttons, not the empty strip, with the same air on every side and clear of the screen edge.
   Next to a web page (Wildfire) the hole ends at the page's edge, and a lit page gets no 12 at all: a white page would shine
   through as a bright sliver or light up the hints. The matching button in the hint bar glows too. Start skips the tour at any time, and every card
-  shows "Skip tour" in the hints. By touch every card has "Skip tour", except a last card with a button that only ends the
+  shows "Skip tour" in the hints. The one exception is a card that explains the menu itself: there Start may open it, as the card
+  says, and that ends the tour. By touch every card has "Skip tour", except a last card with a button that only ends the
   tour ("Start playing"). Where every button also starts something, it stays. The buttons stand in this order: "Back",
   "Skip tour", and "Next" at the far right. The card is 400 wide. A tour page that explains with a large picture instead of a
   hole (Ember's handheld) has, on a short screen like the G2's, a card in one row across the top instead: the title,
