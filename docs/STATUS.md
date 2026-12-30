@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 13:45. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 13:50. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -44,7 +44,16 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    "Source code" (the address; opens GitHub), "Licences" (opens the kit's page with the list in every app; narrow: the list, then the text on its own
    page). What only one app has comes after them. The kit gets the window and the narrow page; the guide's "Licences: two forms" becomes one, Paul sees
    the text first. **Hearth, Cauldron and Wildfire don't show Fraunces' licence (OFL) in the app: it has to be in their list before the full versions.**
-5. **The order of the settings** (Paul, 30 December: check every page): compared in all seven; one order is suggested to Paul, his yes is open.
+5. **One order for the settings of all seven apps** (agreed by Paul, 30 December; rows only move or get another name, every saved setting stays):
+   - System: Updates, Backup, Access, Help, About. Logs and tests under Help, after "Run the setup again". Cauldron's "Saves" right before Backup;
+     Skewer's "For finding faults" between Help and About.
+   - "GitHub repository" becomes "Updates from" in Hearth and Cauldron, and goes in Wildfire ("Source code" in About takes its place).
+   - Backup: Back up now, Weekly backup, Include API keys, Restore. Woodpile's "Restore a backup" becomes "Restore".
+   - Look and sound: Theme as rows (Woodpile and Roost open a window today), accent, the app's own groups, last one group "Sound and feel": Interface
+     sounds, Sound volume, Vibration, Animations.
+   - Controls: first the group "Buttons": Controller, Button layout, Learn the confirm button (not in Ember), Letter on the button.
+   - Hearth page: one group "Hearth": Match Hearth, Use Hearth's button layout, Hearth folder, then the app's own rows.
+   - The guide's text for points 4 and 5 is with Paul; his yes to the words is open.
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
