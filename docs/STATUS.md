@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 15:25. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 15:30. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -56,7 +56,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 6. **Empty and error pages: an icon that fits the page, else the app's logo; no coal on a page any more** (Paul, 30 December: the coal confuses him
    there). `FireDimIcon` beside `FireDimMark` in `kit/FireStates.kt`, as large and as dim as the logo, its lines thinner. Woodpile: the trash can on the
    empty trash, `FireIcons.video` on "This video can't be played". The logo in place of the coal: "Wildfire stopped", and Skewer's page when a game
-   stopped (`ColdEmber` in `Starting.kt`). The coal stays for off, missing, still to come, and in the short message at the bottom. The guide's text
+   stopped (`ColdEmber` in `Starting.kt`). The kit's search pages keep the logo in every app (Paul). The coal stays for off, missing, still to come, and in the short message at the bottom. The guide's text
    is agreed and in `KIT-40.md`.
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):

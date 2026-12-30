@@ -45,7 +45,8 @@ picture could go dark for a moment.
 ## In place of "Empty screens" and "Errors"
 
 - **Empty screens:** centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
-  (`FireDimIcon`, `FireDimMark`). Then a serif title, one sentence, and one button that fixes it (it takes focus, `Grow`), optionally a second one.
+  (`FireDimIcon`, `FireDimMark`). Then a serif title, one sentence, and one button that fixes it (it takes focus, `Grow`), optionally a second one. The search
+  pages keep the logo in every app.
 - **Errors:** the same layout, also with a fitting icon or the logo, never a coal. The title says what happened, the sentence what to do; buttons Try
   again and Back. The raw error only behind a Details button. Never a stack trace on screen.
 
