@@ -14,7 +14,7 @@ Wildfire and Woodpile stop before the release: they change backups.
 | App | Newest test version | Kit | Checked here |
 |---|---|---|---|
 | Hearth | 0.3.0-rc26 | 40 | yes |
-| Cauldron | 0.3.0-rc23 | 39 | yes |
+| Cauldron | 0.3.0-rc23; rc24 (`95675631`) is built and waits for Paul's word | 40 in rc24 | yes, also rc24 |
 | Wildfire | 0.3.0-rc13 | 40 | yes |
 | Woodpile | 0.3.0-rc6 (`4e42cc6`) | 40 | yes; the fix of its licences not yet |
 | Ember | 0.3.0-rc16 | 40 | not yet |
