@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 15:00. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 15:05. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -57,8 +57,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
   setting" doesn't say why a row is locked.
-- Roost: a sound when the screen goes off (Paul, 30 December). Suggested, his yes is open: `Back` (unlocking plays `Select`), also over a game, "Interface
-  sounds" as its switch, silent when the screen goes off by itself. With a sentence in the guide's sounds.
+- Roost: `Back` when the power button turns the screen off, also over a game; "Interface sounds" is its switch. Silent when the screen goes off by itself or
+  the reason isn't clear; locking never waits for it. The guide's sentence is in `KIT-40.md`. (Paul, 30 December; Paul pastes the message)
 - Skewer: a slider, or a row with a picture or an icon, that is greyed for another reason stays greyed with the focus (`RowsPage.kt`, `val m`).
 - Skewer: which mods and cheats were off in a backup is remembered, so one that is installed only after the restore comes in switched off too. It changes
   restoring: stop before the release and report here first. (Paul, 30 December; he told Skewer himself)

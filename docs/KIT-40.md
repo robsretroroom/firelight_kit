@@ -37,6 +37,11 @@ What the guide says there today about `textScroll`, `sub`, `onBack`, `backModifi
 The app says so only when Android's own change between the two windows is over, 600 milliseconds after its card is there at the latest: until then the
 picture could go dark for a moment.
 
+## Under the sounds, after "The chime plays only while the app is on screen"
+
+- Roost plays `Back` when the power button turns the screen off, also over a game or a video: it answers a press. When the screen goes off by itself, it
+  stays silent.
+
 ## Follows from it
 
 - The line on dialogs no longer names licences as an example for long texts.
