@@ -3,8 +3,8 @@
 Up to date on 30 December 2026, 10:00. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); their reports are still to come: Hearth rc25, Cauldron rc23,
-Skewer rc11, Ember rc15, Roost rc4. Wildfire and Woodpile take the kit on their branch without a version of their own, because nobody would
-see a difference. Next: kit 40, only when Paul says "build kit 40".
+Skewer rc11, Ember rc15, Roost rc4, Wildfire rc12, Woodpile rc5. **After this round Paul moves to another account:** before that, every report is
+checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work branch. Next: kit 40, only when Paul says "build kit 40".
 
 ## The apps
 
