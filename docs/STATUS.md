@@ -50,7 +50,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    stay as they are. In `SettingWords` in `kit/FireSettings.kt`, and in the guide under "Long names". Ember's own row for its setup
    (`WholeToggleRow`, rc15) can go then. (Paul, 30 December)
 
-**For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; suggested to Paul):
+**For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
   setting" doesn't say why a row is locked.
 - Skewer: a slider, or a row with a picture or an icon, that is greyed for another reason stays greyed with the focus (`RowsPage.kt`, `val m`).
