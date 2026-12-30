@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 17:40. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 17:55. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 40 (`56e4fca`),** tried in Ember on `kit-40-test` (197 tests passed, none of Ember's own pictures changed). The seven apps still have
 kit 39; Paul has the messages for kit 40. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
@@ -27,6 +27,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 
 1. The text of a licence keeps the line breaks of its file, so on a narrow screen every other line holds one word (seen in Woodpile's rc6). Wildfire and
    Cauldron, and on Paul's wish Woodpile before its rc6 is released, join the lines of a paragraph themselves (`licenceParagraphs`): the kit could do it for all. Only looks, holds up no version. Not decided.
+2. The setup held upright: Back, Skip and Next as large as the buttons of `FireTouchBar` (56 high, equally wide, 16 from the edges, 8 between them) instead
+   of 44 high at the left. A third button gets a row of its own above. Paul has the mock-up; he still chooses words alone or an icon over the word.
 
 ## The next round, with kit 40
 
