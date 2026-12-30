@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 10:25. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 10:40. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); Hearth, Wildfire and Woodpile are out. Still to come: Cauldron rc23,
 Skewer rc11, Ember rc15, Roost rc4. **After this round Paul moves to another account:** before that, every report is
@@ -58,7 +58,10 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   source, GitHub too. An app that isn't registered then needs Android's longer way to install it, or ADB. Registering for everyone costs 25 dollars
   once and Paul's ID; a free account reaches only few devices. It concerns all seven apps and is Paul's decision, before the full versions.
   Source: https://developer.android.com/blog/posts/android-developer-verification-2027
-- **The order of the full versions** isn't decided.
+- **Order of the full versions (decided):** Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Each one only on Paul's word.
+- **Android's SDK (decided):** Paul allows every app chat, new ones too, to download it into its own workspace, outside the repo.
+- **Decided for single apps, to be written into their own status pages:** Woodpile 0.3.0 without network or cloud files, editing, and files behind
+  a password. Wildfire: saved addresses go into the backup only by a switch that is off at first; an error page of its own after 0.3.0.
 
 ## Decided against
 
