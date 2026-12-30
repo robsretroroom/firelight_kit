@@ -46,7 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import android.os.Build
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
@@ -68,7 +67,7 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 
-// Firelight kit, part 18 of 26: the header of every screen and the tab row. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: the header of every screen and the tab row. Same file in every app, see FireSpec.kt.
 
 /** The header, FireSpec.HEADER high, 28 from the sides: [left] takes the room, [right] sits at the end. */
 @Composable
@@ -283,7 +282,7 @@ fun FireTabs(
                     ) {
                         BasicText(
                             t.label,
-                            style = fireText(14.sp, fireInk(on && focused, pal.onFocus, if (on) pal.text else pal.text.copy(alpha = 0.88f), animate), if (on) FontWeight.SemiBold else FontWeight.Medium),
+                            style = fireText(FireType.TAB, fireInk(on && focused, pal.onFocus, if (on) pal.text else pal.text.copy(alpha = 0.88f), animate), if (on) FontWeight.SemiBold else FontWeight.Medium),
                             maxLines = 1,
                         )
                     }
@@ -477,10 +476,10 @@ fun FireScrollTabLabel(tab: FireScrollTab, on: Boolean, focused: Boolean, pal: F
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        BasicText(tab.label, style = fireText(15.sp, fireInk(focused, pal.onFocus, pal.text, animate), if (on) FontWeight.SemiBold else FontWeight.Medium), maxLines = 1)
+        BasicText(tab.label, style = fireText(FireType.BODY, fireInk(focused, pal.onFocus, pal.text, animate), if (on) FontWeight.SemiBold else FontWeight.Medium), maxLines = 1)
         if (tab.count != null) {
             Spacer(Modifier.width(6.dp))
-            BasicText(tab.count.toString(), style = fireText(13.sp, fireInk(focused, pal.onFocusSub, pal.sub, animate), FontWeight.Medium), maxLines = 1)
+            BasicText(tab.count.toString(), style = fireText(FireType.SMALL, fireInk(focused, pal.onFocusSub, pal.sub, animate), FontWeight.Medium), maxLines = 1)
         }
     }
 }

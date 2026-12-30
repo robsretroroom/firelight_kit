@@ -38,8 +38,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 17 of 26: the hint bar at the bottom of every screen and the button badges. Same file in all six
-// apps, see FireSpec.kt.
+// Firelight kit: the hint bar at the bottom of every screen and the button badges. Same file in every
+// app, see FireSpec.kt.
 
 /**
  * A button badge: "A", "Start", "L1". [dim] is the quiet badge beside tabs (L1 and R1 at the ends of a tab row).
@@ -74,10 +74,10 @@ fun FireHintKey(
 
 /** One hint: its badge (or two, for "L1/R1") and its word. TalkBack reads "A, Open". */
 @Composable
-fun FireHintItem(hint: FireHint, pal: FirePal, modifier: Modifier = Modifier, keySize: Dp = FireSpec.HINT_KEY) {
+fun FireHintItem(hint: FireHint, pal: FirePal, modifier: Modifier = Modifier, keySize: Dp = FireSpec.HINT_KEY, gap: Dp = 8.dp) {
     Row(
         modifier.clearAndSetSemantics { contentDescription = hint.key.replace("/", " or ") + ", " + hint.label },
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {

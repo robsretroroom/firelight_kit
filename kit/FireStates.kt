@@ -1,5 +1,7 @@
 package app.hearth.firelight
 
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -48,7 +50,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
-// Firelight kit, part 12 of 26: loading, downloads, messages, empty and error screens. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: loading, downloads, messages, empty and error screens. Same file in every app, see FireSpec.kt.
 
 object FireMessageSpec {
     /** How long a message stays. One at a time: a new one replaces the old. A message never takes focus. */
@@ -63,9 +65,17 @@ object FireMessageSpec {
  * across inside the line with animations on, and stands still at full width with them off. No spinners anywhere.
  */
 @Composable
-fun FireLoadingLine(pal: FirePal, modifier: Modifier = Modifier, progress: Float? = null, animate: Boolean = true) {
+fun FireLoadingLine(
+    pal: FirePal, modifier: Modifier = Modifier, progress: Float? = null, animate: Boolean = true,
+    /** The light goes by the device's clock, so in two apps that show the same line one after the other it just moves on. */
+    byClock: Boolean = false,
+) {
     val moving = progress == null && animate
-    val x = if (moving) {
+    val x = if (moving && byClock) {
+        var at by remember { mutableFloatStateOf(fireClockLight(android.os.SystemClock.uptimeMillis())) }
+        LaunchedEffect(Unit) { while (true) withInfiniteAnimationFrameMillis { at = fireClockLight(android.os.SystemClock.uptimeMillis()) } }
+        at
+    } else if (moving) {
         rememberInfiniteTransition(label = "fireLoading").animateFloat(
             -0.4f, 1f, infiniteRepeatable(tween(1200, easing = LinearEasing), RepeatMode.Restart), label = "fireLoadingX",
         ).value
@@ -83,6 +93,9 @@ fun FireLoadingLine(pal: FirePal, modifier: Modifier = Modifier, progress: Float
         }
     }
 }
+
+/** Where the light of a [FireLoadingLine] is at [uptime], from -0.4 to 1. */
+internal fun fireClockLight(uptime: Long): Float = -0.4f + 1.4f * (uptime % 1200) / 1200f
 
 /** What [FireWorkEmber] shows: it works, it is done, or it failed. */
 enum class FireWork { Working, Done, Failed }

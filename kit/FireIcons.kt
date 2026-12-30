@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 8 of 26: the shared icons, line icons on a 24 grid. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: the shared icons, line icons on a 24 grid. Same file in every app, see FireSpec.kt.
 // These are Hearth's icons; Cauldron's FlintIcons and Wildfire's Icons are copies of them and move here.
 
 object FireIcons {

@@ -45,8 +45,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
-// Firelight kit, part 23 of 26: a game's own page (Hearth and Cauldron) and the box of a game's logo. Same file in all
-// six apps, see FireSpec.kt.
+// Firelight kit: a game's own page (Hearth and Cauldron) and the box of a game's logo. Same file in
+// every app, see FireSpec.kt.
 
 object FireLogoSpec {
     /** The logo box of a game page: as wide as the Play row. */
@@ -137,7 +137,7 @@ fun FireGamePage(
         FireHeader(right = { headerRight() }) {
             back()
             FireMark(app, pal, 30.dp, label = null)
-            BasicText(place, style = fireText(14f.spx(), pal.sub, FontWeight.SemiBold), maxLines = 1)
+            BasicText(place, style = fireText(FireType.HINT, pal.sub, FontWeight.SemiBold), maxLines = 1)
         }
         Row(Modifier.weight(1f).padding(start = 56.dp, end = 56.dp, top = 40.dp), horizontalArrangement = Arrangement.spacedBy(56.dp)) {
             Box(Modifier.weight(1f)) {
@@ -309,16 +309,16 @@ fun FireGameWords(
         }
         BasicText(
             title, Modifier.padding(top = 6.dp), maxLines = 2, overflow = TextOverflow.Ellipsis,
-            style = fireTitle(26.sp, pal.text).copy(lineHeight = 30.sp, textAlign = TextAlign.Center),
+            style = fireTitle(FireType.SHOWCASE_NAME, pal.text).copy(lineHeight = 30.sp, textAlign = TextAlign.Center),
         )
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             FireEmberDot(lit, pal)
             BasicText(status, style = fireText(FireType.SMALL, pal.sub), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        if (!line.isNullOrBlank()) BasicText(line, Modifier.padding(top = 8.dp), style = fireText(14.sp, pal.text, FontWeight.Medium).copy(textAlign = TextAlign.Center), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (!line.isNullOrBlank()) BasicText(line, Modifier.padding(top = 8.dp), style = fireText(FireType.HINT, pal.text, FontWeight.Medium).copy(textAlign = TextAlign.Center), maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (!summary.isNullOrBlank()) BasicText(
             summary, Modifier.padding(top = 8.dp).weight(1f, fill = false), maxLines = 3, overflow = TextOverflow.Ellipsis,
-            style = fireText(14.5f.sp, pal.text.copy(alpha = 0.88f), FontWeight.Normal).copy(lineHeight = 20.5f.sp, textAlign = TextAlign.Center),
+            style = fireText(FireType.SHOWCASE_SUMMARY, pal.text.copy(alpha = 0.88f), FontWeight.Normal).copy(lineHeight = 20.5f.sp, textAlign = TextAlign.Center),
         )
     }
 }
@@ -368,7 +368,7 @@ fun FireGameUpright(
                     cover(Modifier.size(coverW, coverW / aspect).shadow(16.dp, shape))
                     BasicText(
                         title, Modifier.padding(top = 20.dp), maxLines = 2, overflow = TextOverflow.Ellipsis,
-                        style = fireTitle(30.sp, pal.text).copy(lineHeight = 34.sp, textAlign = TextAlign.Center),
+                        style = fireTitle(FireType.GAME_TITLE_UPRIGHT, pal.text).copy(lineHeight = 34.sp, textAlign = TextAlign.Center),
                     )
                 } else logoBox(logoW, FireLogoSpec.UPRIGHT_H)
                 if (status != null) Row(Modifier.padding(top = if (cover != null) 12.dp else 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -389,7 +389,7 @@ fun FireGameUpright(
                 }
                 if (!summary.isNullOrBlank()) BasicText(
                     summary, Modifier.padding(top = 14.dp, start = 8.dp, end = 8.dp),
-                    style = fireText(15.sp, pal.text.copy(alpha = 0.88f), FontWeight.Normal).copy(lineHeight = 21.5.sp, textAlign = TextAlign.Center), maxLines = 3, overflow = TextOverflow.Ellipsis,
+                    style = fireText(FireType.SUMMARY, pal.text.copy(alpha = 0.88f), FontWeight.Normal).copy(lineHeight = 21.5.sp, textAlign = TextAlign.Center), maxLines = 3, overflow = TextOverflow.Ellipsis,
                 )
             }
         }

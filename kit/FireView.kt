@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 // Firelight kit, since kit 37: how the games of a library are shown, and the window that changes it (Hearth, Cauldron, Skewer).
-// Same file in all six apps, see FireSpec.kt.
+// Same file in every app, see FireSpec.kt.
 
 /** The views of a library, in the order the window shows them: the same words and icons in every app. [Cards] is only Hearth's. */
 enum class FireView(val title: String, val line: String, val icon: List<String>) {

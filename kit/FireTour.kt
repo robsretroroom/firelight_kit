@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Firelight kit, part 16 of 26: tours. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: tours. Same file in every app, see FireSpec.kt.
 // A tour dims the screen except a hole FireSpec.EDGE larger than the item it explains. Because the real focus sits on the
 // card's button meanwhile, the veil draws the focus glow and a thin ring round the item itself, only outside its edge, as
 // Hearth's tour does. Beside it, a solid card. Start skips the tour at any time and every
@@ -42,15 +42,18 @@ object FireTourSpec {
     val CARD_WIDTH = 400.dp
     /** How much larger the hole is than the item, on each side: room for the item's own glow. */
     val HOLE = FireSpec.EDGE
+    /** The same round a row of a list, whose neighbours stand close: the hole must not reach into the next row. */
+    val HOLE_ROW = 2.dp
 }
 
 /**
  * The dimmed layer of a tour, with a hole around [target] (in this layer's own coordinates, in pixels). [target] is the
- * bounds of the whole element the step names (the outermost focusable item), never a part inside it; [corner] its corners.
+ * bounds of the whole element the step names (the outermost focusable item), never a part inside it; [corner] its corners. [hole] is
+ * [FireTourSpec.HOLE_ROW] where the step explains a row of a list.
  */
 @Composable
-fun FireTourVeil(pal: FirePal, target: Rect?, corner: Dp, modifier: Modifier = Modifier) {
-    val m = with(androidx.compose.ui.platform.LocalDensity.current) { FireTourSpec.HOLE.toPx() }
+fun FireTourVeil(pal: FirePal, target: Rect?, corner: Dp, modifier: Modifier = Modifier, hole: Dp = FireTourSpec.HOLE) {
+    val m = with(androidx.compose.ui.platform.LocalDensity.current) { hole.toPx() }
     val c = with(androidx.compose.ui.platform.LocalDensity.current) { corner.toPx() }
     if (target == null) FireTourVeil(pal, emptyList(), emptyList(), emptyList(), modifier)
     else FireTourVeil(pal, listOf(target), listOf(Rect(target.left - m, target.top - m, target.right + m, target.bottom + m)), listOf(c), modifier)
@@ -108,7 +111,7 @@ fun FireTourCard(
             BasicText("${step + 1} OF $count", Modifier.weight(1f), style = fireCaps(pal.accent))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { repeat(count) { i -> FireEmberDot(i <= step, pal, size = 6.dp) } }
         }
-        BasicText(title, style = fireTitle(26f.spx(), pal.text))
+        BasicText(title, style = fireTitle(FireType.TOUR_TITLE, pal.text))
         BasicText(text, style = fireText(FireType.BODY, pal.sub, androidx.compose.ui.text.font.FontWeight.Normal).copy(lineHeight = 23.sp))
         Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
     }

@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
-// Firelight kit, part 19 of 26: tiles and covers. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: tiles and covers. Same file in every app, see FireSpec.kt.
 // Tiles grow when focused (FireFocusKind.Grow): give them FireSpec.GAP between each other and FireSpec.EDGE to edges.
 
 /**
@@ -58,7 +58,7 @@ fun FireTile(
             .padding(18.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        BasicText(name, style = fireTitle(22.sp, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        BasicText(name, style = fireTitle(FireType.TILE_NAME, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (ember != null) FireEmberDot(ember, pal)
             BasicText(sub, style = fireText(FireType.SMALL, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -254,7 +254,7 @@ fun FireMissingCover(title: String, pal: FirePal, modifier: Modifier = Modifier,
             .padding(12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        if (showTitle) BasicText(title, style = fireTitle(18.sp, pal.text, FontWeight.Medium), maxLines = 4, overflow = TextOverflow.Ellipsis)
+        if (showTitle) BasicText(title, style = fireTitle(FireType.COVER_NAME, pal.text, FontWeight.Medium), maxLines = 4, overflow = TextOverflow.Ellipsis)
     }
 }
 

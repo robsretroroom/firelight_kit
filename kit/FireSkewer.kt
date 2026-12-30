@@ -23,8 +23,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 26 of 26: Skewer's logo and what is made of it: the progress of a build, the sign of a step, and the
-// skewer standing beside a list. Same file in all six apps, see FireSpec.kt; only Skewer uses the parts. The logo itself is
+// Firelight kit: Skewer's logo and what is made of it: the progress of a build, the sign of a step, and the
+// skewer standing beside a list. Same file in every app, see FireSpec.kt; only Skewer uses the parts. The logo itself is
 // FireMark(FireApp.Skewer, ...); its flame is the family's (fireFlame in FireMarks.kt).
 
 private const val ROD = 12.5f

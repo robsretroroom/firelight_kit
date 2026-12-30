@@ -52,8 +52,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 21 of 26: the quick menus (Hearth's, Wildfire's) and the switches and sliders of settings.
-// Same file in all six apps, see FireSpec.kt.
+// Firelight kit: the quick menus (Hearth's, Wildfire's) and the switches and sliders of settings.
+// Same file in every app, see FireSpec.kt.
 
 object FireQuickSpec {
     val PANEL_WIDTH = 450.dp
@@ -116,7 +116,7 @@ fun FireQuickPanel(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             mark?.invoke()
             BasicText(title, Modifier.weight(1f), style = fireTitle(FireType.CARD_TITLE, pal.text), maxLines = 1)
-            if (status != null) BasicText(status, style = fireText(14f.spx(), pal.sub, FontWeight.SemiBold), maxLines = 1)
+            if (status != null) BasicText(status, style = fireText(FireType.QUICK, pal.sub, FontWeight.SemiBold), maxLines = 1)
         }
         content()
     }
@@ -273,8 +273,8 @@ fun FireSliderCard(
         FireIcon(icon, fireInk(focused, pal.onFocusAccent, pal.text, animate), size = 20.dp, stroke = 2f)
         Column(Modifier.weight(1f)) {
             Row {
-                BasicText(label, Modifier.weight(1f), style = fireText(14f.spx(), fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold))
-                BasicText("$percent%", style = fireText(14f.spx(), fireInk(focused, pal.onFocusSub, pal.sub, animate), FontWeight.SemiBold))
+                BasicText(label, Modifier.weight(1f), style = fireText(FireType.QUICK, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold))
+                BasicText("$percent%", style = fireText(FireType.QUICK, fireInk(focused, pal.onFocusSub, pal.sub, animate), FontWeight.SemiBold))
             }
             Spacer(Modifier.height(10.dp))
             FireBarTrack(percent / 100f, pal, if (focused) pal.tint(Color(0xFFEAD3BE)) else pal.text.copy(alpha = 0.16f))
@@ -318,7 +318,7 @@ fun FireToggleTile(
     ) {
         FireIcon(icon, fireInk(focused, pal.onFocusAccent, if (on) pal.accent else pal.sub.copy(alpha = 0.75f), animate), size = 20.dp, stroke = 2f)
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            BasicText(label, style = fireText(14f.spx(), fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            BasicText(label, style = fireText(FireType.QUICK, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 FireEmberDot(on, pal, size = 6.dp)
                 BasicText(sub, style = fireText(FireType.CAPS, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -398,8 +398,8 @@ fun FireInfoCard(title: String, value: String?, pal: FirePal, modifier: Modifier
     val shape = RoundedCornerShape(18.dp)
     Column(modifier.fillMaxWidth().then(if (solid) Modifier.fireSolid(pal, shape) else Modifier.fireGlass(pal, shape)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row {
-            BasicText(title, Modifier.weight(1f), style = fireText(14f.spx(), pal.text, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (value != null) BasicText(value, style = fireText(14f.spx(), pal.sub, FontWeight.SemiBold), maxLines = 1)
+            BasicText(title, Modifier.weight(1f), style = fireText(FireType.QUICK, pal.text, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (value != null) BasicText(value, style = fireText(FireType.QUICK, pal.sub, FontWeight.SemiBold), maxLines = 1)
         }
         if (sub != null) BasicText(sub, style = fireText(FireType.CAPS, pal.sub), maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (fraction != null) FireBarTrack(fraction, pal, pal.text.copy(alpha = 0.16f), Modifier.padding(top = 6.dp))
@@ -459,11 +459,11 @@ fun FireNoticeRow(from: String, title: String, text: String, ago: String, pal: F
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(Modifier.size(30.dp).clip(RoundedCornerShape(50)).background(Color(0xFF3E5A7A)), contentAlignment = Alignment.Center) {
-            BasicText(from.take(1).uppercase(), style = fireText(13f.spx(), Color(0xFFFFF3E6), FontWeight.Bold))
+            BasicText(from.take(1).uppercase(), style = fireText(FireType.SMALL, Color(0xFFFFF3E6), FontWeight.Bold))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row {
-                BasicText(title, Modifier.weight(1f), style = fireText(14f.spx(), fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                BasicText(title, Modifier.weight(1f), style = fireText(FireType.QUICK, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 BasicText(ago, style = fireText(FireType.CAPS, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 1)
             }
             BasicText(text, style = fireText(FireType.SMALL, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -485,7 +485,7 @@ fun FireShortcutTile(label: String, icon: List<String>, pal: FirePal, focused: B
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         FireIcon(icon, fireInk(focused, pal.onFocusAccent, pal.text, animate), size = 22.dp, stroke = 2f)
-        BasicText(label, style = fireText(13f.spx(), fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 1)
+        BasicText(label, style = fireText(FireType.SMALL, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 1)
     }
 }
 

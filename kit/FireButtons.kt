@@ -27,7 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 9 of 26: buttons and list rows. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: buttons and list rows. Same file in every app, see FireSpec.kt.
 // These only draw. They are never focusable themselves: the app puts its own focus handling in [modifier] and tells
 // them whether they are [focused], so each app keeps exactly the focus behaviour it has today.
 
@@ -56,7 +56,7 @@ internal fun Modifier.fireTap(label: String?, onTap: (() -> Unit)?): Modifier =
             onClick(label) { onTap(); true }
         }
 
-/** The one pill button of all six apps: 44 high, Dense focus. */
+/** The one pill button of every app: 44 high, Dense focus. */
 @Composable
 fun FireButton(
     label: String,
@@ -140,7 +140,7 @@ fun FireIconButton(
 }
 
 /**
- * The one list row of all six apps: menus, pickers, settings pages, search results, downloads. Dense focus.
+ * The one list row of every app: menus, pickers, settings pages, search results, downloads. Dense focus.
  * [ember]: null for none, true for a lit ember (the current choice, on, done), false for a coal (off, missing).
  */
 @Composable

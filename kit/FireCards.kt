@@ -27,8 +27,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 20 of 26: settings as cards, the first page of Settings in all six apps. Same file in all six
-// apps, see FireSpec.kt. First what the app does (its own cards, as many as it has), then the same three in every app.
+// Firelight kit: settings as cards, the first page of Settings in every app. Same file in every
+// app, see FireSpec.kt. First what the app does (its own cards, as many as it has), then the same three in every app.
 // A card opens its pages; L1 and R1 switch between them. Sounds, vibration and animations are under Look and sound.
 
 /** One settings card: [icon] from FireIcons, a serif title, what is inside, and an optional [badge] with a lit ember ("Update"). */
@@ -113,7 +113,7 @@ fun FireSettingsHome(
     animate: Boolean = true,
     headerRight: @Composable () -> Unit = {},
     barLeft: @Composable () -> Unit = {},
-    hints: List<FireHint> = listOf(FireHint("A", "Open"), FireHint("B", "Back"), FireHint("L1/R1", "Page")),
+    hints: List<FireHint> = listOf(FireHint("L1/R1", "Page"), FireHint("A", "Open"), FireHint("B", "Back")),
     cardModifier: (Int) -> Modifier = { Modifier },
     onCard: ((Int) -> Unit)? = null,
     onBack: (() -> Unit)? = null,

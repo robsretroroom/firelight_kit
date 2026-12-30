@@ -27,12 +27,12 @@ import kotlin.math.PI
 import kotlin.math.floor
 import kotlin.math.sin
 
-// Firelight kit, part 6 of 26: the six logos in Firelight's one-colour style (white on Dark and AMOLED, dark brown on
-// Light), drawn from the same shapes as each app's own logo. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: the logos in Firelight's one-colour style (white on Dark and AMOLED, dark brown on
+// Light), drawn from the same shapes as each app's own logo. Same file in every app, see FireSpec.kt.
 // Each app's own animated logo (splash, setup, handover) keeps its own code and timing; it only takes its colours from
 // FirePal.mark and markDim, and draws the flame with [fireFlame], whose heart is a real hole.
 
-enum class FireApp { Hearth, Cauldron, Ember, Wildfire, Skewer, Woodpile }
+enum class FireApp { Hearth, Cauldron, Ember, Wildfire, Skewer, Woodpile, Roost }
 
 /**
  * The palette for a logo that stands on the cream of focus (a focused card, row or button): the logo turns dark like the
@@ -47,7 +47,7 @@ fun FirePal.markOnFocus(): FirePal = copy(mark = onFocus, markDim = onFocusSub, 
 fun FirePal.markAsIcon(ink: Color): FirePal = copy(mark = ink, markDim = ink.copy(alpha = ink.alpha * 0.6f))
 
 /**
- * The logo of [app], [size] wide and high. [flame] grows the flame of all six logos in the setup, from 0 (cold) to 1. Ember's two
+ * The logo of [app], [size] wide and high. [flame] grows the flame of all logos in the setup, from 0 (cold) to 1. Ember's two
  * sparks fly off one after the other, Wildfire's three at the end. 1 is the whole logo. [label] is read by screen readers; null when the name stands beside it.
  * In a setup pass [growth] instead of [flame] (or use [FireSetupLogo]): then the flame and each app's small parts follow the steps.
  */
@@ -62,6 +62,8 @@ fun FireMark(app: FireApp, pal: FirePal, size: Dp, modifier: Modifier = Modifier
             FireApp.Wildfire -> grid(48f, 48f, 0f, 0f) { wildfire(pal, size48, growth) }
             FireApp.Skewer -> grid(48f, 48f, 0f, 0f) { skewer(pal, size48, growth) } // in FireSkewer.kt
             FireApp.Woodpile -> grid(48f, 48f, 0f, 0f) { woodpile(pal, size48, growth) }
+            // in FireRoost.kt: asleep, as everywhere outside its lockscreen; in the setup it wakes
+            FireApp.Roost -> fireRooster(pal, if (growth != null) FireRooster.setup(growth.flame) else FireRooster.Asleep.copy(comb = FireRooster.COMB_SETUP + (FireRooster.COMB_ASLEEP - FireRooster.COMB_SETUP) * flame))
         }
     }
 }
@@ -109,7 +111,7 @@ private fun DrawScope.grid(gw: Float, gh: Float, gx: Float, gy: Float, block: Dr
     }) { block() }
 }
 
-/** The family's flame, on a 48 grid: the same in all six logos. */
+/** The family's flame, on a 48 grid: the same in all logos. */
 internal val fireFlameOuter by lazy { p("M24,37c-4.4,0 -7,-2.8 -7,-6.4c0,-3 2,-5 3.7,-7c0.6,1.6 1.5,2.4 2.5,3c0,-3.2 1.6,-6.4 4,-8.6c0.4,4 4.8,6.2 4.8,12.2c0,3.8 -3,6.8 -8,6.8z") }
 internal val fireFlameInner by lazy { p("M24,37c-2.2,0 -3.6,-1.4 -3.6,-3.2c0,-1.9 1.4,-3 2.2,-4.2c0.5,0.9 1.2,1.3 1.7,1.7c0.4,-1.4 1.3,-2.4 2,-3.3c0.9,2 1.3,3.2 1.3,4.8c0,2.4 -1.8,4.2 -3.6,4.2z") }
 /** The flame as it is drawn: its heart is a real hole, never painted, so whatever is behind the logo shows in it. */

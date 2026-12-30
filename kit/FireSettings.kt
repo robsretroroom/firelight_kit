@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Firelight kit, part 25 of 26: the pages behind the settings cards, and the licences. Same file in all six apps, see
+// Firelight kit: the pages behind the settings cards, and the licences. Same file in every app, see
 // FireSpec.kt. Header as Hearth's: a back button (a focus stop through the app's backModifier), the page's name in the serif and "Settings" beside it; the
 // clock and battery at the right when the app shows them (headerRight: FireStatus; Ember keeps Android's status bar and
 // shows none). Under it the pages as tabs with L1 and R1 (all of the app's own, a line, then Look and sound, Controls,
@@ -66,7 +66,7 @@ fun FireSettingsPage(
     animate: Boolean = true,
     headerRight: @Composable () -> Unit = {},
     barLeft: @Composable RowScope.() -> Unit = {},
-    hints: List<FireHint> = listOf(FireHint("A", "Select"), FireHint("B", "Back"), FireHint("L1/R1", "Page")),
+    hints: List<FireHint> = listOf(FireHint("L1/R1", "Page"), FireHint("A", "Select"), FireHint("B", "Back")),
     tabModifier: (Int) -> Modifier = { Modifier },
     /** The back button at the left of the header: a focus stop as in Hearth; the app puts its focus handling in
      *  [backModifier] and passes [backFocused]. */
@@ -276,7 +276,7 @@ fun FireSettingValue(text: String, pal: FirePal, focused: Boolean, opens: Boolea
     if (ember != null) FireEmberDot(ember, pal)
     val c = fireInk(focused, pal.onFocusSub, pal.sub, animate)
     if (text.isNotEmpty()) BasicText(text, style = fireText(FireType.BODY, c), maxLines = 1)
-    if (opens) BasicText("\u203A", style = fireText(18.sp, c))
+    if (opens) BasicText("\u203A", style = fireText(FireType.ARROW, c))
 }
 
 /** The accent colours to choose from; the chosen one ringed. */
@@ -296,7 +296,7 @@ fun FireSwatches(colors: List<Color>, active: Int, pal: FirePal) {
 @Composable
 fun FireSettingBar(fraction: Float, label: String, pal: FirePal, focused: Boolean, animate: Boolean = true) {
     FireBarTrack(fraction, pal, if (focused) pal.onFocusSub.copy(alpha = 0.25f) else pal.text.copy(alpha = 0.16f), Modifier.width(160.dp))
-    BasicText(label, Modifier.width(40.dp), style = fireText(14.sp, fireInk(focused, pal.onFocusSub, pal.sub, animate), FontWeight.SemiBold).copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), maxLines = 1)
+    BasicText(label, Modifier.width(40.dp), style = fireText(FireType.VALUE, fireInk(focused, pal.onFocusSub, pal.sub, animate), FontWeight.SemiBold).copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), maxLines = 1)
 }
 
 /** "About this setting": what the focused row does, and sometimes its main button ([extra]). 380 wide. */
@@ -342,7 +342,7 @@ fun FireLicences(
     animate: Boolean = true,
     headerRight: @Composable () -> Unit = {},
     rowModifier: (Int) -> Modifier = { Modifier },
-    hints: List<FireHint> = listOf(FireHint("A", "Open"), FireHint("L1/R1", "Scroll"), FireHint("B", "Back")),
+    hints: List<FireHint> = listOf(FireHint("L1/R1", "Scroll"), FireHint("A", "Open"), FireHint("B", "Back")),
     sub: String = "Settings",
     textScroll: ScrollState = rememberScrollState(),
     onBack: (() -> Unit)? = null,
@@ -378,7 +378,7 @@ fun FireLicences(
                 ) {
                     BasicText(l.name, style = fireTitle(FireType.CARD_TITLE, pal.text))
                     BasicText(l.owner, style = fireText(FireType.SMALL, pal.sub))
-                    BasicText(l.text, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(14.sp, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
+                    BasicText(l.text, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(FireType.LICENCE, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
                 }
             }
         }

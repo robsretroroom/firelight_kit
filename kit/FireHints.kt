@@ -8,7 +8,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 5 of 26: the hint row. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: the hint row. Same file in every app, see FireSpec.kt.
 
 /**
  * One controller hint: [key] as the badge shows it ("A", "Start", "L2/R2"), [label] its word, and [priority] which
@@ -60,7 +60,8 @@ fun FireHintRow(
     item: @Composable (FireHint) -> Unit,
 ) {
     SubcomposeLayout(modifier) { constraints ->
-        val loose = Constraints(maxWidth = constraints.maxWidth, maxHeight = constraints.maxHeight)
+        // with [orNone] a hint is measured at its own width: squeezed into the row it would lose its word and still count as one that fits
+        val loose = Constraints(maxWidth = if (orNone) Constraints.Infinity else constraints.maxWidth, maxHeight = constraints.maxHeight)
         val slots = hints.mapIndexed { i, h -> subcompose(i) { Box { item(h) } }.map { it.measure(loose) } }
         val widths = slots.map { s -> s.sumOf { it.width } }
         val keep = hints.indices.toMutableList()

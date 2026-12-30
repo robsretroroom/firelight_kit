@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 
-// Firelight kit, part 11 of 26: dialogs and the dimmed layer behind them. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: dialogs and the dimmed layer behind them. Same file in every app, see FireSpec.kt.
 // A dialog is solid everywhere. Buttons go at the bottom right: Cancel first, then the main action (FireButtonStyle.Accent).
 // B always cancels. Focus starts on the main action, and on Cancel when the action deletes something; the app sets it.
 

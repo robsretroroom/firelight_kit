@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
-// Firelight kit, part 7 of 26: type. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: type. Same file in every app, see FireSpec.kt.
 
 /** The serif for titles. Each app provides its bundled Fraunces here; without it, the system serif. */
 val LocalFireSerif = staticCompositionLocalOf<FontFamily> { FontFamily.Serif }
@@ -44,6 +44,39 @@ object FireType {
     val LIST_NAME_FOCUSED = 21.sp
     /** The other names of that list, in the plain font. */
     val LIST_NAME = 17.sp
+    /** The name of the file with the focus, in a list of files. */
+    val FILE_NAME_FOCUSED = 18.sp
+    /** A game's name on its page held upright, and what stands under it. */
+    val GAME_TITLE_UPRIGHT = 30.sp
+    val SUMMARY = 15.sp
+    // under the covers of Showcase held upright
+    val SHOWCASE_NAME = 26.sp
+    val SHOWCASE_SUMMARY = 14.5.sp
+    // on covers and tiles
+    val TILE_NAME = 22.sp
+    val COVER_NAME = 18.sp
+    // the setup: a step's title, its sentence, the steps' names in the panel, and the title of a choice or a row
+    val SETUP_TITLE = 28.sp
+    val SETUP_TEXT = 16.sp
+    val SETUP_STEP = 14.sp
+    val SETUP_CHOICE = 17.sp
+    val TOUR_TITLE = 26.sp
+    /** The game's name on the Starting screen, and the word above it. */
+    val STARTING_NAME = 30.sp
+    val STARTING = 14.sp
+    /** Tabs of a header; tabs with a number (Skewer's library) are as large as [BODY]. */
+    val TAB = 14.sp
+    /** Rows and cards of the quick menu, a slider's value, the text of a licence. */
+    val QUICK = 14.sp
+    val VALUE = 14.sp
+    val LICENCE = 14.sp
+    /** The arrow of a row that opens a page. */
+    val ARROW = 18.sp
+    // the big clock of Roost's lockscreen, in words (up to three lines) and in numbers, and on a narrow screen
+    val CLOCK_WORDS = 72.sp
+    val CLOCK_NUMBERS = 140.sp
+    val CLOCK_WORDS_NARROW = 48.sp
+    val CLOCK_NUMBERS_NARROW = 96.sp
     val SPLASH_NAME = 32.sp
     val ROW = 16.sp
     val BODY = 15.sp

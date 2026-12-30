@@ -12,7 +12,7 @@ import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.sin
 
-// Firelight kit: the sounds. Not a drawing part. Same file in all six apps and checked like the kit, see FireSpec.kt;
+// Firelight kit: the sounds. Not a drawing part. Same file in every app and checked like the kit, see FireSpec.kt;
 // the rules are in FIRELIGHT.md, "Sounds". The listening page is the artifact "Firelight sounds":
 // https://claude.ai/artifact/TrjTxRMD94F94g3YR1mUu2 (opens for its owner).
 //
@@ -79,6 +79,8 @@ enum class FireSound(val file: String) {
     SplashCauldron("splash_cauldron"),
     /** Woodpile's splash: its five logs knock a little tune as they land, a bright chord as the fire lights, and sparks that go on crackling. */
     SplashWoodpile("splash_woodpile"),
+    /** Roost's splash: three wooden notes that rise as the rooster opens its eye and crows. */
+    SplashRoost("splash_roost"),
     /** Cauldron's short splash each time it opens: two bubbles. */
     OpenCauldron("open_cauldron"),
     /** The handover: Cauldron answers Hearth's launch with three soft bubbles, the first as its pot lands (0.95 s). Play it when the animation starts. */
@@ -111,7 +113,7 @@ private object FireScore {
 
     /** When a sound fades out by itself at the end, in ms from its start, or null. */
     fun fadeOut(s: FireSound): Pair<Int, Int>? = when (s) {
-        FireSound.SplashHearth, FireSound.SplashWildfire, FireSound.SplashWoodpile -> 4400 to 5200
+        FireSound.SplashHearth, FireSound.SplashWildfire, FireSound.SplashWoodpile, FireSound.SplashRoost -> 4400 to 5200
         FireSound.SplashCauldron -> 4600 to 5200
         else -> null
     }
@@ -151,6 +153,8 @@ private object FireScore {
                     n(pc(53.2), A5, 75, 0.11, 42.0), n(pc(58.0), D5, 75, 0.13, 42.0), n(pc(61.0), D6, 75, 0.08, 42.0), n(pc(66.0), A5, 75, 0.08, 42.0),
                 )
             ) to 0.47
+        // the eye begins to open, is half open, and the rooster crows
+        FireSound.SplashRoost -> listOf(n(pc(38.0), D4, 700, 0.75, 6.0), n(pc(43.5), A4, 900, 0.8, 5.0), n(pc(49.0), D5, 2200, 0.9, 2.2), n(pc(49.0), D4, 2200, 0.35, 2.0)) to 0.38
         FireSound.OpenCauldron -> listOf(bubble(710, A4, 170, 0.7, 15.0), bubble(860, D5, 220, 0.75, 13.0)) to 0.30
         FireSound.AnswerCauldron -> listOf(950 to A4, 1150 to D5, 1350 to B4).map { (t, f) -> bubble(t, f, 160, 1.0, 16.0) } to 0.33
         else -> error("$s is a menu sound, made by FireSnaps")
@@ -182,7 +186,7 @@ object FireSounds {
     /** Sounds that go with a picture and may be asked for before they are loaded, when the app has only just started. */
     private val waiting = ConcurrentHashMap<FireSound, Long>()
     private fun waits(s: FireSound) = when (s) {
-        FireSound.SplashHearth, FireSound.SplashWildfire, FireSound.SplashCauldron, FireSound.SplashWoodpile, FireSound.OpenCauldron, FireSound.AnswerCauldron -> true
+        FireSound.SplashHearth, FireSound.SplashWildfire, FireSound.SplashCauldron, FireSound.SplashWoodpile, FireSound.SplashRoost, FireSound.OpenCauldron, FireSound.AnswerCauldron -> true
         else -> false
     }
 
@@ -257,7 +261,7 @@ object FireSounds {
 
     private fun defaultGap(s: FireSound): Long = when (s) {
         FireSound.Move, FireSound.Edge, FireSound.Key, FireSound.KeyDelete, FireSound.KeySpace -> 40
-        FireSound.SplashHearth, FireSound.SplashWildfire, FireSound.SplashCauldron, FireSound.SplashWoodpile, FireSound.OpenCauldron, FireSound.AnswerCauldron -> 0
+        FireSound.SplashHearth, FireSound.SplashWildfire, FireSound.SplashCauldron, FireSound.SplashWoodpile, FireSound.SplashRoost, FireSound.OpenCauldron, FireSound.AnswerCauldron -> 0
         else -> 70
     }
 

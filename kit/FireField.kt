@@ -46,8 +46,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Firelight kit, part 22 of 26: the text field (search, Wildfire's address and find bar) and the search screen with the
-// shared keys (Hearth, Cauldron, Skewer, Woodpile). Same file in all six apps, see FireSpec.kt.
+// Firelight kit: the text field (search, Wildfire's address and find bar) and the search screen with the
+// shared keys (Hearth, Cauldron, Skewer, Woodpile). Same file in every app, see FireSpec.kt.
 
 /**
  * A text field as a pill: [icon] at the left, what was typed (or [hint]), the accent caret while [focused], and [trailing]
@@ -290,7 +290,7 @@ fun FireSearchScreen(
     upright: Boolean = false,
     headerRight: @Composable () -> Unit = {},
     keyGrid: @Composable () -> Unit,
-    hints: List<FireHint> = fireSearchHints(query.isNotEmpty(), found = true, onResult = false),
+    hints: List<FireHint> = fireSearchHints(query.isNotEmpty(), found = query.isNotEmpty(), onResult = false),
     /** The round arrow; it is a focus stop like the header's other buttons, see [FireScreenTitle]. */
     onBack: (() -> Unit)? = null,
     backFocused: Boolean = false,

@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.sp
 import java.util.WeakHashMap
 import kotlin.math.abs
 
-// Firelight kit, part 14 of 26: the frame of every setup. Same file in all six apps, see FireSpec.kt.
+// Firelight kit: the frame of every setup. Same file in every app, see FireSpec.kt.
 // On the left a glass panel with the app's logo, which grows with each step (FireGrowth), and the steps as embers (done lit,
 // the current one lit strongly, the rest coals); on the right "STEP n OF m", the title, a sentence, the step itself
 // (often FireOptionCards, two per row). Back, Skip and Next stand in the line of the hints, under the words, at the same place in every
@@ -55,7 +55,7 @@ import kotlin.math.abs
 // what they do and their focus stay each app's own. Hints as Hearth's: A Select, and B Back from the second step on.
 
 object FireSetupSpec {
-    /** A narrow screen at least this wide (4:3 with a controller) has the buttons in the line of the hints too; a phone held upright doesn't. */
+    /** A narrow screen at least this wide (4:3) has the buttons in the line of the hints too, with or without hints; a phone held upright doesn't. */
     val ONE_LINE = 440.dp
     /** From the edge to the words on a narrow screen, and to the buttons in the line of the hints. */
     val WORDS_COMPACT = 24.dp
@@ -131,14 +131,15 @@ fun FireSetupFrame(
      *  is drawn in: [FireSetupSpec.LOGO] in the panel, [FireSetupSpec.LOGO_COMPACT] on a narrow screen. Null draws
      *  [app]'s from the kit. */
     mark: (@Composable (flame: Float) -> Unit)? = null,
-    /** Whether the hints are drawn. False on a narrow screen leaves the bar out; otherwise its line stays, with the buttons alone. */
+    /** Whether the hints are drawn. False on a phone held upright leaves the bar out; otherwise its line stays, with the buttons alone. */
     bar: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
     buttons: @Composable RowScope.() -> Unit,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
-    // held sideways, and on a 4:3 screen while the hints show, one line holds the buttons and the hints
-    val oneLine = !compact || (bar && hints.isNotEmpty() && maxWidth >= FireSetupSpec.ONE_LINE)
+    // held sideways and on a 4:3 screen one line holds the buttons and the hints, also while no hints show: so the buttons keep their
+    // place, and the focus, when a controller's first press brings the hints
+    val oneLine = !compact || maxWidth >= FireSetupSpec.ONE_LINE
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.weight(1f)) {
             if (!compact) Column(
@@ -160,7 +161,7 @@ fun FireSetupFrame(
                             }
                             BasicText(
                                 s,
-                                style = fireText(14f.spx(), when { i == step -> pal.text; i < step -> pal.sub; else -> pal.sub.copy(alpha = 0.55f) }, if (i == step) FontWeight.Bold else FontWeight.Medium),
+                                style = fireText(FireType.SETUP_STEP, when { i == step -> pal.text; i < step -> pal.sub; else -> pal.sub.copy(alpha = 0.55f) }, if (i == step) FontWeight.Bold else FontWeight.Medium),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -179,14 +180,14 @@ fun FireSetupFrame(
                     if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO_COMPACT), contentAlignment = Alignment.Center) { mark(1f) }
                     else FireMark(app, pal, FireSetupSpec.LOGO_COMPACT)
                 }
-                BasicText(title, style = fireTitle(28.sp, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(16.sp, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
+                BasicText(title, style = fireTitle(FireType.SETUP_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(FireType.SETUP_TEXT, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
                 content()
                 if (!oneLine) Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
             }
         }
         if (!oneLine) { if (bar) FireBottomBar(pal, hints, side = FireSetupSpec.WORDS_COMPACT) }
-        else if (compact) FireSetupBar(pal, hints, start = FireSetupSpec.WORDS_COMPACT, side = FireSetupSpec.WORDS_COMPACT, buttons = buttons)
+        else if (compact) FireSetupBar(pal, if (bar) hints else emptyList(), start = FireSetupSpec.WORDS_COMPACT, side = FireSetupSpec.WORDS_COMPACT, buttons = buttons)
         else FireSetupBar(pal, if (bar) hints else emptyList(), buttons = buttons)
     }
     }
@@ -260,7 +261,7 @@ fun FireOptionCard(title: String, sub: String, pal: FirePal, focused: Boolean, m
             .padding(horizontal = 20.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        val style = fireText(17f.spx(), fireInk(focused, pal.onFocus, if (dim) pal.sub else pal.text, animate), FontWeight.SemiBold)
+        val style = fireText(FireType.SETUP_CHOICE, fireInk(focused, pal.onFocus, if (dim) pal.sub else pal.text, animate), FontWeight.SemiBold)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (task != null) {
                 // the ember stands beside the title's first line, also when there is a second
