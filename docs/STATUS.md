@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 09:21. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 09:28. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 38 (`86fb70b`).** After it only the guide changed. Next: kit 39, only when Paul says "build kit 39".
 
@@ -38,6 +38,10 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    - Hearth: `card` (Boolean) in the Bundle of `call("last")`, and its small screen hides Android's bars from its first moment.
    - Skewer: "Preparing shaders" stands under the card only after 1.5 seconds, as in Cauldron.
    - The black at a game's own beginning stays: nothing lies over a running game.
+4. **Skewer: "Stop the game" always in sight.** On the quick menu's tab Game, "Back to Hearth" (or "Back to library") and a red "Stop" stand side by
+   side in a last line that doesn't scroll, under a thin line. The focus still opens on Resume; up from there goes to "Back to Hearth", right
+   from it to "Stop". The question stays, with the focus on "Keep playing".
+   - Kit: the icon `stop`, a filled square with round corners. In the guide: where the red "Stop" stands.
 
 ## Open
 
