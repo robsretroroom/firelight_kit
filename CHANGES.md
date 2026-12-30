@@ -20,7 +20,8 @@ picture that changes without being named here is a fault: stop and tell Paul.
 - **`FireSetupFrame`**: the buttons are the large row on every screen. `hints` and `bar` are gone: the setup has no hints. `compact` and the new **`upright`**
   have to be given. Held upright the logo (112) and the embers stand at the top of every step, the words right above the buttons. The panel reaches down
   to the bottom. `buttons` takes `FireWideButton`s and is no `RowScope` any more.
-- **`FireSetupBar`**: only the buttons, with `start` and `end`. **`FireSetupUpright`** is the frame held upright alone, for a step an app draws itself.
+- **`FireSetupBar`**: only the buttons, with `start`, `end` and `upright`. Except held upright a button is at most half the row and 320 wide, and Next stands at
+  the right also alone; a step with only Back puts a `Spacer` where Next will come. **`FireSetupUpright`** is the frame held upright alone, for a step an app draws itself.
 - **`FireCameraStrip`**: the time and the battery stand 28 from the sides in every app, as in Hearth (16 before).
 - `FireBottomBar`: nothing looks different, but a tap beside or above a hint counts too.
 
@@ -31,7 +32,7 @@ picture that changes without being named here is a fault: stop and tell Paul.
   New pictures of the setup: every step in 16:9, and a step with cards also in 4:3, square, on a phone sideways and upright, by touch and with a controller.
 - *Hearth:* its own `SetupPage` like the kit's frame. The last step: Back, "Use as home app", "Start Hearth".
 - *Hearth, Cauldron, Ember:* an open window shows its own hints in the bar. *Hearth, Cauldron:* windows end above the bar.
-- *Ember:* "Back" on the last step too. "Try it yourself" with `FireSetupBar`, held upright with `FireSetupUpright`. The first step without its hint.
+- *Ember:* "Back" on the last step too. "Try it yourself" with `FireSetupBar`, held upright with `FireSetupUpright`. The first step without its hint. The drawing of the handheld as large as the step has room for.
 - *Wildfire:* the root's padding for the cutout goes on a screen held upright; the strip holds that room, so everything stood too far down.
   *Skewer:* held upright the strip in place of Android's status bar, and no time and battery in the header. *Woodpile, Roost:* windows keep clear of the strip
   by its real height, not by 32.

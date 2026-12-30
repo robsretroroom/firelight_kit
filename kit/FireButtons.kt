@@ -198,6 +198,8 @@ object FireWideSpec {
     val EDGE = 16.dp
     /** Above the row, to what stands over it. */
     val TOP = 10.dp
+    /** The widest a button of the setup gets, except held upright. */
+    val MOST = 320.dp
 }
 
 /** Which button of a [FireWideRow] gets a row of its own where the words don't fit beside each other. */
@@ -212,17 +214,21 @@ enum class FireWideApart {
  * The large row of buttons at the bottom: in every step of a setup ([FireSetupBar]), and for the actions of a page on a narrow screen without a
  * controller. The [buttons], [FireWideButton]s, are 56 high and equally wide, together as wide as the row; one alone takes all of it. The main one stands
  * last. Where not every word fits, [apart] gets a row of its own. [end] is a round button at the right end, as high as the row (Search).
+ * [most]: the widest a button gets, and never more than half the row; the row then stands at the right, so the main button keeps its place whether another stands
+ * beside it or not. An empty `Spacer` as the last one keeps that place free.
  * The room around the row comes with [modifier]: 16 at the sides and below ([FireWideSpec.EDGE]).
  */
 @Composable
-fun FireWideRow(modifier: Modifier = Modifier, apart: FireWideApart = FireWideApart.Last, end: (@Composable () -> Unit)? = null, buttons: @Composable () -> Unit) {
+fun FireWideRow(modifier: Modifier = Modifier, apart: FireWideApart = FireWideApart.Last, end: (@Composable () -> Unit)? = null, most: Dp = Dp.Unspecified, buttons: @Composable () -> Unit) {
     Layout(contents = listOf<@Composable () -> Unit>(buttons, { end?.invoke() }), modifier = modifier.fillMaxWidth()) { (all, last), c ->
         val w = c.maxWidth
         val h = FireWideSpec.BUTTON.roundToPx()
         val gap = FireWideSpec.GAP.roundToPx()
         val round = last.map { it.measure(Constraints.fixed(h, h)) }
         val room = (w - round.size * (h + gap)).coerceAtLeast(0)
-        fun one(n: Int, r: Int) = ((r - gap * (n - 1)) / n).coerceAtLeast(0)
+        // half the row at most, but never less than the longest word needs
+        val cap = if (most == Dp.Unspecified) Int.MAX_VALUE else maxOf(minOf(most.roundToPx(), (room - gap) / 2), all.maxOfOrNull { it.maxIntrinsicWidth(h) } ?: 0)
+        fun one(n: Int, r: Int) = ((r - gap * (n - 1)) / n).coerceIn(0, cap)
         val fits = all.isEmpty() || one(all.size, room).let { o -> all.all { it.maxIntrinsicWidth(h) <= o } }
         val alone = when {
             fits || all.size < 2 -> null
@@ -237,7 +243,7 @@ fun FireWideRow(modifier: Modifier = Modifier, apart: FireWideApart = FireWideAp
         layout(w, lines.size * h + (lines.size - 1) * gap) {
             lines.forEachIndexed { i, l ->
                 val y = i * (h + gap)
-                var x = 0
+                var x = if (cap == Int.MAX_VALUE) 0 else (if (l === rest) room else w) - placed[i].sumOf { it.width } - gap * (l.size - 1)
                 placed[i].forEach { it.placeRelative(x, y); x += it.width + gap }
                 if (l === rest) round.forEach { it.placeRelative(w - h, y) }
             }

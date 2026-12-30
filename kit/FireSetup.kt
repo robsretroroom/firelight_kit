@@ -160,7 +160,7 @@ fun FireSetupFrame(
         FireSetupUpright(
             app, pal, steps.size, step, modifier, animate, within, mark,
             words = { Column(Modifier.fillMaxWidth().padding(horizontal = FireSetupSpec.WORDS_COMPACT), verticalArrangement = Arrangement.spacedBy(8.dp), content = words) },
-            buttons = { FireSetupBar(start = FireWideSpec.EDGE, end = FireWideSpec.EDGE, buttons = buttons) },
+            buttons = { FireSetupBar(start = FireWideSpec.EDGE, end = FireWideSpec.EDGE, upright = true, buttons = buttons) },
         )
         return
     }
@@ -257,11 +257,13 @@ fun FireSetupUpright(
 
 /**
  * The buttons of a setup's step, one large row ([FireWideRow]) with its room above and below, [start] and [end] from the sides.
+ * [upright]: they fill the row. Elsewhere a button is at most half of it, and Next stands at the right in every step; a step that shows only Back puts a `Spacer`
+ * where Next will come.
  * [FireSetupFrame] draws it by itself; an app uses it for a step it draws on its own (Ember's "Try it yourself").
  */
 @Composable
-fun FireSetupBar(modifier: Modifier = Modifier, start: Dp = FireSetupSpec.WORDS, end: Dp = start, buttons: @Composable () -> Unit) {
-    FireWideRow(modifier.padding(start = start, end = end, top = FireWideSpec.TOP, bottom = FireWideSpec.EDGE), FireWideApart.Middle, buttons = buttons)
+fun FireSetupBar(modifier: Modifier = Modifier, start: Dp = FireSetupSpec.WORDS, end: Dp = start, upright: Boolean = false, buttons: @Composable () -> Unit) {
+    FireWideRow(modifier.padding(start = start, end = end, top = FireWideSpec.TOP, bottom = FireWideSpec.EDGE), FireWideApart.Middle, most = if (upright) Dp.Unspecified else FireWideSpec.MOST, buttons = buttons)
 }
 
 /** "STEP 2 OF 5"; with [pages] inside the step also where the player is in them: "STEP 3 OF 5 · 1 OF 2". */

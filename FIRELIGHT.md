@@ -506,8 +506,9 @@ settings.
   What a step holds scrolls when it doesn't fit and follows the focus, with a soft fade where more follows; the title, Back,
   Skip and Next always stay in view. Every edition of an app has its own pictures of the setup.
   **The buttons of the setup are one large row, the same on every screen, with and without a controller** (Paul's decision): "Back", then "Skip" or "Next". They are 56 high and equally wide, with 8 between them, 16 above
-  the bottom edge, and together as wide as the words. Held upright they are 16 from the sides. They show words alone, no icons. A single
-  button takes the whole row. Three stand beside each other where their words fit, the main one at the right; else the one in the middle gets a
+  the bottom edge, and together as wide as the words. Held upright they are 16 from the sides, and a single
+  button takes the whole row. On every other screen a button is at most half the row and 320 wide, and "Next" stands at the right in every
+  step, also alone; a step that shows only "Back" keeps the place beside it free. They show words alone, no icons. Three stand beside each other where their words fit, the main one at the right; else the one in the middle gets a
   row of its own above the other two. They never
   stand under the step, and they stay in the same place in every step.
   **The setup has no hints,** on wide screens too. While a controller is in use, the key that goes back stands in the button "Back", with the
