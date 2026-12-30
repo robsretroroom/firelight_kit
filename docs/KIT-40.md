@@ -1,0 +1,38 @@
+# Kit 40: the guide's agreed text for points 4 and 5
+
+Paul said yes to these words on 30 December 2026. They go into `FIRELIGHT.md` when kit 40 is built; then this file goes. The list itself is in `STATUS.md`.
+
+## In place of "Licences: two forms"
+
+- **About:** the last group in System, the same in every app. Its first three rows:
+  - "About Hearth", with "Version 0.3.0" below it. It opens a small window: what the app is, "Copyright © 2026 Paul Ghimboasa (Rob's Retro Room)",
+    what it is based on, and that it is free software under the GPL 3.0, without any warranty.
+  - "Source code", with the address below it. It opens the page on GitHub.
+  - "Licences", with "Everything this app is built with" below it.
+
+  What only one app has comes after them.
+- **Licences:** one form in every app, the kit's page `FireLicences`: one row for each part, with its text beside it. On a narrow screen the list comes
+  first, and a text opens on its own page. The app itself is the first row, then what it is based on, then the rest. Every part the app contains is
+  listed with its real name, owner and full text, the font Fraunces too; nothing is guessed. An app that downloads cores lists each core with its own
+  licence. L1 and R1 scroll the text.
+
+What the guide says there today about `textScroll`, `sub`, `onBack`, `backModifier` and `backFocused` stays.
+
+## In place of the sentence about System's groups, under "Same setting, same name"
+
+- **Same order everywhere,** as far as an app has the rows. A group that only one app has stands above the shared ones, unless this list says otherwise.
+  - *Hearth:* one group "Hearth": Match Hearth, Use Hearth's button layout, Hearth folder, then the app's own rows.
+  - *Look and sound:* Theme, Accent colour, the app's own groups, then "Sound and feel": Interface sounds, Sound volume, Vibration, Animations.
+  - *Controls:* first "Buttons": Controller, Button layout, Learn the confirm button, Letter on the button. The app's own groups follow.
+  - *System:* Updates, Backup, Access, Help, About. Cauldron's "Saves" stands before Backup, Skewer's "For finding faults" before About.
+  - *Updates:* the version, Check automatically, Include pre-releases, What changed, and "Updates from" where the address can be changed.
+  - *Backup:* Back up now, Weekly backup, Include API keys, Restore. In Hearth it is a card of its own.
+  - *Access:* what Android has to allow.
+  - *Help:* Show the tour, Run the setup again, then logs and tests.
+
+"Run the setup again" still asks nothing, because nothing gets lost: that sentence stays.
+
+## Follows from it
+
+- The line on dialogs no longer names licences as an example for long texts.
+- Ember's "Key click sound" and "Follow Hearth's Sound volume" stay in "Sound and feel", next to "Interface sounds".
