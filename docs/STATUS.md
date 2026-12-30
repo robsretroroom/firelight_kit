@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 15:05. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 15:20. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -53,6 +53,9 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    - Controls: first the group "Buttons": Controller, Button layout, Learn the confirm button (not in Ember), Letter on the button.
    - Hearth page: one group "Hearth": Match Hearth, Use Hearth's button layout, Hearth folder, then the app's own rows.
    - The guide's text for points 4 and 5, agreed by Paul, is in `KIT-40.md`, word for word.
+6. **An empty page may show the icon of its place** (Paul, 30 December, for a trash can on Woodpile's empty trash): `FireDimIcon` beside `FireDimMark` in
+   `kit/FireStates.kt`, as large and as dim as the logo, its lines thinner so they don't look heavy at 72. Only Woodpile's trash uses it now
+   (`FireIcons.trash`). The guide's sentence at "Empty screens" is with Paul; his yes to the words is open.
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
