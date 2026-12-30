@@ -45,7 +45,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   then a start from Roost ("Hold to play") up to the game, with Roost's card in Cauldron and Skewer.
 - **Roost:** after one restart no app got the buttons any more; the cause isn't known. If it comes back, Paul copies the log before he
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
-- **Roost's README** is on `firelight-kit`; `main` still has an empty one. Its push to `main` needs Paul's word.
+- **Roost's README** on `main` points to `firelight-kit` for the code. With the full 0.3.0 those links change to `main`.
 - **Skewer:** Spyro is too dark (movies and loading screens). The cause isn't found.
 - **Hearth:** the test picture `real_touch_phone_side` wobbles by 3 pixels. Only watch it; never loosen the check.
 
