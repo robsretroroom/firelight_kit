@@ -1,9 +1,9 @@
 # Status
 
-Up to date on 30 December 2026, 11:10. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 11:25. How this chat works is in `CLAUDE.md`.
 
-**Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); Hearth, Wildfire, Woodpile and Ember are out. Still to come:
-Cauldron rc23, Skewer rc11, Roost rc4. **After this round Paul moves to another account:** before that, every report is
+**Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); Hearth, Wildfire, Woodpile, Ember and Skewer are out. Still to
+come: Cauldron rc23, Roost rc4. **After this round Paul moves to another account:** before that, every report is
 checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work branch. Next: kit 40, only when Paul says "build kit 40".
 
 ## The apps
@@ -15,7 +15,7 @@ checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work bran
 | Wildfire | 0.3.0-rc12 | 39 | yes |
 | Woodpile | 0.3.0-rc5 | 39 | yes |
 | Ember | 0.3.0-rc15 | 39 | yes |
-| Skewer | 0.3.0-rc10 | 38 | yes |
+| Skewer | 0.3.0-rc11 | 39 | yes |
 | Roost | 0.3.0-rc3 | 38 | yes |
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
