@@ -35,8 +35,10 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
      "M17.3 6.7a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0", "M5.3 17.3a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0"`
    - `pulse`, Activity, for the hourglass: `"M2.5 12h4l3-8 5 16 3-8h4"`
    - `jump`, Shortcuts, for the four squares: `"M14.5 4.5l6 6-6 6", "M20.5 10.5H10a6.5 6.5 0 0 0-6.5 6.5v2.5"`
-   - Suggested to Paul, his yes is open: `activity` (the clock), `bolt` and `grid` stay for their other uses; Wildfire's tab "Quick settings" takes
-     `switches` too; Skewer's tabs stay; one sentence in the guide at "What a quick menu says and does". Hearth's message names the commit and the names.
+   - Agreed by Paul on 30 December: `activity` (the clock), `bolt` and `grid` stay for their other uses. Wildfire's tab "Quick settings" takes `switches`
+     too; no other app changes. Hearth's message names the kit's commit and the three names.
+   - The guide's text at "What a quick menu says and does", agreed too: "The same tab has the same icon in every app: two switches for Quick settings
+     (`switches`), a pulse for Activity (`pulse`), a jump arrow for Shortcuts (`jump`). The clock (`activity`) means time and history."
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
