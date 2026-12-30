@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 12:45. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 12:50. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -30,6 +30,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
   setting" doesn't say why a row is locked.
 - Skewer: a slider, or a row with a picture or an icon, that is greyed for another reason stays greyed with the focus (`RowsPage.kt`, `val m`).
+- Hearth: "Play" checks whether the game's file is there, before the sound and the Starting picture, as a start from Roost does. Only for a start that
+  hands over a file, and only with file access; the same for Roost. The window then has only "Close". (Paul, 30 December; Paul pastes the message)
 
 ## Open
 
@@ -39,15 +41,14 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
 - **Roost's README** on `main` points to `firelight-kit` for the code. With the full 0.3.0 those links change to `main`.
 - **Skewer:** Spyro is too dark (movies and loading screens). The cause isn't found.
-- **Hearth:** the test picture `real_touch_phone_side` wobbles by 3 pixels. Only watch it; never loosen the check.
+- **Hearth:** the test pictures `real_touch_phone_side`, `flare_showcase_light` and `real_set_update` can wobble by a few pixels. Only watch them; never
+  loosen the check.
 - **Google's check of developers:** from January 2027 it spreads to all countries, over several months, first in seven app stores and then for every
   source, GitHub too. An app that isn't registered then needs Android's longer way to install it, or ADB. Registering for everyone costs 25 dollars
   once and Paul's ID; a free account reaches only few devices. It concerns all seven apps and is Paul's decision, before the full versions.
   Source: https://developer.android.com/blog/posts/android-developer-verification-2027
 - **Order of the full versions (decided):** Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Each one only on Paul's word.
 - **Android's SDK (decided):** Paul allows every app chat, new ones too, to download it into its own workspace, outside the repo.
-- **Still to be pasted into Roost's chat:** the decisions of 30 December (SDK, order, Google's check) and the three points on locked rows above.
-  The other six have written them down. Two answers for Roost wait for Paul too: the About text on GitHub, and Home leaving "Try it now".
 
 ## Decided against
 
