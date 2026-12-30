@@ -30,13 +30,17 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 2. The setup held upright: Back, Skip and Next as large as the buttons of `FireTouchBar` (56 high, equally wide, 16 from the edges, 8 between them) instead
    of 44 high at the left. A third button gets a row of its own above. Words alone, no icons (Paul's decision). No hints there,
    also with a controller. The guide has it already.
-   Also **not decided** (review of all bars and setups, 30 December, from the test pictures of all seven apps; Paul has the picture and the list):
-   - The same large row for the action buttons at the bottom of Woodpile's and Skewer's pages on a phone held upright; the main action always at the right.
-   - The setup's cards one per row on a phone held upright, in every app (Hearth and Ember have two).
-   - The setup's large buttons on 4:3 too, as long as no controller is in use.
-   - A hint's touch area as high as the bar: on a phone held sideways a key is only 32 to 35 dp.
-   - For the apps: Hearth, Cauldron and Ember keep the page's old hints, dimmed, behind an open window; the others show the window's own. Windows run over the bar in
-     Hearth and Cauldron. Wildfire's app is right, only its 4:3 test pictures of windows leave the bar out (`Window` in `FirelightShotsTest`). Woodpile's "Next" is grey on steps 1 to 3. Ember's last step has no "Back". "A" is "Select" in some tours and "Next" in others.
+
+## For later decisions
+
+Paul decides these later (30 December). Nothing here is agreed, so no kit and no app builds any of it. From the review of all bars and setups in the test
+pictures of all seven apps; Paul has the picture and the list.
+
+- The same large row for the action buttons at the bottom of Woodpile's and Skewer's pages on a phone held upright; the main action always at the right.
+- The setup's cards one per row on a phone held upright, in every app (Hearth and Ember have two).
+- The setup's large buttons on 4:3 too, as long as no controller is in use.
+- A hint's touch area as high as the bar: on a phone held sideways a key is only 32 to 35 dp.
+- For the apps: Hearth, Cauldron and Ember keep the page's old hints, dimmed, behind an open window; the others show the window's own. Windows run over the bar in Hearth and Cauldron. Wildfire's app is right, only its 4:3 test pictures of windows leave the bar out (`Window` in `FirelightShotsTest`). Woodpile's "Next" is grey on steps 1 to 3. Ember's last step has no "Back". "A" is "Select" in some tours and "Next" in others.
 
 ## The next round, with kit 40
 
