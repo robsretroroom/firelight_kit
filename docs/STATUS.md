@@ -1,19 +1,19 @@
 # Status
 
-Up to date on 30 December 2026, 10:00. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 10:25. How this chat works is in `CLAUDE.md`.
 
-**Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); their reports are still to come: Hearth rc25, Cauldron rc23,
-Skewer rc11, Ember rc15, Roost rc4, Wildfire rc12, Woodpile rc5. **After this round Paul moves to another account:** before that, every report is
+**Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); Hearth, Wildfire and Woodpile are out. Still to come: Cauldron rc23,
+Skewer rc11, Ember rc15, Roost rc4. **After this round Paul moves to another account:** before that, every report is
 checked, and every app has its `CLAUDE.md` and `docs/STATUS.md` on its work branch. Next: kit 40, only when Paul says "build kit 40".
 
 ## The apps
 
 | App | Newest test version | Kit | Checked here |
 |---|---|---|---|
-| Hearth | 0.3.0-rc24 | 38 | yes |
+| Hearth | 0.3.0-rc25 | 39 | yes |
 | Cauldron | 0.3.0-rc22 | 38 | yes |
-| Wildfire | 0.3.0-rc11 | 38 | yes |
-| Woodpile | 0.3.0-rc4 | 38 | yes |
+| Wildfire | 0.3.0-rc12 | 39 | yes |
+| Woodpile | 0.3.0-rc5 | 39 | yes |
 | Ember | 0.3.0-rc14 | 38 | yes |
 | Skewer | 0.3.0-rc10 | 38 | yes |
 | Roost | 0.3.0-rc3 | 38 | yes |
@@ -54,6 +54,9 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 - **Roost's README** on `main` points to `firelight-kit` for the code. With the full 0.3.0 those links change to `main`.
 - **Skewer:** Spyro is too dark (movies and loading screens). The cause isn't found.
 - **Hearth:** the test picture `real_touch_phone_side` wobbles by 3 pixels. Only watch it; never loosen the check.
+- **Google's check of developers:** from 2027 on Google wants to block apps from developers it hasn't checked, also from GitHub (told by Woodpile's
+  chat, not looked up here yet). It concerns all seven apps, so it is decided here.
+- **The order of the full versions** isn't decided.
 
 ## Decided against
 
