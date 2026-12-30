@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 15:30. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 15:35. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -63,13 +63,20 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
   setting" doesn't say why a row is locked.
 - Roost: `Back` when the power button turns the screen off, also over a game; "Interface sounds" is its switch. Silent when the screen goes off by itself or
-  the reason isn't clear; locking never waits for it. The guide's sentence is in `KIT-40.md`. (Paul, 30 December; Paul pastes the message)
+  the reason isn't clear; locking never waits for it. The guide's sentence is in `KIT-40.md`. (Paul, 30 December; on its list)
 - Skewer: a slider, or a row with a picture or an icon, that is greyed for another reason stays greyed with the focus (`RowsPage.kt`, `val m`).
 - Skewer: which mods and cheats were off in a backup is remembered, so one that is installed only after the restore comes in switched off too. It changes
-  restoring: stop before the release and report here first. (Paul, 30 December; he told Skewer himself)
+  restoring: stop before the release and report here first. A backup made in between carries what is remembered. (Paul, 30 December; on Skewer's list)
 - Hearth: "Play" checks whether the game's file is there, before the sound and the Starting picture, as a start from Roost does. Only for a start that
-  hands over a file, and only with file access; the same for Roost. The window then has only "Close". (Paul, 30 December; Paul pastes the message)
+  hands over a file, and only with file access; the same for Roost. The window then has only "Close". (Paul, 30 December; on its list)
 - Cauldron: API keys show as dots while typing, as in Hearth. Only what is seen changes, not the key and not the backup. (Paul, 30 December)
+- **To say in the messages for kit 40, because it replaces what stands on the apps' own pages** (all seven compared on 30 December, 15:10):
+  - Ember: "The licences are a window of Ember's own, not the kit's `FireLicences`" ends with point 4; its idea on long titles is decided (point 1).
+  - Wildfire: "the licences look like Hearth's" ends with point 4.
+  - Cauldron: the dots for API keys go from its ideas to its list; the branch `readme-0.3.0` is already gone.
+  - Woodpile: only the row in the settings becomes "Restore"; "Restore a backup" in the setup's step Files stays.
+  - Skewer: its own About page goes into the group "About"; "Menu by davdxpx, design by Rob's Retro Room" stands in the window "About Skewer", and the
+    version there is Skewer's own, with "Based on Peanuts Native" and Peanuts' version (its list, points on the overlay and the credit).
 - Wildfire, in its message for kit 40: two of its "open faults" become decisions (Paul, 30 December). Of several messages that come while it is away only
   the last one shows, as the guide says; "Download finished" waits while anything plays in the open tab, music too.
 
@@ -85,8 +92,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   starts no later, no sound moves, nothing jumps or slides, and Android's bars stay away. If a fix can't keep to that, it stays out.
   - From Roost: `SHOWS` only after `onEnterAnimationComplete` (600 ms at most, and before Skewer's card fades), so Roost's card covers
     the whole change; the game loads on meanwhile. Skewer; Cauldron follows it too. The guide's sentence is agreed and in `KIT-40.md`.
-  - From Hearth, in Hearth and Skewer: a real "hold" animation for both windows in place of the scale-up, and behind them Hearth's background colour
-    (`makeCustomAnimation` with a colour, Android 13 and newer). Only Paul's device can show whether Android takes it;
+  - From Hearth, in Hearth and Skewer, **only for a start of Skewer; Cauldron's start stays as it is:** a real "hold" animation for both windows in place of the scale-up, and behind them Hearth's background colour
+    (`makeCustomAnimation` with a colour, Android 13 and newer). "No animation" (0) was tried before: Android 15 ignores it. Only Paul's device can show whether Android takes it;
     where it doesn't, the start has to look as it does today.
 - **Roost:** after one restart no app got the buttons any more; the cause isn't known. If it comes back, Paul copies the log before he
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
