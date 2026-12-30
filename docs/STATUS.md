@@ -27,7 +27,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    (`WholeToggleRow`, rc15) can go then. (Paul, 30 December)
 2. **A file's name as a screen's title** (Woodpile's pictures, videos and music): cut in the middle, so its ending stays, as Woodpile's lists do it
    (`Words.short` in its `Kinds.kt`). `FireScreenTitle` in `kit/FireHeader.kt` gets a switch for it, off at first: every other title still ends in
-   "…". In the guide under "Long names"; Paul sees the text first. (Paul, 30 December)
+   "…". The guide's text under "Long names", agreed by Paul on 30 December, goes in with the kit: "A file's name as a screen's title is cut in the
+   middle, so its ending stays: "Screenshot_…-112403.png"."
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
