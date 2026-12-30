@@ -26,11 +26,10 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 
 1. The text of a licence keeps the line breaks of its file, so on a narrow screen many lines hold only a word or two. All apps but Roost join the lines of a
    paragraph themselves (`licenceParagraphs`; Skewer's is the fullest rule): the kit could do it for all. Only looks, holds up no version. Not decided.
-2. The setup held upright: Back, Skip and Next as large as the buttons of `FireTouchBar` (56 high, equally wide, 16 from the edges, 8 between them) instead
-   of 44 high at the left. A third button gets a row of its own above. Words alone, no icons (Paul's decision). No hints there,
-   also with a controller. The guide has it already.
-   **Being looked at again (30 December):** Paul has mock-ups of three options and a mix for every screen shape, with and without a controller. Until he chooses, this
-   point waits; his choice may replace it and the guide's sentence.
+2. **The setup on every screen (Paul's decision, 30 December):** Back and Skip or Next as one large row, equally wide, 56 high, as wide as the words (held upright 16
+   from the sides), 16 from the bottom, the same with and without a controller. No hints in the setup; with a controller the key of "back" stands in the button "Back".
+   Held upright: the logo (112) and the steps as embers at the top of every step, the words and cards near the thumb, one card per row. It replaces the
+   guide's sentences on the setup's buttons, also the ones from kit 41 on that are there already. The new text waits for Paul's yes.
 
 ## For later decisions
 
@@ -38,8 +37,6 @@ Paul decides these later (30 December). Nothing here is agreed, so no kit and no
 pictures of all seven apps; Paul has the picture and the list.
 
 - The same large row for the action buttons at the bottom of Woodpile's and Skewer's pages on a phone held upright; the main action always at the right.
-- The setup's cards one per row on a phone held upright, in every app (Hearth and Ember have two).
-- The setup's large buttons on 4:3 too, as long as no controller is in use.
 - A hint's touch area as high as the bar: on a phone held sideways a key is only 32 to 35 dp.
 - For the apps: Hearth, Cauldron and Ember keep the page's old hints, dimmed, behind an open window; the others show the window's own. Windows run over the bar in Hearth and Cauldron. Wildfire's app is right, only its 4:3 test pictures of windows leave the bar out (`Window` in `FirelightShotsTest`). Woodpile's "Next" is grey on steps 1 to 3. Ember's last step has no "Back". "A" is "Select" in some tours and "Next" in others.
 
