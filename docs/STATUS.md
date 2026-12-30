@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 12:50. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 12:55. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -25,6 +25,9 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 1. **Long titles of setting rows:** on a narrow screen (`FireSpec.NARROW`) the title takes a second line instead of being cut with "…". Wide screens
    stay as they are. In `SettingWords` in `kit/FireSettings.kt`, and in the guide under "Long names". Ember's own row for its setup
    (`WholeToggleRow`, rc15) can go then. (Paul, 30 December)
+2. **A file's name as a screen's title** (Woodpile's pictures, videos and music): cut in the middle, so its ending stays, as Woodpile's lists do it
+   (`Words.short` in its `Kinds.kt`). `FireScreenTitle` in `kit/FireHeader.kt` gets a switch for it, off at first: every other title still ends in
+   "…". In the guide under "Long names"; Paul sees the text first. (Paul, 30 December)
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
