@@ -1,8 +1,10 @@
 # Status
 
-Up to date on 30 December 2026, 09:28. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 10:00. How this chat works is in `CLAUDE.md`.
 
-**Newest kit: 38 (`86fb70b`).** After it only the guide changed. Next: kit 39, only when Paul says "build kit 39".
+**Newest kit: 39 (`243a43c`).** The messages for the apps are given (30 December); their reports are still to come: Hearth rc25, Cauldron rc23,
+Skewer rc11, Ember rc15, Roost rc4. Wildfire and Woodpile take the kit on their branch without a version of their own, because nobody would
+see a difference. Next: kit 40, only when Paul says "build kit 40".
 
 ## The apps
 
@@ -18,7 +20,7 @@ Up to date on 30 December 2026, 09:28. How this chat works is in `CLAUDE.md`.
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
 
-## List for kit 39
+## What kit 39 brings, until the apps have it
 
 1. **The setup's Back, Skip and Next stand in the last line on every screen,** also on a phone held upright: under the step they would stand
    at another height in every step. In the guide already.
