@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 // B always cancels. Focus starts on the main action, and on Cancel when the action deletes something; the app sets it.
 
 object FireDialogSpec {
-    /** Hearth's widths: most dialogs 520; long texts (licences) and choices with long rows 640; the cover picker 720. */
+    /** Hearth's widths: most dialogs 520; long texts and choices with long rows 640; the cover picker 720. */
     val MAX_WIDTH = 520.dp
     val WIDE = 640.dp
     val COVER = 720.dp

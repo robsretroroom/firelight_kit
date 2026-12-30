@@ -230,11 +230,11 @@ fun FireSettingRow(
     }
 }
 
-/** A setting's name and the line under it. */
+/** A setting's name and the line under it. On a narrow screen a long name takes a second line; on a wide one it is cut. */
 @Composable
 private fun SettingWords(title: String, sub: String?, pal: FirePal, focused: Boolean, animate: Boolean, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        BasicText(title, style = fireText(FireType.ROW, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BasicText(title, style = fireText(FireType.ROW, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = if (fireNarrow()) 2 else 1, overflow = TextOverflow.Ellipsis)
         if (sub != null) BasicText(sub, style = fireText(FireType.SMALL, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -322,6 +322,9 @@ fun FireAboutPanel(
     }
 }
 
+/** From this width a licence's text stands beside the list, else on a page of its own. */
+val FIRE_LICENCES_WIDE = 760.dp
+
 /** One licence: what it covers and which licence it is. */
 data class FireLicence(val name: String, val licence: String, val owner: String, val text: String)
 
@@ -330,6 +333,9 @@ data class FireLicence(val name: String, val licence: String, val owner: String,
  * well). [focused] is the focused licence; [rowModifier] wires the app's focus. [textScroll] is the app's: L1 and R1
  * scroll the text with it (the app moves it, the kit only shows it). [sub] is the line beside the title; [onBack], where
  * the app passes it, puts a back button before the title for a finger (it never takes the controller's focus).
+ *
+ * [narrow]: there is no room for both, so only the list stands here. A (or a tap) on a row then opens its text on a page of its
+ * own, [FireLicencePage], and the app gives the hints for it: A Open and B Back in place of L1/R1 Scroll.
  */
 @Composable
 fun FireLicences(
@@ -354,6 +360,7 @@ fun FireLicences(
     listFocused: Boolean = !backFocused,
     /** Whether the bottom bar is drawn. False gives its height to the content, where it would hold nothing: no hints and no touch buttons. */
     bar: Boolean = true,
+    narrow: Boolean = fireScreenWidth() < FIRE_LICENCES_WIDE,
 ) {
     val listScroll = rememberScrollState()
     Column(modifier.fillMaxSize()) {
@@ -367,11 +374,11 @@ fun FireLicences(
             ) {
                 licences.forEachIndexed { i, l ->
                     val on = i == focused && listFocused
-                    FireSettingRow(l.name, pal, on, rowModifier(i), sub = l.licence, animate = animate, shown = i == focused) { FireSettingValue("", pal, on) }
+                    FireSettingRow(l.name, pal, on, rowModifier(i), sub = l.licence, animate = animate, shown = i == focused && !narrow) { FireSettingValue("", pal, on) }
                 }
             }
             val l = licences.getOrNull(focused)
-            if (l != null) {
+            if (l != null && !narrow) {
                 Column(
                     Modifier.width(520.dp).fillMaxHeight().fireSolid(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -381,6 +388,41 @@ fun FireLicences(
                     BasicText(l.text, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(FireType.LICENCE, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
                 }
             }
+        }
+        if (bar) FireBottomBar(pal, hints, side = side)
+    }
+}
+
+/**
+ * One licence on a page of its own, where [FireLicences] is narrow: its name, its owner and the whole text. [textScroll] is the app's:
+ * the D-pad, L1 and R1 scroll with it. [onBack], [backFocused] and [backModifier] as in [FireLicences]; the button is the only focus stop.
+ */
+@Composable
+fun FireLicencePage(
+    licence: FireLicence,
+    pal: FirePal,
+    modifier: Modifier = Modifier,
+    side: Dp = 16.dp,
+    animate: Boolean = true,
+    headerRight: @Composable () -> Unit = {},
+    hints: List<FireHint> = listOf(FireHint("L1/R1", "Scroll"), FireHint("B", "Back")),
+    textScroll: ScrollState = rememberScrollState(),
+    onBack: (() -> Unit)? = null,
+    backFocused: Boolean = false,
+    backModifier: Modifier = Modifier.focusProperties { canFocus = false },
+    bar: Boolean = true,
+) {
+    Column(modifier.fillMaxSize()) {
+        FireHeader(side = side, right = { headerRight() }) {
+            FireScreenTitle("Licences", pal, onBack = onBack, backFocused = backFocused, backModifier = backModifier, animate = animate)
+        }
+        Column(
+            Modifier.weight(1f).fillMaxWidth().padding(start = side, end = side, top = 6.dp, bottom = 12.dp).fireSolid(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            BasicText(licence.name, style = fireTitle(FireType.CARD_TITLE, pal.text))
+            BasicText(licence.owner, style = fireText(FireType.SMALL, pal.sub))
+            BasicText(licence.text, Modifier.weight(1f).fireListFade(textScroll).verticalScroll(textScroll), style = fireText(FireType.LICENCE, pal.text.copy(alpha = 0.92f), FontWeight.Normal).copy(lineHeight = 23.sp))
         }
         if (bar) FireBottomBar(pal, hints, side = side)
     }

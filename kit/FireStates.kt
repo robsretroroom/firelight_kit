@@ -214,12 +214,12 @@ fun FireKeyMessage(before: String, pal: FirePal, modifier: Modifier = Modifier, 
     }
 }
 
-/** The coal of an error screen. */
+/** A large coal. No page shows one any more (kit 40): an error page has [FireDimIcon] or [FireDimMark]. */
 @Composable
 fun FireCoal(pal: FirePal, modifier: Modifier = Modifier) = FireEmberDot(false, pal, modifier, size = 22.dp)
 
 /**
- * An empty or error screen, centred: [mark] (the app's logo in FirePal.markDim at 0.45, or [FireCoal] for an error),
+ * An empty or error screen, centred: [mark] (an icon that fits the page, [FireDimIcon], else the app's logo, [FireDimMark]),
  * a serif title, one sentence, and the button that fixes it. The first button takes focus; the app sets it.
  * An error shows its raw message only behind a Details button, never here.
  */
@@ -243,6 +243,12 @@ fun FireStateScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(FireSpec.GAP), verticalAlignment = Alignment.CenterVertically, content = buttons)
         }
     }
+}
+
+/** An icon that fits an empty or error page, in place of the logo ([FireDimMark]): as large and as dim, its lines thinner. */
+@Composable
+fun FireDimIcon(icon: List<String>, pal: FirePal, modifier: Modifier = Modifier) {
+    Box(modifier.alpha(0.45f)) { FireIcon(icon, pal.mark, size = 72.dp, stroke = 1.2f) }
 }
 
 /** The app's logo, dimmed, for empty screens and whole-screen loading. */

@@ -76,9 +76,20 @@ object FireIcons {
     val moon = listOf("M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z")
     val lock = listOf("M5 11h14v9H5z", "M8 11V8a4 4 0 0 1 8 0v3")
     val bolt = listOf("M13 2 4 14h7l-1 8 9-12h-7z")
+    // the tabs of a quick menu, the same in every app (kit 40)
+    /** Quick settings: two switches. */
+    val switches = listOf(
+        "M6 3.2h12a3.5 3.5 0 0 1 0 7H6a3.5 3.5 0 0 1 0-7z", "M6 13.8h12a3.5 3.5 0 0 1 0 7H6a3.5 3.5 0 0 1 0-7z",
+        "M17.3 6.7a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0", "M5.3 17.3a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0",
+    )
+    /** Activity: what is going on right now. */
+    val pulse = listOf("M2.5 12h4l3-8 5 16 3-8h4")
+    /** Shortcuts. */
+    val jump = listOf("M14.5 4.5l6 6-6 6", "M20.5 10.5H10a6.5 6.5 0 0 0-6.5 6.5v2.5")
     val bell = listOf("M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9", "M10 20a2 2 0 0 0 4 0")
     val grid = listOf("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z")
     val appsWindow = listOf("M4 8h16v12H4z", "M7 5h10")
+    /** A clock: time and history. What is going on right now is [pulse]. */
     val activity = listOf("M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18", "M12 7v5l3 2")
     val hide = listOf("M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z", "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6", "M4 4l16 16")
     val mask = listOf("M3 10c3-4 15-4 18 0", "M7 11a3 3 0 1 0 0 6a3 3 0 1 0 0-6", "M17 11a3 3 0 1 0 0 6a3 3 0 1 0 0-6", "M10 14h4")

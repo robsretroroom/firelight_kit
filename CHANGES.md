@@ -6,6 +6,37 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit 40
+
+**New**
+- **`FireAboutDialog`** and **`FireAboutWords`** (`FireAbout.kt`): the window "About Hearth" and the words of the group About.
+- **`FireLicencePage`**: one licence on a page of its own. `FireLicences` has `narrow`: below 760 wide (`FIRE_LICENCES_WIDE`) only the list stands there.
+- **`FireDimIcon`**: an icon that fits an empty or error page, as large and as dim as the logo.
+- **`FireIcons.switches`, `pulse` and `jump`**: the tabs Quick settings, Activity and Shortcuts of a quick menu.
+- **`FireScreenTitle(fileName = true)`** and `fireShortName`: a file's name is cut in the middle, so its ending stays.
+- **`fireScreenWidth()`, `fireNarrow()`** and `LocalFireWidth`, for an app that draws itself in a smaller box ("Simulate screen").
+
+**Changed**
+- **`FireSettingRow`**: on a narrow screen (`FireSpec.NARROW`) a long name takes a second line. On a wide one it is cut as before.
+- `FireCoal` stays in the kit, but no page shows it any more.
+
+**What each app does itself**
+- *Everyone:* the group About; the settings in the guide's order ("Same order everywhere"): rows only move or get another name, every saved setting stays;
+  "Going back by going forward" in `CLAUDE.md` (Skewer: `AGENTS.md`).
+- *Hearth, Ember, Wildfire:* their long text of licences becomes the kit's page. *Hearth, Cauldron, Wildfire:* Fraunces and the OFL's full text in it.
+- *Hearth, Cauldron, Skewer, Wildfire, Woodpile:* a backup before every update.
+- *Hearth, Cauldron:* `LocalFireWidth` while a screen is simulated.
+- *Hearth, Wildfire:* the new icons of the quick menu. *Wildfire, Skewer:* no coal on the page after a crash. *Woodpile:* icons on its empty and error pages.
+- *Skewer, Cauldron:* `SHOWS` only when Android's change between the two windows is over.
+- *Ember:* its own row for the setup (`WholeToggleRow`) can go.
+- *Roost:* `Back` when the power button turns the screen off.
+
+**What changes in pictures:** the settings pages, above all System; the licences; long names of settings on a phone held upright and on 4:3; the quick
+menus of Hearth and Wildfire; empty and error pages with an icon.
+
+**In the guide:** About, licences, the order of the settings, empty and error pages, the tabs' icons, long names, the backup before an update, going back
+by going forward, the handover from Roost, Roost's sound.
+
 ## Kit 39
 
 **New**

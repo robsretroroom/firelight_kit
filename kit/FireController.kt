@@ -4,10 +4,12 @@ import android.content.Context
 import android.hardware.input.InputManager
 import android.view.InputDevice
 import android.view.KeyEvent
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 // Firelight kit: when the button hints show, and how a controller is noticed. Same file in every app, see FireSpec.kt.
 // Taken from Hearth. The rule is in FIRELIGHT.md, "When hints show".
@@ -90,6 +92,25 @@ fun fireControllerInUse(mode: FireControllerMode, noticed: Boolean = FireControl
  * [width] is the screen's, in the units the app draws in.
  */
 fun fireShowsHints(width: Dp, controller: Boolean): Boolean = width >= FireSpec.NARROW || controller
+
+/**
+ * How wide the app's screen is, for the kit's parts that look different on a narrow one, in the units the app draws in. Null: the kit asks
+ * Android for the window's width. An app that draws itself in a smaller box ("Simulate screen") says the box's width here.
+ */
+val LocalFireWidth = androidx.compose.runtime.staticCompositionLocalOf<Dp?> { null }
+
+/** The width of the app's screen, see [LocalFireWidth]. */
+@Composable
+fun fireScreenWidth(): Dp {
+    // read, so that a screen that is turned or resized is drawn again
+    androidx.compose.ui.platform.LocalConfiguration.current
+    val px = androidx.compose.ui.platform.LocalContext.current.resources.displayMetrics.widthPixels
+    return LocalFireWidth.current ?: (px / androidx.compose.ui.platform.LocalDensity.current.density).dp
+}
+
+/** Whether the app's screen is narrow, as a phone held upright or a 4:3 handheld is. */
+@Composable
+fun fireNarrow(): Boolean = fireScreenWidth() < FireSpec.NARROW
 
 /**
  * Which button confirms and what is printed on it. [confirmIsB]: the button Android reports as B confirms and A goes back, else

@@ -54,6 +54,8 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrainWidth
@@ -106,17 +108,60 @@ fun FireBrand(app: FireApp, title: String, pal: FirePal, modifier: Modifier = Mo
  * [backModifier] and passes [backFocused]; B goes back too.
  */
 @Composable
-fun FireScreenTitle(title: String, pal: FirePal, modifier: Modifier = Modifier, sub: String? = null, onBack: (() -> Unit)? = null, backFocused: Boolean = false, backModifier: Modifier = Modifier, animate: Boolean = true, /** [FireType.SCREEN_TITLE_LONG] for a title too long for the header. */ size: androidx.compose.ui.unit.TextUnit = FireType.SCREEN_TITLE) {
+fun FireScreenTitle(title: String, pal: FirePal, modifier: Modifier = Modifier, sub: String? = null, onBack: (() -> Unit)? = null, backFocused: Boolean = false, backModifier: Modifier = Modifier, animate: Boolean = true, /** [FireType.SCREEN_TITLE_LONG] for a title too long for the header. */ size: androidx.compose.ui.unit.TextUnit = FireType.SCREEN_TITLE, /** The title is a file's name: too long, it is cut in the middle, so its ending stays ([fireShortName]). */ fileName: Boolean = false) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) {
             FireIconButton(FireIcons.back, "Back", pal, focused = backFocused, backModifier, animate = animate, onTap = onBack)
             Spacer(Modifier.width(12.dp))
         }
         TitleAndWord(
-            title = { BasicText(title, style = fireTitle(size, pal.text), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            title = {
+                val style = fireTitle(size, pal.text)
+                if (fileName) FileName(title, style) else BasicText(title, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            },
             word = if (sub == null) null else ({ BasicText(sub, Modifier.padding(bottom = 5.dp), style = fireText(FireType.BODY, pal.sub), maxLines = 1, softWrap = false) }),
         )
     }
+}
+
+/** A file's name on one line, cut in the middle where it doesn't fit. TalkBack reads the whole name. */
+@Composable
+private fun FileName(name: String, style: androidx.compose.ui.text.TextStyle) {
+    val measure = androidx.compose.ui.text.rememberTextMeasurer()
+    BoxWithConstraints {
+        val room = constraints
+        val shown = remember(name, style, room.maxWidth, measure) {
+            if (!room.hasBoundedWidth) name else fireShortName(name) { measure.measure(it, style, softWrap = false, maxLines = 1).size.width <= room.maxWidth }
+        }
+        BasicText(shown, if (shown == name) Modifier else Modifier.semantics { contentDescription = name }, style = style, maxLines = 1, softWrap = false)
+    }
+}
+
+/**
+ * A file's name that is too long, cut in the middle: "Screenshot_\u2026-112403.png". Its ending always stays, and no sign is cut in two.
+ * [fits] says whether there is room for it.
+ */
+fun fireShortName(name: String, fits: (String) -> Boolean): String {
+    if (name.length < 4 || fits(name)) return name
+    val dot = name.lastIndexOf('.')
+    val end = if (dot > 0 && name.length - dot <= 9) name.length - dot else 0
+    val signs = java.text.BreakIterator.getCharacterInstance().apply { setText(name) }
+    // [k] letters of the name stay: a little more than half of them at the end
+    fun cut(k: Int): String {
+        val tail = maxOf((k + 1) / 2, minOf(end + 3, k - 1))
+        var head = k - tail
+        var from = name.length - tail
+        if (!signs.isBoundary(head)) head = signs.preceding(head)
+        if (!signs.isBoundary(from)) from = signs.following(from)
+        return name.substring(0, head) + "\u2026" + name.substring(from)
+    }
+    var low = 2
+    var high = name.length - 1
+    while (low < high) {
+        val k = (low + high + 1) / 2
+        if (fits(cut(k))) low = k else high = k - 1
+    }
+    return cut(low)
 }
 
 /** [title] and, 14 beside it at the bottom, [word]: only where the whole word has room. */
