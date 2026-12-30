@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 16:25. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 17:40. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 40 (`56e4fca`),** tried in Ember on `kit-40-test` (197 tests passed, none of Ember's own pictures changed). The seven apps still have
 kit 39; Paul has the messages for kit 40. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
@@ -15,7 +15,7 @@ Wildfire and Woodpile stop before the release: they change backups.
 |---|---|---|---|
 | Hearth | 0.3.0-rc25 | 39 | yes |
 | Cauldron | 0.3.0-rc23 | 39 | yes |
-| Wildfire | 0.3.0-rc12 | 39 | yes |
+| Wildfire | 0.3.0-rc12; rc13 (`1042f1c`) is built and waits for Paul's word | 40 in rc13 | yes, also rc13 |
 | Woodpile | 0.3.0-rc5 | 39 | yes |
 | Ember | 0.3.0-rc15 | 39 | yes |
 | Skewer | 0.3.0-rc11 | 39 | yes |
@@ -56,6 +56,7 @@ the order of the settings, Fraunces in the licences of Hearth, Cauldron and Wild
   - Woodpile: only the row in the settings becomes "Restore"; "Restore a backup" in the setup's step Files stays.
   - Skewer: its own About page goes into the group "About"; "Menu by davdxpx, design by Rob's Retro Room" stands in the window "About Skewer", and the
     version there is Skewer's own, with "Based on Peanuts Native" and Peanuts' version (its list, points on the overlay and the credit).
+- Wildfire has a weekly backup since rc13, as the other apps (Paul, 30 December): on at first, the newest ten stay, only files it wrote itself are deleted.
 - Wildfire, in its message for kit 40: two of its "open faults" become decisions (Paul, 30 December). Of several messages that come while it is away only
   the last one shows, as the guide says; "Download finished" waits while anything plays in the open tab, music too.
 
@@ -63,6 +64,10 @@ the order of the settings, Fraunces in the licences of Hearth, Cauldron and Wild
 
 - **To try on the device, with Hearth rc25, Roost rc4, Cauldron rc23 and Skewer rc11:** "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
   then a start from Roost ("Hold to play") up to the game, with Roost's card in Cauldron and Skewer.
+- **Wildfire contains Google Play services** (Firefox's engine brings them, for security keys), which are not free software, while Wildfire is under the GPL 3.0.
+  Known since 30 December, so since the first version; it doesn't hold up a test version. Before the full 0.3.0 Paul decides: suggested is an extra
+  permission for these parts beside the licence (GPL 3.0, section 7), which only he can give for his own code. The other way, a build without them, costs
+  signing in with security keys.
 - **A short dark moment at a start of Skewer,** from Roost and from Hearth too (Paul, 30 December, video from the G2; never seen in Cauldron). Measured:
   the whole picture drops to about 75 % in one frame and is back after 70 to 100 ms; it is never fully black. That is Android's own change between two
   windows: the old one fades out while the new one fades in, and black shows through both. Likely from `makeScaleUpAnimation` (Hearth's
