@@ -488,8 +488,9 @@ settings.
   the steps as embers, at Hearth's sizes (`FireSetupSpec`; title 28, text 16), the words in the middle; on the right
   "STEP n OF m" on every step, also the first and the last, the title, a sentence, the step (choices as option cards, two per
   row). Back, Skip and Next stand in the line of the hints, starting under the words, at the same place in every step. On a
-  4:3 screen too, there in line with the words (24 from the edge), with and without hints, so they and the focus stay where they are when
-  the controller's first press brings the hints. Only on a phone held upright they stand under the step. Where buttons and hints don't both fit, the hints give way, B first. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
+  4:3 screen and on a phone held upright too, there in line with the words (24 from the edge). With and without hints, so they and the focus
+  stay where they are when the controller's first press brings the hints. They never stand under the step: there they would jump up and down
+  with what the step holds (Paul's decision). Where buttons and hints don't both fit, the hints give way, B first. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
   (`fireSetupCount`). B goes back, every step says "Next", only the last button has its own words. On a
   narrow screen (a phone held upright, 4:3: `compact`) there is no panel, as in Hearth: the logo stands small (64) above
   the title of the first step only, and it is the whole logo. A step
