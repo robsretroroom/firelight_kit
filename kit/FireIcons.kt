@@ -117,6 +117,8 @@ object FireIcons {
     /** On to the next page or the next step; [back] is its counterpart. */
     val forward = listOf("M9 5l7 7-7 7")
     // the player
+    /** Stop, a square with round corners. Always drawn with [FireIcon]'s filled: empty it reads as a box to tick. */
+    val stop = listOf("M9 7h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z")
     val pause = listOf("M8 5v14M16 5v14")
     val next = listOf("M17 5v14", "M5 5l9 7-9 7z")
     val previous = listOf("M7 5v14", "M19 5l-9 7 9 7z")

@@ -332,7 +332,7 @@ Every screen, in every app:
   before (Cauldron's touch controls with them).
 - **Red** (`FirePal.danger`) is only for switching the device off: the whole row or button red with white text, in every
   theme and accent; focused it stays red, with the ring in the colour of focus. Everything else, also deleting, keeps the
-  normal colours. In Skewer alone, for now, the "Stop the game" row in the quick menu and the "Stop" button in the
+  normal colours. In Skewer alone, for now, the "Stop" button in the quick menu and the one in the
   question after it are red too (Paul's decision). Skewer's quick menu is made of plain Android views, so it takes the
   kit's colours for it: `danger`, on the focus `dangerFocus` with a cream ring, and `onDanger` for the words. No other
   app does this.
@@ -595,7 +595,11 @@ settings.
   middle on the softly blurred artwork, else the blurred cover, else the warm room, with "STARTING" and the loading line. Nothing moves
   when one app takes over from the other: no logo, no sound of the app, no slide. When the game shows, the card fades over it in a
   quarter of a second, at once without animations. What Skewer has to say while it takes long stands as a quiet line under the card.
-  A start that fails shows the app's usual message. An app that doesn't know `hearthStart` shows Hearth's picture as before, and a
+  A start that fails shows the app's usual message. **Nothing shows between the apps:** Roost keeps its card over everything until the other app
+  says that the card stands on the game's own screen, or that the start failed (`FireGameCardSpec.SHOWS`, sent to Roost's package alone),
+  5 seconds at most, and its watcher runs as long. Hearth tells Roost whether the app shows the card (`card`); with any other app Roost's card
+  goes as soon as something else is in front. Hearth's small screen that starts the game shows none of Android's bars. The line under the
+  card comes only after 1.5 seconds (`NOTE_MS`). The black at a game's own beginning stays: nothing ever lies over a running game. An app that doesn't know `hearthStart` shows Hearth's picture as before, and a
   start from Hearth itself stays as it is.
 - **Tiles with an icon or a picture** (`FireIconTile`: apps, running apps, sites): the picture on top on its own
   background, a quiet bar with the name below. Focused, only the bar flips. A one-colour icon beside the name flips with
@@ -632,6 +636,9 @@ settings.
   The handle stands 11 from the edge (12 held upright), and the content has the same room on both sides held sideways: 18 from the handle to
   the cards and 18 from the cards to a bar of round tabs beside them (`FireQuickSpec.ROOM`, `CONTENT_START`). Held
   upright the round tabs start 31 below the panel's top edge (`TABS_TOP`).
+- **The two ways out of a game** in Skewer's quick menu, tab Game, stand side by side in a last line that doesn't scroll, under a thin line:
+  "Back to Hearth" (or "Back to library"), which loses nothing, and the red "Stop" with `FireIcons.stop`. So both are always in sight. The menu opens on
+  Resume; up from there goes to "Back to Hearth", right from it to "Stop", which still asks first.
 - **Skewer's own parts.** A build is shown with Skewer's logo: `FireSkewerProgress` large, and `FireSkewerPiece` as the sign
   of each step in the list beside it. A step still to come is an outline in the coal's colour, the running one fills from
   below in the ember, a finished one has the logo's colour. The flame moves only while a build runs, with animations on. In

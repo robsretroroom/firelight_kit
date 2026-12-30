@@ -9,7 +9,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -48,15 +47,13 @@ import kotlin.math.abs
 // Firelight kit: the frame of every setup. Same file in every app, see FireSpec.kt.
 // On the left a glass panel with the app's logo, which grows with each step (FireGrowth), and the steps as embers (done lit,
 // the current one lit strongly, the rest coals); on the right "STEP n OF m", the title, a sentence, the step itself
-// (often FireOptionCards, two per row). Back, Skip and Next stand in the line of the hints, under the words, at the same place in every
-// step; on a phone, where both don't fit in one line, under the step. Every step's button says "Next"; a step that can
+// (often FireOptionCards, two per row). Back, Skip and Next stand in the last line, the one of the hints, at the same place in every
+// step and on every screen; where both don't fit, the hints give way. Every step's button says "Next"; a step that can
 // be skipped says "Skip" until all its tasks are done (fireSetupNext); only the last one has its own words. Tasks inside
 // a step (FireOptionCard with task) are coals until done, then lit embers; the next one has brighter text, never a ring. B goes back; focus starts on the first option, or on Next. The frame only draws: the steps,
 // what they do and their focus stay each app's own. Hints as Hearth's: A Select, and B Back from the second step on.
 
 object FireSetupSpec {
-    /** A narrow screen at least this wide (4:3) has the buttons in the line of the hints too, with or without hints; a phone held upright doesn't. */
-    val ONE_LINE = 440.dp
     /** From the edge to the words on a narrow screen, and to the buttons in the line of the hints. */
     val WORDS_COMPACT = 24.dp
     /** From the panel to the words, and the buttons under them. */
@@ -131,16 +128,14 @@ fun FireSetupFrame(
      *  is drawn in: [FireSetupSpec.LOGO] in the panel, [FireSetupSpec.LOGO_COMPACT] on a narrow screen. Null draws
      *  [app]'s from the kit. */
     mark: (@Composable (flame: Float) -> Unit)? = null,
-    /** Whether the hints are drawn. False on a phone held upright leaves the bar out; otherwise its line stays, with the buttons alone. */
+    /** Whether the hints are drawn. Without them the last line stays, with the buttons alone. */
     bar: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
     buttons: @Composable RowScope.() -> Unit,
 ) {
-    BoxWithConstraints(modifier.fillMaxSize()) {
-    // held sideways and on a 4:3 screen one line holds the buttons and the hints, also while no hints show: so the buttons keep their
-    // place, and the focus, when a controller's first press brings the hints
-    val oneLine = !compact || maxWidth >= FireSetupSpec.ONE_LINE
-    Column(Modifier.fillMaxSize()) {
+    // one line holds the buttons and the hints on every screen, also while no hints show: so the buttons stand at the same place in every step,
+    // and keep it, and the focus, when a controller's first press brings the hints
+    Column(modifier.fillMaxSize()) {
         Row(Modifier.weight(1f)) {
             if (!compact) Column(
                 Modifier
@@ -183,18 +178,15 @@ fun FireSetupFrame(
                 BasicText(title, style = fireTitle(FireType.SETUP_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(FireType.SETUP_TEXT, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
                 content()
-                if (!oneLine) Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = buttons)
             }
         }
-        if (!oneLine) { if (bar) FireBottomBar(pal, hints, side = FireSetupSpec.WORDS_COMPACT) }
-        else if (compact) FireSetupBar(pal, if (bar) hints else emptyList(), start = FireSetupSpec.WORDS_COMPACT, side = FireSetupSpec.WORDS_COMPACT, buttons = buttons)
+        if (compact) FireSetupBar(pal, if (bar) hints else emptyList(), start = FireSetupSpec.WORDS_COMPACT, side = FireSetupSpec.WORDS_COMPACT, buttons = buttons)
         else FireSetupBar(pal, if (bar) hints else emptyList(), buttons = buttons)
-    }
     }
 }
 
 /**
- * The last line of a setup held sideways: the [buttons], beginning at [start] under the words, and the hints at the right, [side] from the
+ * The last line of a setup: the [buttons], beginning at [start] under the words, and the hints at the right, [side] from the
  * edge. Buttons that need more room begin further left. The hints take what is left: they close their gaps, then B and the others give
  * way, and where not even A has room there are none. [FireSetupFrame] draws it by itself; an app uses it for a step it draws on its own
  * (Ember's "Try it yourself").

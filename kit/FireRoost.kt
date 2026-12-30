@@ -213,6 +213,15 @@ object FireGameCardSpec {
     const val STARTING_SCALE = 1.4f
     const val GLIDE_MS = 500
     const val FADE_MS = 250
+    /** The note under the card shows only when the start takes longer than this. */
+    const val NOTE_MS = 1500L
+    /**
+     * What Cauldron and Skewer send to Roost's package ([ROOST]), and to no other, once the card stands on the game's own screen, or the start
+     * failed. Until then Roost keeps its own card over everything, so nothing shows between the apps; [WAIT_MS] at most.
+     */
+    const val SHOWS = "app.hearth.roost.CARD_SHOWS"
+    const val ROOST = "app.hearth.roost"
+    const val WAIT_MS = 5000L
 }
 
 /** The game played last, or with [starting] the one that starts: then it says "Starting" and has the kit's loading line. Without a [cover] the kit's empty one. */

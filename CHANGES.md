@@ -6,6 +6,30 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit 39
+
+**New**
+- **`FireIcons.stop`**, a filled square (always with `filled = true`).
+- **A start from Roost without a gap:** `FireGameCardSpec.SHOWS`, `ROOST`, `WAIT_MS` and `NOTE_MS`, the names and times the four apps share.
+
+**Changed**
+- **`FireSetupFrame`**: Back, Skip and Next stand in the last line on every screen, also on a phone held upright, however narrow.
+  `FireSetupSpec.ONE_LINE` is gone.
+
+**What each app does itself**
+- *Everyone:* the setup on a phone held upright, 360 and 411 wide: no button is cut, the line stands clear of Android's own bar and above an open
+  keyboard, and the focus stays. `CLAUDE.md` and `docs/STATUS.md` for a new chat; `docs/FIRELIGHT-MOVE.md` goes.
+- *Hearth:* its own setup without `ONE_LINE`. For Roost: `card` in the Bundle of `call("last")`, and no bars of Android's on the small screen that
+  starts the game.
+- *Cauldron, Skewer:* say when the card stands on the game's own screen (`SHOWS`). *Skewer:* the note only after `NOTE_MS`; "Back to Hearth"
+  and "Stop" side by side in the quick menu.
+- *Roost:* its card stays over everything until `SHOWS`, `WAIT_MS` at most.
+- *Ember:* its own step "Try it" without `ONE_LINE`.
+
+**What changes in pictures:** the setup on a phone held upright, and Skewer's quick menu.
+
+**In the guide:** the handover from Roost, the two ways out of a game in Skewer, the setup's last line.
+
 ## Kit 38
 
 **New**
