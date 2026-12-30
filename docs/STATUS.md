@@ -18,7 +18,7 @@ Wildfire and Woodpile stop before the release: they change backups.
 | Wildfire | 0.3.0-rc13 | 40 | yes |
 | Woodpile | 0.3.0-rc6 (`4e42cc6`) | 40 | yes; the fix of its licences not yet |
 | Ember | 0.3.0-rc16 | 40 | not yet |
-| Skewer | 0.3.0-rc11; rc12 (`8ef0f29f`) is built and waits for Paul's word | 40 in rc12 | yes, also rc12 |
+| Skewer | 0.3.0-rc11; rc12 (`8ef0f29f`, checked) first gets two fixes (line breaks in licences, a question with two Hearth folders), then goes out | 40 in rc12 | yes, also rc12 |
 | Roost | 0.3.0-rc4 | 39 | yes |
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
