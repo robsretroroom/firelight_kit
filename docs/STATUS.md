@@ -1,10 +1,11 @@
 # Status
 
-Up to date on 30 December 2026, 12:55. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 13:00. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
-Next: kit 40, only when Paul says "build kit 40".
+**The way to the full versions (Paul, 30 December):** kit 40, when he says "build kit 40"; then one more test version of all seven apps with it, each with
+its own list; then, if everything is fine, the full versions in the order under "Open", each on his word.
 
 ## The apps
 
