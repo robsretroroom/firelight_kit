@@ -552,7 +552,8 @@ settings.
   Skip tour and Next, so the picture and its labels keep their full size.
 - **Splash:** the same frame in Hearth, Cauldron, Wildfire, Skewer and Woodpile (Ember has none): 5.2 seconds, the theme's background with the warm light,
   the logo 210 wide, the name 32 in the serif, "by Rob's Retro Room" 12 under it, the same fade in and out. Each app
-  keeps its own logo animation inside that frame. A tap skips it; without animations it is not shown.
+  keeps its own logo animation inside that frame. A tap skips it. The splash plays each time the setup is finished, also after "Run the setup again" in Settings. Not when the setup is left early,
+  and not without animations.
 - **Android's start screen** (the window Android shows while an app loads): Firelight's background, never grey. It shows the app's logo,
   or no logo where the app's own splash follows on every start (Cauldron, Skewer). It follows the theme chosen in the app
   (`setSplashScreenTheme`): dark brown, black on AMOLED, light with a dark logo on Light.
