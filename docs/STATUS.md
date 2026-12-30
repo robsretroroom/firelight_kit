@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 13:30. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 13:45. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -39,8 +39,12 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
      too; no other app changes. Hearth's message names the kit's commit and the three names.
    - The guide's text at "What a quick menu says and does", agreed too: "The same tab has the same icon in every app: two switches for Quick settings
      (`switches`), a pulse for Activity (`pulse`), a jump arrow for Shortcuts (`jump`). The clock (`activity`) means time and history."
-4. **"About" differs from app to app** (Paul, 30 December): where the version, the copyright, the source code and the licences stand, what the rows are
-   called, and whether the licences are one long text or a page. One rule for all seven is suggested to Paul; his yes is open.
+4. **One "About" for all seven apps** (agreed by Paul, 30 December): the last group in System, with these rows first: "About <app>" (below it the
+   version; opens a small window: what the app is, "Copyright © 2026 Paul Ghimboasa (Rob's Retro Room)", what it is based on, GPL 3.0, no warranty),
+   "Source code" (the address; opens GitHub), "Licences" (opens the kit's page with the list in every app; narrow: the list, then the text on its own
+   page). What only one app has comes after them. The kit gets the window and the narrow page; the guide's "Licences: two forms" becomes one, Paul sees
+   the text first. **Hearth, Cauldron and Wildfire don't show Fraunces' licence (OFL) in the app: it has to be in their list before the full versions.**
+5. **The order of the settings** (Paul, 30 December: check every page): compared in all seven; one order is suggested to Paul, his yes is open.
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
