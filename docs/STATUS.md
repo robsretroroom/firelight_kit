@@ -39,6 +39,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   restoring: stop before the release and report here first. (Paul, 30 December; he told Skewer himself)
 - Hearth: "Play" checks whether the game's file is there, before the sound and the Starting picture, as a start from Roost does. Only for a start that
   hands over a file, and only with file access; the same for Roost. The window then has only "Close". (Paul, 30 December; Paul pastes the message)
+- Cauldron: API keys show as dots while typing, as in Hearth. Only what is seen changes, not the key and not the backup. (Paul, 30 December)
 - Wildfire, in its message for kit 40: two of its "open faults" become decisions (Paul, 30 December). Of several messages that come while it is away only
   the last one shows, as the guide says; "Download finished" waits while anything plays in the open tab, music too.
 
