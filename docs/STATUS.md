@@ -57,7 +57,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    there). `FireDimIcon` beside `FireDimMark` in `kit/FireStates.kt`, as large and as dim as the logo, its lines thinner. Woodpile: the trash can on the
    empty trash, `FireIcons.video` on "This video can't be played". The logo in place of the coal: "Wildfire stopped", and Skewer's page when a game
    stopped (`ColdEmber` in `Starting.kt`). The coal stays for off, missing, still to come, and in the short message at the bottom. The guide's text
-   (Empty screens, Errors, the two rows of the table) is with Paul; his yes is open.
+   is agreed and in `KIT-40.md`.
 
 **For the apps' next versions** (looked at in all seven on 30 December: a selected locked row is at full strength everywhere; Paul agreed to all of these):
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this

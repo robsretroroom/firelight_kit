@@ -42,6 +42,15 @@ picture could go dark for a moment.
 - Roost plays `Back` when the power button turns the screen off, also over a game or a video: it answers a press. When the screen goes off by itself, it
   stays silent.
 
+## In place of "Empty screens" and "Errors"
+
+- **Empty screens:** centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
+  (`FireDimIcon`, `FireDimMark`). Then a serif title, one sentence, and one button that fixes it (it takes focus, `Grow`), optionally a second one.
+- **Errors:** the same layout, also with a fitting icon or the logo, never a coal. The title says what happened, the sentence what to do; buttons Try
+  again and Back. The raw error only behind a Details button. Never a stack trace on screen.
+
+The table's rows "Empty and error screens" and "Crash screen" name `FireDimIcon` or `FireDimMark` in place of `FireCoal`.
+
 ## Follows from it
 
 - The line on dialogs no longer names licences as an example for long texts.
