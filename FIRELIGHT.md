@@ -538,7 +538,9 @@ settings.
   - *A picture whose file is gone is missing.* A backup knows where the pictures were, not the pictures. That goes for
     covers, backgrounds, logos and wide capsules. Pictures that are there stay. Restoring later, in the settings, starts
     the same search.
-- **Tours:** a solid card beside the item, with a hole 12 larger than the item. The real focus sits on the card's
+- **Tours:** a solid card beside the item, with a hole 12 larger than the item. Only where the tour explains a row of a list,
+  the hole is 2 larger instead of 12, so it doesn't reach into the next row. The list itself and its focus stay as they are.
+  The real focus sits on the card's
   button, so the veil draws the focus glow and a thin ring (1.5) round the item, only outside its edge, as Hearth's tour
   does (`FireTourVeil`; several items at once with its list form). The hole always takes the **whole** element the step names (the outermost focusable item, with its
   grow): never a part inside it, such as one key of the edit tools or the left half of the Continue card. With a strip of
