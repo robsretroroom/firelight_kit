@@ -35,6 +35,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 - Woodpile and Roost: on a locked row "A Select" still stands in the bar and A says something; the locked accent colours can't be selected; "About this
   setting" doesn't say why a row is locked.
 - Skewer: a slider, or a row with a picture or an icon, that is greyed for another reason stays greyed with the focus (`RowsPage.kt`, `val m`).
+- Skewer: which mods and cheats were off in a backup is remembered, so one that is installed only after the restore comes in switched off too. It changes
+  restoring: stop before the release and report here first. (Paul, 30 December; he told Skewer himself)
 - Hearth: "Play" checks whether the game's file is there, before the sound and the Starting picture, as a start from Roost does. Only for a start that
   hands over a file, and only with file access; the same for Roost. The window then has only "Close". (Paul, 30 December; Paul pastes the message)
 - Wildfire, in its message for kit 40: two of its "open faults" become decisions (Paul, 30 December). Of several messages that come while it is away only
