@@ -620,8 +620,9 @@ settings.
   ember; the button to go back stands inside the chosen row. The Building card shows Skewer's logo in place of a line icon.
   These are Skewer's alone (Paul's decision): no other app uses them.
 - **App icons:** each cream logo on a flat tile in the app's own colour, one plain colour without a darker top or a
-  light from below: Hearth orange `#D4550A`, Cauldron black iron `#2B2523`, Ember deep red `#A30A24`, Wildfire violet
-  `#74258A`, Skewer dark gold `#B07A00`, Woodpile moss green `#4A6130`, whatever accent is chosen. The logo fills about two thirds of the visible tile and
+  light from below: Hearth orange `#D4550A`, Skewer dark gold `#B07A00`, Woodpile green
+  `#2C8025`, Cauldron teal `#007974`, Roost blue `#1D60BC`, Wildfire violet `#8A2AAA`, Ember red `#B5022E`, all about equally
+  bright and strong, whatever accent is chosen. The logo fills about two thirds of the visible tile and
   stays inside Android's safe circle (66 of 108). Plus a one-colour version for Android's themed icons. An app that also
   carries ready-made pictures of its icon (`mipmap-*dpi`) renews them with every change of the icon: some file managers show
   those for an APK.
