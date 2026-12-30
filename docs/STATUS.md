@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 18:10. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 18:20. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 40 (`56e4fca`),** tried in Ember on `kit-40-test` (197 tests passed, none of Ember's own pictures changed). The seven apps still have
 kit 39; Paul has the messages for kit 40. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
@@ -13,11 +13,11 @@ Wildfire and Woodpile stop before the release: they change backups.
 
 | App | Newest test version | Kit | Checked here |
 |---|---|---|---|
-| Hearth | 0.3.0-rc25; rc26 (`921e06d`) is built and waits for Paul's word | 40 in rc26 | yes, also rc26 |
+| Hearth | 0.3.0-rc26 | 40 | yes |
 | Cauldron | 0.3.0-rc23 | 39 | yes |
-| Wildfire | 0.3.0-rc12; rc13 (`1042f1c`) is built and waits for Paul's word | 40 in rc13 | yes, also rc13 |
-| Woodpile | 0.3.0-rc5; rc6 (`9dc13a1`, checked) first gets the fix of the line breaks in its licences, then goes out | 40 in rc6 | yes, also rc6 |
-| Ember | 0.3.0-rc15 | 39 | yes |
+| Wildfire | 0.3.0-rc13 | 40 | yes |
+| Woodpile | 0.3.0-rc6 (`4e42cc6`) | 40 | yes; the fix of its licences not yet |
+| Ember | 0.3.0-rc16 | 40 | not yet |
 | Skewer | 0.3.0-rc11 | 39 | yes |
 | Roost | 0.3.0-rc4 | 39 | yes |
 
@@ -30,6 +30,13 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 2. The setup held upright: Back, Skip and Next as large as the buttons of `FireTouchBar` (56 high, equally wide, 16 from the edges, 8 between them) instead
    of 44 high at the left. A third button gets a row of its own above. Words alone, no icons (Paul's decision). No hints there,
    also with a controller. The guide has it already.
+   Also **not decided** (review of all bars and setups, 30 December, from the test pictures of all seven apps; Paul has the picture and the list):
+   - The same large row for the action buttons at the bottom of Woodpile's and Skewer's pages on a phone held upright; the main action always at the right.
+   - The setup's cards one per row on a phone held upright, in every app (Hearth and Ember have two).
+   - The setup's large buttons on 4:3 too, as long as no controller is in use.
+   - A hint's touch area as high as the bar: on a phone held sideways a key is only 32 to 35 dp.
+   - For the apps: Hearth, Cauldron and Ember keep the page's old hints, dimmed, behind an open window; the others show the window's own. Windows run over the bar in
+     Hearth and Cauldron. Wildfire's app is right, only its 4:3 test pictures of windows leave the bar out (`Window` in `FirelightShotsTest`). Woodpile's "Next" is grey on steps 1 to 3. Ember's last step has no "Back". "A" is "Select" in some tours and "Next" in others.
 
 ## The next round, with kit 40
 
