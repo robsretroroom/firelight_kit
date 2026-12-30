@@ -490,7 +490,7 @@ settings.
   the steps as embers, at Hearth's sizes (`FireSetupSpec`; title 28, text 16), the words in the middle; on the right
   "STEP n OF m" on every step, also the first and the last, the title, a sentence, the step (choices as option cards, two per
   row). Back, Skip and Next stand in the line of the hints, starting under the words, at the same place in every step. On a
-  4:3 screen and on a phone held upright too, there in line with the words (24 from the edge). With and without hints, so they and the focus
+  4:3 screen they stand there too, in line with the words (24 from the edge). With and without hints, so they and the focus
   stay where they are when the controller's first press brings the hints. They never stand under the step: there they would jump up and down
   with what the step holds (Paul's decision). Where buttons and hints don't both fit, the hints give way, B first. A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
   (`fireSetupCount`). B goes back, every step says "Next", only the last button has its own words. On a
@@ -499,6 +499,11 @@ settings.
   that can be skipped says "Skip" until all its tasks are done, then "Next" (`fireSetupNext`).
   What a step holds scrolls when it doesn't fit and follows the focus, with a soft fade where more follows; the title, Back,
   Skip and Next always stay in view. Every edition of an app has its own pictures of the setup.
+  **On a phone held upright** (from kit 41 on; until then as on 4:3) Back, Skip and Next are as large as the buttons of the library's
+  touch row (`FireTouchBar`): 56 high, equally wide, together as wide as the screen, 16 from the sides and from the bottom, 8 between
+  them. They show words alone, no icons. A single button takes the whole width; a third one gets a row of its own above the other two.
+  Colours and focus are those of every button. No hints show there, also with a controller, because the buttons take the whole line. So
+  nothing moves when the controller's first press comes (Paul's decision).
 - **The logo grows with the steps** (`FireGrowth`, `FireSetupLogo`; the frame does it by itself). In every app the flame gets a
   little larger with each step, and the small parts come one after the other, each with a step of its own: in Cauldron three
   bubbles rise out of the pot, in Ember two sparks fly up, in Wildfire three, in Skewer three pieces slide onto the skewer from

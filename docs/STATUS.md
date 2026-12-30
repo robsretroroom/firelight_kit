@@ -29,7 +29,7 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
    Cauldron, and on Paul's wish Woodpile before its rc6 is released, join the lines of a paragraph themselves (`licenceParagraphs`): the kit could do it for all. Only looks, holds up no version. Not decided.
 2. The setup held upright: Back, Skip and Next as large as the buttons of `FireTouchBar` (56 high, equally wide, 16 from the edges, 8 between them) instead
    of 44 high at the left. A third button gets a row of its own above. Words alone, no icons (Paul's decision). No hints there,
-   also with a controller. The guide's text for it waits for his yes.
+   also with a controller. The guide has it already.
 
 ## The next round, with kit 40
 
