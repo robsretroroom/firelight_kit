@@ -1186,7 +1186,10 @@ decides where focus is. When a change to the look seems to need a change in beha
   - *Held upright:* everything starts below the camera. The free strip beside it is `FireCameraStrip`: the time at the
     left, the battery at the right, as high as the cutout (at least the status bar, so the header never sticks to the
     edge). A camera in a corner pushes the time or the battery past it. Put it first in the screen, in place of the
-    system's status bar, and show the time and battery there only, not again in the header.
+    system's status bar, and show the time and battery there only, not again in the header. The time and the battery stand 28 from the
+    sides, as in Hearth, and the header (56) follows directly below. The strip holds the camera's room itself: no padding for the cutout or
+    the status bar around it, or everything stands too far down. Each app tests one screen held upright with a cutout set, not with a
+    strip of a fixed height. Ember's settings keep Android's status bar.
   - *Held sideways:* everything on the camera's side starts next to it with a small gap (`FIRE_CAMERA_GAP`, 8):
     header, content and bottom bar move in together, so their edges still line up. Put `Modifier.fireClearOfCamera()`
     once on the column that holds them. Turned the other way, the space moves to the other side by itself.

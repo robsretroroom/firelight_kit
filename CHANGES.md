@@ -21,6 +21,7 @@ picture that changes without being named here is a fault: stop and tell Paul.
   have to be given. Held upright the logo (112) and the embers stand at the top of every step, the words right above the buttons. The panel reaches down
   to the bottom. `buttons` takes `FireWideButton`s and is no `RowScope` any more.
 - **`FireSetupBar`**: only the buttons, with `start` and `end`. **`FireSetupUpright`** is the frame held upright alone, for a step an app draws itself.
+- **`FireCameraStrip`**: the time and the battery stand 28 from the sides in every app, as in Hearth (16 before).
 - `FireBottomBar`: nothing looks different, but a tap beside or above a hint counts too.
 
 **What each app does itself**
@@ -31,12 +32,15 @@ picture that changes without being named here is a fault: stop and tell Paul.
 - *Hearth:* its own `SetupPage` like the kit's frame. The last step: Back, "Use as home app", "Start Hearth".
 - *Hearth, Cauldron, Ember:* an open window shows its own hints in the bar. *Hearth, Cauldron:* windows end above the bar.
 - *Ember:* "Back" on the last step too. "Try it yourself" with `FireSetupBar`, held upright with `FireSetupUpright`. The first step without its hint.
+- *Wildfire:* the root's padding for the cutout goes on a screen held upright; the strip holds that room, so everything stood too far down.
+  *Skewer:* held upright the strip in place of Android's status bar, and no time and battery in the header. *Woodpile, Roost:* windows keep clear of the strip
+  by its real height, not by 32.
 - *Woodpile, Skewer:* the actions at the bottom of their pages held upright as `FireWideRow`. *Woodpile:* "Next" is the main button (`main`) on every step.
 - *Skewer:* "Update anyway" in the accent, as in the other apps.
 - *Cauldron, Woodpile, Roost:* A is called "Next" in the tour. *Cauldron:* a test picture of "Update without a backup?".
 - *Woodpile, Roost:* the font's copyright in the licences is 2020. *Wildfire:* its 4:3 test pictures of windows with the bar.
 
-**What changes in pictures:** every step of the setup; windows in Hearth, Cauldron and Ember; the bottom of Woodpile's and Skewer's pages held upright;
+**What changes in pictures:** every step of the setup; the strip at the top held upright; windows in Hearth, Cauldron and Ember; the bottom of Woodpile's and Skewer's pages held upright;
 the tour's hints in three apps; licences in Roost and Ember.
 
 **In the guide:** the setup's buttons, the setup held upright, a hint's touch area, the hints of a window, action buttons, the tour's "Next".

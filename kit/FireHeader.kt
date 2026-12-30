@@ -359,6 +359,7 @@ fun rememberFireCamera(): FireCamera? {
  * the left and the battery at the right, in the free space beside the camera. Everything else starts below it, so put
  * it first in the screen's column, in place of the system's status bar. It is as high as the camera's cutout (at least
  * the status bar). When the camera sits in a corner, the time or the battery moves aside so it is never under it.
+ * It holds the cutout's room itself: nothing around it may pad for the cutout or the status bar too, or everything stands too far down.
  * [height] and [camera] come from the phone; give them only in pictures and tests.
  */
 @Composable
@@ -367,7 +368,8 @@ fun FireCameraStrip(
     battery: Int?,
     pal: FirePal,
     modifier: Modifier = Modifier,
-    side: Dp = 16.dp,
+    /** 28 as in Hearth, on every screen held upright. */
+    side: Dp = 28.dp,
     camera: FireCamera? = rememberFireCamera(),
     height: Dp? = null,
 ) {
