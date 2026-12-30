@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 17:55. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 18:10. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 40 (`56e4fca`),** tried in Ember on `kit-40-test` (197 tests passed, none of Ember's own pictures changed). The seven apps still have
 kit 39; Paul has the messages for kit 40. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
@@ -13,7 +13,7 @@ Wildfire and Woodpile stop before the release: they change backups.
 
 | App | Newest test version | Kit | Checked here |
 |---|---|---|---|
-| Hearth | 0.3.0-rc25 | 39 | yes |
+| Hearth | 0.3.0-rc25; rc26 (`921e06d`) is built and waits for Paul's word | 40 in rc26 | yes, also rc26 |
 | Cauldron | 0.3.0-rc23 | 39 | yes |
 | Wildfire | 0.3.0-rc12; rc13 (`1042f1c`) is built and waits for Paul's word | 40 in rc13 | yes, also rc13 |
 | Woodpile | 0.3.0-rc5; rc6 (`9dc13a1`, checked) first gets the fix of the line breaks in its licences, then goes out | 40 in rc6 | yes, also rc6 |
@@ -80,9 +80,8 @@ the order of the settings, Fraunces in the licences of Hearth, Cauldron and Wild
   starts no later, no sound moves, nothing jumps or slides, and Android's bars stay away. If a fix can't keep to that, it stays out.
   - From Roost: `SHOWS` only after `onEnterAnimationComplete` (600 ms at most, and before Skewer's card fades), so Roost's card covers
     the whole change; the game loads on meanwhile. Skewer; Cauldron follows it too. The guide's sentence is agreed and in the guide.
-  - From Hearth, in Hearth and Skewer, **only for a start of Skewer; Cauldron's start stays as it is:** a real "hold" animation for both windows in place of the scale-up, and behind them Hearth's background colour
-    (`makeCustomAnimation` with a colour, Android 13 and newer). "No animation" (0) was tried before: Android 15 ignores it. Only Paul's device can show whether Android takes it;
-    where it doesn't, the start has to look as it does today.
+  - From Hearth: **stays out.** Hearth's chat found in Android's source (14 to 16) that an app's own animation is ignored when another app opens; allowing
+    it needs a right that only system apps get. So the "hold" animation goes from Skewer's list too. What is left there is small; no other way is known.
 - **Roost:** after one restart no app got the buttons any more; the cause isn't known. If it comes back, Paul copies the log before he
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
 - **Roost's README** on `main` points to `firelight-kit` for the code. With the full 0.3.0 those links change to `main`.
