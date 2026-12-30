@@ -1,6 +1,6 @@
 # Status
 
-Up to date on 30 December 2026, 15:35. How this chat works is in `CLAUDE.md`.
+Up to date on 30 December 2026, 15:40. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 39 (`243a43c`).** All seven apps have it, and every report is checked. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and
 `docs/STATUS.md` on its work branch, read here as a new chat would. **Paul moves to another account now;** new chats start with those files.
@@ -69,6 +69,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
   restoring: stop before the release and report here first. A backup made in between carries what is remembered. (Paul, 30 December; on Skewer's list)
 - Hearth: "Play" checks whether the game's file is there, before the sound and the Starting picture, as a start from Roost does. Only for a start that
   hands over a file, and only with file access; the same for Roost. The window then has only "Close". (Paul, 30 December; on its list)
+- Hearth: the same names in the quick menu as in a game's options: "Launch method" (not "Launch variant") and "Hide this game" (not "Hide game"). (Paul,
+  30 December)
 - Cauldron: API keys show as dots while typing, as in Hearth. Only what is seen changes, not the key and not the backup. (Paul, 30 December)
 - **To say in the messages for kit 40, because it replaces what stands on the apps' own pages** (all seven compared on 30 December, 15:10):
   - Ember: "The licences are a window of Ember's own, not the kit's `FireLicences`" ends with point 4; its idea on long titles is decided (point 1).
@@ -111,11 +113,15 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 ## Decided against
 
 - Skewer's start screen held longer for games that start fast.
+- Wildfire's "Settings" at the end of its quick menu: it stays the first row (Paul, 30 December). The guide says "last" for every quick menu; a sentence
+  for this exception is with Paul.
 - "A bit less brown" for everything. Flare as the default accent.
 - Building all apps by themselves when the kit changes.
 
 ## Later
 
+- **Ideas for the quick menus, not decided,** after 0.3.0 at the earliest: Hearth without the tabs "This game" (it repeats X) and "Shortcuts" ("Rescan" to the
+  Start menu, the rest under Quick settings); Wildfire's "This page" split into "This page" and "Wildfire"; brightness in Skewer's.
 - Android's text size, for all apps together. A search in the settings of every app.
 - After the final 0.3.0: `firelight-kit` and `skewer-trial` become `next`. Not before everything is merged, because renaming closes the
   open pull requests.
