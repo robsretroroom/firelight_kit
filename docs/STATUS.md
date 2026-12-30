@@ -29,6 +29,8 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 2. The setup held upright: Back, Skip and Next as large as the buttons of `FireTouchBar` (56 high, equally wide, 16 from the edges, 8 between them) instead
    of 44 high at the left. A third button gets a row of its own above. Words alone, no icons (Paul's decision). No hints there,
    also with a controller. The guide has it already.
+   **Being looked at again (30 December):** Paul has mock-ups of three options and a mix for every screen shape, with and without a controller. Until he chooses, this
+   point waits; his choice may replace it and the guide's sentence.
 
 ## For later decisions
 
