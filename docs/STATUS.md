@@ -77,7 +77,7 @@ the order of the settings, Fraunces in the licences of Hearth, Cauldron and Wild
 
 ## Open
 
-- **To try on the device, with Hearth rc25, Roost rc4, Cauldron rc23 and Skewer rc11:** "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
+- **To try on the device, with Hearth rc26, Roost rc5, Cauldron rc24 and Skewer rc12:** the sound when the power button turns the screen off, also over a game; "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
   then a start from Roost ("Hold to play") up to the game, with Roost's card in Cauldron and Skewer.
 - **Wildfire contains Google Play services** (Firefox's engine brings them, for security keys), which are not free software, while Wildfire is under the GPL 3.0.
   Known since 30 December, so since the first version; it doesn't hold up a test version. Before the full 0.3.0 Paul decides: suggested is an extra
@@ -95,6 +95,7 @@ the order of the settings, Fraunces in the licences of Hearth, Cauldron and Wild
     it needs a right that only system apps get. So the "hold" animation goes from Skewer's list too. What is left there is small; no other way is known.
 - **Roost:** after one restart no app got the buttons any more; the cause isn't known. If it comes back, Paul copies the log before he
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
+- **Woodpile and Roost** name the font's copyright as 2018 in their licences; the font itself and the other apps say 2020. For their next version.
 - **Roost's README** on `main` points to `firelight-kit` for the code. With the full 0.3.0 those links change to `main`.
 - **Skewer:** Spyro is too dark (movies and loading screens). The cause isn't found.
 - **Hearth:** the test pictures `real_touch_phone_side`, `flare_showcase_light` and `real_set_update` can wobble by a few pixels. Only watch them; never
