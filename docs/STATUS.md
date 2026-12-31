@@ -24,6 +24,13 @@ All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that
 
 ## List for kit 41
 
+**State, 31 December:** built on the branch `kit-41`, tried in Ember on `kit-41-test` (203 tests passed, nothing released). Waiting for Paul's yes to the pictures
+and the three new pieces of the guide (Next at the right, two long buttons, the strip at the top). Then: `main`, the table in `README.md`, seven messages.
+
+Added by Paul while it was built: on wide screens "Next" stands at the right and never fills the row; Ember's drawing of the handheld larger; the top of every
+app held upright as in Hearth. Wildfire leaves the camera's room twice (padding for the cutout around the page, and the strip); Skewer shows Android's
+status bar instead of the strip; Woodpile's and Roost's windows keep a fixed 32 clear instead of the strip's height.
+
 Paul agreed to all of it (30 December). Built only when he says "build kit 41"; then one more test version of all seven apps, before the full versions.
 
 1. **Licences:** the kit joins the lines of a paragraph for every app (Skewer's rule is the fullest), and the apps' own `licenceParagraphs` go.
