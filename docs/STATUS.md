@@ -46,15 +46,20 @@ The guide on `main` already says all of this.
 
 ## New quick access menus (undecided)
 
-**Ask Paul again after the next round of test versions.** Nothing of it is built or promised, and no app gets a message about it before his yes.
-The plan and its pictures are in his `firelight-menus.zip` (31 December); ask him for it then. In short: each button has one job, and no menu repeats another one.
-Hearth's quick menu goes from six tabs to four, Wildfire's long tab becomes two, Skewer's Start menu goes from nine rows to four.
+**Ask Paul again when all seven versions of this round are out and checked.** Nothing of it is built or promised, and no app gets a message about it before his yes.
+The plan and its pictures are in his `firelight-menus_1.zip`, the second version (31 December); it replaces the first. Ask him for it then. In short: each button has
+one job, and no menu repeats another one. Hearth's quick menu goes from six tabs to four, Wildfire's long tab becomes two, Skewer's Start menu goes from nine rows to
+four (five held upright), Cauldron's options of a game from 14 rows to nine, and Woodpile gets the words "View" and "Sort by".
 
-- **Suggested:** after the full 0.3.0, one app at a time: Wildfire, Skewer, Hearth. Each first builds the test "every action can be reached" on today's menus.
-  Hearth's out-of-date texts are decided and go into rc28.
-- **To correct in the plan:** Skewer keeps "Build all" in the menu held upright, and sounds, animations and vibration over a game; its Brightness is a new feature of
-  its own. Wildfire's button for "Allow restricted settings" moves to Settings before the tab goes. Hearth's "Look for new games" also counts games that are gone.
-  The new rule for the guide has to allow for what stands in Settings.
+- **Suggested:** after the full 0.3.0: the kit first (two icons), then Wildfire, Skewer, Hearth, Cauldron; Woodpile's words with any version after the kit. Each app first
+  builds the test "every action can be reached" on today's menus.
+- **The corrections to the first version are in it.** Still to correct in the second:
+  - The ways to sort have different names: "Name" (Hearth), "A–Z" and "Recent" (Cauldron's menu, "Last played" elsewhere in it), "A to Z" (Skewer). One set for all.
+  - Cauldron: with one core there is no row "Core", so "How it plays" can't show the core as its value. "Start fresh" and "Core" keep the line under them.
+    Its drawing shows the page's old hints behind the open menu; "A Select" and "B Back" are right.
+  - Favorite no longer closes the menu: on the tab Favorites the game goes away behind it, so the focus needs a place when the menu closes (Hearth, Cauldron).
+  - Woodpile: the card "Files" in the settings also says "Order"; so does the round button say "Show as a list". Its "View" switches at once, elsewhere it opens a
+    window: the guide needs that exception.
 
 ## Open
 
