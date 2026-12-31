@@ -126,8 +126,8 @@ Woodpile gets the words "View" and "Sort by".
 ## Found in the reports of the kit 42 round (for the one list when all seven are out)
 
 **What Paul wants from this check** (31 December): every screen of all seven apps, in every shape. Then one canvas with mockups: each issue as it is now and how it would be solved.
-Some tour cards differ from the guide on purpose, because of how they would look on 4:3 and square: those are no faults. They stand together in a part of their own, with the app,
-the card, what the guide says, what the app does and why, so that he can review them. Nothing is changed or sent to an app before he has seen it.
+Everything that doesn't look as the guide says is on it, not only tour cards. What differs on purpose (some tour cards, because of 4:3 and square) stands in a part of its own, with
+the app, the place, what the guide says, what the app does and why, so that he can review it. Nothing is changed or sent to an app before he has seen it.
 
 - **The closing message in the setup** may cover a card or text for its 3 seconds (Paul, 31 December; in the guide). Tell any app that stops for it.
 - **Woodpile, before its version goes out** (Paul: fixed now): the tour's card never covers what it explains, on any screen; and by finger, without a controller, View, Pack for
