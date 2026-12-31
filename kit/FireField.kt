@@ -347,24 +347,33 @@ fun FireSearchScreen(
     }
 }
 
-/** The app's logo, a title and a sentence in the middle of the box, and a button where the app has one. On a low screen the logo gives way, then the words scroll; the button is always whole. */
+/** The app's logo, a title and a sentence in the middle of the box, and a button where the app has one. On a low screen the logo gives way; in a very low box the button stands beside the words. It is always whole. */
 @Composable
 private fun FireSearchNone(app: FireApp, empty: FireSearchEmpty, pal: FirePal, animate: Boolean) {
     val button = empty.button
     if (button != null) return BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
-        val logo = maxHeight >= 250.dp
-        val scroll = rememberScrollState()
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Column(Modifier.weight(1f, fill = false).fireListFade(scroll).verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (logo) Box(Modifier.padding(bottom = 6.dp).alpha(0.45f)) { FireMark(app, pal, 56.dp, label = null) }
-                BasicText(empty.title, style = fireTitle(FireType.CARD_TITLE, pal.text).copy(textAlign = TextAlign.Center))
-                BasicText(empty.text, style = fireText(FireType.BODY, pal.sub).copy(textAlign = TextAlign.Center))
+        val large = LocalDensity.current.fontScale.coerceAtLeast(1f)
+        // the long words of the button where they fit in one line: 22 at both sides of them, and 4 round it for the ring of the focus
+        val need = with(LocalDensity.current) { androidx.compose.ui.text.rememberTextMeasurer().measure(button.label, fireText(FireType.BUTTON, pal.text, FontWeight.SemiBold), maxLines = 1).size.width.toDp() } + 53.dp
+        val draw = @Composable { room: Dp -> FireButton(if (need <= room) button.label else button.short, pal, button.focused, Modifier.padding(4.dp).then(button.modifier), animate = animate, onTap = button.onTap) }
+        // a low box, as on a square screen: the words at the left, the button at the right
+        if (maxHeight < 150.dp * large) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                BasicText(empty.title, style = fireTitle(FireType.CARD_TITLE, pal.text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                BasicText(empty.text, style = fireText(FireType.BODY, pal.sub), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            // the long words where they fit in one line: 22 at both sides of them, and 4 round the button for the ring of the focus
-            val style = fireText(FireType.BUTTON, pal.text, FontWeight.SemiBold)
-            val need = androidx.compose.ui.text.rememberTextMeasurer().measure(button.label, style, maxLines = 1).size.width
-            val fits = with(LocalDensity.current) { need + 52.dp.roundToPx() <= this@BoxWithConstraints.constraints.maxWidth }
-            FireButton(if (fits) button.label else button.short, pal, button.focused, Modifier.padding(4.dp).then(button.modifier), animate = animate, onTap = button.onTap)
+            draw(this@BoxWithConstraints.maxWidth - 14.dp - 180.dp * large)
+        }
+        else {
+            val scroll = rememberScrollState()
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.weight(1f, fill = false).fireListFade(scroll).verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (this@BoxWithConstraints.maxHeight >= 250.dp * large) Box(Modifier.padding(bottom = 6.dp).alpha(0.45f)) { FireMark(app, pal, 56.dp, label = null) }
+                    BasicText(empty.title, style = fireTitle(FireType.CARD_TITLE, pal.text).copy(textAlign = TextAlign.Center))
+                    BasicText(empty.text, style = fireText(FireType.BODY, pal.sub).copy(textAlign = TextAlign.Center))
+                }
+                draw(this@BoxWithConstraints.maxWidth)
+            }
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {

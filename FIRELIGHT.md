@@ -721,6 +721,8 @@ logo, clock, card and hints are in `FireRoost.kt`.
   never by frames: right after waking a full hold would count as too short. A short pause of the window doesn't end a hold. Without
   animations the ring still fills, because it says how long to hold; everything else changes at once. Other apps hold a button like this only
   where a press by mistake would do harm, and Paul is asked first.
+- **A game's app is still open** when the screen goes off: the card says "STILL RUNNING" in place of "LAST PLAYED" (`stillRunning`), without the line of when it was played. X
+  and its hint are hidden, so nothing unsaved gets lost, and holding A goes back to that app. Roost only knows that an app Hearth starts games with is open, not which game is in it.
 - **Light while holding:** the warm light rises for A, the game's own colours for X (`FireHoldLight`), and the rooster wakes.
 - **Only a press that begins on the lockscreen counts there,** and the press that unlocks never reaches the app behind it: Roost leaves only
   when the button is let go.

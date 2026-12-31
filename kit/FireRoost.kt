@@ -224,9 +224,13 @@ object FireGameCardSpec {
     const val WAIT_MS = 5000L
 }
 
-/** The game played last, or with [starting] the one that starts: then it says "Starting" and has the kit's loading line. Without a [cover] the kit's empty one. */
+/**
+ * The game played last, or with [starting] the one that starts: then it says "Starting" and has the kit's loading line. [stillRunning]: a game's app is still
+ * open, so Roost can't start the game; the card says "Still running", without the line of when it was played. Its height stays, so nothing moves. Without a [cover]
+ * the kit's empty one.
+ */
 @Composable
-fun FireGameCard(title: String, played: String, cover: Bitmap?, starting: Boolean, pal: FirePal, modifier: Modifier = Modifier, animate: Boolean = true) {
+fun FireGameCard(title: String, played: String, cover: Bitmap?, starting: Boolean, pal: FirePal, modifier: Modifier = Modifier, animate: Boolean = true, stillRunning: Boolean = false) {
     val shape = RoundedCornerShape(FireSpec.CARD_RADIUS)
     Row(modifier.width(FireGameCardSpec.WIDTH).fireGlass(pal, shape).padding(FireGameCardSpec.PAD), Arrangement.spacedBy(FireGameCardSpec.PAD), Alignment.CenterVertically) {
         Box(Modifier.size(FireGameCardSpec.COVER_WIDTH, FireGameCardSpec.COVER_HEIGHT).clip(RoundedCornerShape(FireGameCardSpec.COVER_RADIUS))) {
@@ -234,11 +238,11 @@ fun FireGameCard(title: String, played: String, cover: Bitmap?, starting: Boolea
             else FireMissingCover(title, pal, Modifier.fillMaxSize(), showTitle = false)
         }
         Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) {
-            BasicText(if (starting) "STARTING" else "LAST PLAYED", style = fireCaps(pal.sub), maxLines = 1)
+            BasicText(if (starting) "STARTING" else if (stillRunning) "STILL RUNNING" else "LAST PLAYED", style = fireCaps(pal.sub), maxLines = 1)
             BasicText(title, style = fireTitle(FireType.CARD_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
             Box(Modifier.height(FireGameCardSpec.LAST), contentAlignment = Alignment.CenterStart) {
                 if (starting) FireLoadingLine(pal, Modifier.width(FireGameCardSpec.LINE), animate = animate, byClock = true)
-                else if (played.isNotEmpty()) BasicText(played, style = fireText(FireType.SMALL, pal.sub), maxLines = 1)
+                else if (!stillRunning && played.isNotEmpty()) BasicText(played, style = fireText(FireType.SMALL, pal.sub), maxLines = 1)
             }
         }
     }

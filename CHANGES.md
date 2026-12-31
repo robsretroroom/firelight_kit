@@ -11,12 +11,14 @@ picture that changes without being named here is a fault: stop and tell Paul.
 **New**
 - **`FireIcons.sortBy`** and **`FireIcons.lookForGames`**: "Sort by" and "Look for new games" have the same icon in every app. The lens alone is the search.
 - **`FireSearchEmpty(button = FireSearchButton(…))`**: one button under the sentence of the empty search. It has long and short words ("Search everywhere", "Everywhere"): the short
-  ones stand there where the long ones don't fit in one line. On a low screen the logo goes first, then the words scroll; the button is always whole.
+  ones stand there where the long ones don't fit in one line. On a low screen the logo goes first; in a very low box (a square screen)
+  the words stand at the left and the button at the right. The button is always whole.
 - **`fireSearchBelow(width, height)`**: whether the results stand below the keys: held upright, and now also below 600 wide (a square screen), where the box beside the keys was too narrow.
   For `upright` of `FireSearchScreen` and for the way the focus goes.
 - **`FireHint.onFirst`**: a hint with two keys ("L1/R1") has an action for each. `onFirst` is the first key's, `onClick` the second one's and the word's. Without `onFirst`
   the first key does what `onClick` does, as before. It stands before `onClick`: `FireHint("A", "Open") { … }` means what it meant. An app that draws its hints itself gives each key its own tap.
 - **`iconFilled`** of `FireButton`: the sign of "Play" and "Continue" on a game's page.
+- **`stillRunning`** of Roost's `FireGameCard`: "STILL RUNNING" in place of "LAST PLAYED", without the line of when it was played.
 - **`fireTileHeight()`**: how high a tile of the quick menu is. A tile that an app draws itself beside `FireToggleTile` takes it too.
 
 **Changed**
@@ -29,6 +31,7 @@ picture that changes without being named here is a fault: stop and tell Paul.
 - *Everyone:* `onFirst` for every hint with two keys. The own code that takes drawn lines out of the licences goes; the test that no word is lost stays.
 - *Hearth, Cauldron, Skewer, Woodpile:* the two icons in place of their own. *Hearth:* its own two icons go.
 - *Woodpile:* the button "Search everywhere". *Hearth, Cauldron, Skewer, Woodpile:* `fireSearchBelow` in every search. *Wildfire:* `fireTileHeight()` for Reload, Bookmark, Back and Forward. *Skewer:* `iconFilled` for "Play".
+- *Roost:* `stillRunning` when a game's app is open.
 - *Cauldron:* the `Spacer` for an empty row of buttons goes.
 - The new menus and everything else of this round stand in Paul's message to each app and in the guide. `FireIcons.jump` and `FireShortcutTile` stay until no app uses them.
 
