@@ -262,7 +262,7 @@ Every screen, in every app:
    in a `FireHintRow`. Every hint is also a touch target, the key and the word beside it, but **the controller never
    stops on a hint**: it has the button itself. The same goes for the L1/R1 keys beside tabs.
    **A hint's touch area is as high as the bar (56)** and reaches halfway to the next hint (`FireBottomBar` does it for every hint with an
-   `onClick`). Nothing looks different.
+   `onClick`). Nothing looks different. **A tap on the hint "A"** presses the item that had the focus last; if there is none, nothing happens.
    **An open window shows its own hints in the bar,** bright, in place of the page's: "A Select" and "B Back", or "A Close" when Close is its
    only button. The page's old hints never stand dimmed behind it, because those buttons do nothing then. The window and its dimmed layer
    end above the bar. Menus that open from the bar keep it as it is.
@@ -502,7 +502,8 @@ settings.
   "STEP n OF m" on every step, also the first and the last, the title, a sentence, the step (choices as option cards, two per
   row). A step of several pages also says where in it the player is: "STEP 3 OF 5 · 1 OF 2"
   (`fireSetupCount`). B goes back, every step says "Next", only the last button has its own words. A step
-  that can be skipped says "Skip" until all its tasks are done, then "Next" (`fireSetupNext`).
+  that can be skipped says "Skip" until all its tasks are done, then "Next" (`fireSetupNext`). **"Skip" is glass;** "Next" and the last
+  step's main button have the accent.
   What a step holds scrolls when it doesn't fit and follows the focus, with a soft fade where more follows; the title, Back,
   Skip and Next always stay in view. Every edition of an app has its own pictures of the setup.
   **The buttons of the setup are one large row, the same on every screen, with and without a controller** (Paul's decision): "Back", then "Skip" or "Next". They are 56 high and equally wide, with 8 between them, 16 above
@@ -513,11 +514,12 @@ settings.
   stand under the step, and they stay in the same place in every step.
   **The setup has no hints,** on wide screens too. While a controller is in use, the key that goes back stands in the button "Back", with the
   letter printed on it (28, `HINT_KEY_COMPACT`). Nothing else changes when the controller's first press comes. The focus is always visible.
+  Windows inside the setup show no hints either; the setup's buttons stay behind them, dimmed.
   **Held upright** the logo stands at the top in the middle of every step, 112 high, and grows as in the panel. The steps stand below it as a
   row of embers. The words and the cards stand right above the buttons, near the thumb, with one card per row. Where a step needs the room,
   the logo gets smaller first, then it goes; only then does the step scroll.
   **On 4:3 and square screens** there is no panel either, and the logo stays small (64), above the title of the first step only, where it is
-  the whole logo. There are two cards per row, as on a wide screen.
+  the whole logo. There are two cards per row, as on a wide screen, and the setup shows no time and no battery.
 - **The logo grows with the steps** (`FireGrowth`, `FireSetupLogo`; the frame does it by itself). In every app the flame gets a
   little larger with each step, and the small parts come one after the other, each with a step of its own: in Cauldron three
   bubbles rise out of the pot, in Ember two sparks fly up, in Wildfire three, in Skewer three pieces slide onto the skewer from
@@ -543,7 +545,8 @@ settings.
   letter (`FireLetters`): when the print is not what Android reports, A and B change places, and X and Y too. With "Use Hearth's
   button layout" the button comes from Hearth, and the letter too when Hearth sends one; if it sends none, the app asks for
   it. Until the question is answered, the hints and the value of "Button layout" stay as they were in that app before;
-  `confirmLetter` is empty.
+  `confirmLetter` is empty. In the first step of the setup "Confirm button" is a card when it stands alone, half the row wide (held upright
+  as wide as the row). Below Hearth's rows it is a row like them.
 - **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done,
   then lit embers. The next one to do has brighter text than the others, never a ring: only the focus has a ring.
   An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). Ember's
@@ -954,7 +957,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - "Licences", with "Everything this app is built with" below it.
 
   What only one app has comes after them.
-- **Licences:** one form in every app, the kit's page `FireLicences`: one row for each part, with its text beside it. On a narrow screen the list comes
+- **Licences:** one form in every app, the kit's page `FireLicences` (lines made only of dashes or equals signs are left out, with an
+  empty line in their place; no word changes): one row for each part, with its text beside it. On a narrow screen the list comes
   first, and a text opens on its own page. The app itself is the first row, then what it is based on, then the rest. Every part the app contains is
   listed with its real name, owner and full text, the font Fraunces too; nothing is guessed. An app that downloads cores lists each core with its own
   licence. L1 and R1 scroll the text (the app moves `textScroll`), `sub` is the line beside the title, and
@@ -1191,6 +1195,8 @@ decides where focus is. When a change to the look seems to need a change in beha
     sides, as in Hearth, and the header (56) follows directly below. The strip holds the camera's room itself: no padding for the cutout or
     the status bar around it, or everything stands too far down. Each app tests one screen held upright with a cutout set, not with a
     strip of a fixed height. Ember's settings keep Android's status bar.
+  - *On 4:3 and square screens* the time and the battery stand in the header, as on a wide screen. Only Wildfire's start page and web pages
+    have the strip there, because their bar is full.
   - *Held sideways:* everything on the camera's side starts next to it with a small gap (`FIRE_CAMERA_GAP`, 8):
     header, content and bottom bar move in together, so their edges still line up. Put `Modifier.fireClearOfCamera()`
     once on the column that holds them. Turned the other way, the space moves to the other side by itself.

@@ -38,7 +38,7 @@ Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wild
 - **Decided:** Cauldron's artwork window may cover the bar on low screens.
 
 **For the next kit:** `FireWideRow` without a button crashes; a hint with two keys ("L1/R1") needs an action for each; lines of dashes left out by `fireLicenceText`.
-**For the guide, waiting for Paul's yes:** the sentences on the last step, "Confirm button", 4:3, dashes, windows in the setup, and the tap on "A".
+The guide on `main` already says all of this.
 
 ## New quick access menus (undecided)
 
