@@ -34,6 +34,18 @@ on GitHub, the guide and the pictures, and writes complete messages that he past
 - Keys and passwords never go into a chat or a repo. Signing happens in GitHub Actions.
 - These repos are public: nothing private in these files.
 
+## Before anything leaves this chat
+
+Paul asked for more care on 31 December 2026: most extra test versions of the kit 41 round came from mistakes made here.
+
+1. **Compare first.** Before a kit or a round, look at the same screen in all seven apps, in every shape (16:9, 4:3, square, a phone sideways and
+   upright), by touch and with a controller, also with a window open over it. Paul gets one complete list, not one point after the other.
+2. **Check every message** against that list and the app's newest code before he gets it: every place the change touches, and every point of his
+   own plan ticked off. A rule for one button must also be right for its other words ("Next" and "Skip").
+3. **Test a kit's edge cases:** nothing in it, very long words, large letters, the smallest screen, a window on top.
+4. **No message for an app that is still building.** First its report, then the check, then the message.
+5. **Say what wasn't checked.** An app's report is not a check. No full version is suggested before the list is empty.
+
 ## Messages for the app chats
 
 - Complete, in a code block, in Paul's voice, so he can paste them. For a new kit: one message for each app, and one finished picture.
@@ -50,7 +62,7 @@ on GitHub, the guide and the pictures, and writes complete messages that he past
 1. A branch `kit-NN` here: raise `VERSION` in `kit/FireSpec.kt`, change the guide in the same go, write the kit's part of `CHANGES.md`.
 2. Try it in Ember on a branch `kit-NN-test`: submodule to the new commit, a test class for the new parts. **Take the workflow from Ember's
    branch `kit-38-test`, which can't release anything.** Never start Ember's normal build by hand on a test branch: it publishes.
-3. Look at the pictures. Every changed one has to be explained.
+3. Look at the pictures. Every changed one has to be explained. Test the edge cases (see above).
 4. Fast-forward `main`, then add the commit to the table in `README.md`.
 5. Give Paul the messages and pictures, and check that every point of the list is in one of them.
 
