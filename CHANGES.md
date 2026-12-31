@@ -6,6 +6,34 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit 43
+
+**New**
+- **`FireSliderDialog`** with `fireSliderHints`, `fireSliderStep` and `fireSliderWord`: the window for a value, the same in every app, with "Cancel" and "Done". `FireSliderBar` is its bar alone, for a window with several.
+- **`FireMenuRows`** (and `fireMenuHeight`): the rows of `FireMenuPanel` and `FirePopupMenu`. Where not all fit, the list ends within a row, so it shows that it goes on. It is Hearth's own way.
+- **`FireSetupRows`** and **`FireHearthWords`**: rows in one box in the setup, and the words of Hearth's rows on the first step.
+- **`mark`** of `FireSettingRow` and `FireRow`: the logo of the app a row leads to ("Connect Hearth").
+- **`fireSearchLow`**, **`fireSearchRows`**, **`fireSearchKeyHeight`**, `low` of `FireSearchScreen`, `keyHeight` of `FireKeyGrid`: on a square or very short screen the keys lose the row of rare signs and get lower, so three results
+  stand below them. The app's own way of the focus over the keys takes its rows from `fireSearchRows` too, as there is one fewer.
+- **`FireTypeField`**: the field for Android's keyboard, one line or several.
+- **`onHold`** and **`onLet`** of `FireHint`: a hint that is held can be held in the whole height of the bar (`FireHoldHint` takes them from the hint).
+- **`fireLogoSize`**: how big a game's logo stands on its page. It is Hearth's own way.
+- **`fireStillDownloading`**, `pal.star`, `FireType.JUMP`, `word` of `FireStarting`, `width` of `FireAboutPanel`, `sub` of `FireLicencePage`.
+
+**Changed**
+- **`FireTourVeil`** takes every finger: nothing behind a tour can be pressed or scrolled. The card, and a bar whose hints work, have to stand above it.
+- **`FireAboutPanel`** is 244 wide by itself (380 before).
+- **`FireToggleTile`** with `sub = null` is a tile that only does something: icon and name, no ember.
+- **`FireMessage`** takes a second line on a narrow screen.
+- **`FireSettingRow`**: a name too long for a wide screen scrolls by while the row has the focus, with animations on.
+- **`FireLicencePage`** has "Settings" beside "Licences" where it fits.
+
+**What each app does itself** stands in Paul's message to it, with every place. The own copies go: Hearth's `menuHeight` and slider, the sliders of Cauldron, Wildfire, Woodpile, Roost and Skewer, Skewer's own fields.
+
+**What changes in pictures:** slider windows, menus that scroll, the first step of the setup with Hearth, the search on square screens, long messages on a phone, the licence page.
+
+**In the guide:** the sentences Paul agreed to on 31 December, and a new part "Decided exceptions": what the apps do differently on purpose.
+
 ## Kit 42
 
 **New**

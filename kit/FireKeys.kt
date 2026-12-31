@@ -23,6 +23,10 @@ object FireKeys {
     val PLAIN = listOf("1234567890", "qwertyuiop", "asdfghjkl;", "zxcvbnm,./", "-=[]\\'`")
     val SHIFTED = listOf("!@#$%^&*()", "QWERTYUIOP", "ASDFGHJKL:", "ZXCVBNM<>?", "_+{}|\"~")
 
+    /** The same on a low screen, where the results of a search stand below the keys ([fireSearchLow]): without the row of rare signs; the ones a name needs stand at the ends. */
+    val PLAIN_LOW = listOf("1234567890", "qwertyuiop", "asdfghjkl'", "zxcvbnm,.-")
+    val SHIFTED_LOW = listOf("!@#$%^&*()", "QWERTYUIOP", "ASDFGHJKL\"", "ZXCVBNM:?_")
+
     /** Key size and gap from 800 wide; below that, the small ones (the Retroid Classic and 4:3 handhelds). */
     val KEY = 33.dp
     val GAP = 3.dp

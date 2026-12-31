@@ -295,12 +295,13 @@ fun FireBarTrack(fraction: Float, pal: FirePal, track: Color, modifier: Modifier
 @Composable
 fun fireTileHeight(): Dp = 74.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
 
-/** An on/off tile of a quick menu (Wi-Fi, Bluetooth): icon, name (two lines at most), and a line with a lit ember (on) or a coal (off). Grow focus. */
+/** An on/off tile of a quick menu (Wi-Fi, Bluetooth): icon, name (two lines at most), and a line with a lit ember (on) or a coal (off). Grow focus.
+ * With [sub] null it is a tile that only does something (Reload, Back): the icon and the name alone, no ember. */
 @Composable
 fun FireToggleTile(
     icon: List<String>,
     label: String,
-    sub: String,
+    sub: String?,
     on: Boolean,
     pal: FirePal,
     focused: Boolean,
@@ -323,10 +324,10 @@ fun FireToggleTile(
         horizontalArrangement = Arrangement.spacedBy(if (large) 8.dp else 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        FireIcon(icon, fireInk(focused, pal.onFocusAccent, if (on) pal.accent else pal.sub.copy(alpha = 0.75f), animate), size = 20.dp, stroke = 2f)
+        FireIcon(icon, fireInk(focused, pal.onFocusAccent, if (sub == null) pal.text else if (on) pal.accent else pal.sub.copy(alpha = 0.75f), animate), size = 20.dp, stroke = 2f)
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             BasicText(label, style = fireText(FireType.QUICK, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (sub != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 FireEmberDot(on, pal, size = 6.dp)
                 BasicText(sub, style = fireText(FireType.CAPS, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

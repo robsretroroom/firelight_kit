@@ -97,6 +97,8 @@ data class FirePal(
     /** Grey surfaces instead of ones in the accent's hue: only with [FireFlare]. */
     val neutral: Boolean = false,
 ) {
+    /** A favourite's star on a cover, the same with every theme and accent. */
+    val star: Color get() = Color(0xFFFFC56B)
     val isDark: Boolean get() = mode != FireMode.Light
 
     /**

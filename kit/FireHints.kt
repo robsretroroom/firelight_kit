@@ -1,9 +1,15 @@
 package app.hearth.firelight
 
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.unit.Constraints
@@ -19,8 +25,10 @@ import androidx.compose.ui.unit.dp
  *
  * [onClick] is what a finger on it does. A hint with two keys ("L1/R1") has an action for each: [onFirst] for the first key, [onClick] for the
  * second one and for the word. Without [onFirst] the first key does what [onClick] does.
+ *
+ * [onHold] and [onLet] are for a hint that is held ([FireHoldHint], which takes them by itself): a finger that comes down, with its time, and lets go.
  */
-data class FireHint(val key: String, val label: String, val priority: Int = firePriority(key), val onFirst: (() -> Unit)? = null, val onClick: (() -> Unit)? = null)
+data class FireHint(val key: String, val label: String, val priority: Int = firePriority(key), val onFirst: (() -> Unit)? = null, val onHold: ((Long) -> Unit)? = null, val onLet: () -> Unit = {}, val onClick: (() -> Unit)? = null)
 
 /**
  * The order in which hints are dropped on a narrow bar, the same in all apps: Select first, then L1, R1, B, Y, X.
@@ -44,6 +52,13 @@ fun firePriority(key: String): Int = when (key) {
  */
 fun fireInOrder(hints: List<FireHint>, role: (FireHint) -> String = { it.key }): List<FireHint> = hints.sortedBy {
     when (role(it).substringBefore('/')) { "A" -> 1; "X" -> 2; "Y" -> 3; "B" -> 4; "Select" -> 5; "Start" -> 6; else -> 0 }
+}
+
+/** A finger that holds: [hold] when it comes down, [let] when it lets go or leaves. */
+internal fun Modifier.fireHeld(hold: (Long) -> Unit, let: () -> Unit): Modifier = composed {
+    val down by rememberUpdatedState(hold)
+    val up by rememberUpdatedState(let)
+    pointerInput(Unit) { awaitEachGesture { val d = awaitFirstDown(); d.consume(); down(d.uptimeMillis); waitForUpOrCancellation(); up() } }
 }
 
 /**
@@ -97,6 +112,8 @@ fun FireHintRow(
             val to = left - gap / 2
             fun area(name: String, at: Int, end: Int, tap: () -> Unit) = subcompose(name) { Box(Modifier.pointerInput(tap) { detectTapGestures { tap() } }) }
                 .map { at to it.measure(Constraints.fixed((end - at).coerceAtLeast(0), reach.roundToPx())) }
+            val hold = hints[i].onHold
+            if (hold != null) return@flatMap subcompose("hold$i") { Box(Modifier.fireHeld(hold, hints[i].onLet)) }.map { from to it.measure(Constraints.fixed((to - from).coerceAtLeast(0), reach.roundToPx())) }
             val tap = hints[i].onClick
             val first = hints[i].onFirst
             if (first == null || '/' !in hints[i].key) { if (tap == null) emptyList() else area("tap$i", from, to, tap) }

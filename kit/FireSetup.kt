@@ -6,6 +6,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,14 +23,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -272,6 +277,61 @@ fun fireSetupCount(step: Int, steps: Int, page: Int = 0, pages: Int = 1): String
 
 /** The words of a step's forward button: "Skip" while a step that can be skipped still has tasks to do, else "Next". */
 fun fireSetupNext(skippable: Boolean, allDone: Boolean): String = if (skippable && !allDone) "Skip" else "Next"
+
+/**
+ * Rows inside a step of the setup, in one glass box: Hearth's rows on the first step ([FireHearthWords]), what is still open on the last.
+ * Put [FireSettingRow]s in it, with a [FireSwitch], a value or an ember. [scroll]: where they may not fit the box scrolls, with a soft edge, and never ends between two rows; give
+ * it `Modifier.weight(1f, fill = false)` then, so the title above it stays.
+ */
+@Composable
+fun FireSetupRows(pal: FirePal, modifier: Modifier = Modifier, scroll: ScrollState? = null, content: @Composable () -> Unit) {
+    // as high as each row really is, from the last time they were measured
+    var rows by remember { mutableStateOf(emptyList<Int>()) }
+    val inner = if (scroll == null) Modifier else Modifier.layout { m, c ->
+        val room = if (c.hasBoundedHeight) fireSetupRowsHeight(rows, ROWS_GAP.roundToPx(), c.maxHeight) else c.maxHeight
+        val all = m.measure(c.copy(minHeight = 0, maxHeight = room))
+        layout(all.width, all.height) { all.place(0, 0) }
+    }.fireListFade(scroll).verticalScroll(scroll)
+    Layout(content, modifier.fillMaxWidth().fireGlass(pal, RoundedCornerShape(FireSpec.CARD_RADIUS)).padding(6.dp).then(inner)) { parts, c ->
+        val all = parts.map { it.measure(c.copy(minHeight = 0, maxHeight = Constraints.Infinity)) }
+        val high = all.map { it.height }
+        if (high != rows) rows = high
+        val gap = ROWS_GAP.roundToPx()
+        layout(c.maxWidth, high.sum() + gap * (high.size - 1).coerceAtLeast(0)) {
+            var y = 0
+            all.forEach { it.placeRelative(0, y); y += it.height + gap }
+        }
+    }
+}
+
+private val ROWS_GAP = 2.dp
+
+/**
+ * How high the box of [FireSetupRows] is inside, in pixels: all the [room], unless it would end where nothing tells that more [rows] follow, between two of them or
+ * under a whole row's words. Then it ends right below the words of the last one, as a menu does ([fireMenuHeight]).
+ */
+internal fun fireSetupRowsHeight(rows: List<Int>, gap: Int, room: Int): Int {
+    if (rows.any { it <= 0 } || rows.sum() + gap * (rows.size - 1) <= room) return room
+    var top = 0
+    for (h in rows) {
+        if (top + h > room) return if (room - top in h * 35 / 100..h * 72 / 100) room else fireMenuHeight(rows, gap, room)
+        top += h + gap
+    }
+    return room
+}
+
+/** Hearth's rows on the first step of every app's setup, when Hearth is on the device: the same words everywhere, in this order. */
+object FireHearthWords {
+    const val MATCH = "Match Hearth"
+    /** What comes from Hearth: an app without sounds of its own has no [volume]. */
+    fun matchSub(volume: Boolean = true): String = if (volume) "Theme, accent colour and sound volume come from Hearth" else "Theme and accent colour come from Hearth"
+    const val LAYOUT = "Use Hearth's button layout"
+    const val LAYOUT_SUB = "The same button confirms in both apps"
+    const val CONFIRM = "Confirm button"
+    const val CONFIRM_SUB = "Press here, then press the button you use to confirm"
+    /** Once it is known, with the printed [letter]. */
+    fun confirmSet(letter: String): String = "$letter confirms. Press to change"
+}
 
 /** A task inside a setup step, for [FireOptionCard]'s task: done (a lit ember) or not (a coal); [next] is the one to do now. */
 data class FireSetupTask(val done: Boolean, val next: Boolean = false)

@@ -41,6 +41,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -69,6 +70,20 @@ object FireLogoSpec {
     val PAUSE_H = 56.dp
     /** In the pause menu, a logo narrower than this many times its height would shrink to a small square: the title takes its place. */
     const val PAUSE_MIN_ASPECT = 2.5f
+}
+
+/**
+ * How big a game's logo stands on its page held sideways, as width and height: by its area, so a wide wordmark and a tall emblem look about
+ * equally big. [ratio]: the logo's width by its height, without its empty margins. [most]: the widest it may get, the row with Play. [compact]: a small screen.
+ */
+fun fireLogoSize(ratio: Float, most: Dp, compact: Boolean = false): DpSize {
+    val r = ratio.coerceIn(0.4f, 8f)
+    val k = if (compact) 0.75f else 1f
+    // the wider the logo, the less area it gets: a long wordmark looks bigger than its area says
+    val area = 30000f * (if (r > 1.5f) Math.pow((1.5f / r).toDouble(), 0.4).toFloat() else 1f)
+    val h = (kotlin.math.sqrt(area / r) * k).coerceIn(36f * k, 150f * k)
+    val w = (h * r).coerceAtMost(most.value)
+    return DpSize(w.dp, (w / r).dp)
 }
 
 /**

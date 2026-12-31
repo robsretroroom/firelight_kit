@@ -184,6 +184,7 @@ private fun FireLock(pal: FirePal, focused: Boolean, animate: Boolean) =
  * greyed; with it everything stands at full strength, so it can be read. [lock]: the small lock at its right end, only for what
  * Hearth sets; false where a row is locked for another reason ("No SD card found"). A row that is only read is not locked.
  * [shown]: the row whose content stands beside the list while the focus is elsewhere: a quiet fill, as the open tab's.
+ * [mark]: the logo of the app this row leads to ("Connect Hearth"), in the colour of an icon, also where the other rows have none.
  * [download]: what the row stands for is being downloaded (an update): the percentage takes the place of [right], with the
  * bar under it ([FireDownloading]).
  */
@@ -201,6 +202,7 @@ fun FireSettingRow(
     shown: Boolean = false,
     download: FireDownload? = null,
     lock: Boolean = locked,
+    mark: FireApp? = null,
     right: @Composable RowScope.() -> Unit = {},
 ) {
     val shape = RoundedCornerShape(FireSpec.ROW_RADIUS)
@@ -219,6 +221,7 @@ fun FireSettingRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (ember != null) FireEmberDot(ember, pal, grey)
+        if (mark != null) Box(grey) { FireMark(mark, pal.markAsIcon(fireInk(focused, pal.onFocusAccent, pal.text, animate)), 20.dp, label = null) }
         if (download != null) {
             FireDownloading(download.progress, pal, focused, Modifier.weight(1f).then(grey), animate) { SettingWords(title, sub, pal, focused, animate) }
         } else {
@@ -231,11 +234,11 @@ fun FireSettingRow(
     }
 }
 
-/** A setting's name and the line under it. On a narrow screen a long name takes a second line; on a wide one it is cut. */
+/** A setting's name and the line under it. On a narrow screen a long name takes a second line; on a wide one it is cut, and scrolls by while its row has the focus. */
 @Composable
 private fun SettingWords(title: String, sub: String?, pal: FirePal, focused: Boolean, animate: Boolean, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        BasicText(title, style = fireText(FireType.ROW, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = if (fireNarrow()) 2 else 1, overflow = TextOverflow.Ellipsis)
+        BasicText(title, if (fireNarrow()) Modifier else Modifier.fireLongName(focused, animate), style = fireText(FireType.ROW, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = if (fireNarrow()) 2 else 1, overflow = TextOverflow.Ellipsis)
         if (sub != null) BasicText(sub, style = fireText(FireType.SMALL, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -300,7 +303,7 @@ fun FireSettingBar(fraction: Float, label: String, pal: FirePal, focused: Boolea
     BasicText(label, Modifier.width(40.dp), style = fireText(FireType.VALUE, fireInk(focused, pal.onFocusSub, pal.sub, animate), FontWeight.SemiBold).copy(textAlign = androidx.compose.ui.text.style.TextAlign.End), maxLines = 1)
 }
 
-/** "About this setting": what the focused row does, and sometimes its main button ([extra]). 380 wide. */
+/** "About this setting": what the focused row does, and sometimes its main button ([extra]). 244 wide in every app; a text that doesn't fit gets shorter. */
 @Composable
 fun FireAboutPanel(
     title: String,
@@ -309,11 +312,12 @@ fun FireAboutPanel(
     modifier: Modifier = Modifier,
     /** Solid over a game (Cauldron's pages in the game); glass over the app's own screens. */
     solid: Boolean = false,
+    width: Dp = FIRE_ABOUT_WIDTH,
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(FireSpec.TILE_RADIUS)
     Column(
-        modifier.width(380.dp).fillMaxHeight().then(if (solid) Modifier.fireSolid(pal, shape) else Modifier.fireGlass(pal, shape)).padding(24.dp),
+        modifier.width(width).fillMaxHeight().then(if (solid) Modifier.fireSolid(pal, shape) else Modifier.fireGlass(pal, shape)).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         BasicText("ABOUT THIS SETTING", style = fireCaps(pal.sub))
@@ -322,6 +326,9 @@ fun FireAboutPanel(
         extra?.invoke(this)
     }
 }
+
+/** How wide "About this setting" is, see [FireAboutPanel]. */
+val FIRE_ABOUT_WIDTH = 244.dp
 
 /** From this width a licence's text stands beside the list, else on a page of its own. */
 val FIRE_LICENCES_WIDE = 760.dp
@@ -412,10 +419,12 @@ fun FireLicencePage(
     backFocused: Boolean = false,
     backModifier: Modifier = Modifier.focusProperties { canFocus = false },
     bar: Boolean = true,
+    /** As in [FireLicences]: beside the title, and left out where it doesn't fit. */
+    sub: String = "Settings",
 ) {
     Column(modifier.fillMaxSize()) {
         FireHeader(side = side, right = { headerRight() }) {
-            FireScreenTitle("Licences", pal, onBack = onBack, backFocused = backFocused, backModifier = backModifier, animate = animate)
+            FireScreenTitle("Licences", pal, sub = sub, onBack = onBack, backFocused = backFocused, backModifier = backModifier, animate = animate)
         }
         Column(
             Modifier.weight(1f).fillMaxWidth().padding(start = side, end = side, top = 6.dp, bottom = 12.dp).fireSolid(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(18.dp),

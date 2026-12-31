@@ -20,15 +20,16 @@ import androidx.compose.ui.unit.dp
 // Cauldron passes its moving logo as [mark] (Hearth's flame at first, then its pot). [loading] true shows the line with a
 // moving light and no fill level (FireLoadingLine), for when nobody knows how far loading is; [progress] fills it to a
 // known amount instead. Neither: no line (Hearth's side).
+// [word]: "Starting"; another one only where something else happens ("Preparing the graphics").
 // Skewer opens on Hearth's picture too ([FireApp.Hearth], no line), then its own start screen grows out of it.
 
 @Composable
-fun FireStarting(app: FireApp, title: String, pal: FirePal, modifier: Modifier = Modifier, progress: Float? = null, mark: (@Composable () -> Unit)? = null, loading: Boolean = false, animate: Boolean = true) {
+fun FireStarting(app: FireApp, title: String, pal: FirePal, modifier: Modifier = Modifier, progress: Float? = null, mark: (@Composable () -> Unit)? = null, loading: Boolean = false, animate: Boolean = true, word: String = "Starting") {
     FireBackdrop(pal, modifier) {
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
             // an app's own moving logo takes exactly the same room, so the words stay where they are; it may draw beyond it
             Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) { if (mark != null) mark() else FireMark(app, pal, 64.dp, label = null) }
-            BasicText("Starting", style = fireText(FireType.STARTING, pal.sub))
+            BasicText(word, style = fireText(FireType.STARTING, pal.sub))
             BasicText(title, style = fireTitle(FireType.STARTING_NAME, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
             Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) {
                 if (progress != null) FireBarTrack(progress, pal, pal.text.copy(alpha = 0.14f), Modifier.width(220.dp), height = 4.dp)

@@ -10,18 +10,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -85,6 +93,37 @@ fun FireMenuScrim(pal: FirePal, opener: Rect?, key: Rect?, modifier: Modifier = 
         }, veil)
         if (key != null) drawPath(Path().apply { addRoundRect(pill(key)) }, pal.ring, style = Stroke(1.5.dp.toPx()))
     }
+}
+
+/**
+ * The rows of a menu, in [FireMenuPanel] or [FirePopupMenu]. Where not all of the [count] fit, the list ends within a row, right below its words, and the
+ * soft edge lies over them: so it shows that it goes on. Between two rows nothing would tell. The app keeps the row with the focus in view, see [fireAirScroll].
+ */
+@Composable
+fun ColumnScope.FireMenuRows(count: Int, modifier: Modifier = Modifier, scroll: ScrollState = rememberScrollState(), row: @Composable (Int) -> Unit) {
+    // as high as each row really is: one with a second line is higher
+    val heights = remember { mutableStateMapOf<Int, Int>() }
+    val gap = 2.dp
+    Column(
+        modifier.weight(1f, fill = false).layout { m, c ->
+            val room = if (c.hasBoundedHeight) fireMenuHeight(List(count) { heights[it] ?: 0 }, gap.roundToPx(), c.maxHeight) else c.maxHeight
+            val all = m.measure(c.copy(minHeight = 0, maxHeight = room))
+            layout(all.width, all.height) { all.place(0, 0) }
+        }.fireListFade(scroll).verticalScroll(scroll),
+        verticalArrangement = Arrangement.spacedBy(gap),
+    ) { repeat(count) { i -> Box(Modifier.onSizeChanged { heights[i] = it.height }) { row(i) } } }
+}
+
+/** How much of the last row shows, in percent: right below its words, so they can still be read under the soft edge. */
+private const val MENU_CUT = 72
+
+/** How high the [rows] of a menu may get in [room], in pixels: all of it where they fit, else down into the last row of which [MENU_CUT] shows. */
+fun fireMenuHeight(rows: List<Int>, gap: Int, room: Int): Int {
+    if (rows.any { it <= 0 } || rows.sum() + gap * (rows.size - 1) <= room) return room
+    var top = 0
+    var end = 0
+    for (h in rows) { val cut = h * MENU_CUT / 100; if (top + cut <= room) end = top + cut; top += h + gap }
+    return if (end > 0) end else room
 }
 
 /** The small menu next to an item: always solid, list rows, focus on the first row (the app sets it). */

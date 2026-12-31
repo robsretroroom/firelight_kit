@@ -77,6 +77,8 @@ object FireType {
     val CLOCK_NUMBERS = 140.sp
     val CLOCK_WORDS_NARROW = 48.sp
     val CLOCK_NUMBERS_NARROW = 96.sp
+    /** The large letter while a list is jumped through by letter (L2, R2). */
+    val JUMP = 88.sp
     val SPLASH_NAME = 32.sp
     val ROW = 16.sp
     val BODY = 15.sp

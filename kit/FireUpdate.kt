@@ -168,6 +168,9 @@ fun FireChangesDialog(
     }
 }
 
+/** What a press on the row says while the update loads. It never opens the window again: a second download would start into the same file. */
+fun fireStillDownloading(progress: Float?): String = "Still downloading" + fireDownloadPercent(progress).let { if (it.isEmpty()) "" else ", $it" }
+
 /** The two switches about updates, the same words in every app that has them. */
 object FireUpdateWords {
     const val AUTOMATIC = "Check automatically"
