@@ -153,8 +153,8 @@ tabs: Favorites, Recent, a thin line, then each system, in a glass pill at most 
 (SNES 14) in the quieter colour; Favorites and Recent show none. The quiet L1 and R1 badges at its ends can be tapped
 and never take the controller's focus. The row only draws and scrolls; which tab has the focus, where the D-pad goes,
 taps, sounds and holding a tab stay each app's own: the app draws each tab through `item`, its own focus box around
-`FireScrollTabLabel`. Holding a system tab opens that system's own settings page in both apps, as "System settings"
-(Cauldron) and "Platform settings" (Hearth) in the Start menu do. Keeping the tab with the focus clear of the fade is
+`FireScrollTabLabel`. Holding a system tab opens that system's own settings page in both apps, at once, as "Platform settings" in the
+Start menu does. Keeping the tab with the focus clear of the fade is
 the app's too (Hearth does it with `LocalBringIntoViewSpec`, which Cauldron's Compose version doesn't have yet).
 
 ## Picture comparison
@@ -525,8 +525,10 @@ settings.
   **On 4:3 and square screens** there is no panel either, and the logo stays small (64), above the title of the first step only, where it is
   the whole logo. There are two cards per row, as on a wide screen, and the setup shows no time and no battery.
   **Space between the cards of the setup:** two cards beside each other stand 24 apart. Rows of cards stand 12 apart, in every app and every shape.
-  **A message in the setup** stands 12 above the large buttons, so 84 above the lower edge, also the message for closing the app.
-  **When something is still missing at the end,** the last step's title is "Almost ready" in every app.
+  **A message in the setup** stands 12 above the large buttons, also the message for closing the app. That is 84 above the lower edge
+  where the buttons stand in one row, and more where they need two.
+  **When the app can't work yet at the end,** the last step's title is "Almost ready": in Cauldron, Skewer, Woodpile and Roost. Hearth, Wildfire and
+  Ember keep their titles.
 - **The logo grows with the steps** (`FireGrowth`, `FireSetupLogo`; the frame does it by itself). In every app the flame gets a
   little larger with each step, and the small parts come one after the other, each with a step of its own: in Cauldron three
   bubbles rise out of the pot, in Ember two sparks fly up, in Wildfire three, in Skewer three pieces slide onto the skewer from
@@ -555,9 +557,10 @@ settings.
   `confirmLetter` is empty. In the first step of the setup "Confirm button" is a card when it stands alone, half the row wide (held upright
   as wide as the row). Below Hearth's rows it is a row like them. Its line says "Press here, then press the button you use to confirm"
   before, and "A confirms. Press to change" after, with the printed letter,
-  without an ember. The window that waits for the button is the same in every app: "Press the button you use to confirm", "Then choose the letter on
+  without an ember, on the card and in the row; the row then has no value at its right. The window that waits for the button is the same in every
+  app that has one (Ember has a step of its own instead): "Press the button you use to confirm", "Then choose the letter on
   it.", and "Cancel". In the question for the letter, a lit ember stands on the current one and a coal on the other.
-- **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done (also "Choose a folder" in Cauldron),
+- **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done (also "Choose a folder" in Cauldron, in the last step too),
   then lit embers. The next one to do has brighter text than the others, never a ring: only the focus has a ring.
   An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). Ember's
   first step asks which button confirms with the first press, unless Hearth's button layout already says so; its text says so, and no
@@ -590,10 +593,10 @@ settings.
   buttons it goes around the buttons, not the empty strip, with the same air on every side and clear of the screen edge.
   Next to a web page (Wildfire) the hole ends at the page's edge, and a lit page gets no 12 at all: a white page would shine
   through as a bright sliver or light up the hints. The matching button in the hint bar glows too. Start only ends the tour, on every card, in every app;
-  the page behind never gets that press, and every card shows "Start Skip tour", in the hints or on the card, except a last
-  card whose button only ends the tour. Start still ends it there. Where "Start Skip tour" stands, there is no button "Skip tour": never both.
+  the page behind never gets that press, and with a controller every card shows the hint "Start Skip tour", the first card too, in
+  the bar or on the card, except a last card whose button only ends the tour. Start still ends it there. Where "Start Skip tour" stands, there is no button "Skip tour": never both.
   "Back" and "Skip tour" are quiet buttons (`Quiet`). A card that explains the menu says "After the tour,
-  Start opens the menu", never only "Start opens the menu". By touch every card has "Skip tour", except a last card with a button that only ends the
+  Start opens the menu", never only "Start opens the menu". By touch every card has the button "Skip tour" where that hint isn't shown, except a last card with a button that only ends the
   tour ("Start playing"). Where every button also starts something, it stays. The buttons stand in this order: "Back",
   "Skip tour", and "Next" at the far right. In the hints A is always called "Next", also on the first card; only a last card names what A
   does there, such as "Start playing". The card is 400 wide. A tour page that explains with a large picture instead of a
@@ -643,14 +646,15 @@ settings.
   the text (`fireLightOutline` tells it); coloured icons stay as they are.
 - **The quick menu's symbol** (`FireIcons.quickMenu`, a screen with the panel open) always means the quick menu, and
   nothing else uses it. The sliders are for settings.
-- **Each button has one job.** X (or holding) is for the focused game, platform or file. Start is for the library or folder and the app. Select is for
-  the device, and in Wildfire also for the page and the browser. In a Skewer game, the quick menu is for the running game. Settings is for what is set
+- **Each button has one job.** X (or holding) is for the focused game, platform or file. Start is for the library or folder and the app. Select is only in Hearth and
+  Wildfire: for the device, and in Wildfire also for the page and the browser. In a Skewer game, the quick menu is for the running game. Settings is for what is set
   once. In Wildfire, X stays Address and Start stays Tabs.
 - **An action leaves a menu only if it has another place in every form:** sideways, upright, 4:3, with a controller and by touch. That place is a button
   or a tile on the same screen, another menu, the game's page, or Settings.
-- **Quick menus:** a tab with nothing to show isn't there, and L1 and R1 skip it. If a tab goes away while it is open, the menu moves to Quick settings and
+- **Quick menus:** a tab that can't work isn't there, and L1 and R1 skip it: Notifications without access, Running apps without root, "This page" on
+  the start page. A tab that is only empty stays. If a tab goes away while it is open, the menu moves to Quick settings and
   the focus stays in the menu. Hearth has Quick settings, Running apps, Activity and Notifications. Wildfire has This page, Wildfire (globe), Quick
-  settings and Notifications. On a page it opens on "This page" with the focus on Reload, on the start page on "Wildfire" with the focus on Settings.
+  settings and Notifications. Hearth's opens on Quick settings. Wildfire's opens on a page on "This page" with the focus on Reload, on the start page on "Wildfire" with the focus on Settings.
 - **What a quick menu says and does,** in Hearth, Wildfire and Skewer: L1 and R1 switch the tabs, and the hints show it. B goes
   first to the tab that is open, so the focus never lands on another one, and from there it closes; Select closes at once.
   The hint for B says so: "Back" on a row, "Close" on the tabs. The
@@ -783,7 +787,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   choices with long rows, 720 for the cover picker; `FireDialogSpec`), never taller than the screen (the content scrolls
   inside), 22 of padding, `scrim` behind it; a small menu that opens beside its item (a game's menu) dims about half as
   much (`FireScrim(light = true)`). Serif title 24, one or two lines of
-  text, buttons at the bottom right: Cancel first, as a quiet button (`Quiet`), then the main action in the accent. B always cancels. Focus starts
+  text, buttons at the bottom right: Cancel first, then the main action in the accent. Every button beside the main one is quiet (`Quiet`),
+  whatever it says ("Cancel", "Not now", "Later"), and so is a "Close" that stands alone. B always cancels. Focus starts
   on the main action, and on Cancel when the action deletes something, or when the text has to be read first (something
   from the internet). Dialogs are solid everywhere. No signs in a button's text (no check mark). A dialog without a main
   action has no button in the accent, and a button that deletes something on the side stays quiet.
@@ -845,15 +850,16 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Marking several** in a list (files, games): in place of the icon stands a lit ember when marked and a coal when not. No fill
   behind the row. Names that aren't marked are in `sub`; the focus looks as always. Pictures keep the check mark.
 - **Start menus have this order:** Settings, View, Sort by, Look for new games, Platform settings, Add platform, then what is only there in some cases. A row
-  that does nothing there is left out. "View" opens a window; in Woodpile it has only List and Pictures and switches at once. The ways to sort are called
+  that does nothing there is left out: "Sort by" is missing where the order is fixed (Favorites and Recent in Hearth, Recent in Cauldron and Skewer). "View" opens a window; in Woodpile it has only List and Pictures and switches at once. The ways to sort are called
   "A to Z", "Last played" and "Most played"; in Skewer "Last played", "A to Z", "Recently added" and "Play time".
-- **Look for new games** scans everything on Home, in Recent and in Favorites, and in a platform only that one.
-- **X on a game, in Hearth and Cauldron:** "How it plays" and "Artwork and name" open small windows. B goes back to the menu, on the row it came from. After a
-  choice in a list the small window is back, on the same row; Hearth's "Launch method" starts the game at once. If "How it plays" would hold only one
+- **Look for new games** is the one name for scanning in Hearth, Cauldron and Skewer, in every button, row and text, never "Rescan" or "Scan again". In Hearth it scans
+  everything on Home, in Recent and in Favorites, and in a platform only that one. Cauldron and Skewer always scan everything.
+- **X on a game, in Hearth and Cauldron:** "How it plays" and "Artwork and name" open small windows. B goes back to the menu, on the row it came from. After
+  everything that is opened from a small window, it is back, on the same row, except after what starts a game (Hearth's "Launch method") or another app. If "How it plays" would hold only one
   row, that row stands in the menu itself. Favorite shows On or Off and leaves the menu open. When the game has left the list, the focus goes to the game that
   took its place, else to the one before it, else to the tab.
 - **X on a game, in Skewer's library** and its search: "Game page" is the second row whenever A does something else than open that page. On the page held
-  sideways X holds only what has no tile there; when that is nothing, X and its hint are gone.
+  sideways X holds only what has no tile and no button there, so not Play and Favorite; when that is nothing, X and its hint are gone.
 - **View (Hearth, Cauldron, Skewer):** the second row of the Start menu, below "Settings", and the first row in Settings, Library.
   It shows the current view and opens a window with Grid, List and Showcase (in Hearth also Cards), with a lit ember on the
   current one and coals on the others (`FireViewWindow`; words and icons from `FireView`). It has no buttons: choosing closes it, and
@@ -876,7 +882,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   the button drawn inside the text as the hint bar's light key, compact. One line, centred, 12 above the hint bar, never
   takes focus. It is the message for closing an app, see the next point.
 - **Closing an app:** B and Android's back (gesture or button) always do the same and go back one step. This holds in Wildfire too, also while
-  a page loads.
+  a page loads: the hint is always "B Back", and loading is stopped in the quick menu, first tile, or by touch with the button for it.
   - Cauldron, Skewer, Woodpile and Wildfire ask before they close: on the first screen, on the first page of any tab in Wildfire, and on the
     setup's first step at the very first start.
   - The first press shows a message for 3 seconds: after B "Press [B] again to close Cauldron", with the printed letter; after Android's back
@@ -890,14 +896,15 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   the focus when B goes from a page back to the cards. On the cards, L1 and R1 both open that page. The app remembers it until it is fully
   closed, also when its settings are closed in between; after a new start it is the first card. Opening a page directly from somewhere else
   counts too. A card and its page have the same name. A page itself opens with the focus on its first row. The one exception is a result of the search in the settings: the page
-  opens with the focus on the row that was found, scrolled into view.
+  opens with the focus on the row that was found, scrolled into view. Back from a window or from a page inside a page, the focus is on the row that
+  was left.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
 - **Empty screens:** centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
   (`FireDimIcon`, `FireDimMark`). Then a serif title, one sentence, and one button that fixes it (it takes focus, `Grow`), optionally a second one. The search
   pages keep the logo in every app.
-  Favorites and Recent without a game say the same in Hearth and Skewer: "No favorites yet", "Press [Y] on a game to add it" with the printed
-  letter, by touch "Hold a game, then tap Favorite" in Hearth and "Tap the star on a game" in Skewer; "Nothing played yet", "Games you play show up here".
+  Favorites and Recent without a game say the same in Hearth and Skewer: "No favorites yet", "Press [Y] on a game to add it." with the printed
+  letter, by touch "Hold a game, then tap Favorite." in both; "Nothing played yet", "Games you play show up here."
 - **Errors:** the same layout, also with a fitting icon or the logo, never a coal. The title says what happened, the sentence what to do; buttons Try
   again and Back. The raw error only behind a Details button. Never a stack trace on screen.
 - **Search (Hearth, Cauldron, Skewer, Woodpile):** the field takes the header's place. Hearth's own keys, shared by all four:
@@ -912,7 +919,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *On the keys:* L1 Shift, R1 Results, A Type, X Delete, Y Space, B Back, Select Clear. R1 is only there with results; Delete, Space and Clear only once something is typed. Shift is L1 on every page for typing.
   - *On a result:* A does the same as in the library, also with "Open game page first", and the hint says "Play" or "Open" to match. X opens the options, L1 goes back to the keys, B closes the search.
   - *Order:* names that begin with the typed letters come first, then the others, each from A to Z.
-  - *Nothing found:* Hearth, Cauldron and Skewer say "No game has "zz" in its name." Before anything is typed by touch, all three say "Type above. Results show up here."
+  - *Nothing found:* in the search for games, Hearth, Cauldron and Skewer say "No game has "zz" in its name." With Android's keyboard, before anything is typed, all
+    three say "Type above. Results show up here."
   - Woodpile keeps its button for the place ("Everywhere") and its own words. When a search in one folder finds nothing, the box says "Nothing
     found", "Not in [folder]." and has the button "Search everywhere" below. The controller reaches it from the keys as it reaches a result: to the
     right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if

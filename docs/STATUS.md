@@ -62,6 +62,10 @@ the focus on the row that was found, as in Skewer. Wildfire and Hearth are right
 - Cauldron: the bar of a game's page shows "X Options" too, in the order A, X, Y, B. The guide wins over the drawing here.
 - Woodpile: the button "Search everywhere" when a folder has no result (in the guide). Kit 42: `FireSearchEmpty` gets room for one button.
 
+**Also decided in the last review (in the guide):** Cauldron and Skewer say "Look for new games", never "Rescan" (Cauldron: the empty library and the text about BIOS files; Skewer: the row in
+Settings, Library and every text of Peanuts that names it). Hearth and Wildfire: the first card of the tour has the hint "Start Skip tour" instead of the button, with a controller.
+Wildfire: the hint "B Stop" becomes "B Back".
+
 **Fault in Wildfire (Paul, 31 December):** Android's back gesture does nothing where no step is left, so only Home leads out. `dispatchKeyEvent` hands Android the press of
 KEYCODE_BACK but swallows its release. B does nothing on the start page either. It comes with the rule for closing.
 **Closing an app (decided, in the guide):** with the round for kit 42, Woodpile and Wildfire ask before they close. In Wildfire "This is the first page of the tab" goes, and
