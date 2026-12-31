@@ -125,11 +125,9 @@ Woodpile gets the words "View" and "Sort by".
 
 ## Found in the reports of the kit 42 round (for the one list when all seven are out)
 
-- **The closing message in the setup** covers a card or text for 3 seconds on narrow and low screens (Woodpile rc10, stopped before the release for it). Suggested to Paul: that is
-  allowed, with a sentence in the guide. It will come up in Cauldron, Skewer, Wildfire and Hearth too.
-- **Woodpile:** by finger, on a narrow screen without a controller, five actions can't be reached (View, Pack several files, a storage's Details, unpack one file, unpack the marked
-  ones). Older than rc10. Has to be right before the full version.
-- **Woodpile:** on 4:3 and square the tour's second card covers the storages it explains. Older than rc10. Look at the same card in all apps.
+- **The closing message in the setup** may cover a card or text for its 3 seconds (Paul, 31 December; in the guide). Tell any app that stops for it.
+- **Woodpile, before its version goes out** (Paul: fixed now): the tour's card never covers what it explains, on any screen; and by finger, without a controller, View, Pack for
+  several files, a storage's Details, and unpacking one file or the marked ones. The other apps: look at every tour card on 4:3 and square when all seven are out.
 - **A "Cancel" that stands alone** (the window that waits for the confirm button): quiet or glass? The guide only names "Close". Woodpile left it glass.
 - Roost's three shorter texts for the panel of 244 are fine; Paul has the answer to paste.
 

@@ -528,6 +528,7 @@ settings.
   **Space between the cards of the setup:** two cards beside each other stand 24 apart. Rows of cards stand 12 apart, in every app and every shape.
   **A message in the setup** stands 12 above the large buttons, also the message for closing the app. That is 84 above the lower edge
   where the buttons stand in one row, and more where they need two.
+  It may lie over the step's text or a card for its 3 seconds; it never covers the large buttons.
   **When the app can't work yet at the end,** the last step's title is "Almost ready": in Cauldron, Skewer, Woodpile and Roost. Hearth, Wildfire and
   Ember keep their titles.
 - **The logo grows with the steps** (`FireGrowth`, `FireSetupLogo`; the frame does it by itself). In every app the flame gets a
