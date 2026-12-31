@@ -53,7 +53,9 @@ to four, Wildfire's long tab becomes two, Skewer's Start menu goes from nine row
 Woodpile gets the words "View" and "Sort by".
 
 - **Also decided:** "How it plays" is the name in Hearth and Cauldron. Wildfire's quick menu no longer opens on the tab used last.
-- **Open:** Skewer's Brightness (a new feature).
+- **Skewer's Brightness comes too (decided),** as the last point of its message: a slider in "Display", first row, under "This device", locked at first. Only for the
+  running game, no permission, not remembered, so nothing new is saved. A second screen with "Match main screen brightness" follows Android's own value today
+  (`CompanionPage.systemBrightness`) and has to be told. If it causes trouble, Skewer leaves it out and releases the rest.
 - **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text for his yes; kit 42 with the faults noted for it and two
   icons; then the messages. Each app first builds the test "every action can be reached" on today's menus and only then moves rows.
 - **The corrections to the first version are in it.** Still to correct in the second:
