@@ -792,8 +792,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   choices with long rows, 720 for the cover picker; `FireDialogSpec`), never taller than the screen (the content scrolls
   inside), 22 of padding, `scrim` behind it; a small menu that opens beside its item (a game's menu) dims about half as
   much (`FireScrim(light = true)`). Serif title 24, one or two lines of
-  text, buttons at the bottom right: Cancel first, then the main action in the accent. Every button beside the main one is quiet (`Quiet`),
-  whatever it says ("Cancel", "Not now", "Later"), and so is a "Close" that stands alone. B always cancels. Focus starts
+  text, buttons at the bottom right: Cancel first, then the main action in the accent. **On a window, a tour's card or a tip, no button has the glass look.**
+  The main action has the accent (`Accent`). Every other button is quiet (`Quiet`), whatever it says ("Cancel", "Not now", "Later"), also one that stands alone and
+  only closes the window: Close, Cancel, OK, Hide. "Done" in a window that sets something is the main action. Each app has a test for this. Glass is for pages and the
+  setup. Only the red button that switches the device off is different. B always cancels. Focus starts
   on the main action, and on Cancel when the action deletes something, or when the text has to be read first (something
   from the internet). Dialogs are solid everywhere. No signs in a button's text (no check mark). A dialog without a main
   action has no button in the accent, and a button that deletes something on the side stays quiet.
