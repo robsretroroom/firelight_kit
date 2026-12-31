@@ -1071,7 +1071,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   `onBack` adds the back button: for a finger only, unless the app makes it a focus stop as on its settings pages (`backModifier`, `backFocused`). From
   760 wide (`FIRE_LICENCES_WIDE`) the text stands beside the list; below it a row opens `FireLicencePage`.
 - **Crash:** the error layout, a whole page in every app, never a window: the logo, "Woodpile stopped", one sentence ("Something went wrong the last time.", and what is safe). The first button
-  is "Continue" and has the focus, then "Copy details". B does the same as Continue; the hints are "A Select" and "B Continue". Wildfire adds "Report on
+  is "Continue" and has the focus, then "Copy details". B does the same as the first button; the hints are "A Select" and "B Continue". In Cauldron it is a game that
+  stops: "The game stopped", "Back to library", "B Back to library". Wildfire adds "Report on
   GitHub", which copies the details and opens a new issue. The raw error never shows. Nothing is ever sent by itself.
 
 ## The Hearth folder
