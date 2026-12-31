@@ -865,7 +865,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **The settings open on the card of the page that was open last,** also when L1 or R1 or a tap on a tab led to that page. The same card has
   the focus when B goes from a page back to the cards. On the cards, L1 and R1 both open that page. The app remembers it until it is fully
   closed, also when its settings are closed in between; after a new start it is the first card. Opening a page directly from somewhere else
-  counts too. A page itself always opens with the focus on its first row.
+  counts too. A page itself opens with the focus on its first row. The one exception is a result of the search in the settings: the page
+  opens with the focus on the row that was found, scrolled into view.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
 - **Empty screens:** centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
