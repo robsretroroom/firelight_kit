@@ -11,48 +11,34 @@ follow in the order under "Open", each on his word. Hearth, Cauldron, Skewer, Wi
 
 | App | Newest test version | Kit | Checked here |
 |---|---|---|---|
-| Hearth | 0.3.0-rc26 | 40 | yes |
-| Cauldron | 0.3.0-rc24 | 40 | yes |
-| Wildfire | 0.3.0-rc14 (`ab15e07`) | 41 | yes |
-| Woodpile | 0.3.0-rc7 (`c4b8363`) | 41 | yes |
+| Hearth | 0.3.0-rc27 (`bedf19e`) | 41 | yes |
+| Cauldron | 0.3.0-rc25 (`d9365855`) | 41 | yes |
+| Wildfire | 0.3.0-rc15 (`e3f929f`) | 41 | yes |
+| Woodpile | 0.3.0-rc8 (`f1d1dfa`) | 41 | yes |
 | Ember | 0.3.0-rc17 (`ea0d7bd`) | 41 | yes |
-| Skewer | 0.3.0-rc12 (`66452ada`) | 40 | yes |
-| Roost | 0.3.0-rc5 (`bd988bd0`) | 40 | yes |
+| Skewer | 0.3.0-rc13 (`f336043a`) | 41 | yes |
+| Roost | 0.3.0-rc6 (`de49eab`) | 41 | yes |
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
 
-## To check in the round with kit 41
+## The last round before the full versions
 
-What each app does is in `CHANGES.md` under "Kit 41". Look closely at:
+All seven versions with kit 41 are checked together (31 December): releases, tests, code and pictures. Nothing near backups, saves, files or locking changed.
+Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wildfire rc16, Woodpile rc9, Ember rc18, Roost rc7. Still kit 41. What they bring:
 
-- **The setup** in every shape, by touch and with a controller: "Next" at the right, no hints, no word cut, the logo at the top held upright.
-- **The top of a screen held upright** as in Hearth, tested with a camera cutout set. This is the one part the kit's own test couldn't try, because Ember has no
-  strip. Wildfire left the camera's room twice; Skewer showed Android's status bar; Woodpile's and Roost's windows kept a fixed 32 clear.
-- **Windows** show their own hints and end above the bar: Hearth, Cauldron, Ember.
-- **Licences:** the apps' own joining is gone; the font's copyright is 2020 in Woodpile and Roost; Ember's headings stand alone.
-- **Small ones:** Skewer's "Update anyway" in the accent; Cauldron's picture of "Update without a backup?"; Wildfire's 4:3 windows with the bar; the tour's "Next" in
-  Cauldron, Woodpile and Roost; the large action row in Woodpile and Skewer.
+- **Setup:** the last step's button always in the accent (Cauldron, Skewer), "Skip" always glass (Roost); "Confirm button" alone is a card (Cauldron, Skewer); the folders in
+  Cauldron are cards; Hearth's texts as in the kit; "Make it yours" in Skewer. Windows inside the setup show no hints (they lay on "Next": Skewer, Woodpile, Roost, Wildfire).
+- **Windows:** "A Close" where Close is the only button, else "B Back" (Skewer, Wildfire).
+- **Tour:** "Next" at the far right of the card (Skewer, Woodpile, Roost); "Start Skip tour" in Hearth's card.
+- **A tap on the hint "A"** presses what had the focus last (Hearth; the others do it).
+- **Licences:** no lines of dashes (all but Wildfire and Woodpile, which are done).
+- **Hearth's words:** "Start: menu" and "Select: quick menu" in the button help; no "Switch button"; one name for scanning, "Look for new games", and its message counts
+  games that are gone.
+- **Cauldron's tests** `realPauseSlotsFinger` and `inTheGameOnTheClassic` fail now and then: the cause has to be proven, the check never loosened.
+- **Decided:** Cauldron's artwork window may cover the bar on low screens.
 
-## The extra round, so all seven apps look the same (Paul, 31 December)
-
-Woodpile (rc8) and Wildfire (rc15) are building theirs, still with kit 41. Hearth rc27, Cauldron rc25, Skewer rc13 and Roost rc6 are building kit 41 and are **not checked
-yet**; the points below come only from a look at their code. **Next:** Paul says when all seven are done. Then this chat checks them all together, code and pictures
-side by side, and writes one last message for each app that still needs something. The messages of 31 December for the other five are out of date by then.
-The four sentences for the guide (Skip, Confirm button, time on 4:3, dashes) wait for his yes.
-
-- **"Skip"** is glass; only "Next" and the last step's main button have the accent: Woodpile, Roost (its step Access).
-- **"Confirm button"** alone in the first step is a card, half the row wide; below Hearth's rows it is a row like them: Wildfire, Cauldron, Skewer. As in Woodpile.
-- **Time and battery on 4:3 and square:** in the header as in Hearth, none in the setup: Wildfire. Its web and start page keep the strip.
-- **The theme pill** in line with the title: Wildfire.
-- **Lines of dashes in licences** are left out: all but Wildfire, which stops removing indents instead. The kit takes this over with the next kit.
-
-**Also in Hearth's next version (Paul, 31 December), only words:**
-
-- Button help: "Start: menu", and "Select: quick menu" where the quick menu is on, in place of "Start: settings".
-- The "Switch button" is gone. Root access: "Optional. Lists running apps and closes them." After allowing it: "Root access granted." The question and the message
-  when root is turned off and the setup's card "Root access" lose the name too.
-- One name for scanning, "Look for new games", as in Cauldron and Skewer, in place of "Rescan", "Rescan all platforms", "Rescan this platform", "Scan every platform
-  again", "Sync · 112" and "then press Rescan" on the empty Home. The message afterwards also counts games that are gone, as "Sync" does today.
+**For the next kit:** `FireWideRow` without a button crashes; a hint with two keys ("L1/R1") needs an action for each; lines of dashes left out by `fireLicenceText`.
+**For the guide, waiting for Paul's yes:** the sentences on the last step, "Confirm button", 4:3, dashes, windows in the setup, and the tap on "A".
 
 ## New quick access menus (undecided)
 
@@ -61,7 +47,7 @@ The plan and its pictures are in his `firelight-menus.zip` (31 December); ask hi
 Hearth's quick menu goes from six tabs to four, Wildfire's long tab becomes two, Skewer's Start menu goes from nine rows to four.
 
 - **Suggested:** after the full 0.3.0, one app at a time: Wildfire, Skewer, Hearth. Each first builds the test "every action can be reached" on today's menus.
-  Hearth's out-of-date texts are decided and stand in the list of the extra round above.
+  Hearth's out-of-date texts are decided and go into rc28.
 - **To correct in the plan:** Skewer keeps "Build all" in the menu held upright, and sounds, animations and vibration over a game; its Brightness is a new feature of
   its own. Wildfire's button for "Allow restricted settings" moves to Settings before the tab goes. Hearth's "Look for new games" also counts games that are gone.
   The new rule for the guide has to allow for what stands in Settings.
