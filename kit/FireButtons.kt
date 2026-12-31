@@ -213,7 +213,7 @@ enum class FireWideApart {
 /**
  * The large row of buttons at the bottom: in every step of a setup ([FireSetupBar]), and for the actions of a page on a narrow screen without a
  * controller. The [buttons], [FireWideButton]s, are 56 high and equally wide, together as wide as the row; one alone takes all of it. The main one stands
- * last. Where not every word fits, [apart] gets a row of its own. [end] is a round button at the right end, as high as the row (Search).
+ * last. Where not every word fits, [apart] gets a row of its own, and of two the longer one gets wider. [end] is a round button at the right end, as high as the row (Search).
  * [most]: the widest a button gets, and never more than half the row; the row then stands at the right, so the main button keeps its place whether another stands
  * beside it or not. An empty `Spacer` as the last one keeps that place free.
  * The room around the row comes with [modifier]: 16 at the sides and below ([FireWideSpec.EDGE]).
@@ -239,7 +239,18 @@ fun FireWideRow(modifier: Modifier = Modifier, apart: FireWideApart = FireWideAp
         // from the top: what stands on each line; the round button stands on the line that is not the one of its own
         val rest = all.filter { it !== alone }
         val lines = if (alone == null) listOf(rest) else if (apart == FireWideApart.Last) listOf(rest, listOf(alone)) else listOf(listOf(alone), rest)
-        val placed = lines.map { l -> val r = if (l === rest) room else w; l.map { it.measure(Constraints.fixed(one(l.size, r), h)) } }
+        val placed = lines.map { l ->
+            val each = one(l.size, if (l === rest) room else w)
+            val wide = IntArray(l.size) { each }
+            // two whose words don't fit in halves: the longer one takes what the other can spare, so no word is cut
+            if (l.size == 2) {
+                val need = l.map { it.maxIntrinsicWidth(h) }
+                val long = if (need[0] > need[1]) 0 else 1
+                val more = minOf(need[long] - each, each - need[1 - long]).coerceAtLeast(0)
+                wide[long] += more; wide[1 - long] -= more
+            }
+            l.mapIndexed { i, m -> m.measure(Constraints.fixed(wide[i], h)) }
+        }
         layout(w, lines.size * h + (lines.size - 1) * gap) {
             lines.forEachIndexed { i, l ->
                 val y = i * (h + gap)

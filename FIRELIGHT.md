@@ -509,7 +509,7 @@ settings.
   the bottom edge, and together as wide as the words. Held upright they are 16 from the sides, and a single
   button takes the whole row. On every other screen a button is at most half the row and 320 wide, and "Next" stands at the right in every
   step, also alone; a step that shows only "Back" keeps the place beside it free. They show words alone, no icons. Three stand beside each other where their words fit, the main one at the right; else the one in the middle gets a
-  row of its own above the other two. They never
+  row of its own above the other two. Where two don't fit in halves (a narrow phone with large letters), the longer one gets wider. They never
   stand under the step, and they stay in the same place in every step.
   **The setup has no hints,** on wide screens too. While a controller is in use, the key that goes back stands in the button "Back", with the
   letter printed on it (28, `HINT_KEY_COMPACT`). Nothing else changes when the controller's first press comes. The focus is always visible.
