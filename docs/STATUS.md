@@ -27,19 +27,20 @@ Hearth rc28, Cauldron rc26, Skewer rc14, Wildfire rc16, Woodpile rc9, Ember rc18
 change, and the pictures side by side (16:9, 4:3, square, phones; setup, tour, windows, settings, licences, search, menus). Nothing near backups, restoring, saves, files or locking changed,
 only the words of a few rows. Nothing was tried on a device.
 
-**Found in this check (suggested to Paul on 31 December, his yes is still missing):**
+**Found in this check, all 16 points decided by Paul on 31 December, for the round with kit 42.** This says how it is today; how it has to be stands in the guide:
 - Faults: a message in the setup lies on the edge of the large buttons (Hearth, Cauldron, Cauldron's close message too; it needs 84 from the lower edge); a tap on the hint "A" in a window opened by
   finger may press the page behind (Cauldron, Skewer: read in the code only, each app gets a test for it).
 - Setup: the learned confirm button has an ember only in Cauldron, and Skewer has a fourth wording ("Set to A. Press to choose another"); "Choose a folder" in Cauldron has no coal, "Games folder" in Hearth
   has one; "Almost ready" (Cauldron, Skewer) and "Almost there" (Woodpile, Roost); the window that waits for the button has two titles and five texts; in Wildfire's question for the letter the other
-  letter has no coal; the cards stand 12 apart from top to bottom in Woodpile and Roost, 24 in the others (held sideways).
+  letter has no coal; the rows of cards stand 12 apart in Woodpile and Roost, 24 in the others: 12 for all.
 - Tour: "Back" and "Skip tour" are quiet in Hearth and Wildfire, glass in the others; the last card still says "Start Skip tour" in Woodpile and Roost; on a wide screen by touch Skewer has the button
   "Skip tour" beside the hint, Cauldron only the hint.
 - Windows: the second button is quiet in Hearth, Wildfire and Skewer, glass in Woodpile and Roost.
-- Settings: "About this setting" is wider in Woodpile and Roost than 244; the themes have no second line there and in Cauldron; Roost's card "Combination" opens "Button combination", Skewer's "Saves" opens
-  "Players and saves".
+- Settings: "About this setting" is 380 wide in Woodpile and Roost: 244, and texts that don't fit are shortened (about five in Roost). Roost shows Paul the new texts before it
+  builds, no fact may get lost (safety); the themes have no second line there and in Cauldron; card and page get one name: "Combination" in Roost (page: "Button combination" today), "Saves" in Skewer (page: "Players and saves").
 - Words: "Nothing found" has three sentences in Hearth, Cauldron and Skewer; Woodpile's own licence and Cauldron's say "(c)" and "(C)".
 - Game page: the play sign is filled in Hearth, an outline in Cauldron and Skewer; on 4:3 Cauldron writes the facts' names in capitals.
+- To test in every app: a card with "After the tour, Start opens the menu" never covers what it points at (4:3, square, phone), else the text gets shorter.
 - Settled: Cauldron hides the tab Favorites when it is empty; Skewer's builds run in a service of their own, so closing doesn't end them.
 
 **For Skewer after rc14:** the hint on the tour's first card says "A Next"; the button keeps "Start the tour" (Skewer asked, the guide says so).

@@ -485,6 +485,7 @@ settings.
   fit scroll, keep the shown one in view and fade at an end where more lie, as Hearth's platform tabs (`FireTabs(scrolls = true)`,
   which `FireSettingsPage` does itself). Where the "About this setting" panel is
   shown, a row's second text is one line, and values stay short ("A confirms"), so rows aren't squeezed.
+  The panel is 244 wide in every app. A text that doesn't fit is shortened; the panel never gets wider and the letters never get smaller.
   The panel never takes the focus and doesn't scroll, so its text always has to fit: at most about 170 characters, fewer
   when buttons stand under it. A test in each app checks every text the panel can show, also one that comes from elsewhere,
   with its buttons, on the smallest screen that shows the panel. A row is 52 high, 54 with a line under its title, in every app (Hearth's rows; `FireSettingRow` does it). Sounds,
@@ -523,6 +524,9 @@ settings.
   the logo gets smaller first, then it goes; only then does the step scroll.
   **On 4:3 and square screens** there is no panel either, and the logo stays small (64), above the title of the first step only, where it is
   the whole logo. There are two cards per row, as on a wide screen, and the setup shows no time and no battery.
+  **Space between the cards of the setup:** two cards beside each other stand 24 apart. Rows of cards stand 12 apart, in every app and every shape.
+  **A message in the setup** stands 12 above the large buttons, so 84 above the lower edge, also the message for closing the app.
+  **When something is still missing at the end,** the last step's title is "Almost ready" in every app.
 - **The logo grows with the steps** (`FireGrowth`, `FireSetupLogo`; the frame does it by itself). In every app the flame gets a
   little larger with each step, and the small parts come one after the other, each with a step of its own: in Cauldron three
   bubbles rise out of the pot, in Ember two sparks fly up, in Wildfire three, in Skewer three pieces slide onto the skewer from
@@ -550,8 +554,10 @@ settings.
   it. Until the question is answered, the hints and the value of "Button layout" stay as they were in that app before;
   `confirmLetter` is empty. In the first step of the setup "Confirm button" is a card when it stands alone, half the row wide (held upright
   as wide as the row). Below Hearth's rows it is a row like them. Its line says "Press here, then press the button you use to confirm"
-  before, and "A confirms. Press to change" after, with the printed letter.
-- **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done,
+  before, and "A confirms. Press to change" after, with the printed letter,
+  without an ember. The window that waits for the button is the same in every app: "Press the button you use to confirm", "Then choose the letter on
+  it.", and "Cancel". In the question for the letter, a lit ember stands on the current one and a coal on the other.
+- **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done (also "Choose a folder" in Cauldron),
   then lit embers. The next one to do has brighter text than the others, never a ring: only the focus has a ring.
   An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). Ember's
   first step asks which button confirms with the first press, unless Hearth's button layout already says so; its text says so, and no
@@ -584,7 +590,9 @@ settings.
   buttons it goes around the buttons, not the empty strip, with the same air on every side and clear of the screen edge.
   Next to a web page (Wildfire) the hole ends at the page's edge, and a lit page gets no 12 at all: a white page would shine
   through as a bright sliver or light up the hints. The matching button in the hint bar glows too. Start only ends the tour, on every card, in every app;
-  the page behind never gets that press, and every card shows "Start Skip tour" in the hints. A card that explains the menu says "After the tour,
+  the page behind never gets that press, and every card shows "Start Skip tour", in the hints or on the card, except a last
+  card whose button only ends the tour. Start still ends it there. Where "Start Skip tour" stands, there is no button "Skip tour": never both.
+  "Back" and "Skip tour" are quiet buttons (`Quiet`). A card that explains the menu says "After the tour,
   Start opens the menu", never only "Start opens the menu". By touch every card has "Skip tour", except a last card with a button that only ends the
   tour ("Start playing"). Where every button also starts something, it stays. The buttons stand in this order: "Back",
   "Skip tour", and "Next" at the far right. In the hints A is always called "Next", also on the first card; only a last card names what A
@@ -767,7 +775,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   choices with long rows, 720 for the cover picker; `FireDialogSpec`), never taller than the screen (the content scrolls
   inside), 22 of padding, `scrim` behind it; a small menu that opens beside its item (a game's menu) dims about half as
   much (`FireScrim(light = true)`). Serif title 24, one or two lines of
-  text, buttons at the bottom right: Cancel first, then the main action in the accent. B always cancels. Focus starts
+  text, buttons at the bottom right: Cancel first, as a quiet button (`Quiet`), then the main action in the accent. B always cancels. Focus starts
   on the main action, and on Cancel when the action deletes something, or when the text has to be read first (something
   from the internet). Dialogs are solid everywhere. No signs in a button's text (no check mark). A dialog without a main
   action has no button in the accent, and a button that deletes something on the side stays quiet.
@@ -865,7 +873,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **The settings open on the card of the page that was open last,** also when L1 or R1 or a tap on a tab led to that page. The same card has
   the focus when B goes from a page back to the cards. On the cards, L1 and R1 both open that page. The app remembers it until it is fully
   closed, also when its settings are closed in between; after a new start it is the first card. Opening a page directly from somewhere else
-  counts too. A page itself opens with the focus on its first row. The one exception is a result of the search in the settings: the page
+  counts too. A card and its page have the same name. A page itself opens with the focus on its first row. The one exception is a result of the search in the settings: the page
   opens with the focus on the row that was found, scrolled into view.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
@@ -888,6 +896,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *On the keys:* L1 Shift, R1 Results, A Type, X Delete, Y Space, B Back, Select Clear. R1 is only there with results; Delete, Space and Clear only once something is typed. Shift is L1 on every page for typing.
   - *On a result:* A does the same as in the library, also with "Open game page first", and the hint says "Play" or "Open" to match. X opens the options, L1 goes back to the keys, B closes the search.
   - *Order:* names that begin with the typed letters come first, then the others, each from A to Z.
+  - *Nothing found:* Hearth, Cauldron and Skewer say "No game has "zz" in its name." Before anything is typed by touch, all three say "Type above. Results show up here."
   - Woodpile keeps its button for the place ("Everywhere") and its own words. When a search in one folder finds nothing, the box says "Nothing
     found", "Not in [folder]." and has the button "Search everywhere" below. The controller reaches it from the keys as it reaches a result: to the
     right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if
@@ -980,6 +989,9 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - "Licences", with "Everything this app is built with" below it.
 
   What only one app has comes after them.
+- **The app's own licence** names the owner as "Copyright © 2026 Paul Ghimboasa (Rob's Retro Room)" in every app. Cauldron keeps its words about Lemuroid after it.
+- **The themes** in "Look and sound" have a second line in every app: "Light background", "The default", "True black", "Switches with Android".
+- **The game page** (Hearth, Cauldron, Skewer) has the filled play sign, and the names of its facts are written "Release date", never in capitals, in every shape.
 - **Licences:** one form in every app, the kit's page `FireLicences` (lines made only of dashes or equals signs are left out, with an
   empty line in their place; no word changes): one row for each part, with its text beside it. On a narrow screen the list comes
   first, and a text opens on its own page. The app itself is the first row, then what it is based on, then the rest. Every part the app contains is
