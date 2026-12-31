@@ -99,6 +99,16 @@ Woodpile gets the words "View" and "Sort by".
   - Woodpile: the card "Files" in the settings also says "Order"; so does the round button say "Show as a list". Its "View" switches at once, elsewhere it opens a
     window: the guide needs that exception.
 
+**The menus compared with the plan, row by row (31 December), suggested to Paul, his yes is still missing:**
+- **Skewer would lose rows:** with "Open game page first" off, in Showcase held upright, on the card Continue and while a game is being built, A doesn't open the game's page. Then nothing leads to
+  Game options, Controls, Companion, amiibo, Advanced and Help. So X in the library (also in the search) gets a second row "Game page" whenever A does something else than open it.
+- Skewer: on the page held sideways, X and its hint are gone when no row is left.
+- Hearth, Start: on the page Apps and in a list of hidden games no "Sort by" and no "Look for new games"; the rest there as today.
+- Hearth: "Notification access" in Settings only while the quick menu is turned on, as "Show the menu tour".
+- Hearth: on 4:3 "Do not disturb" has about 78 for 90, so it is cut (calculated). Kit 42: the name takes two lines, the tile grows with large letters.
+- Hearth and Cauldron: what is chosen in a list from a small window goes back to that window, on its row; "Launch method" starts the game at once, as today.
+- Cauldron's and Woodpile's menus haven't changed since they were checked. Wildfire: nothing gets lost.
+
 ## Open
 
 - **To try on the device, with Hearth rc26, Roost rc5, Cauldron rc24 and Skewer rc12:** the sound when the power button turns the screen off, also over a game; "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
