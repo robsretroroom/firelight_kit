@@ -101,7 +101,7 @@ Woodpile gets the words "View" and "Sort by".
   running game, no permission, not remembered, so nothing new is saved. A second screen with "Match main screen brightness" follows Android's own value today
   (`CompanionPage.systemBrightness`) and has to be told. Skewer leaves it out and releases the rest if it needs a
   permission, changes Android's own brightness, stays after the game is closed, or makes any other test fail.
-- **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text (both done); kit 42 (done); **now the messages**; kit 42 has the faults noted for it and two
+- **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text (both done); kit 42 (done); the seven messages (Paul has them since 31 December; Roost first shows its shortened texts and waits); **now the reports**, then all seven checked together; kit 42 has the faults noted for it and two
   icons; then the messages. Each app first builds the test "every action can be reached" on today's menus: it lists every action by name and passes only
   if each can be reached by touch and with a controller. Only then it moves rows, and the same test has to pass again: no action may be missing, only its place may be new. This is for the five apps whose menus change, not for Ember and Roost.
 - **The corrections to the first version are in it.** Still to correct in the second:
