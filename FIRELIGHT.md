@@ -716,12 +716,12 @@ logo, clock, card and hints are in `FireRoost.kt`.
   14 for each press (`FirePressEmbers`); it never shows which button it was. No focus shows while it is entered, because every button
   belongs to it; what comes next stands under the embers ("At least 2 more", "Press Start to confirm"). To set it, Start confirms and it is entered
   twice. To unlock, the last press is enough, and a wrong one clears itself. Holding B starts over, or leaves when nothing is entered; Select
-  leaves too. The settings card is called "Combination", its page "Button combination".
+  leaves too. The settings card and its page are both called "Combination".
 - **A message on the lockscreen** ("The game didn't open") stands in the free left half of the bar, so it covers neither the time nor the
   card; on narrow screens under the header.
 - **A picture of one's own** is named as in Hearth ("Choose an image", "Remove image", "Background blur"), in the group "Background" on the page
   Lockscreen.
-- **Settings:** its own pages are Lockscreen, Button combination and Hearth, then the shared three. Roost opens on its settings, so its tour has
+- **Settings:** its own pages are Lockscreen, Combination and Hearth, then the shared three. Roost opens on its settings, so its tour has
   five steps: the first has no hole and says how to unlock, the others point at the cards Lockscreen, Combination, Hearth and System.
 - **Nobody is ever locked out.** Android's own lockscreen is only turned off after "Try it now" has worked, and comes back when Roost is turned
   off. With an Android PIN Roost stays off. What Roost blocks while it is locked (which buttons, is decided in Roost's chat) is watched by
