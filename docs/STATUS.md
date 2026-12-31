@@ -2,7 +2,7 @@
 
 Up to date on 31 December 2026. How this chat works is in `CLAUDE.md`.
 
-**Newest kit: 41 (`d5612c8`),** on `main` since 31 December. Tried in Ember on `kit-41-test`: 203 tests passed, nothing released. All seven apps have it.
+**Newest kit: 42 (`cbb11ad`),** on `main` since 31 December. Tried in Ember on `kit-42-test`: 243 tests passed, nothing released, Paul has seen the pictures. The apps still have kit 41.
 Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and `docs/STATUS.md` on its work branch; new chats start with those files.
 **The way to the full versions:** the full check of all seven is done; now one more round with kit 42 and the new menus. If everything still fits, the
 full versions follow in the order under "Open", each on Paul's word. Hearth, Cauldron, Skewer, Wildfire and Woodpile always stop before a release that changes backups.
@@ -66,6 +66,10 @@ the focus on the row that was found, as in Skewer. Wildfire and Hearth are right
 Settings, Library and every text of Peanuts that names it). Hearth and Wildfire: the first card of the tour has the hint "Start Skip tour" instead of the button, with a controller.
 Wildfire: the hint "B Stop" becomes "B Back".
 
+**Roost (Paul, 31 December, in the guide):** a game's app in front when the screen went off: the card says "STILL RUNNING", without the time. Roost can't tell which app is open: it asks again
+at once, and if it still doesn't know, there is no card. The log says why X is hidden, without a name. Accepted: "STILL RUNNING" may stand above a game that isn't the open one, and a game that
+was left with Home isn't noticed (X then goes on with the same game, or Cauldron and Skewer ask).
+
 **Fault in Wildfire (Paul, 31 December):** Android's back gesture does nothing where no step is left, so only Home leads out. `dispatchKeyEvent` hands Android the press of
 KEYCODE_BACK but swallows its release. B does nothing on the start page either. It comes with the rule for closing.
 **Closing an app (decided, in the guide):** with the round for kit 42, Woodpile and Wildfire ask before they close. In Wildfire "This is the first page of the tab" goes, and
@@ -75,7 +79,7 @@ and copying carry on.
 **For Hearth after rc28:** in the tour Start sometimes also opens the menu behind it (cards "A game" and "Search and menu"); "Scan again" on a platform without
 games becomes "Look for new games" too (it was missing in the message).
 
-**Kit 42 brings:**
+**Kit 42 brings** (built; also: `fireSearchBelow`, so the results stand under the keys on a square screen, and `stillRunning` on Roost's card)**:**
 - Two icons: "Sort by" (Hearth's two arrows, `QIcons.reorder`) and "Look for new games" (Hearth's folder with a lens, `QIcons.rescan`).
 - `FireToggleTile`: the name takes two lines at most; with larger letters all tiles get higher by the same amount, also Wildfire's own beside them.
 - `FireSearchEmpty` with room for one button. `FireWideRow` without a button doesn't crash (then Cauldron's `Spacer` goes).
@@ -97,7 +101,7 @@ Woodpile gets the words "View" and "Sort by".
   running game, no permission, not remembered, so nothing new is saved. A second screen with "Match main screen brightness" follows Android's own value today
   (`CompanionPage.systemBrightness`) and has to be told. Skewer leaves it out and releases the rest if it needs a
   permission, changes Android's own brightness, stays after the game is closed, or makes any other test fail.
-- **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text (both done); **now Paul's word "build kit 42"**; kit 42 with the faults noted for it and two
+- **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text (both done); kit 42 (done); **now the messages**; kit 42 has the faults noted for it and two
   icons; then the messages. Each app first builds the test "every action can be reached" on today's menus: it lists every action by name and passes only
   if each can be reached by touch and with a controller. Only then it moves rows, and the same test has to pass again: no action may be missing, only its place may be new. This is for the five apps whose menus change, not for Ember and Roost.
 - **The corrections to the first version are in it.** Still to correct in the second:
