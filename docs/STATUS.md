@@ -128,7 +128,11 @@ Woodpile gets the words "View" and "Sort by".
 - **The closing message in the setup** may cover a card or text for its 3 seconds (Paul, 31 December; in the guide). Tell any app that stops for it.
 - **Woodpile, before its version goes out** (Paul: fixed now): the tour's card never covers what it explains, on any screen; and by finger, without a controller, View, Pack for
   several files, a storage's Details, and unpacking one file or the marked ones. The other apps: look at every tour card on 4:3 and square when all seven are out.
-- **A "Cancel" that stands alone** (the window that waits for the confirm button): quiet or glass? The guide only names "Close". Woodpile left it glass.
+- **Buttons in windows that are still glass** (all seven apps read in the code, 31 December). My messages for Hearth, Skewer and Wildfire had no word about windows, and the others
+  named no places. *Hearth, Ember:* none left. *Cauldron* (rc27, not out): "Later" in the tips, "Make Hearth's folders" on the tour's last card, "Load more". *Roost* (rc9, not out): "Done"
+  of the slider windows. *Skewer* (after rc15): "Close" in About, both buttons of "Clear the list?" (on its own list). *Wildfire* (after rc17): "Close" in About and a lone "OK" are in the
+  accent, the window after a crash has three glass ones. *Woodpile* (after rc11): "Cancel" while the button is learned, the sliders' "Done", the question about the same name (Skip,
+  Replace or Together, Keep both), Stop and Hide while it works, "OK" under the troubles. Proposed for the guide: no glass on a window, a tour's card or a tip.
 - Roost's three shorter texts for the panel of 244 are fine; Paul has the answer to paste.
 
 ## Open
