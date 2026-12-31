@@ -46,7 +46,7 @@ menu say "After the tour, Start opens the menu" (Hearth, Cauldron, Skewer).
 
 **Settings open on the page open last (decided, in the guide),** with the round for kit 42. Woodpile and Roost: always the first card today, B from a page goes to the card
 opened first, and on the cards R1 opens the first page and L1 the last. Skewer: takes the card that had the focus, not the page that was open. Ember: forgets it when its
-settings close. Cauldron: its code starts on the first card, to check. Wildfire: check L1 and R1 on the cards.
+settings close. Cauldron: its code starts on the first card, to check. Wildfire and Hearth are right.
 
 **Fault in Wildfire (Paul, 31 December):** Android's back gesture does nothing where no step is left, so only Home leads out. `dispatchKeyEvent` hands Android the press of
 KEYCODE_BACK but swallows its release. B does nothing on the start page either. It comes with the rule for closing.
