@@ -125,9 +125,10 @@ Woodpile gets the words "View" and "Sort by".
 
 ## Found in the reports of the kit 42 round (for the one list when all seven are out)
 
-**The apps' own reports** stand in `docs/GUIDE-CHECK.md` on each work branch (parts A on purpose, B to correct, C unclear, D not checked). There since 31 December, 19:48: Hearth, Skewer,
-Wildfire, Woodpile, Roost, Ember (116 points in A, B 297, C 105, D 160). Missing: Cauldron (rc27 in the tests). Only the headlines are read so far, nothing is
-checked against the code yet. First: Woodpile B7 (restoring asks nothing: true, read in the code), then its B10, Roost B10 (a tap goes through the tour) and B11 (two downloads of an update).
+**All seven versions are out and all seven reports are there** (31 December): Hearth rc29, Cauldron rc27, Skewer rc15, Wildfire rc17, Woodpile rc11, Ember rc21, Roost rc9; each report is
+`docs/GUIDE-CHECK.md` on the work branch (134 points on purpose, 355 to correct, 119 unclear, 178 not checked). **The canvas "Firelight check, 31 December" is made and waits for Paul's
+answer:** F1 to F8 faults, L1 to L24 looks, P1 to P7 on purpose, G1 to G24 sentences for the guide, Q1 to Q14 questions, and each app's small points. After it: the guide, a kit 43 (the
+tour's dark layer takes taps, one slider window, Hearth's rows in the setup, the search on square screens, the panel 244 wide), then one message for each app.
 
 **What Paul wants from this check** (31 December): every screen of all seven apps, in every shape. Then one canvas with mockups: each issue as it is now and how it would be solved.
 Everything that doesn't look as the guide says is on it, not only tour cards. What differs on purpose (some tour cards, because of 4:3 and square) stands in a part of its own, with
