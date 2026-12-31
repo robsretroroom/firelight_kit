@@ -37,7 +37,8 @@ Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wild
 - **Cauldron's tests** `realPauseSlotsFinger` and `inTheGameOnTheClassic` fail now and then: the cause has to be proven, the check never loosened.
 - **Decided:** Cauldron's artwork window may cover the bar on low screens.
 
-**For the next kit:** `FireWideRow` without a button crashes; a hint with two keys ("L1/R1") needs an action for each; lines of dashes left out by `fireLicenceText`.
+**For the next kit:** `FireWideRow` without a button crashes (Cauldron puts a `Spacer` there, no other app has an empty row); a hint with two keys ("L1/R1") needs
+an action for each (until then a tap does what R1 does, as in Ember, Wildfire and Skewer; Cauldron gets that with rc26 or its next version); lines of dashes left out by `fireLicenceText`.
 The guide on `main` already says all of this.
 
 ## New quick access menus (undecided)
