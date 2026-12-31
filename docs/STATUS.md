@@ -4,8 +4,8 @@ Up to date on 31 December 2026. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 41 (`d5612c8`),** on `main` since 31 December. Tried in Ember on `kit-41-test`: 203 tests passed, nothing released. Paul has the seven messages.
 Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and `docs/STATUS.md` on its work branch; new chats start with those files.
-**The way to the full versions:** one more round of test versions, with kit 41. This chat checks each report. Then Paul tries them on the G2, and the full versions
-follow in the order under "Open", each on his word. Hearth, Cauldron, Skewer, Wildfire and Woodpile always stop before a release that changes backups.
+**The way to the full versions:** the round now running, the full check of all seven, then one more round with kit 42 and the new menus. If everything still fits, the
+full versions follow in the order under "Open", each on Paul's word. Hearth, Cauldron, Skewer, Wildfire and Woodpile always stop before a release that changes backups.
 
 ## The apps
 
@@ -21,7 +21,7 @@ follow in the order under "Open", each on his word. Hearth, Cauldron, Skewer, Wi
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
 
-## The last round before the full versions
+## The round now running
 
 All seven versions with kit 41 are checked together (31 December): releases, tests, code and pictures. Nothing near backups, saves, files or locking changed.
 Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wildfire rc16, Woodpile rc9, Ember rc18, Roost rc7. Still kit 41. What they bring:
