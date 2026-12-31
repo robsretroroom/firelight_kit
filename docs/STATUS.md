@@ -44,15 +44,18 @@ games becomes "Look for new games" too (it was missing in the message).
 an action for each (until then a tap does what R1 does, as in Ember, Wildfire and Skewer; Cauldron gets that with rc26 or its next version); lines of dashes left out by `fireLicenceText`.
 The guide on `main` already says all of this.
 
-## New quick access menus (undecided)
+## New quick access menus: the next round, with kit 42
 
-**Ask Paul again when all seven versions of this round are out and checked.** Nothing of it is built or promised, and no app gets a message about it before his yes.
-The plan and its pictures are in his `firelight-menus_1.zip`, the second version (31 December); it replaces the first. Ask him for it then. In short: each button has
-one job, and no menu repeats another one. Hearth's quick menu goes from six tabs to four, Wildfire's long tab becomes two, Skewer's Start menu goes from nine rows to
-four (five held upright), Cauldron's options of a game from 14 rows to nine, and Woodpile gets the words "View" and "Sort by".
+**Decided by Paul on 31 December:** they come before the full 0.3.0. First kit 42, then all apps at once. If everything still fits after that round, the full 0.3.0 follows.
+Nothing is built before he says "build kit 42", and no app gets a message before all seven versions of the round now running are out and checked. The plan and its
+pictures are in his `firelight-menus_1.zip` (second version). In short: each button has one job, and no menu repeats another one. Hearth's quick menu goes from six tabs
+to four, Wildfire's long tab becomes two, Skewer's Start menu goes from nine rows to four (five held upright), Cauldron's options of a game from 14 rows to nine, and
+Woodpile gets the words "View" and "Sort by".
 
-- **Suggested:** after the full 0.3.0: the kit first (two icons), then Wildfire, Skewer, Hearth, Cauldron; Woodpile's words with any version after the kit. Each app first
-  builds the test "every action can be reached" on today's menus.
+- **Also decided:** "How it plays" is the name in Hearth and Cauldron. Wildfire's quick menu no longer opens on the tab used last.
+- **Open:** Skewer's Brightness (a new feature).
+- **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text for his yes; kit 42 with the faults noted for it and two
+  icons; then the messages. Each app first builds the test "every action can be reached" on today's menus and only then moves rows.
 - **The corrections to the first version are in it.** Still to correct in the second:
   - The ways to sort have different names: "Name" (Hearth), "A–Z" (Cauldron), "A to Z" (Skewer); "Recent" in Cauldron is "Last played" in the other two. One set for all.
   - Cauldron: with one core there is no row "Core", so "How it plays" can't show the core as its value. "Start fresh" and "Core" keep the line under them.
