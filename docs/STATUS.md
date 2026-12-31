@@ -2,7 +2,7 @@
 
 Up to date on 31 December 2026. How this chat works is in `CLAUDE.md`.
 
-**Newest kit: 41 (`d5612c8`),** on `main` since 31 December. Tried in Ember on `kit-41-test`: 203 tests passed, nothing released. Paul has the seven messages.
+**Newest kit: 41 (`d5612c8`),** on `main` since 31 December. Tried in Ember on `kit-41-test`: 203 tests passed, nothing released. All seven apps have it.
 Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and `docs/STATUS.md` on its work branch; new chats start with those files.
 **The way to the full versions:** the full check of all seven is done; now one more round with kit 42 and the new menus. If everything still fits, the
 full versions follow in the order under "Open", each on Paul's word. Hearth, Cauldron, Skewer, Wildfire and Woodpile always stop before a release that changes backups.
@@ -71,14 +71,19 @@ and copying carry on.
 **For Hearth after rc28:** in the tour Start sometimes also opens the menu behind it (cards "A game" and "Search and menu"); "Scan again" on a platform without
 games becomes "Look for new games" too (it was missing in the message).
 
-**For the next kit:** `FireWideRow` without a button crashes (Cauldron puts a `Spacer` there, no other app has an empty row); a hint with two keys ("L1/R1") needs
-an action for each (until then a tap does what R1 does, as in Ember, Wildfire and Skewer; Cauldron gets that with rc26 or its next version); lines of dashes left out by `fireLicenceText`; one button in `FireSearchEmpty`.
-The guide on `main` already says all of this.
+**Kit 42 brings:**
+- Two icons: "Sort by" (Hearth's two arrows, `QIcons.reorder`) and "Look for new games" (Hearth's folder with a lens, `QIcons.rescan`).
+- `FireToggleTile`: the name takes two lines at most; with larger letters all tiles get higher by the same amount, also Wildfire's own beside them.
+- `FireSearchEmpty` with room for one button. `FireWideRow` without a button doesn't crash (then Cauldron's `Spacer` goes).
+- A hint with two keys ("L1/R1") with an action for each. The new value has to stand before `onClick` in `FireHint`: Ember passes `onClick` behind the brackets.
+- `fireLicenceText` leaves out lines made only of five or more dashes or equals signs (then the apps' own code for it goes).
+- The kit's own windows: "Later" (update) and "Close" (what changed) as quiet buttons. `FireButton` can fill its icon, for "Play".
+- `FireIcons.jump` and `FireShortcutTile` stay until no app uses them. The boards of the quick menus stand in the apps, not in the kit.
 
 ## New quick access menus: the next round, with kit 42
 
 **Decided by Paul on 31 December:** they come before the full 0.3.0. First kit 42, then all apps at once. If everything still fits after that round, the full 0.3.0 follows.
-Nothing is built before he says "build kit 42", and no app gets a message before all seven versions of the round now running are out and checked. The plan and its
+Nothing is built before he says "build kit 42". The plan and its
 pictures are in his `firelight-menus_1.zip` (second version). In short: each button has one job, and no menu repeats another one. Hearth's quick menu goes from six tabs
 to four, Wildfire's long tab becomes two, Skewer's Start menu goes from nine rows to four (five held upright), Cauldron's options of a game from 14 rows to nine, and
 Woodpile gets the words "View" and "Sort by".
@@ -90,7 +95,7 @@ Woodpile gets the words "View" and "Sort by".
   permission, changes Android's own brightness, stays after the game is closed, or makes any other test fail.
 - **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text (both done); **now Paul's word "build kit 42"**; kit 42 with the faults noted for it and two
   icons; then the messages. Each app first builds the test "every action can be reached" on today's menus: it lists every action by name and passes only
-  if each can be reached by touch and with a controller. Only then it moves rows; afterwards the only names missing are those on Paul's list.
+  if each can be reached by touch and with a controller. Only then it moves rows, and the same test has to pass again: no action may be missing, only its place may be new. This is for the five apps whose menus change, not for Ember and Roost.
 - **The corrections to the first version are in it.** Still to correct in the second:
   - Names for sorting: "A to Z", "Last played", "Most played", in every app that has that way to sort. Skewer keeps its two extra ones. A saved choice stays.
   - Cauldron: with one core there is no row "Core", so "How it plays" can't show the core as its value. "Start fresh" and "Core" keep the line under them.
@@ -105,6 +110,7 @@ Woodpile gets the words "View" and "Sort by".
 - Skewer: on the page held sideways, X and its hint are gone when no row is left.
 - Hearth, Start: on the page Apps and in a list of hidden games no "Sort by" and no "Look for new games"; the rest there as today.
 - Hearth: "Notification access" in Settings only while the quick menu is turned on, as "Show the menu tour".
+- To every app: "Closing" in Woodpile and Wildfire is `moveTaskToBack`, never `finish`, so tabs, downloads and copying go on.
 - Hearth: on 4:3 "Do not disturb" has about 78 for 90, so it is cut (calculated). Kit 42: the name takes two lines, the tile grows with large letters.
 - Hearth and Cauldron: what is chosen in a list from a small window goes back to that window, on its row; "Launch method" starts the game at once, as today.
 - Cauldron's and Woodpile's menus haven't changed since they were checked. Wildfire: nothing gets lost.
@@ -138,8 +144,6 @@ Woodpile gets the words "View" and "Sort by".
 
 - A button in the settings to go back to an older version (Paul, 30 December; why: see the backup before every update).
 - Skewer's start screen held longer for games that start fast.
-- Wildfire's "Settings" at the end of its quick menu: it stays the first row (Paul, 30 December). The guide's sentence for
-  this exception is agreed and in the guide.
 - "A bit less brown" for everything. Flare as the default accent.
 - Building all apps by themselves when the kit changes.
 
