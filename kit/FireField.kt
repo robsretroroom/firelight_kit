@@ -264,8 +264,17 @@ fun <T> fireSearchOrder(found: List<T>, typed: String, name: (T) -> String): Lis
     return found.sortedWith(compareBy({ !name(it).startsWith(t, ignoreCase = true) }, { name(it).lowercase() }))
 }
 
-/** What stands in the box of the results while there are none: nothing typed yet, or nothing found. [button] is one [FireButton] under the sentence, with the app's own focus. */
-data class FireSearchEmpty(val title: String, val text: String, val button: (@Composable () -> Unit)? = null)
+/** What stands in the box of the results while there are none: nothing typed yet, or nothing found. [button] stands under the sentence. */
+data class FireSearchEmpty(val title: String, val text: String, val button: FireSearchButton? = null)
+
+/** The button of an empty search ("Search everywhere"). Where [label] doesn't fit in one line, [short] stands there ("Everywhere"). [focused] and [modifier] are the app's focus. */
+class FireSearchButton(val label: String, val short: String, val focused: Boolean, val modifier: Modifier = Modifier, val onTap: (() -> Unit)? = null)
+
+/** From this width the results stand beside the keys: the keys take 327, and a box narrower than this leaves breaks every name. */
+val FIRE_SEARCH_BESIDE = 600.dp
+
+/** Whether the results of a search stand below the keys: held upright, and on a square screen. For `upright` of [FireSearchScreen], and for the way the focus goes from the keys to the results. */
+fun fireSearchBelow(width: Dp, height: Dp): Boolean = height > width || width < FIRE_SEARCH_BESIDE
 
 /** The small screens below 800 wide have the smaller keys. */
 fun fireSearchKey(width: Dp): Dp = if (width < 800.dp) FireKeys.KEY_SMALL else FireKeys.KEY
@@ -274,7 +283,7 @@ fun fireSearchKey(width: Dp): Dp = if (width < 800.dp) FireKeys.KEY_SMALL else F
  * The search screen of Hearth, Cauldron, Skewer and Woodpile, the same in all four: the round back arrow and the field in the
  * header's place, clock and battery at its right ([headerRight]), the keys at the left and the box with the results beside them
  * ([results], usually FireRows in a list, under [count]), the bar with [fireSearchHints] at the bottom. [upright] puts the results
- * under the keys. The focus starts on Q. [empty] stands in the box instead of the results: the app's logo, a title, a sentence.
+ * under the keys: see [fireSearchBelow]. The focus starts on Q. [empty] stands in the box instead of the results: the app's logo, a title, a sentence.
  *
  * With Android's keyboard [keys] is false and [field] draws the app's real text field, in the same place.
  */
@@ -316,7 +325,7 @@ fun FireSearchScreen(
         }
         val body: @Composable (Modifier) -> Unit = { m ->
             Column(m.fireGlass(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(10.dp)) {
-                if (empty != null) FireSearchNone(app, empty, pal)
+                if (empty != null) FireSearchNone(app, empty, pal, animate)
                 else {
                     BasicText(count.uppercase(), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = fireCaps(pal.sub))
                     results()
@@ -340,7 +349,7 @@ fun FireSearchScreen(
 
 /** The app's logo, a title and a sentence in the middle of the box, and a button where the app has one. On a low screen the logo gives way, then the words scroll; the button is always whole. */
 @Composable
-private fun FireSearchNone(app: FireApp, empty: FireSearchEmpty, pal: FirePal) {
+private fun FireSearchNone(app: FireApp, empty: FireSearchEmpty, pal: FirePal, animate: Boolean) {
     val button = empty.button
     if (button != null) return BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
         val logo = maxHeight >= 250.dp
@@ -351,8 +360,11 @@ private fun FireSearchNone(app: FireApp, empty: FireSearchEmpty, pal: FirePal) {
                 BasicText(empty.title, style = fireTitle(FireType.CARD_TITLE, pal.text).copy(textAlign = TextAlign.Center))
                 BasicText(empty.text, style = fireText(FireType.BODY, pal.sub).copy(textAlign = TextAlign.Center))
             }
-            // room for the ring of the focus
-            Box(Modifier.padding(4.dp)) { button() }
+            // the long words where they fit in one line: 22 at both sides of them, and 4 round the button for the ring of the focus
+            val style = fireText(FireType.BUTTON, pal.text, FontWeight.SemiBold)
+            val need = androidx.compose.ui.text.rememberTextMeasurer().measure(button.label, style, maxLines = 1).size.width
+            val fits = with(LocalDensity.current) { need + 52.dp.roundToPx() <= this@BoxWithConstraints.constraints.maxWidth }
+            FireButton(if (fits) button.label else button.short, pal, button.focused, Modifier.padding(4.dp).then(button.modifier), animate = animate, onTap = button.onTap)
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {

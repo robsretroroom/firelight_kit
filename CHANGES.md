@@ -6,6 +6,36 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit 42
+
+**New**
+- **`FireIcons.sortBy`** and **`FireIcons.lookForGames`**: "Sort by" and "Look for new games" have the same icon in every app. The lens alone is the search.
+- **`FireSearchEmpty(button = FireSearchButton(…))`**: one button under the sentence of the empty search. It has long and short words ("Search everywhere", "Everywhere"): the short
+  ones stand there where the long ones don't fit in one line. On a low screen the logo goes first, then the words scroll; the button is always whole.
+- **`fireSearchBelow(width, height)`**: whether the results stand below the keys: held upright, and now also below 600 wide (a square screen), where the box beside the keys was too narrow.
+  For `upright` of `FireSearchScreen` and for the way the focus goes.
+- **`FireHint.onFirst`**: a hint with two keys ("L1/R1") has an action for each. `onFirst` is the first key's, `onClick` the second one's and the word's. Without `onFirst`
+  the first key does what `onClick` does, as before. It stands before `onClick`: `FireHint("A", "Open") { … }` means what it meant. An app that draws its hints itself gives each key its own tap.
+- **`iconFilled`** of `FireButton`: the sign of "Play" and "Continue" on a game's page.
+- **`fireTileHeight()`**: how high a tile of the quick menu is. A tile that an app draws itself beside `FireToggleTile` takes it too.
+
+**Changed**
+- **`FireToggleTile`**: a long name takes a second line instead of being cut. 74 high as before; with larger letters all tiles get higher by as much.
+- **`FireWideRow`** without a button takes no room; it crashed before.
+- **`fireLicenceText`** (so `FireLicences` and `FireLicencePage` too): lines made only of five or more dashes or equals signs are left out.
+- **`FireUpdateDialog`** ("Later") and **`FireChangesDialog`** ("Close"): these buttons are quiet.
+
+**What each app does itself**
+- *Everyone:* `onFirst` for every hint with two keys. The own code that takes drawn lines out of the licences goes; the test that no word is lost stays.
+- *Hearth, Cauldron, Skewer, Woodpile:* the two icons in place of their own. *Hearth:* its own two icons go.
+- *Woodpile:* the button "Search everywhere". *Hearth, Cauldron, Skewer, Woodpile:* `fireSearchBelow` in every search. *Wildfire:* `fireTileHeight()` for Reload, Bookmark, Back and Forward. *Skewer:* `iconFilled` for "Play".
+- *Cauldron:* the `Spacer` for an empty row of buttons goes.
+- The new menus and everything else of this round stand in Paul's message to each app and in the guide. `FireIcons.jump` and `FireShortcutTile` stay until no app uses them.
+
+**What changes in pictures:** the update window, "What changed", names on tiles that were cut, licences with drawn lines, every search on a square screen.
+
+**In the guide:** much of it is new since kit 41: what each button is for, the menus, closing an app, where the settings open, the tour, the setup's words and spaces, the search, quiet buttons.
+
 ## Kit 41
 
 **New**

@@ -23,6 +23,8 @@ private fun isTitle(line: String) = line.length - line.trimStart().length >= 18
 private fun isSigns(line: String) = line.none { it.isLetterOrDigit() }
 /** A line made only of dashes or equals signs, drawn to underline or to part. It breaks into pieces on a narrow screen, so an empty line takes its place. */
 private val drawnLine = Regex("""(?m)^[ \t]*(-{5,}|={5,})[ \t\r]*$""")
+/** The empty lines at the very beginning: a drawn line over the title leaves one. */
+private val emptyStart = Regex("""\A(?:[ \t\r]*\n)+""")
 private fun isFence(line: String) = line.trimStart().startsWith("```")
 /** Lines that stay on their own, whatever is above or below them. */
 private fun standsAlone(line: String) = isSigns(line) || isTitle(line) || isFence(line) || linkLine.matches(line) || copyrightLine.containsMatchIn(line) || fileLine.matches(line) || tableLine.matches(line)
@@ -34,7 +36,7 @@ private fun beginsEntry(line: String, above: String) = bullet.matches(line) || n
  * lines made only of signs and the beginning of a list entry keep a line of their own. Lines made only of five or more dashes or
  * equals signs are left out. Only those, line breaks and the spaces around them change, never a word.
  */
-fun fireLicenceParagraphs(text: String): List<String> = text.replace(drawnLine, "").trimEnd().split(Regex("""\n(?:[ \t\r]*\n)+""")).filter { it.isNotBlank() }.map { block -> val lines = block.split("\n")
+fun fireLicenceParagraphs(text: String): List<String> = text.replace(drawnLine, "").replace(emptyStart, "").trimEnd().split(Regex("""\n(?:[ \t\r]*\n)+""")).filter { it.isNotBlank() }.map { block -> val lines = block.split("\n")
     var code = false
     buildString { lines.forEachIndexed { i, line ->
         if (i == 0) append(line.trimEnd())

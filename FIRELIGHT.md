@@ -127,7 +127,7 @@ data (`FirelightShotsTest`): compare a changed layout with its board before it s
 | Hearth home — 4:3 handheld, phone upright | `FireHearthHome` with `columns` 4 (3 below 700 units wide) or 2, `side` 16, `tileHeight` 130 or 120; `FireHeader` and `FireBottomBar` take `side` too |
 | Hearth — Apps | `FireHearthApps` (hearth): tiles seven to a row, an icon over the name |
 | Hearth — Running apps | `FireHearthSwitcher` with `HearthRunning` (hearth) |
-| Hearth — quick menu tabs (Quick, Game, Apps, Activity, Notifications, Shortcuts) | `FireHearthQuick` with `HearthQamGame`, `HearthQamApps`, `HearthQamActivity`, `HearthQamNotifications`, `HearthQamShortcuts` (hearth); parts `FireGameCard`, `FireInfoCard`, `FireMediaCard`, `FireNoticeRow`, `FireShortcutTile`, `FireQuickRow` (`sub`, `leading`, `trailing`) |
+| Hearth — quick menu tabs (Quick settings, Running apps, Activity, Notifications) | `FireHearthQuick` with `HearthQamApps`, `HearthQamActivity`, `HearthQamNotifications` (hearth); parts `FireInfoCard`, `FireMediaCard`, `FireNoticeRow`, `FireQuickRow` (`sub`, `leading`, `trailing`) |
 | Cauldron — in-game Controls, Core options | `FireCauldronMenuPage` (cauldron) with `FireSettingGroup`, `FireSettingRow`; solid over the still game, `FireAboutPanel(solid = true)` |
 | Wildfire — New tab | `StartPageView` (Wildfire's own) |
 | Wildfire — Bookmarks, History | `BookmarksView` and `HistoryView` in `ListWindow` (Wildfire's own, on `FireDialogCard`) with `FireWildfireRow` |
@@ -260,7 +260,8 @@ Every screen, in every app:
 2. **Content** in the middle, 28 from the sides (16 on compact screens, as Hearth's `sidePad()`), at least `FireSpec.EDGE` (12) below the header and above the bar.
 3. **Hint bar**, 56 high: the app's own button on the left, the controller hints on the right
    in a `FireHintRow`. Every hint is also a touch target, the key and the word beside it, but **the controller never
-   stops on a hint**: it has the button itself. The same goes for the L1/R1 keys beside tabs.
+   stops on a hint**: it has the button itself. The same goes for the L1/R1 keys beside tabs. A hint with two keys has an
+   action for each: `onFirst` for the first key, `onClick` for the second one and for the word.
    **A hint's touch area is as high as the bar (56)** and reaches halfway to the next hint (`FireBottomBar` does it for every hint with an
    `onClick`). Nothing looks different. **A tap on the hint "A"** presses the item that had the focus last; if there is none, nothing happens.
    While a window is open, it presses only the item with the focus in that window, never something behind it.
@@ -651,6 +652,7 @@ settings.
   once. In Wildfire, X stays Address and Start stays Tabs.
 - **An action leaves a menu only if it has another place in every form:** sideways, upright, 4:3, with a controller and by touch. That place is a button
   or a tile on the same screen, another menu, the game's page, or Settings.
+- **The tiles of a quick menu** are 74 high (`fireTileHeight()`, higher only with larger letters). A long name takes two lines.
 - **Quick menus:** a tab that can't work isn't there, and L1 and R1 skip it: Notifications without access, Running apps without root, "This page" on
   the start page. A tab that is only empty stays. If a tab goes away while it is open, the menu moves to Quick settings and
   the focus stays in the menu. Hearth has Quick settings, Running apps, Activity and Notifications. Wildfire has This page, Wildfire (globe), Quick
@@ -851,8 +853,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   behind the row. Names that aren't marked are in `sub`; the focus looks as always. Pictures keep the check mark.
 - **Start menus have this order:** Settings, View, Sort by, Look for new games, Platform settings, Add platform, then what is only there in some cases. A row
   that does nothing there is left out: "Sort by" is missing where the order is fixed (Favorites and Recent in Hearth, Recent in Cauldron and Skewer). "View" opens a window; in Woodpile it has only List and Pictures and switches at once. The ways to sort are called
-  "A to Z", "Last played" and "Most played"; in Skewer "Last played", "A to Z", "Recently added" and "Play time".
-- **Look for new games** is the one name for scanning in Hearth, Cauldron and Skewer, in every button, row and text, never "Rescan" or "Scan again". In Hearth it scans
+  "A to Z", "Last played" and "Most played" (icon `sortBy`); in Skewer "Last played", "A to Z", "Recently added" and "Play time".
+- **Look for new games** (icon `lookForGames`) is the one name for scanning in Hearth, Cauldron and Skewer, in every button, row and text, never "Rescan" or "Scan again". In Hearth it scans
   everything on Home, in Recent and in Favorites, and in a platform only that one. Cauldron and Skewer always scan everything.
 - **X on a game, in Hearth and Cauldron:** "How it plays" and "Artwork and name" open small windows. B goes back to the menu, on the row it came from. After
   everything that is opened from a small window, it is back, on the same row, except after what starts a game (Hearth's "Launch method") or another app. If "How it plays" would hold only one
@@ -908,7 +910,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Errors:** the same layout, also with a fitting icon or the logo, never a coal. The title says what happened, the sentence what to do; buttons Try
   again and Back. The raw error only behind a Details button. Never a stack trace on screen.
 - **Search (Hearth, Cauldron, Skewer, Woodpile):** the field takes the header's place. Hearth's own keys, shared by all four:
-  keys on the left, results beside them (below them on a screen held upright). Wildfire uses Android's keyboard everywhere.
+  keys on the left, results beside them (below them on a screen held upright
+  and below 600 wide, such as a square one: `fireSearchBelow`). Wildfire uses Android's keyboard everywhere.
   Ember is for typing into web pages and other apps.
   - *Which keyboard.* Held upright, a finger gets Android's keyboard: when the search (or any other text field) was opened by
     touch, or when its field is touched, even if a controller is connected or built in. Opened with a controller's button, the
@@ -922,7 +925,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *Nothing found:* in the search for games, Hearth, Cauldron and Skewer say "No game has "zz" in its name." With Android's keyboard, before anything is typed, all
     three say "Type above. Results show up here."
   - Woodpile keeps its button for the place ("Everywhere") and its own words. When a search in one folder finds nothing, the box says "Nothing
-    found", "Not in [folder]." and has the button "Search everywhere" below. The controller reaches it from the keys as it reaches a result: to the
+    found", "Not in [folder]." and has the button "Search everywhere" below (`FireSearchButton`; where the words
+    don't fit in one line it says "Everywhere"). The controller reaches it from the keys as it reaches a result: to the
     right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if
     there is none, back to the letter used last.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
@@ -1015,7 +1019,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   What only one app has comes after them.
 - **The app's own licence** names the owner as "Copyright © 2026 Paul Ghimboasa (Rob's Retro Room)" in every app. Cauldron keeps its words about Lemuroid after it.
 - **The themes** in "Look and sound" have a second line in every app: "Light background", "The default", "True black", "Switches with Android".
-- **The game page** (Hearth, Cauldron, Skewer) has the filled play sign, and the names of its facts are written "Release date", never in capitals, in every shape.
+- **The game page** (Hearth, Cauldron, Skewer) has the filled play sign on "Play" and "Continue" (`iconFilled`), and the names of its facts are written "Release date", never in capitals, in every shape.
 - **Licences:** one form in every app, the kit's page `FireLicences` (lines made only of dashes or equals signs are left out, with an
   empty line in their place; no word changes): one row for each part, with its text beside it. On a narrow screen the list comes
   first, and a text opens on its own page. The app itself is the first row, then what it is based on, then the rest. Every part the app contains is
