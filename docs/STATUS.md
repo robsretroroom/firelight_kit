@@ -33,14 +33,15 @@ What each app does is in `CHANGES.md` under "Kit 41". Look closely at:
 - **Small ones:** Skewer's "Update anyway" in the accent; Cauldron's picture of "Update without a backup?"; Wildfire's 4:3 windows with the bar; the tour's "Next" in
   Cauldron, Woodpile and Roost; the large action row in Woodpile and Skewer.
 
-## Differences found between Ember, Woodpile and Wildfire with kit 41 (waiting for Paul)
+## The extra round, so all seven apps look the same (Paul, 31 December)
 
-- **"Skip"** is in the accent in Woodpile, glass in Ember, Wildfire, Hearth and Cauldron. Suggested: glass everywhere, only "Next" and the last step's button in the accent.
-- **Time and battery on 4:3 and square:** Wildfire shows them in the strip at the top, also in its setup and settings; Hearth and Woodpile in the header, and
-  nowhere in the setup. Suggested: Wildfire like Hearth, but the page itself keeps the strip, because its bar is full.
-- **"Confirm button" in the first step:** a card in Woodpile, a flat row with an arrow in Wildfire. Suggested: the card.
-- **The theme pill** in Wildfire's setup stands a little to the right of the title.
-- **Lines of dashes in licences:** Wildfire leaves them out, Ember and Woodpile show them. Suggested: the kit leaves them out, with the next kit.
+One more small test version of each app, still kit 41. Paul has the messages. Hearth, Cauldron, Skewer and Roost first finish the version they are building.
+
+- **"Skip"** is glass; only "Next" and the last step's main button have the accent: Woodpile, Roost (its step Access).
+- **"Confirm button"** alone in the first step is a card, half the row wide; below Hearth's rows it is a row like them: Wildfire, Cauldron, Skewer. As in Woodpile.
+- **Time and battery on 4:3 and square:** in the header as in Hearth, none in the setup: Wildfire. Its web and start page keep the strip.
+- **The theme pill** in line with the title: Wildfire.
+- **Lines of dashes in licences** are left out: all but Wildfire, which stops removing indents instead. The kit takes this over with the next kit.
 
 ## Open
 
