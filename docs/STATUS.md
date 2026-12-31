@@ -126,7 +126,7 @@ Woodpile gets the words "View" and "Sort by".
 ## Found in the reports of the kit 42 round (for the one list when all seven are out)
 
 **The apps' own reports** stand in `docs/GUIDE-CHECK.md` on each work branch (parts A on purpose, B to correct, C unclear, D not checked). There since 31 December, 19:48: Hearth, Skewer,
-Wildfire, Woodpile, Roost (101 points in A, B 258, C 95, D 145). Missing: Cauldron (rc27 in the tests) and Ember (rc21 being released). Only the headlines are read so far, nothing is
+Wildfire, Woodpile, Roost, Ember (116 points in A, B 297, C 105, D 160). Missing: Cauldron (rc27 in the tests). Only the headlines are read so far, nothing is
 checked against the code yet. First: Woodpile B7 (restoring asks nothing: true, read in the code), then its B10, Roost B10 (a tap goes through the tour) and B11 (two downloads of an update).
 
 **What Paul wants from this check** (31 December): every screen of all seven apps, in every shape. Then one canvas with mockups: each issue as it is now and how it would be solved.
