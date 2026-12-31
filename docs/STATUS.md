@@ -1,12 +1,11 @@
 # Status
 
-Up to date on 30 December 2026, 19:50. How this chat works is in `CLAUDE.md`.
+Up to date on 31 December 2026. How this chat works is in `CLAUDE.md`.
 
-**Newest kit: 40 (`56e4fca`).** All seven apps have it. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and `docs/STATUS.md` on its work branch;
-new chats start with those files.
-**The way to the full versions (Paul, 30 December):** the round of test versions with kit 40 is done, and every one is checked here. Now Paul tries them on
-the G2. If everything is fine, the full versions follow in the order under "Open", each on his word. Hearth, Cauldron, Skewer, Wildfire and Woodpile always
-stop before a release that changes backups.
+**Newest kit: 41 (`d5612c8`),** on `main` since 31 December. Tried in Ember on `kit-41-test`: 203 tests passed, nothing released. Paul has the seven messages.
+No app has it yet. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and `docs/STATUS.md` on its work branch; new chats start with those files.
+**The way to the full versions:** one more round of test versions, with kit 41. This chat checks each report. Then Paul tries them on the G2, and the full versions
+follow in the order under "Open", each on his word. Hearth, Cauldron, Skewer, Wildfire and Woodpile always stop before a release that changes backups.
 
 ## The apps
 
@@ -22,41 +21,17 @@ stop before a release that changes backups.
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
 
-## List for kit 41
+## To check in the round with kit 41
 
-**State, 31 December:** built on the branch `kit-41`, tried in Ember on `kit-41-test` (203 tests passed, nothing released). Waiting for Paul's yes to the pictures
-and the three new pieces of the guide (Next at the right, two long buttons, the strip at the top). Then: `main`, the table in `README.md`, seven messages.
+What each app does is in `CHANGES.md` under "Kit 41". Look closely at:
 
-Added by Paul while it was built: on wide screens "Next" stands at the right and never fills the row; Ember's drawing of the handheld larger; the top of every
-app held upright as in Hearth. Wildfire leaves the camera's room twice (padding for the cutout around the page, and the strip); Skewer shows Android's
-status bar instead of the strip; Woodpile's and Roost's windows keep a fixed 32 clear instead of the strip's height.
-
-Paul agreed to all of it (30 December). Built only when he says "build kit 41"; then one more test version of all seven apps, before the full versions.
-
-1. **Licences:** the kit joins the lines of a paragraph for every app (Skewer's rule is the fullest), and the apps' own `licenceParagraphs` go.
-2. **The setup on every screen (Paul's decision, 30 December):** Back and Skip or Next as one large row, equally wide, 56 high, as wide as the words (held upright 16
-   from the sides), 16 from the bottom, the same with and without a controller. No hints in the setup; with a controller the key of "back" stands in the button "Back".
-   Held upright: the logo (112) and the steps as embers at the top of every step, the words and cards near the thumb, one card per row. The guide has it.
-   What the apps do: all seven take the kit's new frame, leave out the setup's hints, and make new pictures of each step on every screen shape, by touch and with a
-   controller. Hearth draws its setup itself (`SetupPage`, `ScreensMain.kt`) and changes it there. Hearth and Ember: one card per row held upright. Ember: also its own
-   steps "Try it yourself" and the confirm button, whose hint goes. Woodpile: "Next" in the accent colour on every step. Ember: "Back" on the last step.
-3. **Action buttons at the bottom of a page** on a narrow screen without a controller: the same large row as in the setup, the main action at the right.
-   Woodpile and Skewer.
-4. **A hint's touch area** is as high as the bar; nothing looks different. All apps.
-5. **An open window shows its own hints,** bright, never the page's old ones behind it: Hearth, Cauldron, Ember. Tall windows end above the bar: Hearth, Cauldron.
-6. **In a tour A is always called "Next":** Cauldron, Woodpile, Roost.
-7. **Test pictures:** Wildfire's 4:3 pictures of windows leave the bar out, though the app has it (`Window` in `FirelightShotsTest`).
-
-The guide's text for 3 to 6 waits for Paul's yes. The small faults below go along.
-
-## For the apps' next versions
-
-Small things found while checking the round with kit 40. They go along with the test versions for kit 41.
-
-- Woodpile and Roost name the font's copyright as 2018 in their licences; the font itself and the other apps say 2020.
-- Ember: two headings in the licences run into their text ("PREAMBLE The goals"). Skewer's rule has it right.
-- Skewer: "Update anyway" isn't in the accent colour, as the main button of a window is in the other apps.
-- Cauldron: a test picture of the window "Update without a backup?".
+- **The setup** in every shape, by touch and with a controller: "Next" at the right, no hints, no word cut, the logo at the top held upright.
+- **The top of a screen held upright** as in Hearth, tested with a camera cutout set. This is the one part the kit's own test couldn't try, because Ember has no
+  strip. Wildfire left the camera's room twice; Skewer showed Android's status bar; Woodpile's and Roost's windows kept a fixed 32 clear.
+- **Windows** show their own hints and end above the bar: Hearth, Cauldron, Ember.
+- **Licences:** the apps' own joining is gone; the font's copyright is 2020 in Woodpile and Roost; Ember's headings stand alone.
+- **Small ones:** Skewer's "Update anyway" in the accent; Cauldron's picture of "Update without a backup?"; Wildfire's 4:3 windows with the bar; the tour's "Next" in
+  Cauldron, Woodpile and Roost; the large action row in Woodpile and Skewer.
 
 ## Open
 
