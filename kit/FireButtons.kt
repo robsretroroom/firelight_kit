@@ -73,6 +73,8 @@ fun FireButton(
     animate: Boolean = true,
     /** 44; 48 for the big actions of a game page and the pause menu. */
     height: androidx.compose.ui.unit.Dp = 44.dp,
+    /** The [icon] filled: "Play" and "Continue" on a game's page. */
+    iconFilled: Boolean = false,
     onTap: (() -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(50)
@@ -105,7 +107,7 @@ fun FireButton(
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) FireIcon(icon, fg, size = 18.dp)
+        if (icon != null) FireIcon(icon, fg, size = 18.dp, filled = iconFilled)
         BasicText(label, style = fireText(FireType.BUTTON, fg, FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -215,7 +217,7 @@ enum class FireWideApart {
  * controller. The [buttons], [FireWideButton]s, are 56 high and equally wide, together as wide as the row; one alone takes all of it. The main one stands
  * last. Where not every word fits, [apart] gets a row of its own, and of two the longer one gets wider. [end] is a round button at the right end, as high as the row (Search).
  * [most]: the widest a button gets, and never more than half the row; the row then stands at the right, so the main button keeps its place whether another stands
- * beside it or not. An empty `Spacer` as the last one keeps that place free.
+ * beside it or not. An empty `Spacer` as the last one keeps that place free. Without any button the row takes no room.
  * The room around the row comes with [modifier]: 16 at the sides and below ([FireWideSpec.EDGE]).
  */
 @Composable
@@ -226,9 +228,11 @@ fun FireWideRow(modifier: Modifier = Modifier, apart: FireWideApart = FireWideAp
         val gap = FireWideSpec.GAP.roundToPx()
         val round = last.map { it.measure(Constraints.fixed(h, h)) }
         val room = (w - round.size * (h + gap)).coerceAtLeast(0)
+        // no button at all: no room either
+        if (all.isEmpty() && round.isEmpty()) return@Layout layout(w, 0) { }
         // half the row at most, but never less than the longest word needs
         val cap = if (most == Dp.Unspecified) Int.MAX_VALUE else maxOf(minOf(most.roundToPx(), (room - gap) / 2), all.maxOfOrNull { it.maxIntrinsicWidth(h) } ?: 0)
-        fun one(n: Int, r: Int) = ((r - gap * (n - 1)) / n).coerceIn(0, cap)
+        fun one(n: Int, r: Int) = ((r - gap * (n - 1)) / n.coerceAtLeast(1)).coerceIn(0, cap)
         val fits = all.isEmpty() || one(all.size, room).let { o -> all.all { it.maxIntrinsicWidth(h) <= o } }
         val alone = when {
             fits || all.size < 2 -> null

@@ -93,6 +93,11 @@ object FireIcons {
     val activity = listOf("M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18", "M12 7v5l3 2")
     val hide = listOf("M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z", "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6", "M4 4l16 16")
     val mask = listOf("M3 10c3-4 15-4 18 0", "M7 11a3 3 0 1 0 0 6a3 3 0 1 0 0-6", "M17 11a3 3 0 1 0 0 6a3 3 0 1 0 0-6", "M10 14h4")
+    // the same row of a menu, the same in every app (kit 42)
+    /** "Sort by": two arrows. */
+    val sortBy = listOf("M8 4v16M8 4l-3 3M8 4l3 3", "M16 20V4M16 20l-3-3M16 20l3-3")
+    /** "Look for new games": a folder with a lens. The lens alone is the search. */
+    val lookForGames = listOf("M3 6h6l2 2h10v11H3z", "M12 13.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0", "M16.5 16l2 2")
     // games
     val restart = listOf("M4 12a8 8 0 1 0 2.3-5.7", "M4 4v5h5")
     val camera = listOf("M4 8h3l2-3h6l2 3h3v11H4z", "M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7")

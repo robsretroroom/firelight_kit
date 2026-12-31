@@ -16,8 +16,11 @@ import androidx.compose.ui.unit.dp
  * One controller hint: [key] as the badge shows it ("A", "Start", "L2/R2"), [label] its word, and [priority] which
  * hints go first when the bar is too narrow: 0 always stays, higher numbers go first. [firePriority] gives the usual
  * order; pass your own where a screen needs another.
+ *
+ * [onClick] is what a finger on it does. A hint with two keys ("L1/R1") has an action for each: [onFirst] for the first key, [onClick] for the
+ * second one and for the word. Without [onFirst] the first key does what [onClick] does.
  */
-data class FireHint(val key: String, val label: String, val priority: Int = firePriority(key), val onClick: (() -> Unit)? = null)
+data class FireHint(val key: String, val label: String, val priority: Int = firePriority(key), val onFirst: (() -> Unit)? = null, val onClick: (() -> Unit)? = null)
 
 /**
  * The order in which hints are dropped on a narrow bar, the same in all apps: Select first, then L1, R1, B, Y, X.
@@ -88,11 +91,21 @@ fun FireHintRow(
         val width = minOf(total(), constraints.maxWidth)
         var left = 0
         val areas = if (reach <= 0.dp) emptyList() else keep.flatMap { i ->
+            val start = left
             val from = left - gap / 2
             left += widths[i] + gap
+            val to = left - gap / 2
+            fun area(name: String, at: Int, end: Int, tap: () -> Unit) = subcompose(name) { Box(Modifier.pointerInput(tap) { detectTapGestures { tap() } }) }
+                .map { at to it.measure(Constraints.fixed((end - at).coerceAtLeast(0), reach.roundToPx())) }
             val tap = hints[i].onClick
-            if (tap == null) emptyList() else subcompose("tap$i") { Box(Modifier.pointerInput(tap) { detectTapGestures { tap() } }) }
-                .map { from to it.measure(Constraints.fixed((left - gap / 2 - from).coerceAtLeast(0), reach.roundToPx())) }
+            val first = hints[i].onFirst
+            if (first == null || '/' !in hints[i].key) { if (tap == null) emptyList() else area("tap$i", from, to, tap) }
+            else {
+                // two keys: the first one's area ends in the middle of the gap between them
+                val one = subcompose("key$i") { FireHintKeyRoom(hints[i].key.substringBefore('/')) }.maxOfOrNull { it.measure(Constraints()).width } ?: 0
+                val middle = minOf(start + one + FireSpec.HINT_KEY_GAP.roundToPx() / 2, to)
+                area("first$i", from, middle, first) + if (tap == null) emptyList() else area("tap$i", middle, to, tap)
+            }
         }
         layout(maxOf(width, constraints.minWidth), maxOf(height, constraints.minHeight)) {
             var x = 0

@@ -264,8 +264,8 @@ fun <T> fireSearchOrder(found: List<T>, typed: String, name: (T) -> String): Lis
     return found.sortedWith(compareBy({ !name(it).startsWith(t, ignoreCase = true) }, { name(it).lowercase() }))
 }
 
-/** What stands in the box of the results while there are none: nothing typed yet, or nothing found. */
-data class FireSearchEmpty(val title: String, val text: String)
+/** What stands in the box of the results while there are none: nothing typed yet, or nothing found. [button] is one [FireButton] under the sentence, with the app's own focus. */
+data class FireSearchEmpty(val title: String, val text: String, val button: (@Composable () -> Unit)? = null)
 
 /** The small screens below 800 wide have the smaller keys. */
 fun fireSearchKey(width: Dp): Dp = if (width < 800.dp) FireKeys.KEY_SMALL else FireKeys.KEY
@@ -338,9 +338,23 @@ fun FireSearchScreen(
     }
 }
 
-/** The app's logo, a title and a sentence in the middle of the box. On a low screen the logo gives way. */
+/** The app's logo, a title and a sentence in the middle of the box, and a button where the app has one. On a low screen the logo gives way, then the words scroll; the button is always whole. */
 @Composable
 private fun FireSearchNone(app: FireApp, empty: FireSearchEmpty, pal: FirePal) {
+    val button = empty.button
+    if (button != null) return BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+        val logo = maxHeight >= 250.dp
+        val scroll = rememberScrollState()
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(Modifier.weight(1f, fill = false).fireListFade(scroll).verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (logo) Box(Modifier.padding(bottom = 6.dp).alpha(0.45f)) { FireMark(app, pal, 56.dp, label = null) }
+                BasicText(empty.title, style = fireTitle(FireType.CARD_TITLE, pal.text).copy(textAlign = TextAlign.Center))
+                BasicText(empty.text, style = fireText(FireType.BODY, pal.sub).copy(textAlign = TextAlign.Center))
+            }
+            // room for the ring of the focus
+            Box(Modifier.padding(4.dp)) { button() }
+        }
+    }
     BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (this@BoxWithConstraints.maxHeight >= 190.dp) Box(Modifier.padding(bottom = 6.dp).alpha(0.45f)) { FireMark(app, pal, 56.dp, label = null) }

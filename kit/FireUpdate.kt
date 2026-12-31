@@ -122,7 +122,7 @@ fun FireUpdateDialog(
             }
         }),
     ) {
-        FireButton("Later", pal, laterFocused, laterModifier, animate = animate, onTap = onLater)
+        FireButton("Later", pal, laterFocused, laterModifier, style = FireButtonStyle.Quiet, animate = animate, onTap = onLater)
         FireButton("Update", pal, updateFocused, updateModifier, style = FireButtonStyle.Accent, animate = animate, onTap = onUpdate)
     }
 }
@@ -164,7 +164,7 @@ fun FireChangesDialog(
             }
         },
     ) {
-        FireButton("Close", pal, closeFocused, closeModifier, animate = animate, onTap = onClose)
+        FireButton("Close", pal, closeFocused, closeModifier, style = FireButtonStyle.Quiet, animate = animate, onTap = onClose)
     }
 }
 

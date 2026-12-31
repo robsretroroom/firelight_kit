@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -290,7 +291,11 @@ fun FireBarTrack(fraction: Float, pal: FirePal, track: Color, modifier: Modifier
     }
 }
 
-/** An on/off tile of a quick menu (Wi-Fi, Bluetooth): icon, name, and a line with a lit ember (on) or a coal (off). Grow focus. */
+/** How high the tiles of a quick menu are: 74, and with larger letters by as much more. A tile that an app draws itself beside [FireToggleTile] takes it too. */
+@Composable
+fun fireTileHeight(): Dp = 74.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
+
+/** An on/off tile of a quick menu (Wi-Fi, Bluetooth): icon, name (two lines at most), and a line with a lit ember (on) or a coal (off). Grow focus. */
 @Composable
 fun FireToggleTile(
     icon: List<String>,
@@ -300,7 +305,7 @@ fun FireToggleTile(
     pal: FirePal,
     focused: Boolean,
     modifier: Modifier = Modifier,
-    height: Dp = 74.dp,
+    height: Dp = fireTileHeight(),
     animate: Boolean = true,
     onTap: (() -> Unit)? = null,
 ) {
@@ -318,7 +323,7 @@ fun FireToggleTile(
     ) {
         FireIcon(icon, fireInk(focused, pal.onFocusAccent, if (on) pal.accent else pal.sub.copy(alpha = 0.75f), animate), size = 20.dp, stroke = 2f)
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            BasicText(label, style = fireText(FireType.QUICK, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            BasicText(label, style = fireText(FireType.QUICK, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.SemiBold), maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 FireEmberDot(on, pal, size = 6.dp)
                 BasicText(sub, style = fireText(FireType.CAPS, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 1, overflow = TextOverflow.Ellipsis)

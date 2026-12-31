@@ -72,7 +72,13 @@ fun FireHintKey(
     }
 }
 
-/** One hint: its badge (or two, for "L1/R1") and its word. TalkBack reads "A, Open". */
+/** As wide as a [FireHintKey] of a hint bar, and draws nothing: where the first of two keys ends. */
+@Composable
+internal fun FireHintKeyRoom(key: String) = Box(Modifier.widthIn(min = FireSpec.HINT_KEY).padding(horizontal = 10.dp).clearAndSetSemantics { }) {
+    BasicText(key, style = fireText(if (key.length > 2) FireType.CAPS else FireType.HINT, Color.Transparent, FontWeight.Bold), maxLines = 1)
+}
+
+/** One hint: its badge (or two, for "L1/R1", each with its own tap) and its word. TalkBack reads "A, Open". */
 @Composable
 fun FireHintItem(hint: FireHint, pal: FirePal, modifier: Modifier = Modifier, keySize: Dp = FireSpec.HINT_KEY, gap: Dp = 8.dp) {
     Row(
@@ -80,8 +86,8 @@ fun FireHintItem(hint: FireHint, pal: FirePal, modifier: Modifier = Modifier, ke
         horizontalArrangement = Arrangement.spacedBy(gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            hint.key.split("/").forEach { FireHintKey(it, pal, onTap = hint.onClick, size = keySize) }
+        Row(horizontalArrangement = Arrangement.spacedBy(FireSpec.HINT_KEY_GAP)) {
+            hint.key.split("/").forEachIndexed { i, k -> FireHintKey(k, pal, onTap = if (i == 0 && hint.onFirst != null && '/' in hint.key) hint.onFirst else hint.onClick, size = keySize) }
         }
         if (hint.label.isNotEmpty()) BasicText(hint.label, style = fireText(FireType.HINT, pal.tint(if (pal.isDark) Color(0xFFFFE7CF) else Color(0xFF4A3426))), maxLines = 1)
     }
@@ -300,7 +306,7 @@ fun FireBottomBar(
         val loose = Constraints(maxWidth = c.maxWidth, maxHeight = c.maxHeight)
         val between = 20.dp.roundToPx()
         // only measured, never placed: how much room the hints need that always stay
-        val stay = hints.filter { it.priority <= 0 }.map { it.copy(onClick = null) }
+        val stay = hints.filter { it.priority <= 0 }.map { it.copy(onFirst = null, onClick = null) }
         val least = if (stay.isEmpty()) 0 else between + (subcompose("stay") { FireHintRow(stay, Modifier.clearAndSetSemantics { }, spacing = FireSpec.HINT_GAP_LEAST) { FireHintItem(it, pal) } }.maxOfOrNull { it.measure(Constraints(maxHeight = c.maxHeight)).width } ?: 0)
         val own = subcompose("left") { Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = left) }
             .map { it.measure(loose.copy(maxWidth = (c.maxWidth - least).coerceAtLeast(0))) }
