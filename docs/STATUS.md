@@ -54,7 +54,7 @@ four (five held upright), Cauldron's options of a game from 14 rows to nine, and
 - **Suggested:** after the full 0.3.0: the kit first (two icons), then Wildfire, Skewer, Hearth, Cauldron; Woodpile's words with any version after the kit. Each app first
   builds the test "every action can be reached" on today's menus.
 - **The corrections to the first version are in it.** Still to correct in the second:
-  - The ways to sort have different names: "Name" (Hearth), "A–Z" and "Recent" (Cauldron's menu, "Last played" elsewhere in it), "A to Z" (Skewer). One set for all.
+  - The ways to sort have different names: "Name" (Hearth), "A–Z" (Cauldron), "A to Z" (Skewer); "Recent" in Cauldron is "Last played" in the other two. One set for all.
   - Cauldron: with one core there is no row "Core", so "How it plays" can't show the core as its value. "Start fresh" and "Core" keep the line under them.
     Its drawing shows the page's old hints behind the open menu; "A Select" and "B Back" are right.
   - Favorite no longer closes the menu: on the tab Favorites the game goes away behind it, so the focus needs a place when the menu closes (Hearth, Cauldron).
