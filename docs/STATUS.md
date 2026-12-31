@@ -123,6 +123,16 @@ Woodpile gets the words "View" and "Sort by".
 - Hearth and Cauldron: what is chosen in a list from a small window goes back to that window, on its row; "Launch method" starts the game at once, as today.
 - Cauldron's and Woodpile's menus haven't changed since they were checked. Wildfire: nothing gets lost.
 
+## Found in the reports of the kit 42 round (for the one list when all seven are out)
+
+- **The closing message in the setup** covers a card or text for 3 seconds on narrow and low screens (Woodpile rc10, stopped before the release for it). Suggested to Paul: that is
+  allowed, with a sentence in the guide. It will come up in Cauldron, Skewer, Wildfire and Hearth too.
+- **Woodpile:** by finger, on a narrow screen without a controller, five actions can't be reached (View, Pack several files, a storage's Details, unpack one file, unpack the marked
+  ones). Older than rc10. Has to be right before the full version.
+- **Woodpile:** on 4:3 and square the tour's second card covers the storages it explains. Older than rc10. Look at the same card in all apps.
+- **A "Cancel" that stands alone** (the window that waits for the confirm button): quiet or glass? The guide only names "Close". Woodpile left it glass.
+- Roost's three shorter texts for the panel of 244 are fine; Paul has the answer to paste.
+
 ## Open
 
 - **To try on the device, with Hearth rc26, Roost rc5, Cauldron rc24 and Skewer rc12:** the sound when the power button turns the screen off, also over a game; "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
