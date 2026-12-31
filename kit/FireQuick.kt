@@ -310,6 +310,8 @@ fun FireToggleTile(
     onTap: (() -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(18.dp)
+    // with larger letters less air at the sides, so "Bluetooth" isn't broken in two on a 4:3 screen
+    val large = LocalDensity.current.fontScale > 1f
     Row(
         modifier
             .height(height)
@@ -317,8 +319,8 @@ fun FireToggleTile(
             .clip(shape)
             .fireFocusFill(focused, pal, shape, animate, Modifier.fireGlass(pal, shape))
             .fireTap(label, onTap)
-            .padding(horizontal = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(horizontal = if (large) 9.dp else 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (large) 8.dp else 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         FireIcon(icon, fireInk(focused, pal.onFocusAccent, if (on) pal.accent else pal.sub.copy(alpha = 0.75f), animate), size = 20.dp, stroke = 2f)
