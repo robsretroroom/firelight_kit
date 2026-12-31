@@ -17,6 +17,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,6 +36,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -97,6 +101,41 @@ fun FireField(
         }
         trailing?.invoke(this)
     }
+}
+
+/**
+ * The field for Android's own keyboard, as [FireField] and [FireLinesField] look: a pill for one line ([lines] false), a box of [height] for several. The app
+ * gives it the focus with a FocusRequester on [modifier]. With the keyboard open it is the field one writes in, so it stays glass with the accent's caret, never cream.
+ */
+@Composable
+fun FireTypeField(
+    text: String,
+    hint: String,
+    pal: FirePal,
+    onChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    icon: List<String>? = FireIcons.search,
+    lines: Boolean = false,
+    height: Dp = if (lines) 200.dp else 42.dp,
+    keyboard: KeyboardOptions = KeyboardOptions.Default,
+    actions: KeyboardActions = KeyboardActions.Default,
+) {
+    val shape = RoundedCornerShape(if (lines) FireSpec.ROW_RADIUS else FireSpec.PILL_RADIUS)
+    val style = fireText(FireType.ROW, pal.text).let { if (lines) it.copy(lineHeight = 24.sp) else it }
+    BasicTextField(
+        text, onChange,
+        modifier.height(height).fireGlass(pal, shape).padding(horizontal = 18.dp, vertical = if (lines) 12.dp else 0.dp),
+        singleLine = !lines, textStyle = style, cursorBrush = SolidColor(pal.accent), keyboardOptions = keyboard, keyboardActions = actions,
+        decorationBox = { inner ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = if (lines) Alignment.Top else Alignment.CenterVertically) {
+                if (icon != null && !lines) FireIcon(icon, pal.text, size = 18.dp, stroke = 2f)
+                Box(Modifier.weight(1f)) {
+                    if (text.isEmpty()) BasicText(hint, style = style.copy(color = pal.sub), maxLines = if (lines) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
+                    inner()
+                }
+            }
+        },
+    )
 }
 
 /** One line of text that shows its end when it is longer than its room, with a soft fade at the left where it goes on. */
@@ -203,7 +242,7 @@ fun FireLinesField(
  * The shared search keys: [rows] (FireKeys.PLAIN or SHIFTED), then Shift, Space, Delete and Clear. [focused] is the
  * focused key as row and column (row FireKeys rows count for the bottom row), or null. [keyModifier] is where the app
  * wires each key's focus, by row and column. [enter]: only for a field of several lines ([FireLinesField]), "Enter" in the
- * room beside the last symbols, as the last column of that row; no other key moves.
+ * room beside the last symbols, as the last column of that row; no other key moves. [keyHeight]: lower keys, only where [fireSearchLow] says so.
  */
 @Composable
 fun FireKeyGrid(
@@ -216,6 +255,7 @@ fun FireKeyGrid(
     shift: Boolean = false,
     animate: Boolean = true,
     enter: Boolean = false,
+    keyHeight: Dp = key,
     keyModifier: (Int, Int) -> Modifier = { _, _ -> Modifier },
     onKey: ((String) -> Unit)? = null,
 ) {
@@ -223,12 +263,12 @@ fun FireKeyGrid(
         rows.forEachIndexed { r, row ->
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 row.forEachIndexed { c, ch ->
-                    FireKey(ch.toString(), pal, focused == (r to c), keyModifier(r, c), size = key, animate = animate, onTap = onKey?.let { { it(ch.toString()) } })
+                    FireKey(ch.toString(), pal, focused == (r to c), keyModifier(r, c), size = keyHeight, width = key, animate = animate, onTap = onKey?.let { { it(ch.toString()) } })
                 }
                 val free = 10 - row.length
                 if (enter && r == rows.lastIndex && free > 0) {
                     val c = row.length
-                    FireKey("Enter", pal, focused == (r to c), keyModifier(r, c), size = key, width = key * free + gap * (free - 1), animate = animate, onTap = onKey?.let { { it("Enter") } })
+                    FireKey("Enter", pal, focused == (r to c), keyModifier(r, c), size = keyHeight, width = key * free + gap * (free - 1), animate = animate, onTap = onKey?.let { { it("Enter") } })
                 }
             }
         }
@@ -238,7 +278,7 @@ fun FireKeyGrid(
         val total = wide.sumOf { it.second.toDouble() }.toFloat()
         Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
             wide.forEachIndexed { c, (label, w) ->
-                FireKey(label, pal, focused == (r to c), keyModifier(r, c), size = key, width = (width - gap * 3) * (w / total), lit = label == "Shift" && shift, animate = animate, onTap = onKey?.let { { it(label) } })
+                FireKey(label, pal, focused == (r to c), keyModifier(r, c), size = keyHeight, width = (width - gap * 3) * (w / total), lit = label == "Shift" && shift, animate = animate, onTap = onKey?.let { { it(label) } })
             }
         }
     }
@@ -276,6 +316,17 @@ val FIRE_SEARCH_BESIDE = 600.dp
 /** Whether the results of a search stand below the keys: held upright, and on a square screen. For `upright` of [FireSearchScreen], and for the way the focus goes from the keys to the results. */
 fun fireSearchBelow(width: Dp, height: Dp): Boolean = height > width || width < FIRE_SEARCH_BESIDE
 
+/** Whether the keys have to make room for the results below them: a square screen, or a very short one. A phone held upright has room for all. */
+fun fireSearchLow(width: Dp, height: Dp): Boolean = fireSearchBelow(width, height) && height < FIRE_SEARCH_BESIDE
+
+/** The keys of a search on this screen, for [FireKeyGrid] and for the app's own way of the focus: they are one row fewer on a low one. */
+fun fireSearchRows(width: Dp, height: Dp, shift: Boolean): List<String> =
+    if (fireSearchLow(width, height)) (if (shift) FireKeys.SHIFTED_LOW else FireKeys.PLAIN_LOW) else if (shift) FireKeys.SHIFTED else FireKeys.PLAIN
+
+/** How high a key of the search is: as wide as it is, [fireSearchKey], and on a low screen lower, so that three results stand below the keys in full. */
+fun fireSearchKeyHeight(width: Dp, height: Dp): Dp =
+    if (fireSearchLow(width, height)) ((height - 336.dp) / 5 - FireKeys.GAP_SMALL).coerceIn(24.dp, FireKeys.KEY_SMALL) else fireSearchKey(width)
+
 /** The small screens below 800 wide have the smaller keys. */
 fun fireSearchKey(width: Dp): Dp = if (width < 800.dp) FireKeys.KEY_SMALL else FireKeys.KEY
 
@@ -283,7 +334,7 @@ fun fireSearchKey(width: Dp): Dp = if (width < 800.dp) FireKeys.KEY_SMALL else F
  * The search screen of Hearth, Cauldron, Skewer and Woodpile, the same in all four: the round back arrow and the field in the
  * header's place, clock and battery at its right ([headerRight]), the keys at the left and the box with the results beside them
  * ([results], usually FireRows in a list, under [count]), the bar with [fireSearchHints] at the bottom. [upright] puts the results
- * under the keys: see [fireSearchBelow]. The focus starts on Q. [empty] stands in the box instead of the results: the app's logo, a title, a sentence.
+ * under the keys: see [fireSearchBelow]; [low], [fireSearchLow], closes the space round them so that three results fit. The focus starts on Q. [empty] stands in the box instead of the results: the app's logo, a title, a sentence.
  *
  * With Android's keyboard [keys] is false and [field] draws the app's real text field, in the same place.
  */
@@ -297,6 +348,7 @@ fun FireSearchScreen(
     modifier: Modifier = Modifier,
     keys: Boolean = true,
     upright: Boolean = false,
+    low: Boolean = false,
     headerRight: @Composable () -> Unit = {},
     keyGrid: @Composable () -> Unit,
     hints: List<FireHint> = fireSearchHints(query.isNotEmpty(), found = query.isNotEmpty(), onResult = false),
@@ -324,16 +376,16 @@ fun FireSearchScreen(
             else FireField(query, hint, pal, focused = false, modifier = Modifier.weight(1f).then(fieldModifier), height = 42.dp, animate = animate, typing = keys && typing)
         }
         val body: @Composable (Modifier) -> Unit = { m ->
-            Column(m.fireGlass(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(10.dp)) {
+            Column(m.fireGlass(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(if (low) 6.dp else 10.dp)) {
                 if (empty != null) FireSearchNone(app, empty, pal, animate)
                 else {
-                    BasicText(count.uppercase(), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = fireCaps(pal.sub))
+                    BasicText(count.uppercase(), Modifier.padding(horizontal = 16.dp, vertical = if (low) 3.dp else 8.dp), style = fireCaps(pal.sub), maxLines = 1)
                     results()
                 }
             }
         }
         if (upright || !keys) {
-            Column(Modifier.weight(1f).padding(horizontal = side, vertical = FireSpec.EDGE), verticalArrangement = Arrangement.spacedBy(FireSpec.GAP)) {
+            Column(Modifier.weight(1f).padding(horizontal = side, vertical = if (low) 8.dp else FireSpec.EDGE), verticalArrangement = Arrangement.spacedBy(if (low) 10.dp else FireSpec.GAP)) {
                 if (keys) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { keyGrid() }
                 body(Modifier.weight(1f).fillMaxWidth())
             }

@@ -137,15 +137,13 @@ object FireHoldSpec {
 /**
  * A hint whose button is held: a ring in the accent goes round the key as far as it was held, [share] from 0 to 1. The app moves it, by
  * the clock and not by frames, in [FireHoldSpec.FILL_MS] and back in [FireHoldSpec.EMPTY_MS]. A finger on the hint holds it too: [onHold]
- * with the time it came down, then [onLet]. Without animations the ring still fills, because it says how long to hold.
+ * with the time it came down, then [onLet]. Put both into the [FireHint] (`onHold`, `onLet`): then the whole height of the bar, halfway to the next hint, can be held. Without animations the ring still fills, because it says how long to hold.
  */
 @Composable
-fun FireHoldHint(hint: FireHint, share: () -> Float, pal: FirePal, modifier: Modifier = Modifier, onHold: (Long) -> Unit = {}, onLet: () -> Unit = {}) {
-    val hold by rememberUpdatedState(onHold)
-    val let by rememberUpdatedState(onLet)
+fun FireHoldHint(hint: FireHint, share: () -> Float, pal: FirePal, modifier: Modifier = Modifier, onHold: (Long) -> Unit = hint.onHold ?: {}, onLet: () -> Unit = hint.onLet) {
     Box(
         modifier
-            .pointerInput(Unit) { awaitEachGesture { val d = awaitFirstDown(); d.consume(); hold(d.uptimeMillis); waitForUpOrCancellation(); let() } }
+            .fireHeld(onHold, onLet)
             .drawWithContent {
                 drawContent()
                 val s = share().coerceIn(0f, 1f)

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -171,20 +172,21 @@ fun FireDownloading(progress: Float?, pal: FirePal, focused: Boolean, modifier: 
     }
 }
 
-/** A message at the bottom: one line on a solid pill. [ok]: a lit ember for done, a coal for failed, null for neither. */
+/** A message at the bottom: one line on a solid pill, two on a narrow screen.
+ *  [ok]: a lit ember for done, a coal for failed, null for neither. */
 @Composable
 fun FireMessage(text: String, pal: FirePal, modifier: Modifier = Modifier, ok: Boolean? = true) {
     Row(
         modifier
-            .height(FireMessageSpec.HEIGHT)
-            .fireSolid(pal, RoundedCornerShape(50))
+            .heightIn(min = FireMessageSpec.HEIGHT)
+            .fireSolid(pal, RoundedCornerShape(FireMessageSpec.HEIGHT / 2))
             .semantics { liveRegion = LiveRegionMode.Polite }
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = 20.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (ok != null) FireEmberDot(ok, pal)
-        BasicText(text, style = fireText(FireType.BODY, pal.text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BasicText(text, style = fireText(FireType.BODY, pal.text), maxLines = if (fireNarrow()) 2 else 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

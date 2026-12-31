@@ -6,6 +6,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -272,6 +274,33 @@ fun fireSetupCount(step: Int, steps: Int, page: Int = 0, pages: Int = 1): String
 
 /** The words of a step's forward button: "Skip" while a step that can be skipped still has tasks to do, else "Next". */
 fun fireSetupNext(skippable: Boolean, allDone: Boolean): String = if (skippable && !allDone) "Skip" else "Next"
+
+/**
+ * Rows inside a step of the setup, in one glass box: Hearth's rows on the first step ([FireHearthWords]), what is still open on the last.
+ * Put [FireSettingRow]s in it, with a [FireSwitch], a value or an ember. [scroll]: where they may not fit the box scrolls, with a soft edge; give
+ * it `Modifier.weight(1f, fill = false)` then, so the title above it stays.
+ */
+@Composable
+fun FireSetupRows(pal: FirePal, modifier: Modifier = Modifier, scroll: ScrollState? = null, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier.fillMaxWidth().fireGlass(pal, RoundedCornerShape(FireSpec.CARD_RADIUS)).padding(6.dp)
+            .then(if (scroll == null) Modifier else Modifier.fireListFade(scroll).verticalScroll(scroll)),
+        verticalArrangement = Arrangement.spacedBy(2.dp), content = content,
+    )
+}
+
+/** Hearth's rows on the first step of every app's setup, when Hearth is on the device: the same words everywhere, in this order. */
+object FireHearthWords {
+    const val MATCH = "Match Hearth"
+    /** What comes from Hearth: an app without sounds of its own has no [volume]. */
+    fun matchSub(volume: Boolean = true): String = if (volume) "Theme, accent colour and sound volume come from Hearth" else "Theme and accent colour come from Hearth"
+    const val LAYOUT = "Use Hearth's button layout"
+    const val LAYOUT_SUB = "The same button confirms in both apps"
+    const val CONFIRM = "Confirm button"
+    const val CONFIRM_SUB = "Press here, then press the button you use to confirm"
+    /** Once it is known, with the printed [letter]. */
+    fun confirmSet(letter: String): String = "$letter confirms. Press to change"
+}
 
 /** A task inside a setup step, for [FireOptionCard]'s task: done (a lit ember) or not (a coal); [next] is the one to do now. */
 data class FireSetupTask(val done: Boolean, val next: Boolean = false)

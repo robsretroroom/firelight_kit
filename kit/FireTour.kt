@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.unit.Dp
@@ -62,10 +63,14 @@ fun FireTourVeil(pal: FirePal, target: Rect?, corner: Dp, modifier: Modifier = M
 /**
  * Hearth's tour veil: a hole around each of [holes], and round each of [items] the focus glow and a thin ring, only outside
  * the item so it doesn't tint what is explained. [radii] are the items' own corners, in pixels.
+ *
+ * The veil takes every finger, also in the holes: nothing under it can be pressed, held or scrolled while the tour runs. The card, and a
+ * bar whose hints work, stand above the veil, never under it.
  */
 @Composable
 fun FireTourVeil(pal: FirePal, items: List<Rect>, holes: List<Rect>, radii: List<Float>, modifier: Modifier = Modifier) {
-    Canvas(modifier.fillMaxSize()) {
+    val shut = Modifier.pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } }
+    Canvas(modifier.fillMaxSize().then(shut)) {
         val veil = androidx.compose.ui.graphics.Path().apply {
             fillType = androidx.compose.ui.graphics.PathFillType.EvenOdd
             addRect(Rect(0f, 0f, size.width, size.height))

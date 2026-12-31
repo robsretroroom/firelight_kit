@@ -165,6 +165,8 @@ fun FireRow(
     onTap: (() -> Unit)? = null,
     /** A picture at the left: a cover in search results, an app icon. */
     leading: (@Composable () -> Unit)? = null,
+    /** The logo of the app this row leads to ("Hearth"), in the colour of an icon. */
+    mark: FireApp? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(FireSpec.ROW_RADIUS)
@@ -185,6 +187,7 @@ fun FireRow(
         if (ember != null) FireEmberDot(ember, pal)
         leading?.invoke()
         if (icon != null) FireIcon(icon, fireInk(focused, pal.onFocusAccent, pal.text, animate), size = 20.dp)
+        if (mark != null) FireMark(mark, pal.markAsIcon(fireInk(focused, pal.onFocusAccent, pal.text, animate)), 20.dp, label = null)
         androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
             BasicText(label, Modifier.fireLongName(focused, animate), style = fireText(FireType.ROW, fg), maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (sub != null) BasicText(sub, style = fireText(FireType.SMALL, fgSub), maxLines = 1, overflow = TextOverflow.Ellipsis)
