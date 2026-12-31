@@ -41,6 +41,11 @@ Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wild
 **For the comparison:** the learned "Confirm button" card has three wordings. One for all: "A confirms. Press to change" (as in Woodpile and Roost, and on
 Hearth's and Cauldron's cards for folders).
 
+**Fault in Wildfire (Paul, 31 December):** Android's back gesture does nothing where no step is left, so only Home leads out. `dispatchKeyEvent` hands Android the press of
+KEYCODE_BACK but swallows its release. B does nothing on the start page either. It comes with the rule for closing.
+**Rule for closing, waiting for Paul's yes:** B and Android's back gesture do the same. Where no step is left, Cauldron, Skewer, Woodpile and Wildfire ask first and a second
+one within 3 seconds closes; opened by another app, the first one goes back there. Hearth never closes, Ember's and Roost's settings close at once.
+
 **For Hearth after rc28:** in the tour Start sometimes also opens the menu behind it (cards "A game" and "Search and menu"); "Scan again" on a platform without
 games becomes "Look for new games" too (it was missing in the message).
 
