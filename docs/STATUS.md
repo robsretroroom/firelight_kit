@@ -3,7 +3,7 @@
 Up to date on 31 December 2026. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 41 (`d5612c8`),** on `main` since 31 December. Tried in Ember on `kit-41-test`: 203 tests passed, nothing released. Paul has the seven messages.
-No app has it yet. Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and `docs/STATUS.md` on its work branch; new chats start with those files.
+Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and `docs/STATUS.md` on its work branch; new chats start with those files.
 **The way to the full versions:** one more round of test versions, with kit 41. This chat checks each report. Then Paul tries them on the G2, and the full versions
 follow in the order under "Open", each on his word. Hearth, Cauldron, Skewer, Wildfire and Woodpile always stop before a release that changes backups.
 
@@ -13,9 +13,9 @@ follow in the order under "Open", each on his word. Hearth, Cauldron, Skewer, Wi
 |---|---|---|---|
 | Hearth | 0.3.0-rc26 | 40 | yes |
 | Cauldron | 0.3.0-rc24 | 40 | yes |
-| Wildfire | 0.3.0-rc13 | 40 | yes |
-| Woodpile | 0.3.0-rc6 | 40 | yes |
-| Ember | 0.3.0-rc16 | 40 | yes |
+| Wildfire | 0.3.0-rc14 (`ab15e07`) | 41 | yes |
+| Woodpile | 0.3.0-rc7 (`c4b8363`) | 41 | yes |
+| Ember | 0.3.0-rc17 (`ea0d7bd`) | 41 | yes |
 | Skewer | 0.3.0-rc12 (`66452ada`) | 40 | yes |
 | Roost | 0.3.0-rc5 (`bd988bd0`) | 40 | yes |
 
@@ -32,6 +32,15 @@ What each app does is in `CHANGES.md` under "Kit 41". Look closely at:
 - **Licences:** the apps' own joining is gone; the font's copyright is 2020 in Woodpile and Roost; Ember's headings stand alone.
 - **Small ones:** Skewer's "Update anyway" in the accent; Cauldron's picture of "Update without a backup?"; Wildfire's 4:3 windows with the bar; the tour's "Next" in
   Cauldron, Woodpile and Roost; the large action row in Woodpile and Skewer.
+
+## Differences found between Ember, Woodpile and Wildfire with kit 41 (waiting for Paul)
+
+- **"Skip"** is in the accent in Woodpile, glass in Ember, Wildfire, Hearth and Cauldron. Suggested: glass everywhere, only "Next" and the last step's button in the accent.
+- **Time and battery on 4:3 and square:** Wildfire shows them in the strip at the top, also in its setup and settings; Hearth and Woodpile in the header, and
+  nowhere in the setup. Suggested: Wildfire like Hearth, but the page itself keeps the strip, because its bar is full.
+- **"Confirm button" in the first step:** a card in Woodpile, a flat row with an arrow in Wildfire. Suggested: the card.
+- **The theme pill** in Wildfire's setup stands a little to the right of the title.
+- **Lines of dashes in licences:** Wildfire leaves them out, Ember and Woodpile show them. Suggested: the kit leaves them out, with the next kit.
 
 ## Open
 
