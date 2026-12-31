@@ -862,6 +862,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     that app, without a message. A start from Hearth or the home screen doesn't count. Home and Return to Hearth leave without the message.
   - Hearth never closes. Ember's and Roost's settings close at once.
   - Each app tests B and Android's back (press and release of `KEYCODE_BACK`).
+- **The settings open on the card of the page that was open last,** also when L1 or R1 or a tap on a tab led to that page. The same card has
+  the focus when B goes from a page back to the cards. On the cards, L1 and R1 both open that page. The app remembers it until it is fully
+  closed, also when its settings are closed in between; after a new start it is the first card. Opening a page directly from somewhere else
+  counts too. A page itself always opens with the focus on its first row.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
 - **Empty screens:** centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
