@@ -35,7 +35,10 @@ What each app does is in `CHANGES.md` under "Kit 41". Look closely at:
 
 ## The extra round, so all seven apps look the same (Paul, 31 December)
 
-One more small test version of each app, still kit 41. Paul has the messages. Hearth, Cauldron, Skewer and Roost first finish the version they are building.
+Woodpile (rc8) and Wildfire (rc15) are building theirs, still with kit 41. Hearth rc27, Cauldron rc25, Skewer rc13 and Roost rc6 are building kit 41 and are **not checked
+yet**; the points below come only from a look at their code. **Next:** Paul says when all seven are done. Then this chat checks them all together, code and pictures
+side by side, and writes one last message for each app that still needs something. The messages of 31 December for the other five are out of date by then.
+The four sentences for the guide (Skip, Confirm button, time on 4:3, dashes) wait for his yes.
 
 - **"Skip"** is glass; only "Next" and the last step's main button have the accent: Woodpile, Roost (its step Access).
 - **"Confirm button"** alone in the first step is a card, half the row wide; below Hearth's rows it is a row like them: Wildfire, Cauldron, Skewer. As in Woodpile.
