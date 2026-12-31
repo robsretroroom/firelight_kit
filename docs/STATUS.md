@@ -37,7 +37,7 @@ only the words of a few rows. Nothing was tried on a device.
   "Skip tour" beside the hint, Cauldron only the hint.
 - Windows: the second button is quiet in Hearth, Wildfire and Skewer, glass in Woodpile and Roost.
 - Settings: "About this setting" is 380 wide in Woodpile and Roost: 244, and texts that don't fit are shortened (about five in Roost). Roost shows Paul the new texts before it
-  builds, no fact may get lost (safety); the themes have no second line there and in Cauldron; card and page get one name: "Combination" in Roost (page: "Button combination" today), "Saves" in Skewer (page: "Players and saves").
+  builds, no fact may get lost (safety); the themes have no second line there (Cauldron has it); card and page get one name: "Combination" in Roost (page: "Button combination" today), "Saves" in Skewer (page: "Players and saves").
 - Words: "Nothing found" has three sentences in Hearth, Cauldron and Skewer; Woodpile's own licence and Cauldron's say "(c)" and "(C)".
 - Game page: the play sign is filled in Hearth, an outline in Cauldron and Skewer; on 4:3 Cauldron writes the facts' names in capitals.
 - To test in every app: a card with "After the tour, Start opens the menu" never covers what it points at (4:3, square, phone), else the text gets shorter.

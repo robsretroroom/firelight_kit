@@ -854,8 +854,9 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Marking several** in a list (files, games): in place of the icon stands a lit ember when marked and a coal when not. No fill
   behind the row. Names that aren't marked are in `sub`; the focus looks as always. Pictures keep the check mark.
 - **Start menus have this order:** Settings, View, Sort by, Look for new games, Platform settings, Add platform, then what is only there in some cases. A row
-  that does nothing there is left out: "Sort by" is missing where the order is fixed (Favorites and Recent in Hearth, Recent in Cauldron and Skewer). "View" opens a window; in Woodpile it has only List and Pictures and switches at once. The ways to sort are called
-  "A to Z", "Last played" and "Most played" (icon `sortBy`); in Skewer "Last played", "A to Z", "Recently added" and "Play time".
+  that does nothing there is left out: "Sort by" is missing where the order is fixed (Favorites and Recent in Hearth, Recent in Cauldron and Skewer). "View" opens a window; in Woodpile it has only List and Pictures and switches at once. The ways to sort games are called
+  "A to Z", "Last played" and "Most played" (icon `sortBy`); in Skewer "Last played", "A to Z", "Recently added" and "Play time". Woodpile keeps its own for files
+  ("Newest first", "Oldest first", "By name", "Biggest first").
 - **Look for new games** (icon `lookForGames`) is the one name for scanning in Hearth, Cauldron and Skewer, in every button, row and text, never "Rescan" or "Scan again". In Hearth it scans
   everything on Home, in Recent and in Favorites, and in a platform only that one. Cauldron and Skewer always scan everything.
 - **X on a game, in Hearth and Cauldron:** "How it plays" and "Artwork and name" open small windows. B goes back to the menu, on the row it came from. After
