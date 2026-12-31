@@ -43,8 +43,9 @@ Hearth's and Cauldron's cards for folders).
 
 **Fault in Wildfire (Paul, 31 December):** Android's back gesture does nothing where no step is left, so only Home leads out. `dispatchKeyEvent` hands Android the press of
 KEYCODE_BACK but swallows its release. B does nothing on the start page either. It comes with the rule for closing.
-**Rule for closing, waiting for Paul's yes:** B and Android's back gesture do the same. Where no step is left, Cauldron, Skewer, Woodpile and Wildfire ask first and a second
-one within 3 seconds closes; opened by another app, the first one goes back there. Hearth never closes, Ember's and Roost's settings close at once.
+**Closing an app (decided, in the guide):** with the round for kit 42, Woodpile and Wildfire ask before they close, as Cauldron and Skewer do; B and Android's back gesture
+do the same; opened by another app, the first one goes back there. In Wildfire "This is the first page of the tab" goes. Check in Cauldron and Skewer that the gesture
+shows the words for touch.
 
 **For Hearth after rc28:** in the tour Start sometimes also opens the menu behind it (cards "A game" and "Search and menu"); "Scan again" on a platform without
 games becomes "Look for new games" too (it was missing in the message).

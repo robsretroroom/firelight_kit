@@ -846,9 +846,13 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   stay for 5 seconds. Never show one right before another app takes over the screen: nobody can read it.
 - **A message to finish a step** (`FireKeyMessage`): the same pill with the accent ring and the focus glow round it, and
   the button drawn inside the text as the hint bar's light key, compact. One line, centred, 12 above the hint bar, never
-  takes focus. Cauldron uses it for closing: B always goes back one step; only on the library (or the setup's first step
-  at the very first start) the first B shows "Press [B] again to close Cauldron", and a second B within 3 seconds closes
-  it; on touch the words alone, "Swipe back again to close Cauldron". Home and Return to Hearth leave without it.
+  takes focus. It is the message for closing an app, see the next point.
+- **Closing an app:** B and Android's back gesture always do the same and go back one step. In Cauldron, Skewer, Woodpile and Wildfire, where no
+  step is left (the first screen, a tab's first page in Wildfire, or the setup's first step at the very first start), the first one shows
+  "Press [B] again to close Cauldron", by touch the words alone, "Swipe back again to close Cauldron", and a second one within 3 seconds
+  closes the app. If another app opened it (a link, a file), the first one goes back there at once. Home and Return to Hearth leave without
+  the message. Hearth never closes. Ember's and Roost's settings close at once. Each app tests it with B and with a real back gesture
+  (press and release of `KEYCODE_BACK`).
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
 - **Empty screens:** centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
