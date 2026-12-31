@@ -46,6 +46,14 @@ The four sentences for the guide (Skip, Confirm button, time on 4:3, dashes) wai
 - **The theme pill** in line with the title: Wildfire.
 - **Lines of dashes in licences** are left out: all but Wildfire, which stops removing indents instead. The kit takes this over with the next kit.
 
+**Also in Hearth's next version (Paul, 31 December), only words:**
+
+- Button help: "Start: menu", and "Select: quick menu" where the quick menu is on, in place of "Start: settings".
+- The "Switch button" is gone. Root access: "Optional. Lists running apps and closes them." After allowing it: "Root access granted." The question and the message
+  when root is turned off and the setup's card "Root access" lose the name too.
+- One name for scanning, "Look for new games", as in Cauldron and Skewer, in place of "Rescan", "Rescan all platforms", "Rescan this platform", "Scan every platform
+  again", "Sync · 112" and "then press Rescan" on the empty Home. The message afterwards also counts games that are gone, as "Sync" does today.
+
 ## New quick access menus (undecided)
 
 **Ask Paul again after the next round of test versions.** Nothing of it is built or promised, and no app gets a message about it before his yes.
@@ -53,7 +61,7 @@ The plan and its pictures are in his `firelight-menus.zip` (31 December); ask hi
 Hearth's quick menu goes from six tabs to four, Wildfire's long tab becomes two, Skewer's Start menu goes from nine rows to four.
 
 - **Suggested:** after the full 0.3.0, one app at a time: Wildfire, Skewer, Hearth. Each first builds the test "every action can be reached" on today's menus.
-  Only Hearth's out-of-date texts (section 3.6: "Switch button", "Start: settings", one name for scanning) could go into the coming round; he hasn't decided that either.
+  Hearth's out-of-date texts are decided and stand in the list of the extra round above.
 - **To correct in the plan:** Skewer keeps "Build all" in the menu held upright, and sounds, animations and vibration over a game; its Brightness is a new feature of
   its own. Wildfire's button for "Allow restricted settings" moves to Settings before the tab goes. Hearth's "Look for new games" also counts games that are gone.
   The new rule for the guide has to allow for what stands in Settings.
