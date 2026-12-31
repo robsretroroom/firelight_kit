@@ -37,6 +37,9 @@ Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wild
 - **Cauldron's tests** `realPauseSlotsFinger` and `inTheGameOnTheClassic` fail now and then: the cause has to be proven, the check never loosened.
 - **Decided:** Cauldron's artwork window may cover the bar on low screens.
 
+**For Skewer after rc14:** the hint on the tour's first card says "A Next"; the button keeps "Start the tour" (Skewer asked, the guide says so).
+**For the comparison:** the learned "Confirm button" card has four wordings. One for all: "A confirms. Press here to change it" (Hearth, Wildfire).
+
 **For Hearth after rc28:** in the tour Start sometimes also opens the menu behind it (cards "A game" and "Search and menu"); "Scan again" on a platform without
 games becomes "Look for new games" too (it was missing in the message).
 
