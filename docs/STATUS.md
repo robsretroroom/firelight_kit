@@ -4,42 +4,47 @@ Up to date on 31 December 2026. How this chat works is in `CLAUDE.md`.
 
 **Newest kit: 41 (`d5612c8`),** on `main` since 31 December. Tried in Ember on `kit-41-test`: 203 tests passed, nothing released. Paul has the seven messages.
 Every app has its `CLAUDE.md` (Skewer: `AGENTS.md`) and `docs/STATUS.md` on its work branch; new chats start with those files.
-**The way to the full versions:** the round now running, the full check of all seven, then one more round with kit 42 and the new menus. If everything still fits, the
+**The way to the full versions:** the full check of all seven is done; now one more round with kit 42 and the new menus. If everything still fits, the
 full versions follow in the order under "Open", each on Paul's word. Hearth, Cauldron, Skewer, Wildfire and Woodpile always stop before a release that changes backups.
 
 ## The apps
 
 | App | Newest test version | Kit | Checked here |
 |---|---|---|---|
-| Hearth | 0.3.0-rc27 (`bedf19e`) | 41 | yes |
-| Cauldron | 0.3.0-rc25 (`d9365855`) | 41 | yes |
-| Wildfire | 0.3.0-rc15 (`e3f929f`) | 41 | yes |
-| Woodpile | 0.3.0-rc8 (`f1d1dfa`) | 41 | yes |
-| Ember | 0.3.0-rc17 (`ea0d7bd`) | 41 | yes |
-| Skewer | 0.3.0-rc13 (`f336043a`) | 41 | yes |
-| Roost | 0.3.0-rc6 (`de49eab`) | 41 | yes |
+| Hearth | 0.3.0-rc28 (`d49a3ca`) | 41 | yes |
+| Cauldron | 0.3.0-rc26 (`66feaf1e`) | 41 | yes |
+| Wildfire | 0.3.0-rc16 (`5f48808`) | 41 | yes |
+| Woodpile | 0.3.0-rc9 (`b21eb47`) | 41 | yes |
+| Ember | 0.3.0-rc18 (`ba483c6`) | 41 | yes |
+| Skewer | 0.3.0-rc14 (`4b7bc608`) | 41 | yes |
+| Roost | 0.3.0-rc7 (`65b1804`) | 41 | yes |
 
 All are pre-releases. Nothing of 0.3.0 is merged into an app's main branch; that and the full release wait for Paul.
 
-## The round now running
+## The round before kit 42: finished
 
-All seven versions with kit 41 are checked together (31 December): releases, tests, code and pictures. Nothing near backups, saves, files or locking changed.
-Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wildfire rc16, Woodpile rc9, Ember rc18, Roost rc7. Still kit 41. What they bring:
+Hearth rc28, Cauldron rc26, Skewer rc14, Wildfire rc16, Woodpile rc9, Ember rc18, Roost rc7, all with kit 41, checked together on 31 December: releases, checksums, runs, every code
+change, and the pictures side by side (16:9, 4:3, square, phones; setup, tour, windows, settings, licences, search, menus). Nothing near backups, restoring, saves, files or locking changed,
+only the words of a few rows. Nothing was tried on a device.
 
-- **Setup:** the last step's button always in the accent (Cauldron, Skewer), "Skip" always glass (Roost); "Confirm button" alone is a card (Cauldron, Skewer); the folders in
-  Cauldron are cards; Hearth's texts as in the kit; "Make it yours" in Skewer. Windows inside the setup show no hints (they lay on "Next": Skewer, Woodpile, Roost, Wildfire).
-- **Windows:** "A Close" where Close is the only button, else "B Back" (Skewer, Wildfire).
-- **Tour:** "Next" at the far right of the card (Skewer, Woodpile, Roost); "Start Skip tour" in Hearth's card.
-- **A tap on the hint "A"** presses what had the focus last (Hearth; the others do it).
-- **Licences:** no lines of dashes (all but Wildfire and Woodpile, which are done).
-- **Hearth's words:** "Start: menu" and "Select: quick menu" in the button help; no "Switch button"; one name for scanning, "Look for new games", and its message counts
-  games that are gone.
-- **Cauldron's tests** `realPauseSlotsFinger` and `inTheGameOnTheClassic` fail now and then: the cause has to be proven, the check never loosened.
-- **Decided:** Cauldron's artwork window may cover the bar on low screens.
+**Found in this check (suggested to Paul on 31 December, his yes is still missing):**
+- Faults: a message in the setup lies on the edge of the large buttons (Hearth, Cauldron, Cauldron's close message too; it needs 84 from the lower edge); a tap on the hint "A" in a window opened by
+  finger may press the page behind (Cauldron, Skewer: read in the code only, each app gets a test for it).
+- Setup: the learned confirm button has an ember only in Cauldron, and Skewer has a fourth wording ("Set to A. Press to choose another"); "Choose a folder" in Cauldron has no coal, "Games folder" in Hearth
+  has one; "Almost ready" (Cauldron, Skewer) and "Almost there" (Woodpile, Roost); the window that waits for the button has two titles and five texts; in Wildfire's question for the letter the other
+  letter has no coal; the cards stand 12 apart from top to bottom in Woodpile and Roost, 24 in the others (held sideways).
+- Tour: "Back" and "Skip tour" are quiet in Hearth and Wildfire, glass in the others; the last card still says "Start Skip tour" in Woodpile and Roost; on a wide screen by touch Skewer has the button
+  "Skip tour" beside the hint, Cauldron only the hint.
+- Windows: the second button is quiet in Hearth, Wildfire and Skewer, glass in Woodpile and Roost.
+- Settings: "About this setting" is wider in Woodpile and Roost than 244; the themes have no second line there and in Cauldron; Roost's card "Combination" opens "Button combination", Skewer's "Saves" opens
+  "Players and saves".
+- Words: "Nothing found" has three sentences in Hearth, Cauldron and Skewer; Woodpile's own licence and Cauldron's say "(c)" and "(C)".
+- Game page: the play sign is filled in Hearth, an outline in Cauldron and Skewer; on 4:3 Cauldron writes the facts' names in capitals.
+- Settled: Cauldron hides the tab Favorites when it is empty; Skewer's builds run in a service of their own, so closing doesn't end them.
 
 **For Skewer after rc14:** the hint on the tour's first card says "A Next"; the button keeps "Start the tour" (Skewer asked, the guide says so).
 **All apps with that card:** the learned "Confirm button" says "A confirms. Press to change" (in the guide).
-**Roost rc7 is out** (not checked yet; Cauldron rc26 is still being built). In its setup the combination window keeps its hints (the ring for holding B is there) and the
+**Roost:** in its setup the combination window keeps its hints (the ring for holding B is there) and the
 setup's buttons are hidden until it closes. Decided: the one exception, in the guide.
 **Tour:** Start only ends it, on every card. Skewer's card "Search and menu" says "Start Menu" and opens the menu today: that goes. Cards that explain the
 menu say "After the tour, Start opens the menu" (Hearth, Cauldron, Skewer).
@@ -51,7 +56,6 @@ the focus on the row that was found, as in Skewer. Wildfire and Hearth are right
 
 **Small points for the round with kit 42 (decided, 31 December):**
 - Hearth and Skewer: the words of an empty Favorites and Recent (in the guide). Hearth has them in two places, Showcase and the other views; an empty platform keeps "No games found".
-  To check: what Cauldron shows after the last favorite is removed.
 - Hearth: the hint for B says "Platforms" in every view, not "Systems", and the setting "Start screen" offers "Platforms" and "Library". "System" stays where it means Android
   or the settings page.
 - Cauldron: the bar of a game's page shows "X Options" too, in the order A, X, Y, B. The guide wins over the drawing here.
