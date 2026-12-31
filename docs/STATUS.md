@@ -38,14 +38,17 @@ Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wild
 - **Decided:** Cauldron's artwork window may cover the bar on low screens.
 
 **For Skewer after rc14:** the hint on the tour's first card says "A Next"; the button keeps "Start the tour" (Skewer asked, the guide says so).
-**For the comparison:** the learned "Confirm button" card has three wordings. One for all: "A confirms. Press to change" (as in Woodpile and Roost, and on
-Hearth's and Cauldron's cards for folders).
+**All apps with that card:** the learned "Confirm button" says "A confirms. Press to change" (in the guide).
+**Roost rc7 is out** (not checked yet; Cauldron rc26 is still being built). In its setup the combination window keeps its hints (the ring for holding B is there) and the
+setup's buttons are hidden until it closes. The guide says no hints and dimmed buttons: Paul decides whether that becomes an exception.
+**Tour:** Start only ends it, on every card. Skewer's card "Search and menu" says "Start Menu" and opens the menu today: that goes. Cards that explain the
+menu say "After the tour, Start opens the menu" (Hearth, Cauldron, Skewer).
 
 **Fault in Wildfire (Paul, 31 December):** Android's back gesture does nothing where no step is left, so only Home leads out. `dispatchKeyEvent` hands Android the press of
 KEYCODE_BACK but swallows its release. B does nothing on the start page either. It comes with the rule for closing.
-**Closing an app (decided, in the guide):** with the round for kit 42, Woodpile and Wildfire ask before they close, as Cauldron and Skewer do; B and Android's back gesture
-do the same; opened by another app, the first one goes back there. In Wildfire "This is the first page of the tab" goes. Check in Cauldron and Skewer that the gesture
-shows the words for touch.
+**Closing an app (decided, in the guide):** with the round for kit 42, Woodpile and Wildfire ask before they close. In Wildfire "This is the first page of the tab" goes, and
+B no longer stops a loading page. Cauldron and Skewer change "Swipe back again" to "Go back again". Skewer ends its task when it closes and Cauldron finishes: check that builds
+and copying carry on.
 
 **For Hearth after rc28:** in the tour Start sometimes also opens the menu behind it (cards "A game" and "Search and menu"); "Scan again" on a platform without
 games becomes "Look for new games" too (it was missing in the message).
@@ -65,14 +68,16 @@ Woodpile gets the words "View" and "Sort by".
 - **Also decided:** "How it plays" is the name in Hearth and Cauldron. Wildfire's quick menu no longer opens on the tab used last.
 - **Skewer's Brightness comes too (decided),** as the last point of its message: a slider in "Display", first row, under "This device", locked at first. Only for the
   running game, no permission, not remembered, so nothing new is saved. A second screen with "Match main screen brightness" follows Android's own value today
-  (`CompanionPage.systemBrightness`) and has to be told. If it causes trouble, Skewer leaves it out and releases the rest.
+  (`CompanionPage.systemBrightness`) and has to be told. Skewer leaves it out and releases the rest if it needs a
+  permission, changes Android's own brightness, stays after the game is closed, or makes any other test fail.
 - **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text for his yes; kit 42 with the faults noted for it and two
-  icons; then the messages. Each app first builds the test "every action can be reached" on today's menus and only then moves rows.
+  icons; then the messages. Each app first builds the test "every action can be reached" on today's menus: it lists every action by name and passes only
+  if each can be reached by touch and with a controller. Only then it moves rows; afterwards the only names missing are those on Paul's list.
 - **The corrections to the first version are in it.** Still to correct in the second:
-  - The ways to sort have different names: "Name" (Hearth), "A–Z" (Cauldron), "A to Z" (Skewer); "Recent" in Cauldron is "Last played" in the other two. One set for all.
+  - Names for sorting: "A to Z", "Last played", "Most played", in every app that has that way to sort. Skewer keeps its two extra ones. A saved choice stays.
   - Cauldron: with one core there is no row "Core", so "How it plays" can't show the core as its value. "Start fresh" and "Core" keep the line under them.
     Its drawing shows the page's old hints behind the open menu; "A Select" and "B Back" are right.
-  - Favorite no longer closes the menu: on the tab Favorites the game goes away behind it, so the focus needs a place when the menu closes (Hearth, Cauldron).
+  - Favorite: the menu stays open. If the game is gone from the list when it closes, the focus goes to the game that took its place, else to the one before it, else to the tab.
   - Woodpile: the card "Files" in the settings also says "Order"; so does the round button say "Show as a list". Its "View" switches at once, elsewhere it opens a
     window: the guide needs that exception.
 

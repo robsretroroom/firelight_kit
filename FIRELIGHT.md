@@ -263,8 +263,9 @@ Every screen, in every app:
    stops on a hint**: it has the button itself. The same goes for the L1/R1 keys beside tabs.
    **A hint's touch area is as high as the bar (56)** and reaches halfway to the next hint (`FireBottomBar` does it for every hint with an
    `onClick`). Nothing looks different. **A tap on the hint "A"** presses the item that had the focus last; if there is none, nothing happens.
-   **An open window shows its own hints in the bar,** bright, in place of the page's: "A Select" and "B Back", or "A Close" when Close is its
-   only button. The page's old hints never stand dimmed behind it, because those buttons do nothing then. The window and its dimmed layer
+   While a window is open, it presses only the item with the focus in that window, never something behind it.
+   **An open window shows its own hints in the bar,** bright, in place of the page's: "A Select" and "B Back"; if Close is the only
+   button, only "A Close". Quick menus keep their own rule: "Back" on a row, "Close" on the tabs. The page's old hints never stand dimmed behind it, because those buttons do nothing then. The window and its dimmed layer
    end above the bar. Menus that open from the bar keep it as it is.
    **A hint is only there while its button does something.** While a button is greyed or a row is locked, its hint leaves
    the bar: no "A Select" on a locked row, no "Undo" while there is nothing to undo. It is back as soon as the button
@@ -546,7 +547,8 @@ settings.
   button layout" the button comes from Hearth, and the letter too when Hearth sends one; if it sends none, the app asks for
   it. Until the question is answered, the hints and the value of "Button layout" stay as they were in that app before;
   `confirmLetter` is empty. In the first step of the setup "Confirm button" is a card when it stands alone, half the row wide (held upright
-  as wide as the row). Below Hearth's rows it is a row like them.
+  as wide as the row). Below Hearth's rows it is a row like them. Its line says "Press here, then press the button you use to confirm"
+  before, and "A confirms. Press to change" after, with the printed letter.
 - **Tasks inside a setup step** (keys, firmware, a folder: `FireOptionCard` with `task`) are coals until they are done,
   then lit embers. The next one to do has brighter text than the others, never a ring: only the focus has a ring.
   An alternative beside the tasks ("Use root instead") is as dim, with no ember (`FireOptionCard(quiet = true)`). Ember's
@@ -579,9 +581,9 @@ settings.
   grow): never a part inside it, such as one key of the edit tools or the left half of the Continue card. With a strip of
   buttons it goes around the buttons, not the empty strip, with the same air on every side and clear of the screen edge.
   Next to a web page (Wildfire) the hole ends at the page's edge, and a lit page gets no 12 at all: a white page would shine
-  through as a bright sliver or light up the hints. The matching button in the hint bar glows too. Start skips the tour at any time, and every card
-  shows "Skip tour" in the hints. The one exception is a card that explains the menu itself: there Start may open it, as the card
-  says, and that ends the tour. By touch every card has "Skip tour", except a last card with a button that only ends the
+  through as a bright sliver or light up the hints. The matching button in the hint bar glows too. Start only ends the tour, on every card, in every app;
+  the page behind never gets that press, and every card shows "Start Skip tour" in the hints. A card that explains the menu says "After the tour,
+  Start opens the menu", never only "Start opens the menu". By touch every card has "Skip tour", except a last card with a button that only ends the
   tour ("Start playing"). Where every button also starts something, it stays. The buttons stand in this order: "Back",
   "Skip tour", and "Next" at the far right. In the hints A is always called "Next", also on the first card; only a last card names what A
   does there, such as "Start playing". The card is 400 wide. A tour page that explains with a large picture instead of a
@@ -847,12 +849,17 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **A message to finish a step** (`FireKeyMessage`): the same pill with the accent ring and the focus glow round it, and
   the button drawn inside the text as the hint bar's light key, compact. One line, centred, 12 above the hint bar, never
   takes focus. It is the message for closing an app, see the next point.
-- **Closing an app:** B and Android's back gesture always do the same and go back one step. In Cauldron, Skewer, Woodpile and Wildfire, where no
-  step is left (the first screen, a tab's first page in Wildfire, or the setup's first step at the very first start), the first one shows
-  "Press [B] again to close Cauldron", by touch the words alone, "Swipe back again to close Cauldron", and a second one within 3 seconds
-  closes the app. If another app opened it (a link, a file), the first one goes back there at once. Home and Return to Hearth leave without
-  the message. Hearth never closes. Ember's and Roost's settings close at once. Each app tests it with B and with a real back gesture
-  (press and release of `KEYCODE_BACK`).
+- **Closing an app:** B and Android's back (gesture or button) always do the same and go back one step. This holds in Wildfire too, also while
+  a page loads.
+  - Cauldron, Skewer, Woodpile and Wildfire ask before they close: on the first screen, on the first page of any tab in Wildfire, and on the
+    setup's first step at the very first start.
+  - The first press shows a message for 3 seconds: after B "Press [B] again to close Cauldron", with the printed letter; after Android's back
+    "Go back again to close Cauldron". A second press of either kind in that time closes the app. Any other press or tap takes the message away.
+  - *Closing* only leaves the app. Tabs, downloads, copying and builds carry on as with Home, and nothing is deleted.
+  - *Opened by another app* means with a link or a file. While that page or file is open and no step is left, the first press goes back to
+    that app, without a message. A start from Hearth or the home screen doesn't count. Home and Return to Hearth leave without the message.
+  - Hearth never closes. Ember's and Roost's settings close at once.
+  - Each app tests B and Android's back (press and release of `KEYCODE_BACK`).
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
 - **Empty screens:** centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
