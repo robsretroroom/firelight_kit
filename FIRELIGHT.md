@@ -515,7 +515,9 @@ settings.
   stand under the step, and they stay in the same place in every step.
   **The setup has no hints,** on wide screens too. While a controller is in use, the key that goes back stands in the button "Back", with the
   letter printed on it (28, `HINT_KEY_COMPACT`). Nothing else changes when the controller's first press comes. The focus is always visible.
-  Windows inside the setup show no hints either; the setup's buttons stay behind them, dimmed.
+  Windows inside the setup show no hints either; the setup's buttons stay behind them, dimmed. The one exception is Roost's window for the
+  button combination. It keeps its hints, because the ring for holding B is there, and the setup's buttons are hidden until it closes. No other
+  window does this.
   **Held upright** the logo stands at the top in the middle of every step, 112 high, and grows as in the panel. The steps stand below it as a
   row of embers. The words and the cards stand right above the buttons, near the thumb, with one card per row. Where a step needs the room,
   the logo gets smaller first, then it goes; only then does the step scroll.

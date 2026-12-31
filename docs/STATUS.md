@@ -40,7 +40,7 @@ Paul has one message for each app: Hearth rc28, Cauldron rc26, Skewer rc14, Wild
 **For Skewer after rc14:** the hint on the tour's first card says "A Next"; the button keeps "Start the tour" (Skewer asked, the guide says so).
 **All apps with that card:** the learned "Confirm button" says "A confirms. Press to change" (in the guide).
 **Roost rc7 is out** (not checked yet; Cauldron rc26 is still being built). In its setup the combination window keeps its hints (the ring for holding B is there) and the
-setup's buttons are hidden until it closes. The guide says no hints and dimmed buttons: Paul decides whether that becomes an exception.
+setup's buttons are hidden until it closes. Decided: the one exception, in the guide.
 **Tour:** Start only ends it, on every card. Skewer's card "Search and menu" says "Start Menu" and opens the menu today: that goes. Cards that explain the
 menu say "After the tour, Start opens the menu" (Hearth, Cauldron, Skewer).
 
