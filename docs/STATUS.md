@@ -133,7 +133,7 @@ Woodpile gets the words "View" and "Sort by".
   of the slider windows. *Skewer* (after rc15): "Close" in About, both buttons of "Clear the list?" (on its own list). *Wildfire* (after rc17): "Close" in About and a lone "OK" are in the
   accent, the window after a crash has three glass ones. *Woodpile* (after rc11): "Cancel" while the button is learned, the sliders' "Done", the question about the same name (Skip,
   Replace or Together, Keep both), Stop and Hide while it works, "OK" under the troubles. In the guide since 31 December (Paul's yes): no glass on a window, a tour's card or a tip.
-  Paul has the messages for Cauldron and Roost. Skewer, Wildfire and Woodpile get theirs in one go with everything else, after all seven are checked.
+  Paul pastes nothing before that: when all seven are out, everything is checked here first, then each app gets one message with all of it, Cauldron and Roost too.
 - Roost's three shorter texts for the panel of 244 are fine; Paul has the answer to paste.
 
 ## Open
