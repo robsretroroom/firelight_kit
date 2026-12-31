@@ -49,6 +49,14 @@ opened first, and on the cards R1 opens the first page and L1 the last. Skewer: 
 settings close. Cauldron: its code starts on the first card, to check; and a result of the search in its settings opens the page with
 the focus on the row that was found, as in Skewer. Wildfire and Hearth are right.
 
+**Small points for the round with kit 42 (decided, 31 December):**
+- Hearth and Skewer: the words of an empty Favorites and Recent (in the guide). Hearth has them in two places, Showcase and the other views; an empty platform keeps "No games found".
+  To check: what Cauldron shows after the last favorite is removed.
+- Hearth: the hint for B says "Platforms" in every view, not "Systems", and the setting "Start screen" offers "Platforms" and "Library". "System" stays where it means Android
+  or the settings page.
+- Cauldron: the bar of a game's page shows "X Options" too, in the order A, X, Y, B. The guide wins over the drawing here.
+- Woodpile: the button "Search everywhere" when a folder has no result (in the guide). Kit 42: `FireSearchEmpty` gets room for one button.
+
 **Fault in Wildfire (Paul, 31 December):** Android's back gesture does nothing where no step is left, so only Home leads out. `dispatchKeyEvent` hands Android the press of
 KEYCODE_BACK but swallows its release. B does nothing on the start page either. It comes with the rule for closing.
 **Closing an app (decided, in the guide):** with the round for kit 42, Woodpile and Wildfire ask before they close. In Wildfire "This is the first page of the tab" goes, and
@@ -59,7 +67,7 @@ and copying carry on.
 games becomes "Look for new games" too (it was missing in the message).
 
 **For the next kit:** `FireWideRow` without a button crashes (Cauldron puts a `Spacer` there, no other app has an empty row); a hint with two keys ("L1/R1") needs
-an action for each (until then a tap does what R1 does, as in Ember, Wildfire and Skewer; Cauldron gets that with rc26 or its next version); lines of dashes left out by `fireLicenceText`.
+an action for each (until then a tap does what R1 does, as in Ember, Wildfire and Skewer; Cauldron gets that with rc26 or its next version); lines of dashes left out by `fireLicenceText`; one button in `FireSearchEmpty`.
 The guide on `main` already says all of this.
 
 ## New quick access menus: the next round, with kit 42
@@ -122,9 +130,7 @@ Woodpile gets the words "View" and "Sort by".
 
 ## Later
 
-- **Ideas for the quick menus, not decided,** after 0.3.0 at the earliest: Hearth without the tabs "This game" (it repeats X) and "Shortcuts" ("Rescan" to the
-  Start menu, the rest under Quick settings); Wildfire's "This page" split into "This page" and "Wildfire"; brightness in Skewer's.
-- Android's text size, for all apps together. A search in the settings of every app.
+- Android's text size, for all apps together. A search in the settings of the five apps without one (Paul: after 0.3.0).
 - After the final 0.3.0: `firelight-kit` and `skewer-trial` become `next`. Not before everything is merged, because renaming closes the
   open pull requests.
 - Discord in Hearth: only "Playing <game>", off at first. First check that it lasts while a game runs and that its SDK fits the licence.

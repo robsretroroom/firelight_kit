@@ -872,6 +872,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Empty screens:** centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
   (`FireDimIcon`, `FireDimMark`). Then a serif title, one sentence, and one button that fixes it (it takes focus, `Grow`), optionally a second one. The search
   pages keep the logo in every app.
+  Favorites and Recent without a game say the same in Hearth and Skewer: "No favorites yet", "Press [Y] on a game to add it" with the printed
+  letter, by touch "Hold a game, then tap Favorite" in Hearth and "Tap the star on a game" in Skewer; "Nothing played yet", "Games you play show up here".
 - **Errors:** the same layout, also with a fitting icon or the logo, never a coal. The title says what happened, the sentence what to do; buttons Try
   again and Back. The raw error only behind a Details button. Never a stack trace on screen.
 - **Search (Hearth, Cauldron, Skewer, Woodpile):** the field takes the header's place. Hearth's own keys, shared by all four:
@@ -886,7 +888,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *On the keys:* L1 Shift, R1 Results, A Type, X Delete, Y Space, B Back, Select Clear. R1 is only there with results; Delete, Space and Clear only once something is typed. Shift is L1 on every page for typing.
   - *On a result:* A does the same as in the library, also with "Open game page first", and the hint says "Play" or "Open" to match. X opens the options, L1 goes back to the keys, B closes the search.
   - *Order:* names that begin with the typed letters come first, then the others, each from A to Z.
-  - Woodpile keeps its button for the place ("Everywhere") and its own words.
+  - Woodpile keeps its button for the place ("Everywhere") and its own words. When a search in one folder finds nothing, the box says "Nothing
+    found", "Not in [folder]." and has the button "Search everywhere" below. The controller reaches it from the keys as it reaches a result: to the
+    right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if
+    there is none, back to the letter used last.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
   bar, held upright right above the Menu button, 12 from it and in line with the right edge of the content. 360 wide, as
   high as the entries; a longer menu grows upwards, at most to the header (`FireMenuPanel` at the bottom end of that
