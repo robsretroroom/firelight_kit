@@ -129,7 +129,8 @@ Woodpile gets the words "View" and "Sort by".
 `docs/GUIDE-CHECK.md` on the work branch (134 points on purpose, 355 to correct, 119 unclear, 178 not checked). **The canvas "Firelight check, 31 December" is made and waits for Paul's
 answer:** F1 to F8 faults, L1 to L24 looks, P1 to P7 on purpose, G1 to G24 sentences for the guide, Q1 to Q14 questions, and each app's small points. **His answer so far: Q6, the logos stay.** A row that names Hearth ("Connect Hearth") shows Hearth's real logo, also where the other rows have no icon; Cauldron's setup row still lacks it (B36), and
 the other apps' rows have to be looked up for the messages. All other picks are agreed (31 December). **Kit 43 (`e81ab4d`) is on `main` since 1 January 2027, with the guide,** tried in Ember on `kit-43-test`: 39 new, 216 and 63 old tests passed, five of Ember's pictures
-changed as meant, nothing released. Next: one message for each app, every point of its report ticked off. Open: "STEP 1 OF 4" in the accent is pale on Light (Woodpile's C16), not decided.
+changed as meant, nothing released. **The seven messages are written (1 January) and with Paul:** Hearth rc30, Cauldron rc28, Skewer rc16, Wildfire rc18, Woodpile rc12, Ember rc22, Roost rc10. All but Ember and Roost report before the release. After the reports: check
+each version against its message and `docs/GUIDE-CHECK.md`, point by point. Waiting for Paul's yes: the guide's sentence about the crash page (Cauldron keeps "Back to library"). In the messages: every point of its report ticked off. Open: "STEP 1 OF 4" in the accent is pale on Light (Woodpile's C16), not decided.
  After it: the guide, a kit 43 (the
 tour's dark layer takes taps, one slider window, Hearth's rows in the setup, the search on square screens, the panel 244 wide), then one message for each app.
 
