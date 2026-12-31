@@ -88,7 +88,7 @@ Woodpile gets the words "View" and "Sort by".
   running game, no permission, not remembered, so nothing new is saved. A second screen with "Match main screen brightness" follows Android's own value today
   (`CompanionPage.systemBrightness`) and has to be told. Skewer leaves it out and releases the rest if it needs a
   permission, changes Android's own brightness, stays after the game is closed, or makes any other test fail.
-- **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text for his yes; kit 42 with the faults noted for it and two
+- **The order of work:** check the running round; compare the menus of all apps in every shape; the guide's new text (both done); **now Paul's word "build kit 42"**; kit 42 with the faults noted for it and two
   icons; then the messages. Each app first builds the test "every action can be reached" on today's menus: it lists every action by name and passes only
   if each can be reached by touch and with a controller. Only then it moves rows; afterwards the only names missing are those on Paul's list.
 - **The corrections to the first version are in it.** Still to correct in the second:
@@ -99,7 +99,7 @@ Woodpile gets the words "View" and "Sort by".
   - Woodpile: the card "Files" in the settings also says "Order"; so does the round button say "Show as a list". Its "View" switches at once, elsewhere it opens a
     window: the guide needs that exception.
 
-**The menus compared with the plan, row by row (31 December), suggested to Paul, his yes is still missing:**
+**The menus compared with the plan, row by row (31 December), all decided by Paul, the rules are in the guide:**
 - **Skewer would lose rows:** with "Open game page first" off, in Showcase held upright, on the card Continue and while a game is being built, A doesn't open the game's page. Then nothing leads to
   Game options, Controls, Companion, amiibo, Advanced and Help. So X in the library (also in the search) gets a second row "Game page" whenever A does something else than open it.
 - Skewer: on the page held sideways, X and its hint are gone when no row is left.

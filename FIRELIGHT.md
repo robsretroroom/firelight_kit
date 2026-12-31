@@ -643,14 +643,22 @@ settings.
   the text (`fireLightOutline` tells it); coloured icons stay as they are.
 - **The quick menu's symbol** (`FireIcons.quickMenu`, a screen with the panel open) always means the quick menu, and
   nothing else uses it. The sliders are for settings.
+- **Each button has one job.** X (or holding) is for the focused game, platform or file. Start is for the library or folder and the app. Select is for
+  the device, and in Wildfire also for the page and the browser. In a Skewer game, the quick menu is for the running game. Settings is for what is set
+  once. In Wildfire, X stays Address and Start stays Tabs.
+- **An action leaves a menu only if it has another place in every form:** sideways, upright, 4:3, with a controller and by touch. That place is a button
+  or a tile on the same screen, another menu, the game's page, or Settings.
+- **Quick menus:** a tab with nothing to show isn't there, and L1 and R1 skip it. If a tab goes away while it is open, the menu moves to Quick settings and
+  the focus stays in the menu. Hearth has Quick settings, Running apps, Activity and Notifications. Wildfire has This page, Wildfire (globe), Quick
+  settings and Notifications. On a page it opens on "This page" with the focus on Reload, on the start page on "Wildfire" with the focus on Settings.
 - **What a quick menu says and does,** in Hearth, Wildfire and Skewer: L1 and R1 switch the tabs, and the hints show it. B goes
   first to the tab that is open, so the focus never lands on another one, and from there it closes; Select closes at once.
   The hint for B says so: "Back" on a row, "Close" on the tabs. The
   line under a title says something useful (the battery, the game, the page), never where the menu was opened from. The first
   focus is on something that does something, never on a card that is only read. The game's name is the title where the tab is
-  about a game. What is used most comes first, the way into the app's settings last. Wildfire is the exception: "Settings" is the first row of "This page", and on a page the focus starts below it, on what is used most. The same names as in Settings and in the
+  about a game. What is used most comes first, the way into the app's settings last. In Wildfire "Settings" is the first row of the tab "Wildfire". The same names as in Settings and in the
   other apps: "Rotation lock" (On, Off), "Resume", "Screenshot". The same tab has the same icon in every app: two switches for Quick settings
-  (`switches`), a pulse for Activity (`pulse`), a jump arrow for Shortcuts (`jump`). The clock (`activity`) means time and history.
+  (`switches`), a pulse for Activity (`pulse`). The clock (`activity`) means time and history.
 - **A short choice inside a row** ("Auto", "On", "Off") turns with the focus like the rest of the row: without it the chosen part is
   the text's colour at 20 % on a track at 7 %, with it the chosen part is `onFocus` with `focusFill` words on a track of
   `onFocus` at 10 %. The chosen part never takes the accent: there it would mean "on".
@@ -798,7 +806,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     AND KEYS last. A key's line says where to get it.
   - *New games* get all four kinds of artwork, but only games added from then on: an update starts no search through the whole
     library by itself. For games that are there already there is "Get missing artwork".
-  - *One game* (its menu and the quick menu): "Choose artwork" and "Get again". *One platform* (its page): "Get missing artwork",
+  - *One game* (its menu): "Choose artwork" and "Get again". *One platform* (its page): "Get missing artwork",
     "Get missing details" and "Get again". "Get again" has "Artwork & details" at its right and asks for artwork, details or both.
     For a platform the pictures the player chose or uploaded stay; for one game they are replaced, and the choice says so first:
     "Replaces the pictures you chose yourself too". The message is "Artwork and details updated", or only the one that was asked for.
@@ -836,8 +844,16 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   number selected beside them.
 - **Marking several** in a list (files, games): in place of the icon stands a lit ember when marked and a coal when not. No fill
   behind the row. Names that aren't marked are in `sub`; the focus looks as always. Pictures keep the check mark.
-- **Settings** is the first row of the menu in Hearth, Cauldron, Skewer, Woodpile and Wildfire. In Wildfire the focus starts on
-  Reload while a page is open, because that is used most.
+- **Start menus have this order:** Settings, View, Sort by, Look for new games, Platform settings, Add platform, then what is only there in some cases. A row
+  that does nothing there is left out. "View" opens a window; in Woodpile it has only List and Pictures and switches at once. The ways to sort are called
+  "A to Z", "Last played" and "Most played"; in Skewer "Last played", "A to Z", "Recently added" and "Play time".
+- **Look for new games** scans everything on Home, in Recent and in Favorites, and in a platform only that one.
+- **X on a game, in Hearth and Cauldron:** "How it plays" and "Artwork and name" open small windows. B goes back to the menu, on the row it came from. After a
+  choice in a list the small window is back, on the same row; Hearth's "Launch method" starts the game at once. If "How it plays" would hold only one
+  row, that row stands in the menu itself. Favorite shows On or Off and leaves the menu open. When the game has left the list, the focus goes to the game that
+  took its place, else to the one before it, else to the tab.
+- **X on a game, in Skewer's library** and its search: "Game page" is the second row whenever A does something else than open that page. On the page held
+  sideways X holds only what has no tile there; when that is nothing, X and its hint are gone.
 - **View (Hearth, Cauldron, Skewer):** the second row of the Start menu, below "Settings", and the first row in Settings, Library.
   It shows the current view and opens a window with Grid, List and Showcase (in Hearth also Cards), with a lit ember on the
   current one and coals on the others (`FireViewWindow`; words and icons from `FireView`). It has no buttons: choosing closes it, and
