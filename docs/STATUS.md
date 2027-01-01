@@ -74,11 +74,13 @@ Done three times on 1 January; the canvas "Firelight big check, findings and fix
 20. **Skewer, "Join a room"** from a game's page: Android's round spinner (`RoomsView.java` 155, 277; code only). Over a game it stays as Peanuts has it.
 21. **The chime, every app with updates (Paul's wish, 1 January; the table is on the canvas).** Suggested: it plays for news (found, finished, didn't work), also for the answer to "Check for updates" (silent in all six today), once when a download is finished (silent in all six),
    and for a failure or question that opens by itself (Hearth, Cauldron and Skewer don't). Silent for an answer that only explains a press: "Still downloading" (chimes in Hearth, Cauldron, Skewer, Wildfire), "Press B again" and "Downloading the update" (chime in Wildfire).
-   Also: a version that Woodpile or Roost finds by itself behind an open window is told only a day later. Needs a sentence in the guide, on his yes.
+   Also: a version that Woodpile or Roost finds by itself behind an open window is told only a day later. The sentence is in the guide (Paul's yes, 1 January); the fixes wait for the next versions.
 
 **Paul decides:** "›" after a value (the kit draws it, Hearth and Cauldron don't); "AndroidX and Jetpack Compose" as one licence row; Woodpile's tiles 14 apart (guide 24).
 
-**Taken off the first list, they were wrong:** Hearth's tile "Theme", Skewer's quick menu while it moves and Cauldron's "Skip tour" are decided; a held hint already reacts in the whole height of the bar. Looked at again on Paul's wish: keep the first two; suggested to change "Skip tour" in Cauldron ("Back" and "Skip tour" above, "Next" below), and in Hearth to put it beside "Back" as the others have it. Waits for him.
+**A picture from Paul (1 January), its text is missing:** "Theme page, proposed": Look and sound with a small preview of the theme at the right, in place of "About this setting". No app has that yet. Ask what he wants of it.
+
+**Taken off the first list, they were wrong:** Hearth's tile "Theme", Skewer's quick menu while it moves and Cauldron's "Skip tour" are decided; a held hint already reacts in the whole height of the bar. Looked at again on Paul's wish: keep the first two; **decided (1 January), for the next versions:** change "Skip tour" in Cauldron ("Back" and "Skip tour" above, "Next" below), and in Hearth to put it beside "Back" as the others have it. Cauldron's own status file still says these rows stay as they are: its message has to name this change.
 
 **No picture:** large letters in Hearth, Cauldron, Wildfire, Woodpile, Roost; Light and AMOLED in any shape but 16:9 (a few in Skewer and Ember); settings pages in Cauldron on 4:3, square and phones sideways, in Ember and Wildfire on phones sideways; Hearth's own page after a crash.
 **Not proved:** that each test fails when its fault comes back. That needs a test branch, on his word.

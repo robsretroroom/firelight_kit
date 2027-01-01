@@ -1209,6 +1209,8 @@ make one.
   `Select`. A switch plays `Select` for on and for off.
 - **A keyboard drawn by an app** (Hearth's search) uses the key sounds: `Key`, `KeyDelete`, `KeySpace`, `KeyEnter`.
 - **Notifications of other apps** keep Android's own sound. `Notify` is only for the app's own messages.
+- **The chime is for news:** something was found, is finished or didn't work, also when the player asked for it. An answer that only
+  explains a press stays silent, because the press already made its sound.
 - **The chime plays only while the app is on screen,** never over a running game or another app. What the player started always
   gets an answer. What the app started itself (a search for artwork after a scan, a look for updates) says something only when
   it found something. It has no switch of its own: "Interface sounds" turns it off too.
