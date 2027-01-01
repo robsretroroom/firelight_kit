@@ -936,7 +936,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Messages at the bottom:** a lit ember for what is done, a coal for what failed, nothing where it only explains. One line, two on a narrow screen, 12 above whatever bar is there. Always
   `FireMessage`, never Android's own grey ones, and never a raw error: it says what to do instead, and the raw text goes into the log.
 - **Work that is counted** ("12 of 340") shows as the line under the header and in words in the header, with a breathing ember. Woodpile's job ("Copying 45%") stands beside the time on every page,
-  also over a picture or a video; on a phone in the header at the right.
+  also over a picture or a video; on a phone in the header at the right. Where the title doesn't fit beside it, only the ember and "45%" stand there.
 - **Pictures and videos on the whole screen** (Woodpile) are always on black and in the Dark look, with glass on a dark shade. The bars go away by themselves, any button brings them back.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
