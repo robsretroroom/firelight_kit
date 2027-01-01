@@ -27,7 +27,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For kit 44
 
-- **Point 2, take care:** Hearth hands over its accent darkened on Light already (`accent` of its look, `hearthAccentBase` at a start), old versions too. So `firePal` must not darken by itself: one function of its own for an app's own accent, called once. The contrast for small text is worked out from whatever colour comes, doing it twice changes nothing. Check Flare. Test both ways into each app.
+- **Point 2, take care:** Hearth hands over its accent darkened on Light already (`accent` of its look, `hearthAccentBase` at a start), old versions too. So `firePal` must not darken by itself: one function of its own for an app's own accent, called once. The contrast for small text is worked out from whatever colour comes, doing it twice changes nothing. The function darkens by the same 22 % as Hearth does today, so a colour taken by its name (Skewer, Woodpile, Roost) is exactly Hearth's. Check Flare. Test both ways into each app.
 
 - **The menus (decided by Paul, 1 January):** the Start menu (`FireMenuPanel`) and the menu on X (`FirePopupMenu`) get the same glass in every app that has them (Hearth, Cauldron, Skewer, Woodpile), 82 % solid as
   `pal.onArt()` has it (today 95 % and solid), with a blur: one still of the screen, blurred with `fireBlur` when the menu opens, never `Modifier.blur`. It has to open as fast as now, else solid first and the glass
