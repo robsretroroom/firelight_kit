@@ -57,6 +57,8 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
+- **Windows too low because of the bar: looked for in all seven apps (Paul asked, 1 January).** Only Hearth's artwork window (in its rc31). Windows with pictures exist only there and in Cauldron, whose own goes over the bar. Every other list shows four rows or more and scrolls.
+  Tight, but not by the bar: Wildfire's "Downloads" (two whole rows with its button), "Bookmarks" on 4:3 and square (two) and "History" (three), because its windows begin below the time (`belowTime`, on purpose). Suggested for these lists: begin 12 from the top, one row more. Waits for his answer.
 - **Ember:** the quiet line for an empty clipboard history (Paul, 1 January; it is on Ember's own list). Seen here in rc31: on the G2 with large letters the "Y" on the tour's key "Select" all but touches the word (`tour_edit_g2_large_controller`); where there is less than 2 between them it should go, as on the lower keys.
 - **Kit, for the next version (reported by Paul, 1 January, in Woodpile rc31): a Start menu that doesn't fit whole moves down a little right after it opens.** `FireMenuRows` knew its rows' heights only after the first picture, since kit 43, so in every app that uses it. Fixed and tested on the branch `kit-beta` (`e8117f2`), comes with the next version, not rc31 (Paul, 1 January). If an app reports the jump in rc31: known.
 - **The blurred glass looks good on his handheld (Paul, 1 January, Woodpile rc31).**
