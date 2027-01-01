@@ -31,6 +31,9 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
   `pal.onArt()` has it (today 95 % and solid), with a blur: one still of the screen, blurred with `fireBlur` when the menu opens, never `Modifier.blur`. It has to open as fast as now, else solid first and the glass
   fades in. Solid on AMOLED, over a game and over a web page (so Wildfire's small menu stays solid). Hearth draws its X menu itself. Show Paul Light before any app gets it. For the guide, in the same go: "The Start menu
   and the menu on X are the same blurred glass, 82% solid: a still of the screen behind them, blurred once when they open. They are fully solid on AMOLED, over a game and over a web page."
+- **A preview of the theme (decided by Paul, 1 January; his picture "Theme page, proposed"):** in all seven apps, in Look and sound, the panel at the right shows a small picture of the app in the theme of the row that has the focus, in place of "About this setting": "PREVIEW · LIGHT", the picture, one sentence.
+  Each app has its own picture, in the chosen accent. Only on the four theme rows; where there is no panel, no preview. The second lines stay the guide's ("Light background" ...), the hint keys stay light. Suggested: "Follow system" is half Light, half Dark; a row that Hearth locks keeps "Set in Hearth".
+  The guide's sentence goes in with the kit.
 - `FireSettingRow` gets `onLockedTap`: a tap on a row that Hearth locks says "Hearth sets this". Ember's message forgot it; Wildfire catches the tap itself until then.
 - `FireScrollTabs` keeps the open tab whole when the row gets narrower (a sign beside the time). Hearth and Cauldron too.
 - `FireTile` takes a smaller size for a name with a word too long for it. Hearth draws it itself until then (`HearthTileSmallName`).
@@ -77,8 +80,6 @@ Done three times on 1 January; the canvas "Firelight big check, findings and fix
    Also: a version that Woodpile or Roost finds by itself behind an open window is told only a day later. The sentence is in the guide (Paul's yes, 1 January); the fixes wait for the next versions.
 
 **Paul decides:** "›" after a value (the kit draws it, Hearth and Cauldron don't); "AndroidX and Jetpack Compose" as one licence row; Woodpile's tiles 14 apart (guide 24).
-
-**A picture from Paul (1 January), its text is missing:** "Theme page, proposed": Look and sound with a small preview of the theme at the right, in place of "About this setting". No app has that yet. Ask what he wants of it.
 
 **Taken off the first list, they were wrong:** Hearth's tile "Theme", Skewer's quick menu while it moves and Cauldron's "Skip tour" are decided; a held hint already reacts in the whole height of the bar. Looked at again on Paul's wish: keep the first two; **decided (1 January), for the next versions:** change "Skip tour" in Cauldron ("Back" and "Skip tour" above, "Next" below), and in Hearth to put it beside "Back" as the others have it. Cauldron's own status file still says these rows stay as they are: its message has to name this change.
 
