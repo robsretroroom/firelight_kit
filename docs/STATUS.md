@@ -57,8 +57,9 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
-- **Hearth, Cauldron (reported by Paul, 1 January): the loading line while artwork is searched.** It goes over the whole width, in Hearth also over open windows (`Overlays` in `AppRoot.kt` is drawn after `DialogHost`) and through the settings' tabs, and the pill covers the tabs of a list. My big check missed it.
-  Suggested, waits for his yes: no line and no pill for counted work, but Woodpile's sign in every shape: a breathing ember with "Artwork 48 of 112" in the header beside the search and the time, only "43%" where that has no room, behind every window. A tap on it opens a small window with "Stop"; a controller stops it in the menu as today. Downloads in Hearth the same. The guide's sentences about counted work and the pill change then.
+- **Hearth, Cauldron, Woodpile, after rc31 (Paul's yes, 1 January): one sign for running work,** `mockups/24-work-sign.jpg` and "Work that is counted" in the guide. The loading line and the pill go (Hearth: `Overlays` in `AppRoot.kt`, drawn over the windows; Cauldron: `BusyLine` in `Library.kt`; Woodpile: `Line` in `Root.kt` for counted jobs), in Hearth the card of a download too.
+  Perhaps as a part of the kit, from Woodpile's `JobSign`. Pictures in every shape, over tabs, with a window open, and the longest words.
+- **Hearth (reported by Paul, 1 January): the window for the artwork is too low,** not even one cover stands whole in it. Since rc27 it leaves the bar free (56 less). Like Cauldron's it may cover the bar (Paul decided that there on 31 December). Message for rc31 given to him.
 - **Every app whose tests are still slow with `QuickClock`:** `testing/FreshFrames.kt` too (found by Woodpile's chat: 3 minutes in place of 22). Not while an app is building.
 - **Wildfire (found in rc31, older):** a permission that is given says "On" in "Access", the other apps say "Allowed" (`Settings.kt`, "Notification access" and the rows of `Ask`). "Default browser" is no permission and keeps "On" and "Off".
 - **Ember: "Follow system"** is in rc31 after all (Paul, 1 January, 19:39); the details stand in `rounds/rc31.md`, and the guide says "Every app has all four".

@@ -215,7 +215,7 @@ Hearth moved first. What it found that holds for every app:
 - **Boards are not real size.** They are drawn at 1280 × 720; a handheld gives the apps about 830 × 467 units, so
   everything is larger there. Fit sizes to the app's own screen instead of copying the boards.
 - **Fewer columns when narrow:** three tiles in a row below 700 units, so names don't break in the middle of a word.
-- **Nothing covers the content or the hints:** a status pill ("Finding artwork…") sits in the header; a menu next to
+- **Nothing covers the content or the hints:** the sign for running work sits in the header (see "Work that is counted"); a menu next to
   an item stops above the hint bar.
 - **Room to scroll:** a focused item is scrolled into view with 26 units of air (`FireSpec.LIST_AIR`), so its glow isn't cut off.
 - **Background work started while a class is being built waits until it is complete** (a rare crash at launch in
@@ -886,7 +886,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   that does nothing there is left out: "Sort by" is missing where the order is fixed (Favorites and Recent in Hearth, Recent in Cauldron and Skewer). "View" opens a window; in Woodpile it has only List and Pictures and switches at once. The ways to sort games are called
   "A to Z", "Last played" and "Most played" (icon `sortBy`); in Skewer "Last played", "A to Z", "Recently added" and "Play time". Woodpile keeps its own for files
   ("Newest first", "Oldest first", "By name", "Biggest first").
-- **B always goes back,** also while artwork is searched; "Stop" stands in the header for a finger and in the menu.
+- **B always goes back,** also while artwork is searched; "Stop" is behind the sign in the header for a finger, and in the menu.
 - **Look for new games** (icon `lookForGames`) is the one name for scanning in Hearth, Cauldron and Skewer, in every button, row and text, never "Rescan" or "Scan again". In Hearth it scans
   everything on Home, in Recent and in Favorites, and in a platform only that one. Cauldron and Skewer always scan everything.
 - **X on a game, in Hearth and Cauldron:** "How it plays" and "Artwork and details" open small windows, with the game's name below the title. B goes back to the menu, on the row it came from. After
@@ -939,8 +939,9 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **A tip** stands 12 above the bar, at most 640 wide, solid, with "Later" and one main button. The page's hints stay.
 - **Messages at the bottom:** a lit ember for what is done, a coal for what failed, nothing where it only explains. One line, two on a narrow screen, 12 above whatever bar is there. Always
   `FireMessage`, never Android's own grey ones, and never a raw error: it says what to do instead, and the raw text goes into the log.
-- **Work that is counted** ("12 of 340") shows as the line under the header and in words in the header, with a breathing ember. Woodpile's job ("Copying 45%") stands beside the time on every page,
-  also over a picture or a video; on a phone in the header at the right. Where the title doesn't fit beside it, only the ember and "45%" stand there.
+- **Work that is counted, and a download** (from the version after 0.3.0-rc31 on): one small sign in the header, the same in every app and shape: a breathing ember with a few words ("Artwork 48 of 112", "Copying 45%"), beside the search and the time.
+  Where the words don't fit beside the title or the tabs, and on a phone held upright, only the ember and "43%". No line, no pill and no card; it covers nothing and stays behind every window. Woodpile shows it over a picture or a video too. A tap on it opens a small window with
+  what is going on and "Stop"; a controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
 - **Pictures and videos on the whole screen** (Woodpile) are always on black and in the Dark look, with glass on a dark shade. The bars go away by themselves, any button brings them back.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
