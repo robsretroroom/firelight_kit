@@ -24,14 +24,14 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
 
 ## The Firelight kit
 
-29 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer, Woodpile and Roost: `firelight` beside their UI code), the same in every app apart
+31 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer, Woodpile and Roost: `firelight` beside their UI code), the same in every app apart
 from the package line. Use them; do not rebuild their parts by hand. They only draw: none of them is focusable or
 decides where focus goes. Each app passes `focused` and puts its own focus handling in the modifiers, as today.
 
 | File | What it holds |
 |---|---|
 | `FireSpec.kt` | Every measurement: focus (GROW 4, RING 1, GLOW 8, INNER_RING 2, REACH 12), GAP 24, EDGE 12, header and hint bar 56, corner radii, focus time. |
-| `FirePalette.kt` | `FirePal`, every colour of Dark, Light and AMOLED; `firePal(mode, accent)`; `fireModeOf(name, isDark)` for Hearth's theme names. |
+| `FirePalette.kt` | `FirePal`, every colour of Dark, Light and AMOLED; `firePal(mode, accent)`; `fireModeOf(name, isDark)` for Hearth's theme names. `fireAccent(mode, accent)` makes an app's own accent darker on Light, once, before `firePal`; `pal.accentText` is the accent for small text. |
 | `FireFocus.kt` | `Modifier.fireFocus(...)`: the one focus look of every app, `Grow` or `Dense`; `fireFocusFill` and `fireInk` fade the fill and the text with it; `fireLongName` scrolls a cut-off name by. |
 | `FireSurfaces.kt` | `fireGlass`, `fireSolid`, `FireBackdrop` (background, artwork, warm light), `FireEmberDot`, `fireBlur` (the blur of every background), `FireVeil` with `FirePictureSpec` (the veil over a picture of one's own). |
 | `FireHints.kt` | `FireHintRow`: hints that are measured, never guessed: the gaps close first, then hints go by priority. `fireInOrder` puts them in the order of every bar. |
@@ -44,7 +44,9 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireSlider.kt` | `FireSliderDialog`, the window for a value, `fireSliderHints`, `fireSliderStep`, `fireSliderWord`, and `FireSliderBar` alone. |
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
 | `FireStates.kt` | `FireLoadingLine` (`byClock = true` where two apps show it one after the other, so its light doesn't jump), `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimIcon`, `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
-| `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item), `FireMenuRows` (the rows of both, ending within a row where more follow). |
+| `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item), `FireMenuRows` (the rows of both, ending within a row where more follow). `firePopupPlace` says where the small menu stands. |
+| `FireStill.kt` | The blurred glass of both menus: one still of the screen behind, blurred once. `FireStill.test` makes it the same in every picture test. |
+| `FireTheme.kt` | `FireTheme` (the four themes with their words), `FireThemePanel` (their preview beside the settings) and `FireSettingWords` (the second lines of the settings that several apps have). |
 | `FireSetup.kt` | `FireSetupFrame`, `FireSetupBar` and `FireSetupUpright` (its buttons, and the frame held upright, for a step an app draws itself), `FireOptionCard`, `FireSetupRows` (rows in one box), `FireHearthWords`, `fireSetupFlame`. |
 | `FireSplash.kt` | `FireSplashSpec` (Hearth's timing and sizes) and `FireSplashFrame`; each app's logo animation goes inside. |
 | `FireTour.kt` | `FireTourVeil` (dimmed layer with a hole 12 larger than the item; `hole = FireTourSpec.HOLE_ROW`, 2, for a row of a list) and `FireTourCard`. |
@@ -970,6 +972,9 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     don't fit in one line it says "Everywhere"). The controller reaches it from the keys as it reaches a result: to the
     right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if
     there is none, back to the letter used last.
+- **The Start menu and the menu on X are the same blurred glass, 82% solid:** a still of the screen behind them, blurred once when they open. They are fully solid on AMOLED, over a game and over a web page.
+  The kit does it (`FireMenuPanel`, `FirePopupMenu`): until the still is there the menu is solid in the same colour, so it opens at once. Over a game or a web page the app passes `overContent = true`. An app
+  never blurs by itself and never draws a menu's surface itself.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
   bar, held upright right above the Menu button, 12 from it and in line with the right edge of the content. 360 wide, as
   high as the entries; a longer menu grows upwards, at most to the header, and ends within a row, right below its words, so it shows that it goes on (`FireMenuRows`). A row's value is quiet
@@ -987,7 +992,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   close))`, with the card or panel beside it in the same parent, not inside it.
 - **Long-press:** each app keeps its own long-press and decides what is in its menu; where long-press already means
   something (Ember's accents, selecting text on a web page) it keeps that meaning. Where an app shows a menu, it uses
-  the shared look: a small solid card next to the item, 300 wide, with its name, list rows with icons, focus on the first row. Where there is no room beside the item (narrow screens) it stands in the middle.
+  the shared look: a small card next to the item, 300 wide, with its name, list rows with icons, focus on the first row. Where there is no room beside the item (narrow screens) it stands in the middle (`firePopupPlace`).
 - **Find bar (Wildfire):** in the frame, under the header, without a band or a line of its own, the same field as search, "3 of 12",
   up and down, Close.
 - **A download looks the same in every app** (`FireDownloading`; on a settings row `FireSettingRow(download = …)`): the name
@@ -1065,6 +1070,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   What only one app has comes after them.
 - **The app's own licence** names the owner as "Copyright © 2026 Paul Ghimboasa (Rob's Retro Room)" in every app. Cauldron keeps its words about Lemuroid after it.
 - **The themes** in "Look and sound" have a second line in every app: "Light background", "The default", "True black", "Switches with Android".
+- **The preview of a theme:** on the four theme rows the panel at the right shows a small picture of the app in that theme and the chosen accent, in place of "About this setting" (`FireThemePanel`). Where there is no panel,
+  there is no preview. While Hearth sets the theme, the panel says "Set in Hearth" as on every locked row.
+- **The accent on Light** is the same in every app: an app darkens only its own accent, with `fireAccent`, also when it took just its name from Hearth. A colour that Hearth sends (its look, `hearthAccentBase`) is darkened already and goes
+  into `firePal` as it is. Small text in the accent ("STEP 1 OF 4", "CONTINUE") takes `pal.accentText`, which is dark enough to read.
 - **The game page** (Hearth, Cauldron, Skewer) has the filled play sign on "Play" and "Continue" (`iconFilled`), and the names of its facts are written "Release date", never in capitals, in every shape.
 - **Licences:** one form in every app, the kit's page `FireLicences` (lines made only of dashes or equals signs are left out, with an
   empty line in their place; no word changes): one row for each part, with its text beside it; all parts of AndroidX and Jetpack Compose may share one row. On a narrow screen the list comes
@@ -1286,6 +1295,7 @@ decides where focus is. When a change to the look seems to need a change in beha
   - Also the same everywhere: "Theme", as rows in the order Light, Dark, AMOLED, Follow system; "Accent colour";
     "Vibration"; "Animations", a switch (Ember follows Android instead); "Button layout"; "Controller" (Auto, On, Off).
     "Match Hearth" and "Use Hearth's button layout" are on the Hearth page. "Run the setup again" asks nothing, because nothing gets lost.
+  - The line under such a setting is the same too (`FireSettingWords`). An app where it does something else keeps its own (Ember's vibration is on each key).
 - **Same order everywhere,** as far as an app has the rows. A group that only one app has stands above the shared ones, unless this list says otherwise.
   - *Hearth:* one group "Hearth": Match Hearth, Use Hearth's button layout, Hearth folder, then the app's own rows.
   - *Look and sound:* Theme, Accent colour, the app's own groups, then "Sound and feel": Interface sounds, Sound volume, Vibration, Animations.

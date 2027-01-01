@@ -99,13 +99,13 @@ fun FireThemePicture(app: FireApp, theme: FireTheme, accent: Color, pal: FirePal
         val name = androidx.compose.ui.text.TextStyle(fontFamily = serif, fontSize = 10.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, color = p.text)
         val clock = name.copy(fontSize = 30.sp)
         fun say(t: String, x: Float, y: Float, s: androidx.compose.ui.text.TextStyle) = drawText(words.measure(t, s, density = Density(1f, 1f)), topLeft = Offset(x, y))
-        drawRect(p.bg)
+        drawRect(p.bg, size = Size(W, H))
         if (p.warmth > 0f) drawRect(Brush.radialGradient(0f to p.lightNear.copy(alpha = p.warmth), 0.6f to p.lightFar.copy(alpha = p.warmth / 3f), 1f to Color.Transparent, center = Offset(W / 2, H * 1.1f), radius = W * 0.95f), size = Size(W, H))
         if (app != FireApp.Roost) say(app.name, 11f, 6f, name)
         when (app) {
             FireApp.Hearth -> home(p)
             FireApp.Cauldron -> covers(p, 30f, 44f)
-            FireApp.Skewer -> { continued(p); covers(p, 36f, 36f, 64f, false) }
+            FireApp.Skewer -> { continued(p); covers(p, 33f, 33f, 66f, false) }
             FireApp.Ember -> keyboard(p)
             FireApp.Wildfire -> browser(p)
             FireApp.Woodpile -> files(p)

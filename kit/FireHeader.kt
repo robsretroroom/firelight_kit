@@ -485,7 +485,9 @@ fun FireScrollTabs(
             val shown = info.visibleItemsInfo.find { it.index == at } ?: return@collectLatest
             val start = shown.offset - (if (at > 0) fadePx else 0f) - info.viewportStartOffset
             val end = shown.offset + shown.size + (if (at < tabs.lastIndex) fadePx else 0f) - info.viewportEndOffset
-            val by = if (start < 0) start else if (end > 0) end else 0f
+            val room = info.viewportEndOffset - info.viewportStartOffset
+            // too narrow for both faded ends beside it: it stands in the middle
+            val by = if (end > start) shown.offset + shown.size / 2f - info.viewportStartOffset - room / 2f else if (start < 0) start else if (end > 0) end else 0f
             if (by != 0f) { if (animate) state.animateScrollBy(by) else state.scrollBy(by) }
         }
     }

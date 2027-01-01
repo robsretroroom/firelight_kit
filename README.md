@@ -14,7 +14,7 @@ The shared look of the Firelight apps: one design, one set of files, for Android
 
 ## What is in here
 
-- `kit/`: the 32 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
+- `kit/`: the 34 kit files. Colours, focus, cards, menus, sounds, logos and the names of the shared Hearth folder.
 - `FIRELIGHT.md`: the design guide. It says how the parts are used and how the apps behave.
 - `CHANGES.md`: what is new in each kit, and what an app has to do itself when it takes it.
 - `mockups/`: pictures of what is decided but not built yet, with a list for each app.
@@ -41,6 +41,8 @@ Every version is one commit of this repo, and an app links to exactly that commi
 | 41 | `d5612c8` |
 | 42 | `cbb11ad` |
 | 43 | `e81ab4d` |
+
+Since January 2027 a kit has a name: kit alpha comes after kit 43, and the next large one is kit beta. In the code alpha is 44.
 
 ## In an app
 

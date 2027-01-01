@@ -63,10 +63,11 @@ Paul asked for more care on 31 December 2026: most extra test versions of the ki
   also with large letters. Check all of them to the end first. If something is cut off, overlaps, or starts to scroll
   that didn't before, stop once and show me all of it together, with a proposal for each." (One stop, not one for every finding: Paul, 1 January 2027.)
 - No extra versions for small things, and nothing is added while one is being built.
+- **One number for all apps (Paul, 1 January 2027):** the test versions of a round have the same number in every app, from 0.3.0-rc31 on. An app that sits a round out skips the number.
 
 ## Building a kit
 
-1. A branch `kit-NN` here: raise `VERSION` in `kit/FireSpec.kt`, change the guide in the same go, write the kit's part of `CHANGES.md`.
+1. Kits have names since January 2027 (Paul): alpha came after 43, next are beta, gamma. A branch `kit-<name>` here: raise `VERSION` and change `NAME` in `kit/FireSpec.kt`, change the guide in the same go, write the kit's part of `CHANGES.md`.
 2. Try it in Ember on a branch `kit-NN-test`: submodule to the new commit, a test class for the new parts. **Take the workflow from Ember's
    branch `kit-38-test`, which can't release anything.** Never start Ember's normal build by hand on a test branch: it publishes.
 3. Look at the pictures. Every changed one has to be explained. Test the edge cases (see above).

@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -37,10 +36,11 @@ import androidx.compose.ui.unit.dp
 // solid in the same colour, so it opens as fast as before; then the glass fades in. Where no still can be had, it stays solid.
 
 /**
- * Only for the picture tests: gives the still at once, so a picture doesn't depend on when it is taken. Gets the view the menu is in and
- * returns the screen without the menu, at any size; null leaves the menu solid. An app never sets it.
+ * Only for an app's tests, which set [test] before the menu opens, so a picture doesn't depend on when it is taken: [FireTestStill] with the screen without the
+ * menu (at any size) gives the glass at once, without one the menu stays solid. Null, as in the app itself: the real way.
  */
-val LocalFireStill = staticCompositionLocalOf<((View) -> Bitmap?)?> { null }
+object FireStill { @Volatile var test: FireTestStill? = null }
+class FireTestStill(val screen: Bitmap?)
 
 object FireStillSpec {
     /** How see-through the glass is over the still, as on a game's page ([onArt]). */
@@ -57,9 +57,9 @@ object FireStillSpec {
 @Composable
 internal fun rememberFireStill(on: Boolean): ImageBitmap? {
     val view = LocalView.current
-    val given = LocalFireStill.current
     if (!on) return null
-    if (given != null) return remember(view) { given(view)?.let { blurred(it, view) } }
+    val given = FireStill.test
+    if (given != null) return remember(given) { given.screen?.let { blurred(it, view) } }
     var still by remember(view) { mutableStateOf<ImageBitmap?>(null) }
     // asked for before the menu is drawn for the first time, so what is copied is the screen without it
     DisposableEffect(view) {
@@ -98,7 +98,7 @@ internal fun Modifier.fireMenuSurface(pal: FirePal, shape: Shape, solid: Boolean
     if (solid || pal.mode == FireMode.Amoled) return this.fireSolid(pal, shape)
     val view = LocalView.current
     val still = rememberFireStill(true)
-    val given = LocalFireStill.current != null
+    val given = FireStill.test != null
     val glass = pal.onArt().glass
     val cover by animateFloatAsState(if (still == null) 1f else FireStillSpec.GLASS, tween(if (animate && !given) FireStillSpec.FADE_MS else 0), label = "menuGlass")
     var at by remember { mutableStateOf(Offset.Zero) }

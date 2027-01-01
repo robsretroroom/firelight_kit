@@ -6,6 +6,34 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit alpha
+
+It comes after kit 43 and is 44 in the code (`FireSpec.VERSION`, with its name in `FireSpec.NAME`). What Paul decided, with pictures and a list for each app, stands in `mockups/README.md`.
+
+**New**
+- **Blurred glass for the Start menu and the menu on X** (`FireStill.kt`). `FireMenuPanel` and `FirePopupMenu` do it by themselves: solid at first, and as soon as a still of the screen is there and blurred, the glass fades in. Fully solid
+  on AMOLED and with `overContent = true`, which `FirePopupMenu` has now too. Both take `animate`.
+- **`FireStill.test`**, only for tests: `FireTestStill(bitmap)` gives the glass at once, `FireTestStill(null)` keeps the menu solid. Without it a picture of an open menu depends on when it was taken.
+- **`firePopupPlace`**: where the menu on X stands, beside its item or in the middle.
+- **`fireAccent(mode, accent)`**: an app's own accent, darker on Light. **`pal.accentText`**: the accent for small text, on Light with a contrast of 4.5 to 1.
+- **`FireTheme`**, **`FireThemePanel`**, `FireThemePicture`: the four themes with their words, and their preview.
+- **`FireSettingWords`**: names and second lines of the settings that several apps have.
+- **`onLockedTap`** of `FireSettingRow`: what a tap on a row does that Hearth sets.
+- **`nameSize`** of `FireTile`, for a name with a very long word. **`FireIcons.wildfire`**, the tree with a flame.
+
+**Changed**
+- **`FireStarting`**: a name in two lines is centred, 24 clear of the edges.
+- **`FireScrollTabs`** keeps the open tab whole when its row gets narrower; where there is no room for both soft ends it stands in the middle.
+- "STEP 1 OF 4", "2 OF 5" and "CONTINUE" are in `pal.accentText`. Dark and AMOLED look as before.
+
+**What each app does itself**
+- *Everyone:* `fireAccent` in place of the own darkening (22 %), once, for the app's own accent, also when only its name came from Hearth. Never for a colour that Hearth sent. Own small text in the accent takes `accentText`. The words of `FireSettingWords`
+  and `FireTheme`. `FireThemePanel` on the four theme rows. `onLockedTap` in place of an own catch.
+- *Hearth, Cauldron, Skewer, Woodpile:* `FireStill.test` in the picture tests. `overContent = true` over a game.
+- *Hearth, Cauldron:* the menu on X is `FirePopupMenu`, placed with `firePopupPlace`. *Hearth:* `FireTile(nameSize = …)` in place of `HearthTileSmallName`. *Wildfire:* the kit's icon; its small menu over a page has `overContent = true`. *Skewer:* its own `HandWords` like `FireStarting`.
+
+**What changes in pictures:** open menus (not on AMOLED, not over a game), long names on "Starting", small accent text on Light, the theme rows with the panel, second lines of settings. In Woodpile and Roost everything in the accent on Light.
+
 ## Kit 43
 
 **New**
