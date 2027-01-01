@@ -601,7 +601,7 @@ settings.
     in and the backup is restored. The Artwork step says so under the key: "Hearth gets missing artwork after the setup"
     (each app with its own name), with "From your backup" before it when the key came with one. "Get artwork for new games" off means nothing is fetched.
   - *A picture whose file is gone is missing.* A backup knows where the pictures were, not the pictures. That goes for
-    covers, backgrounds, logos and wide capsules. Pictures that are there stay. Restoring later, in the settings, starts
+    covers, backgrounds, logos and wide covers. Pictures that are there stay. Restoring later, in the settings, starts
     the same search.
 - **Tours:** a solid card beside the item, with a hole 12 larger than the item. Only where the tour explains a row of a list,
   the hole is 2 larger instead of 12, so it doesn't reach into the next row (`FireTourSpec.HOLE_ROW`). The list itself and its focus stay as they are.
@@ -832,7 +832,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   the order doesn't jump. The focus is only the frame; "Saving…" lies over a new one until it is there. An ember behind each kind
   is lit when it has a picture. What was replaced is deleted only when the window closes, so a choice can be taken back.
   Upload and Remove keep it open too. The buttons are below the pictures, Done on the accent.
-- **Artwork and details, the same words in Hearth and Cauldron:** "Artwork" always means pictures (cover, wide capsule,
+- **Artwork and details, the same words in Hearth and Cauldron:** "Artwork" always means pictures (cover, wide cover,
   background, logo), "Details" always text (release date, genre, developer, publisher, description). Neither brings the other
   along. Always "Get", never "Fetch", "Resync" or "Scrape".
   - *Settings, Artwork:* ARTWORK with "Get artwork for new games" (a switch), "Get missing artwork", "Preferred source" and "Try the
@@ -841,12 +841,13 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     AND KEYS last. A key's line says where to get it.
   - *New games* get all four kinds of artwork, but only games added from then on: an update starts no search through the whole
     library by itself. For games that are there already there is "Get missing artwork".
-  - *One game* (its menu): "Choose artwork" and "Get again". *One platform* (its page): "Get missing artwork",
-    "Get missing details" and "Get again". "Get again" has "Artwork & details" at its right and asks for artwork, details or both.
+  - *One game* (its menu): "Change artwork", "Download again" and "Change name". *One platform* (its page): "Get missing artwork",
+    "Get missing details" and "Download again". "Download again" asks for artwork, details or both. In a game's menu the line below it says
+    "Replaces artwork, details or both", on a platform's page "Artwork & details" stands at its right.
     For a platform the pictures the player chose or uploaded stay; for one game they are replaced, and the choice says so first:
     "Replaces the pictures you chose yourself too". The message is "Artwork and details updated", or only the one that was asked for.
   - An update never changes what is switched on: where one old switch did both, it sets both new ones at first.
-- **Pictures are never lost** (Hearth and Cauldron: covers, backgrounds, logos, wide capsules). How it is built is each app's
+- **Pictures are never lost** (Hearth and Cauldron: covers, backgrounds, logos, wide covers). How it is built is each app's
   own; these rules are the same:
   - *Replacing:* download to a temporary file, check that it is a picture, rename it, note its new place, save that, and
     only then delete the old file. A search changes only the kinds it found something for, on what is noted now and not on
@@ -886,7 +887,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **B always goes back,** also while artwork is searched; "Stop" stands in the header for a finger and in the menu.
 - **Look for new games** (icon `lookForGames`) is the one name for scanning in Hearth, Cauldron and Skewer, in every button, row and text, never "Rescan" or "Scan again". In Hearth it scans
   everything on Home, in Recent and in Favorites, and in a platform only that one. Cauldron and Skewer always scan everything.
-- **X on a game, in Hearth and Cauldron:** "How it plays" and "Artwork and name" open small windows. B goes back to the menu, on the row it came from. After
+- **X on a game, in Hearth and Cauldron:** "How it plays" and "Artwork and details" open small windows, with the game's name below the title. B goes back to the menu, on the row it came from. After
   everything that is opened from a small window, it is back, on the same row, except after what starts a game (Hearth's "Launch method") or another app. If "How it plays" would hold only one
   row, that row stands in the menu itself. Favorite shows On or Off and leaves the menu open. When the game has left the list, the focus goes to the game that
   took its place, else to the one before it, else to the tab.
