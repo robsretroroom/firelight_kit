@@ -57,7 +57,12 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
-- **Kit, the glass of the menus is too light beside the rest (Paul, 1 January, Woodpile in Flare).** It had the colour of the panels, and everything around an open menu is dimmed: 48 beside 34 in Flare. Suggested, with the picture `menu-glass-tone.png`: the colour of a window (`pal.solid`), as dense and as blurred as now: 38. On the branch `kit-beta` (`68b4bd3`), waits for his yes.
+- **Kit, the glass of the menus is too light beside the rest (Paul, 1 January, Woodpile in Flare).** It had the colour of the panels, and everything around an open menu is dimmed: 48 beside 34 in Flare. Suggested, with the picture `menu-glass-tone.png`: the colour of a window (`pal.solid`), as dense and as blurred as now: 38. On the branch `kit-beta` (`68b4bd3`), Paul's yes, 1 January: comes with the next version.
+- **Kit and apps, the glass in the quick menus too (Paul, 1 January: Hearth, Wildfire, "maybe Skewer too").** The same colour, density and blur as the menus; solid on AMOLED. The guide's sentence waits for his yes.
+  - *Kit:* `FireQuickPanel` and the apps' own panels get the surface of the menus. The still stands still while the panel slides or is pulled over it; it is taken when the menu begins to open, and again when the theme changes in it. Solid until it is there.
+  - *Hearth:* over its own screens, `Qam.kt` (its own background at line 328).
+  - *Wildfire:* over a web page too. GeckoView's page isn't in a copy of the window: it comes from `capturePixels()` (`captureThumb` has it), small, only in memory, never saved, private tabs too. The header and the bar come from the window.
+  - *Skewer, after the other two:* the quick menu lies over the running game, in Android views (`SidePanel.java`), so it needs its own drawing. `GameCapture.look` copies the game's picture already. One copy when it opens; it must never cost the game a frame that one sees: to be tried on his handheld, else it stays solid.
 - **Windows too low because of the bar: looked for in all seven apps (Paul asked, 1 January).** Only Hearth's artwork window (in its rc31). Windows with pictures exist only there and in Cauldron, whose own goes over the bar. Every other list shows four rows or more and scrolls.
   Tight, but not by the bar: Wildfire's "Downloads" (two whole rows with its button), "Bookmarks" on 4:3 and square (two) and "History" (three), because its windows begin below the time (`belowTime`, on purpose). **Decided (Paul, 1 January):** these three lists begin 12 from the top in the next version, over the time, for half a row more.
 - **Ember:** the quiet line for an empty clipboard history (Paul, 1 January; it is on Ember's own list). Seen here in rc31: on the G2 with large letters the "Y" on the tour's key "Select" all but touches the word (`tour_edit_g2_large_controller`); where there is less than 2 between them it should go, as on the lower keys.
@@ -119,8 +124,6 @@ Cauldron's own status file says the rows of buttons on its tour cards stay as th
 
 ## Later
 
-- **Open topic (Paul, 1 January; nothing decided): the blurred glass for the quick menu too,** only over an app's own screens. Solid over a game or a web page, and on AMOLED. Look at it again once Paul has seen the glass of the menus in Hearth rc31.
-  To solve: the still stands still while the panel slides or is pulled over it, and is taken again when something behind it changes (the theme). Suggested to leave as they are: questions, tour cards, messages, "About this setting", tiles.
 - Android's text size, for all apps together. A search in the settings of the five apps without one (Paul: after 0.3.0).
 - After the final 0.3.0: `firelight-kit` and `skewer-trial` become `next`. Not before everything is merged, because renaming closes the
   open pull requests.
