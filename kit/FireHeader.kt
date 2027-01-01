@@ -483,8 +483,9 @@ fun FireScrollTabs(
             if (state.layoutInfo.visibleItemsInfo.none { it.index == at }) state.scrollToItem(at)
             val info = state.layoutInfo
             val shown = info.visibleItemsInfo.find { it.index == at } ?: return@collectLatest
-            val start = shown.offset - (if (at > 0) fadePx else 0f) - info.viewportStartOffset
-            val end = shown.offset + shown.size + (if (at < tabs.lastIndex) fadePx else 0f) - info.viewportEndOffset
+            // the first and the last one go to the very end of the row, where nothing fades any more
+            val start = shown.offset - (if (at > 0) fadePx else info.beforeContentPadding.toFloat()) - info.viewportStartOffset
+            val end = shown.offset + shown.size + (if (at < tabs.lastIndex) fadePx else info.afterContentPadding.toFloat()) - info.viewportEndOffset
             val room = info.viewportEndOffset - info.viewportStartOffset
             // too narrow for both faded ends beside it: it stands in the middle
             val by = if (end > start) shown.offset + shown.size / 2f - info.viewportStartOffset - room / 2f else if (start < 0) start else if (end > 0) end else 0f

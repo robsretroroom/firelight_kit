@@ -23,7 +23,7 @@ It comes after kit 43 and is 44 in the code (`FireSpec.VERSION`, with its name i
 
 **Changed**
 - **`FireStarting`**: a name in two lines is centred, 24 clear of the edges.
-- **`FireScrollTabs`** keeps the open tab whole when its row gets narrower; where there is no room for both soft ends it stands in the middle.
+- **`FireScrollTabs`** keeps the open tab whole when its row gets narrower; where there is no room for both soft ends it stands in the middle. The first and the last tab go to the very end of the row.
 - "STEP 1 OF 4", "2 OF 5" and "CONTINUE" are in `pal.accentText`. Dark and AMOLED look as before.
 
 **What each app does itself**
