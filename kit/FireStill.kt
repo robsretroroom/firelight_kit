@@ -105,7 +105,8 @@ internal fun Modifier.fireMenuSurface(pal: FirePal, shape: Shape, solid: Boolean
     val view = LocalView.current
     val still = rememberFireStill(true)
     val given = FireStill.test != null
-    val glass = pal.onArt().glass
+    // the colour of a window, not the lighter one of the panels: everything around an open menu is dimmed, and it would stand out too light
+    val glass = pal.solid
     val cover by animateFloatAsState(if (still == null) 1f else FireStillSpec.GLASS, tween(if (animate && !given) FireStillSpec.FADE_MS else 0), label = "menuGlass")
     var at by remember { mutableStateOf(Offset.Zero) }
     return this
