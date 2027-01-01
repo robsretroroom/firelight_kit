@@ -63,7 +63,7 @@ Done three times on 1 January; the canvas "Firelight big check, findings and fix
 9. **Cauldron, setup on phones:** "Match Hearth" with a second line in two rows touches the row's edges (`LocalDenseRows`, 4 instead of 9).
 10. **Cauldron:** no "Vibration" under "Sound and feel" (guide: always there; rumble under Controls is decided and stays).
 11. **Cauldron, 4:3:** 29 tests use 1024 x 768 (669 x 502 units); a handheld has 623 x 467. The pause menu takes another way there (`on43`), which no picture shows.
-12. **Skewer over a game, phone upright:** buttons below each other touch. "Button mapping" on 4:3 and square shows one and a half of eight rows.
+12. **Skewer over a game, phone upright:** buttons below each other touch. "Button mapping": Paul wants the handheld drawn as in Ember everywhere (`HandheldPicture`, already in Skewer's settings; over a game `PadMapUi` draws Peanuts' controller). On 4:3, square and upright the picture goes, so the eight rows have room (Paul, 1 January).
 13. **Ember, tour, large letters, phone sideways:** the word on the key "Select" touches its lower edge.
 14. **Wildfire, Settings:** seven accent colours in the first row, six elsewhere (`Settings.kt` 409, no `most`).
 15. **Access rows:** Hearth's have no ember or coal and no "Allow in Android settings", and say "Granted" and "Off" too; Cauldron's has "Allow in Android settings" as its value and opens Android without the own window first.
@@ -72,10 +72,13 @@ Done three times on 1 January; the canvas "Firelight big check, findings and fix
 18. **Cauldron, pause menu on Light:** a white logo has no halo on the light still and is hard to read (`GameMenu.kt`).
 19. **Shared settings** have other second lines in every app (Interface sounds, Sound volume, Vibration, Animations, What changed, Run the setup again). Suggested: fixed words in the kit.
 20. **Skewer, "Join a room"** from a game's page: Android's round spinner (`RoomsView.java` 155, 277; code only). Over a game it stays as Peanuts has it.
+21. **The chime, every app with updates (Paul's wish, 1 January; the table is on the canvas).** Suggested: it plays for news (found, finished, didn't work), also for the answer to "Check for updates" (silent in all six today), once when a download is finished (silent in all six),
+   and for a failure or question that opens by itself (Hearth, Cauldron and Skewer don't). Silent for an answer that only explains a press: "Still downloading" (chimes in Hearth, Cauldron, Skewer, Wildfire), "Press B again" and "Downloading the update" (chime in Wildfire).
+   Also: a version that Woodpile or Roost finds by itself behind an open window is told only a day later. Needs a sentence in the guide, on his yes.
 
 **Paul decides:** "›" after a value (the kit draws it, Hearth and Cauldron don't); "AndroidX and Jetpack Compose" as one licence row; Woodpile's tiles 14 apart (guide 24).
 
-**Taken off the first list, they were wrong:** Hearth's tile "Theme", Skewer's quick menu while it moves and Cauldron's "Skip tour" are decided; a held hint already reacts in the whole height of the bar.
+**Taken off the first list, they were wrong:** Hearth's tile "Theme", Skewer's quick menu while it moves and Cauldron's "Skip tour" are decided; a held hint already reacts in the whole height of the bar. Looked at again on Paul's wish: keep the first two; suggested to change "Skip tour" in Cauldron ("Back" and "Skip tour" above, "Next" below), and in Hearth to put it beside "Back" as the others have it. Waits for him.
 
 **No picture:** large letters in Hearth, Cauldron, Wildfire, Woodpile, Roost; Light and AMOLED in any shape but 16:9 (a few in Skewer and Ember); settings pages in Cauldron on 4:3, square and phones sideways, in Ember and Wildfire on phones sideways; Hearth's own page after a crash.
 **Not proved:** that each test fails when its fault comes back. That needs a test branch, on his word.
