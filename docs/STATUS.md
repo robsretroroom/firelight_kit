@@ -49,29 +49,32 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## Found in the big check, waits for Paul's picks
 
-Done on 1 January: the 355 points compared with the code (in Wildfire and Woodpile partly by searching, not line by line), about 2,000 pictures looked at, most of them small; near-duplicates, old boards and single parts left out. Nothing is in a message yet.
+Done twice on 1 January. Second pass: each point against the code, the guide, its "Decided exceptions" and the apps' status files; the fixed sentences of the guide searched in all apps; about 900 pictures again, larger. Nothing is in a message yet.
 
 **To correct:**
-1. **Kit, "Starting":** a name in two lines stands at the left edge, no margin, not centred (`FireStarting`; Skewer's own start too).
-2. **Cauldron, settings on wide screens:** rows lose their second line beside "About this setting".
-3. **Menu on X:** Hearth on narrow screens is a wide window; Cauldron is always at the right and 372 wide, the whole screen on a phone, and has an empty strip at its end on a phone sideways. Guide: 300 wide, beside the item.
-4. **Cauldron, 4:3:** 29 tests use 1024 x 768 (669 x 502 units); a handheld has 623 x 467 (960 x 720). The pause menu takes another way there (`on43`, 492 high), which no picture shows.
-5. **Cauldron, tour by touch on a narrow card:** "Skip tour" stands alone in the second line; the guide wants "Back" and "Skip tour", then "Next".
-6. **Cauldron:** no "Vibration" under "Sound and feel".
-7. **Hearth:** second lines in Settings are cut with "..." (Start screen, Return to the last game, Icon pack, Interface sounds).
-8. **Hearth, view Cards on 4:3 and square by touch:** the details under the cover are cut.
-9. **Hearth, 3:2:** a game's page keeps a fixed 400 for the hints, the last line may be cut (code only).
-10. **Hearth, "Order of platforms":** no back button and no clock in the header.
-11. **Skewer over a game, phone upright:** buttons below each other touch.
-12. **Skewer:** the quick menu takes focus and buttons while it still slides in (`SidePanel.open`); the guide: only when fully open.
-13. **Ember, tour with large letters, phone sideways:** the word on the key "Select" touches its lower edge.
-14. **Wildfire, Settings:** seven accent colours in the first row, six everywhere else.
-15. **Kit:** "STEP 1 OF 4" is pale on Light; a held hint's touch area is only the hint, not the height of the bar.
-16. **Words:** Hearth's questions have "Confirm", the other apps name the action ("Restore", "Delete"); "Main ROM folder" and "ROM folder" against "Games folder"; Wildfire "Version X is out", the others "<App> X is available".
+1. **Kit, "Starting":** a name in two lines stands at the left edge, no margin, not centred (`FireStarting`; also `HandWords` in Skewer).
+2. **Kit:** "STEP 1 OF 4" is pale on Light.
+3. **Hearth:** second lines in Settings cut with "..." (Start screen, Return to the last game, Icon pack, Interface sounds).
+4. **Hearth, view Cards:** on 4:3 and square by touch the details are cut; on a phone "Play" has no play sign (`ScreensMain.kt` 925; guide: `iconFilled` in every shape).
+5. **Hearth, "Order of platforms":** no back button, no clock.
+6. **Hearth, phone upright:** the card of a download covers the app's name and the search button (`AppRoot.kt`).
+7. **Hearth, 3:2:** a game's page keeps a fixed 400 for the hints, the last line may be cut (code only).
+8. **Access rows:** Hearth's have no ember or coal and no "Allow in Android settings", and say "Granted" and "Off" too; Cauldron's has "Allow in Android settings" as its value and opens Android without the own window first.
+9. **Cauldron, settings on wide screens:** rows lose their second line beside "About this setting" (`Kit.kt` 828).
+10. **Cauldron, setup on phones:** "Match Hearth" with a second line in two rows touches the row's edges (`LocalDenseRows`, 4 instead of 9).
+11. **Cauldron:** no "Vibration" under "Sound and feel" (guide: always there; rumble under Controls is decided and stays).
+12. **Cauldron, 4:3:** 29 tests use 1024 x 768 (669 x 502 units); a handheld has 623 x 467. The pause menu takes another way there (`on43`), which no picture shows.
+13. **Menu on X:** Hearth on narrow screens is a wide window; Cauldron's is always at the right, 372 wide, the whole screen on a phone, with an empty strip on a phone sideways.
+14. **Skewer over a game, phone upright:** buttons below each other touch. "Button mapping" on 4:3 and square shows one and a half of eight rows.
+15. **Ember, tour, large letters, phone sideways:** the word on the key "Select" touches its lower edge.
+16. **Wildfire, Settings:** seven accent colours in the first row, six elsewhere (`Settings.kt` 409, no `most`).
+17. **Words:** Hearth's questions say "Confirm", the others name the action; "Main ROM folder" and "ROM folder" against "Games folder"; Wildfire "Version X is out", the others "<App> X is available".
 
-**Paul decides:** Hearth's tile "Theme" (A changes it at once; guide: a choice of three or more unlocks first); "›" after a value (the kit draws it, Hearth and Cauldron don't); "AndroidX and Jetpack Compose" as one licence row; Woodpile's tiles 14 apart (guide 24).
+**Paul decides:** "›" after a value (the kit draws it, Hearth and Cauldron don't); "AndroidX and Jetpack Compose" as one licence row; Woodpile's tiles 14 apart (guide 24).
 
-**No picture:** large letters in Hearth, Cauldron, Wildfire, Woodpile, Roost (Hearth and Wildfire have no test with them either); Light and AMOLED in any shape but 16:9 (a few in Skewer and Ember); settings pages in Cauldron on 4:3, square and phones sideways, in Ember and Wildfire on phones sideways, in Hearth, Ember and Skewer few on 4:3 and square; Hearth's own page after a crash.
+**Taken off the first list, they were wrong:** Hearth's tile "Theme", Skewer's quick menu while it moves and Cauldron's "Skip tour" are decided; a held hint already reacts in the whole height of the bar.
+
+**No picture:** large letters in Hearth, Cauldron, Wildfire, Woodpile, Roost; Light and AMOLED in any shape but 16:9 (a few in Skewer and Ember); settings pages in Cauldron on 4:3, square and phones sideways, in Ember and Wildfire on phones sideways; Hearth's own page after a crash.
 **Not proved:** that each test fails when its fault comes back. That needs a test branch, on his word.
 
 ## Open
