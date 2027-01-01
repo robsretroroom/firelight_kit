@@ -41,7 +41,7 @@ All have kit 43 but Woodpile rc11 (42). All are pre-releases; nothing of 0.3.0 i
 ## For the apps' next versions
 
 - **Hearth, Cauldron:** "Artwork and details", "Change artwork", "Download again", "Change name", "Wide cover" (both have the full text on their lists).
-- **Skewer:** the tour over Showcase on square isn't tested. "This session's" card is wider than square and upright screens, as in Peanuts: Skewer has it under its open faults, not on its list; Paul is asked whether it gets fixed.
+- **Skewer:** the tour over Showcase on square isn't tested. The window of the session card (`SessionCard`, over a game): its buttons are wider than square and upright screens; it gets fixed (Paul, 1 January; message for its list given to him).
 - **Ember:** "Select" in the edit tools is very small on a phone with large letters, the key is too narrow.
 - Not decided: "STEP 1 OF 4" in the accent is pale on Light (Woodpile's C16).
 
