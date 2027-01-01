@@ -27,6 +27,8 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For kit 44
 
+- **Point 2, take care:** Hearth hands over its accent darkened on Light already (`accent` of its look, `hearthAccentBase` at a start), old versions too. So `firePal` must not darken by itself: one function of its own for an app's own accent, called once. The contrast for small text is worked out from whatever colour comes, doing it twice changes nothing. Check Flare. Test both ways into each app.
+
 - **The menus (decided by Paul, 1 January):** the Start menu (`FireMenuPanel`) and the menu on X (`FirePopupMenu`) get the same glass in every app that has them (Hearth, Cauldron, Skewer, Woodpile), 82 % solid as
   `pal.onArt()` has it (today 95 % and solid), with a blur: one still of the screen, blurred with `fireBlur` when the menu opens, never `Modifier.blur`. It has to open as fast as now, else solid first and the glass
   fades in. Solid on AMOLED, over a game and over a web page (so Wildfire's small menu stays solid). Hearth draws its X menu itself. Show Paul Light before any app gets it. For the guide, in the same go: "The Start menu
@@ -53,7 +55,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 ## The big check: all decided (Paul, 1 January)
 
 Done three times on 1 January. **The 23 points and three choices stand in `mockups/README.md`,** with pictures, places in the code and a list for each app; the canvas "Firelight big check, findings and fixes" has the same numbers. Paul agreed to all of them. Paul has one message for all seven chats: put your points on your list, build nothing.
-Answers so far: Cauldron (`d1ca8b81`, all noted; its next version stops before the release, for 10, a new setting in the backup, and 11, the new 4:3 pictures); Ember (`74465da`). Its 13: where the badge has no room beside "Select", it goes and the word stays (Paul, 1 January).
+Answers so far: Hearth (`49fd9bf`) and Wildfire (`e393a58`), all noted, their questions answered (Paul, 1 January; the answers stand in the README at 2, 15, 17, 19 and 21); Cauldron (`d1ca8b81`, all noted; its next version stops before the release, for 10, a new setting in the backup, and 11, the new 4:3 pictures); Ember (`74465da`). Its 13: where the badge has no room beside "Select", it goes and the word stays (Paul, 1 January).
 Cauldron's own status file says the rows of buttons on its tour cards stay as they are: 23 replaces that.
 
 **No picture:** large letters in Hearth, Cauldron, Wildfire, Woodpile, Roost; Light and AMOLED in any shape but 16:9 (a few in Skewer and Ember); settings pages in Cauldron on 4:3, square and phones sideways, in Ember and Wildfire on phones sideways; Hearth's own page after a crash.
