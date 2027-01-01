@@ -9,7 +9,7 @@ Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | App | Newest test version | Checked here | Now |
 |---|---|---|---|
 | Hearth | 0.3.0-rc30 (`e9496ff`) | yes | waits; the words for the artwork are on its list |
-| Cauldron | 0.3.0-rc28 (`afb2bb6`) | yes | rc29 is being tested; then the same words |
+| Cauldron | 0.3.0-rc29 (`1f32d89`) | yes | waits; the words for the artwork, and the lowest line of a game's page, are for its list |
 | Skewer | 0.3.0-rc16 (`e6dda7d`) | yes | waits |
 | Ember | 0.3.0-rc24 (`4ecf900`) | yes (rc23 with it) | waits; only kit 44 is on its list |
 | Wildfire | 0.3.0-rc20 (`d99f1ef`) | **no** (rc19: yes) | waits; rc20 has the bars while scrolling |
@@ -20,7 +20,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## Next steps
 
-1. Check the reports as they come: Wildfire rc20, Cauldron rc29.
+1. Check the reports as they come: Wildfire rc20.
 2. **The big check, when all seven are out (promised to Paul):** every place and all 355 points of the apps' `docs/GUIDE-CHECK.md` against code and pictures, one by one; every screen of all seven apps side by side in every
    shape, naming the screens without a picture; whether the new tests fail when the fault is put back; a short list for the G2, app by app; one list of everything found. Until then the files `GUIDE-CHECK.md` stay.
 3. Kit 44, only on "build kit 44", and the next versions with their lists.
@@ -41,6 +41,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 ## For the apps' next versions
 
 - **Hearth, Cauldron:** "Artwork and details", "Change artwork", "Download again", "Change name", "Wide cover" (both have the full text on their lists).
+- **Cauldron, 3:2 and 4:3:** with "Continue" the lowest line of a game's page is cut beside the hints, also "Played … · Auto save …" where no core stands below it; the guide says it is always whole. Suggested: where it doesn't fit beside the hints, the words end above them (message given to Paul).
 - **Skewer:** the tour over Showcase on square isn't tested. The window of the session card (`SessionCard`, over a game): its buttons are wider than square and upright screens; it gets fixed (Paul, 1 January; message for its list given to him).
 - **Woodpile, Wildfire:** the screen tests take long (22 of 25 minutes allowed; 16 instead of 10.5). Make them quicker or split them, without dropping one.
 - **With kit 44, every app that matches Hearth:** a tap on a row Hearth locks says "Hearth sets this".
