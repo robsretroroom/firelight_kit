@@ -42,7 +42,7 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. The pictures show w
 | 11 | Cauldron: the 4:3 tests use 960 x 720, not 1024 x 768. First, because the new pictures may show more | tests | [11](11-cauldron-4-3-tests.jpg) |
 | 12 | Skewer over a game: 10 between buttons that stand below each other | | [12](12-skewer-over-a-game.jpg) |
 | 12b | Skewer, "Button mapping": the handheld drawn as in Ember, also over a game and with a separate controller. On 4:3, square and upright no picture, so the eight rows have room | `PadMapUi.java`, `HandheldPicture` | [12b](12b-skewer-button-mapping.jpg) |
-| 13 | Ember's tour: on low keys the badge stands beside the word "Select" | `Buttons.kt` | [13](13-ember-tour-select.jpg) |
+| 13 | Ember's tour: on low keys the badge stands beside the word "Select"; where it has no room (large letters) the badge goes and the word stays as it is, in the middle. The drawing didn't check that | `Buttons.kt` | [13](13-ember-tour-select.jpg) |
 | 14 | Wildfire, Settings: six accent colours in a row | `Settings.kt` | [14](14-wildfire-colours.jpg) |
 | 15 | Rows under "Access" as in the other apps: ember or coal, "Allowed" or "Not allowed", the own window first | Hearth, Cauldron | [15](15-access-rows.jpg) |
 | 16 | The menu on X is the kit's small card, 300 wide, beside the game | Hearth, Cauldron | [16](16-menu-on-x.jpg) |

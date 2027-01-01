@@ -1067,7 +1067,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **The themes** in "Look and sound" have a second line in every app: "Light background", "The default", "True black", "Switches with Android".
 - **The game page** (Hearth, Cauldron, Skewer) has the filled play sign on "Play" and "Continue" (`iconFilled`), and the names of its facts are written "Release date", never in capitals, in every shape.
 - **Licences:** one form in every app, the kit's page `FireLicences` (lines made only of dashes or equals signs are left out, with an
-  empty line in their place; no word changes): one row for each part, with its text beside it. On a narrow screen the list comes
+  empty line in their place; no word changes): one row for each part, with its text beside it; all parts of AndroidX and Jetpack Compose may share one row. On a narrow screen the list comes
   first, and a text opens on its own page. The app itself is the first row, then what it is based on, then the rest. Every part the app contains is
   listed with its real name, owner and full text, the font Fraunces too; nothing is guessed. An app that downloads cores lists each core with its own
   licence. L1 and R1 scroll the text (the app moves `textScroll`), `sub` is the line beside the title, and
