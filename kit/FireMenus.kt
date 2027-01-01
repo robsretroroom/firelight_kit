@@ -4,12 +4,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,14 +48,14 @@ object FireMenuSpec {
  * "Start Menu" in the hint bar, held upright right above the Menu button, FireSpec.EDGE from it, in line with the right
  * edge of the content. It is as high as its entries; a longer menu grows upwards, at most to the header. Place it at the
  * bottom end (Alignment.BottomEnd) of the space between the header and the top of what opened it; its own padding of
- * FireSpec.EDGE is the gap. The layer behind it is [FireMenuScrim]. Glass over the app's own screens; [overContent] true
- * (over a game or a web page) makes it solid.
+ * FireSpec.EDGE is the gap. The layer behind it is [FireMenuScrim]. Blurred glass over the app's own screens (see FireStill.kt), solid on AMOLED;
+ * [overContent] true (over a game or a web page) makes it solid too.
  *
  * It sets a paneTitle: never put the click that closes the menu on this panel or on a box around it. The dimmed
  * layer that closes it is a box of its own behind the panel ([FireMenuScrim]).
  */
 @Composable
-fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, overContent: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, overContent: Boolean = false, animate: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(FireSpec.TILE_RADIUS)
     Column(
         modifier
@@ -63,8 +63,7 @@ fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, o
             .width(FireMenuSpec.PANEL_WIDTH)
             // as high as its entries; the space it is given caps it, so a long menu grows up to the header and no more
             .wrapContentHeight(Alignment.Bottom, unbounded = false)
-            // over the app's own screens a dark glass, opaque enough that the tiles behind do not show through
-            .then(if (overContent || pal.mode == FireMode.Amoled) Modifier.fireSolid(pal, shape) else Modifier.background(menuGlass(pal), shape).border(1.dp, pal.line, shape))
+            .fireMenuSurface(pal, shape, overContent, animate)
             .semantics { if (title != null) paneTitle = title }
             .padding(horizontal = 12.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -126,21 +125,34 @@ fun fireMenuHeight(rows: List<Int>, gap: Int, room: Int): Int {
     return if (end > 0) end else room
 }
 
-/** The small menu next to an item: always solid, list rows, focus on the first row (the app sets it). */
+/**
+ * The small menu next to an item (X): its name, then list rows, focus on the first row (the app sets it). [firePopupPlace] says where it stands. The same blurred
+ * glass as [FireMenuPanel], solid on AMOLED and with [overContent] (over a game or a web page).
+ */
 @Composable
-fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, overContent: Boolean = false, animate: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier
             .width(FireMenuSpec.POPUP_WIDTH)
-            .fireSolid(pal, RoundedCornerShape(18.dp))
+            .fireMenuSurface(pal, RoundedCornerShape(18.dp), overContent, animate)
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
         content = content,
     )
 }
 
-/** The glass of a Start menu over the app's own screens, a little lighter than the panels around it with Flare's grey ones. */
-private fun menuGlass(pal: FirePal): androidx.compose.ui.graphics.Color = when {
-    pal.neutral -> androidx.compose.ui.graphics.Color(if (pal.isDark) 0xF22A2A2A else 0xF5FBFAF8)
-    else -> pal.tint(androidx.compose.ui.graphics.Color(if (pal.isDark) 0xF21E0F09 else 0xF5FBF4EC))
+/**
+ * Where [FirePopupMenu] stands, its left upper corner: beside its [item], at the right where there is room, else at the left, its top in line with the item's. Without
+ * an item, or where neither side has room, in the middle. [menu] is its size; [room] the space it may use (between the header and the bar, [FireSpec.EDGE] from
+ * the edges). All in the same unit and place.
+ */
+fun firePopupPlace(item: Rect?, menu: Size, room: Rect, gap: Float): Offset {
+    val middle = Offset(room.left + (room.width - menu.width) / 2f, room.top + ((room.height - menu.height) / 2f).coerceAtLeast(0f))
+    if (item == null) return middle
+    val x = when {
+        item.right + gap + menu.width <= room.right -> item.right + gap
+        item.left - gap - menu.width >= room.left -> item.left - gap - menu.width
+        else -> return middle
+    }
+    return Offset(x, item.top.coerceIn(room.top, (room.bottom - menu.height).coerceAtLeast(room.top)))
 }

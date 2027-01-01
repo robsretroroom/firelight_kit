@@ -5,12 +5,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -30,7 +32,8 @@ fun FireStarting(app: FireApp, title: String, pal: FirePal, modifier: Modifier =
             // an app's own moving logo takes exactly the same room, so the words stay where they are; it may draw beyond it
             Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) { if (mark != null) mark() else FireMark(app, pal, 64.dp, label = null) }
             BasicText(word, style = fireText(FireType.STARTING, pal.sub))
-            BasicText(title, style = fireTitle(FireType.STARTING_NAME, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            // both lines of a long name stand in the middle, clear of the edges
+            BasicText(title, Modifier.padding(horizontal = FireSpec.GAP), style = fireTitle(FireType.STARTING_NAME, pal.text).copy(textAlign = TextAlign.Center), maxLines = 2, overflow = TextOverflow.Ellipsis)
             Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) {
                 if (progress != null) FireBarTrack(progress, pal, pal.text.copy(alpha = 0.14f), Modifier.width(220.dp), height = 4.dp)
                 else if (loading) FireLoadingLine(pal, Modifier.width(220.dp), animate = animate)

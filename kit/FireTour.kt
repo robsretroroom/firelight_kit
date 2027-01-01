@@ -113,7 +113,7 @@ fun FireTourCard(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            BasicText("${step + 1} OF $count", Modifier.weight(1f), style = fireCaps(pal.accent))
+            BasicText("${step + 1} OF $count", Modifier.weight(1f), style = fireCaps(pal.accentText))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { repeat(count) { i -> FireEmberDot(i <= step, pal, size = 6.dp) } }
         }
         BasicText(title, style = fireTitle(FireType.TOUR_TITLE, pal.text))

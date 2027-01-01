@@ -22,6 +22,19 @@ val FireFlareLight = Color(0xFFB4510A)
 /** What the apps' darkening for Light makes of [FireFlare]. */
 private val flareDarkened = lerp(FireFlare, Color.Black, 0.22f)
 
+/** How much darker an accent is on Light. Hearth hands its accent over like this. */
+private const val LIGHT_DARKER = 0.22f
+
+/**
+ * An app's own accent as it is shown in [mode]: darker on Light, unchanged on Dark and AMOLED. Once, before [firePal], for the accent from the app's own list,
+ * also when it only took the accent's **name** from Hearth. Never for a colour that Hearth sent (its look, a game's start): that one is darkened already.
+ */
+fun fireAccent(mode: FireMode, accent: Color): Color = when {
+    mode != FireMode.Light -> accent
+    isFlare(accent) -> FireFlareLight
+    else -> lerp(accent, Color.Black, LIGHT_DARKER)
+}
+
 /**
  * Flare as it was until kit 31, a red-orange, in its three forms. An app that still has that kit, or a colour saved before, sends
  * it; it is shown in the new colour. Never draw with these.
@@ -101,6 +114,16 @@ data class FirePal(
     val star: Color get() = Color(0xFFFFC56B)
     val isDark: Boolean get() = mode != FireMode.Light
 
+    /** The accent for small text ("STEP 1 OF 4", "CONTINUE"): on Light as dark as it has to be to read it (4.5 to 1), elsewhere [accent] itself. */
+    val accentText: Color get() {
+        if (isDark) return accent
+        var c = accent
+        var i = 0
+        // against the background, the darkest thing it stands on
+        while (contrast(c, bg) < 4.5f && i++ < 40) c = lerp(c, Color.Black, 0.04f)
+        return c
+    }
+
     /**
      * Firelight's warm colour [c] in this palette's accent: its hue turns as far as the accent's lies from Firelight's
      * orange, so the whole look follows the accent (surfaces, edges, the warm light, the cream). With the default accent
@@ -112,6 +135,9 @@ data class FirePal(
     val lightNear: Color get() = if (neutral && !isDark) Color.White else tint(Color(0xFFE0702E))
     val lightFar: Color get() = if (neutral && !isDark) Color.White else tint(Color(0xFF8A3A1A))
 }
+
+/** The contrast of two colours, 1 to 21 (WCAG). */
+private fun contrast(a: Color, b: Color): Float { val x = a.luminance() + 0.05f; val y = b.luminance() + 0.05f; return if (x > y) x / y else y / x }
 
 private fun hueOf(c: Color): FloatArray {
     val r = c.red; val g = c.green; val b = c.blue

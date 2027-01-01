@@ -147,7 +147,7 @@ fun FireSetupFrame(
     buttons: @Composable () -> Unit,
 ) {
     val words: @Composable ColumnScope.() -> Unit = {
-        BasicText(count, style = fireCaps(pal.accent))
+        BasicText(count, style = fireCaps(pal.accentText))
         // on 4:3: the logo small, above the title of the first step only (Hearth's own setup). It never grows there, so it is the whole logo
         if (compact && !upright && step == 0) {
             if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO_COMPACT), contentAlignment = Alignment.Center) { mark(1f) }

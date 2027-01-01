@@ -28,7 +28,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -474,17 +476,18 @@ fun FireScrollTabs(
 ) {
     val at = tabs.indexOfFirst { it.id == active }
     val fadePx = with(LocalDensity.current) { FireScrollTabsSpec.FADE.toPx() }
-    // moves only as far as needed: the open tab always stands clear of the faded ends
+    // moves only as far as needed: the open tab always stands clear of the faded ends, also when the row gets narrower (a sign beside the time)
     LaunchedEffect(at, tabs.size) {
         if (at < 0) return@LaunchedEffect
-        snapshotFlow { state.layoutInfo.visibleItemsInfo.isNotEmpty() }.first { it }
-        if (state.layoutInfo.visibleItemsInfo.none { it.index == at }) state.scrollToItem(at)
-        val info = state.layoutInfo
-        val shown = info.visibleItemsInfo.find { it.index == at } ?: return@LaunchedEffect
-        val start = shown.offset - (if (at > 0) fadePx else 0f) - info.viewportStartOffset
-        val end = shown.offset + shown.size + (if (at < tabs.lastIndex) fadePx else 0f) - info.viewportEndOffset
-        val by = if (start < 0) start else if (end > 0) end else 0f
-        if (by != 0f) { if (animate) state.animateScrollBy(by) else state.scrollBy(by) }
+        snapshotFlow { state.layoutInfo.let { if (it.visibleItemsInfo.isEmpty()) 0 else it.viewportSize.width } }.filter { it > 0 }.distinctUntilChanged().collectLatest {
+            if (state.layoutInfo.visibleItemsInfo.none { it.index == at }) state.scrollToItem(at)
+            val info = state.layoutInfo
+            val shown = info.visibleItemsInfo.find { it.index == at } ?: return@collectLatest
+            val start = shown.offset - (if (at > 0) fadePx else 0f) - info.viewportStartOffset
+            val end = shown.offset + shown.size + (if (at < tabs.lastIndex) fadePx else 0f) - info.viewportEndOffset
+            val by = if (start < 0) start else if (end > 0) end else 0f
+            if (by != 0f) { if (animate) state.animateScrollBy(by) else state.scrollBy(by) }
+        }
     }
     val fadeStart by animateFloatAsState(if (state.canScrollBackward) 1f else 0f, tween(if (animate) 160 else 0), label = "tabsStart")
     val fadeEnd by animateFloatAsState(if (state.canScrollForward) 1f else 0f, tween(if (animate) 160 else 0), label = "tabsEnd")

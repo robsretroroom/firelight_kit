@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -47,6 +48,8 @@ fun FireTile(
     ember: Boolean? = null,
     animate: Boolean = true,
     onTap: (() -> Unit)? = null,
+    /** Smaller for a name with a word that is too long for its tile, so no word is broken. */
+    nameSize: TextUnit = FireType.TILE_NAME,
 ) {
     val shape = RoundedCornerShape(FireSpec.TILE_RADIUS)
     Column(
@@ -58,7 +61,7 @@ fun FireTile(
             .padding(18.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        BasicText(name, style = fireTitle(FireType.TILE_NAME, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        BasicText(name, style = fireTitle(nameSize, fireInk(focused, pal.onFocus, pal.text, animate), FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (ember != null) FireEmberDot(ember, pal)
             BasicText(sub, style = fireText(FireType.SMALL, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -100,7 +103,7 @@ fun FireContinueTile(
             Modifier.weight(1f).then(if (cover == null) Modifier.fillMaxSize() else Modifier),
             verticalArrangement = if (cover == null) Arrangement.SpaceBetween else Arrangement.spacedBy(4.dp),
         ) {
-            BasicText(caps.uppercase(), style = fireCaps(fireInk(focused, pal.onFocusAccent, pal.accent, animate)), maxLines = 1)
+            BasicText(caps.uppercase(), style = fireCaps(fireInk(focused, pal.onFocusAccent, pal.accentText, animate)), maxLines = 1)
             BasicText(
                 title,
                 style = fireTitle(titleSize.sp, fireInk(focused, pal.onFocus, pal.text, animate)).copy(lineHeight = titleSize.sp, letterSpacing = (-0.02).em),

@@ -57,6 +57,8 @@ object FireIcons {
     /** The app's own library, as books on a shelf: "Back to library" in the menu of a running game. */
     val library = listOf("M3.5 5h4.5v14.5H3.5z", "M8 5h4.5v14.5H8z", "M14.2 6.3l3.7-1 3.3 13.2-3.7 1z")
     val keys = listOf("M3 7h18v10H3z", "M7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8")
+    /** The browser's own sign, a tree with a flame: its tab in the quick menu. */
+    val wildfire = listOf("M5.5 17.5H2.5L7.5 10H5L12 1.8L19 10H16.5L21.5 17.5H18.5", "M12.4 10c.5 2.9 2.9 4.3 2.9 7.7a3.3 3.7 0 0 1-6.6 0c0-1.9 1-3 1.7-4.2")
     val cursor = listOf("M9 4h6M9 20h6M12 4v16")
     val shield = listOf("M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z")
     val globe = listOf("M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18", "M3 12h18", "M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18")
