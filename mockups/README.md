@@ -17,12 +17,12 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | Woodpile | 2, 19, 21, 22 |
 | Roost | 2, 19, 21, 22, and the licence row if it likes |
 
-**From the kit** (kit 44, not built yet): 1, 2, 16, 19 and 22. Wait for it, never build them yourself. Skewer also changes its own `HandWords` for 1.
+**From the kit** (kit alpha, done on 1 January; it was called kit 44): 1, 2, 16, 19 and 22. They come into your app with 0.3.0-rc31, see [`rounds/rc31.md`](../rounds/rc31.md); where it differs from this page, it counts. Skewer also changes its own `HandWords` for 1.
 
-**Also in kit 44, without a picture here:**
+**Also in kit alpha, without a picture here:**
 
 - A tap on a row that Hearth locks says "Hearth sets this" (`onLockedTap` of `FireSettingRow`): every app that matches Hearth. Workarounds for it go out then.
-- The Start menu and the menu on X are blurred glass, 82 % solid, and fully solid on AMOLED, over a game and over a web page: Hearth, Cauldron, Skewer, Woodpile. Paul sees Light first.
+- The Start menu and the menu on X are blurred glass, 82 % solid, and fully solid on AMOLED, over a game and over a web page: Hearth, Cauldron, Skewer, Woodpile.
 - The open tab is never cut when the row of tabs gets narrower: Hearth, Cauldron. A tile takes smaller letters for a name with a very long word: Hearth. The tree with a flame is one of the kit's icons: Wildfire.
 
 ## The points
