@@ -8,9 +8,9 @@ Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was do
 
 | App | Newest test version | Checked here | Now |
 |---|---|---|---|
-| Hearth | 0.3.0-rc30 (`e9496ff`) | yes | waits; the words for the artwork are on its list |
-| Cauldron | 0.3.0-rc29 (`1f32d89`) | yes | waits; the words for the artwork, and the lowest line of a game's page, are for its list |
-| Skewer | 0.3.0-rc16 (`e6dda7d`) | yes | waits |
+| Hearth | 0.3.0-rc31 (`b9b16a7`) | yes, the changes | released; three points for the next version are decided |
+| Cauldron | 0.3.0-rc29 | rc31 (`b0ef6eb`) before its release: the code for backup and keys is read, good | its last check runs; released after Paul's word |
+| Skewer | 0.3.0-rc31 (`9f95be0`) | yes, the changes | released |
 | Ember | 0.3.0-rc31 (`973ae14`) | yes: all changes to the code, both test runs on GitHub, about 25 of the 92 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Woodpile | 0.3.0-rc31 (`40766fc`), released | yes, before its release: all changes to the code, GitHub's log, about 30 of the 90 new and changed pictures; the code for copying, moving, backups and the trash is unchanged | Paul tries it, above all the glass; then it gets the message about the sign for running work |
@@ -57,14 +57,18 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
+- **Cauldron on a real 4:3 screen (960 x 720), seen with rc31, the same in rc29; the message for its list is given to Paul (1 January):** the pause menu like the one on 3:2 (`on32`: saves at the left, one column that scrolls; its gaps, not 4); the "Continue" row lower, so about a quarter of the next covers shows, as on square.
+- **Kit, setup on 4:3 and square, waits for Paul's yes:** where a step needs the room the small logo above the title goes (Cauldron's first step with Hearth: the last line is cut). The guide has that for upright already. Sentence: "Where a step needs the room, the logo goes; only then does the step scroll."
+- **Skewer, seen in the first pictures of "Join a room" (rc31), Paul's yes (1 January), the message for its list is given to him:** the page still has Peanuts' frame: no time and battery, no hints, a grey scroll bar over the rows, a list that ends hard, no gap below the header, a check on every room as if it were chosen, a long room name cut on 4:3 and phones. Suggested: the guide's frame, picture first, in the next version. Look at "Host a room" with it.
+- **The blurred glass goes again (Paul, 1 January, 22:17).** The first point was only that the Start menu (95 %) and the menu on X (solid) looked different. So with kit beta both are the same solid surface, a window's (`fireSolid`), in every theme; no still, no blur, `FireStill.kt` and its tests go. The quick menus stay as they are: nothing planned for Hearth, Wildfire and Skewer any more, and none of it for small windows. rc31 keeps the glass until then; nobody builds an extra version for it. **His yes (22:20):** everything that opens on top of a page is solid, both menus and all windows; no 95 % anywhere. The guide's text, approved, goes in with the kit in place of the three lines about the glass: "**The Start menu and the menu on X have the same surface: solid, in the colour of a window,** in every theme. Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`); an app never draws a menu's surface itself." The apps' messages: `FireStill.test` goes out of their picture tests, and the line about the glass out of Cauldron's list. On `kit-beta` the fix for the menu that moves stays, the commit `68b4bd3` (colour of the glass) is replaced by this.
+- **Hearth, seen with rc31, Paul's yes to all three (1 January); the message for its list is given to him:** a page of its own after a crash, as the guide has it for every app (it has none; `rounds/rc31.md` wrongly asked for a picture of it), picture first; the title "Home and layout" gets smaller letters on square with the quick menu; the line under "Simulate screen" is "Shows Hearth as on another screen". Look at Ember and Cauldron for that page too: no code for it found in Ember, in Cauldron only for a game.
+- **Kit: a card of the settings' first page grows with large letters** (Skewer's report of rc31, phone upright): beside a name in two lines its line is cut ("Mods and cheats", "Import, order"). Look at it in all seven apps with large letters.
 - **Windows too low because of the bar: looked for in all seven apps (Paul asked, 1 January).** Only Hearth's artwork window (in its rc31). Windows with pictures exist only there and in Cauldron, whose own goes over the bar. Every other list shows four rows or more and scrolls.
-  Tight, but not by the bar: Wildfire's "Downloads" (two whole rows with its button), "Bookmarks" on 4:3 and square (two) and "History" (three), because its windows begin below the time (`belowTime`, on purpose). Suggested for these lists: begin 12 from the top, one row more. Waits for his answer.
+  Tight, but not by the bar: Wildfire's "Downloads" (two whole rows with its button), "Bookmarks" on 4:3 and square (two) and "History" (three), because its windows begin below the time (`belowTime`, on purpose). **Decided (Paul, 1 January):** these three lists begin 12 from the top in the next version, over the time, for half a row more.
 - **Ember:** the quiet line for an empty clipboard history (Paul, 1 January; it is on Ember's own list). Seen here in rc31: on the G2 with large letters the "Y" on the tour's key "Select" all but touches the word (`tour_edit_g2_large_controller`); where there is less than 2 between them it should go, as on the lower keys.
 - **Kit, for the next version (reported by Paul, 1 January, in Woodpile rc31): a Start menu that doesn't fit whole moves down a little right after it opens.** `FireMenuRows` knew its rows' heights only after the first picture, since kit 43, so in every app that uses it. Fixed and tested on the branch `kit-beta` (`e8117f2`), comes with the next version, not rc31 (Paul, 1 January). If an app reports the jump in rc31: known.
-- **The blurred glass looks good on his handheld (Paul, 1 January, Woodpile rc31).**
 - **Hearth, Cauldron, Woodpile, after rc31 (Paul's yes, 1 January): one sign for running work,** `mockups/24-work-sign.jpg` and "Work that is counted" in the guide. The loading line and the pill go (Hearth: `Overlays` in `AppRoot.kt`, drawn over the windows; Cauldron: `BusyLine` in `Library.kt`; Woodpile: `Line` in `Root.kt` for counted jobs), in Hearth the card of a download too.
   Perhaps as a part of the kit, from Woodpile's `JobSign`. Pictures in every shape, over tabs, with a window open, and the longest words.
-- **Hearth (reported by Paul, 1 January): the window for the artwork is too low,** not even one cover stands whole in it. Since rc27 it leaves the bar free (56 less). Like Cauldron's it may cover the bar (Paul decided that there on 31 December). Message for rc31 given to him.
 - **Every app whose tests are still slow with `QuickClock`:** `testing/FreshFrames.kt` too (found by Woodpile's chat: 3 minutes in place of 22). Not while an app is building.
 - **Wildfire (found in rc31, older):** a permission that is given says "On" in "Access", the other apps say "Allowed" (`Settings.kt`, "Notification access" and the rows of `Ask`). "Default browser" is no permission and keeps "On" and "Off".
 - **Ember: "Follow system"** is in rc31 after all (Paul, 1 January, 19:39); the details stand in `rounds/rc31.md`, and the guide says "Every app has all four".
@@ -118,8 +122,6 @@ Cauldron's own status file says the rows of buttons on its tour cards stay as th
 
 ## Later
 
-- **Open topic (Paul, 1 January; nothing decided): the blurred glass for the quick menu too,** only over an app's own screens. Solid over a game or a web page, and on AMOLED. Look at it again once Paul has seen the glass of the menus in Hearth rc31.
-  To solve: the still stands still while the panel slides or is pulled over it, and is taken again when something behind it changes (the theme). Suggested to leave as they are: questions, tour cards, messages, "About this setting", tiles.
 - Android's text size, for all apps together. A search in the settings of the five apps without one (Paul: after 0.3.0).
 - After the final 0.3.0: `firelight-kit` and `skewer-trial` become `next`. Not before everything is merged, because renaming closes the
   open pull requests.
