@@ -53,7 +53,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 ## The big check: all decided (Paul, 1 January)
 
 Done three times on 1 January. **The 23 points and three choices stand in `mockups/README.md`,** with pictures, places in the code and a list for each app; the canvas "Firelight big check, findings and fixes" has the same numbers. Paul agreed to all of them. Paul has one message for all seven chats: put your points on your list, build nothing.
-Answers so far: Ember (`74465da`). Its 13: where the badge has no room beside "Select", it goes and the word stays (Paul, 1 January).
+Answers so far: Cauldron (`d1ca8b81`, all noted; its next version stops before the release, for 10, a new setting in the backup, and 11, the new 4:3 pictures); Ember (`74465da`). Its 13: where the badge has no room beside "Select", it goes and the word stays (Paul, 1 January).
 Cauldron's own status file says the rows of buttons on its tour cards stay as they are: 23 replaces that.
 
 **No picture:** large letters in Hearth, Cauldron, Wildfire, Woodpile, Roost; Light and AMOLED in any shape but 16:9 (a few in Skewer and Ember); settings pages in Cauldron on 4:3, square and phones sideways, in Ember and Wildfire on phones sideways; Hearth's own page after a crash.
