@@ -21,7 +21,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 ## Next steps
 
 1. All seven are out and checked against their messages (1 January).
-2. The big check is done (1 January): all 355 points looked up in the code, about 200 pictures compared. What it found waits for Paul's picks, below.
+2. The big check is done (1 January): all 355 points read and most of them looked up in the code, about 200 pictures compared. Not proven one by one: hints that change their word with the focus, spacing of tiles, TalkBack. No test was run with its fault put back. What it found waits for Paul's picks, below.
 3. Kit 44, only on "build kit 44", and the next versions with their lists.
 4. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last.
 
