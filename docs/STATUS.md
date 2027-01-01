@@ -53,6 +53,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 ## The big check: all decided (Paul, 1 January)
 
 Done three times on 1 January. **The 23 points and three choices stand in `mockups/README.md`,** with pictures, places in the code and a list for each app; the canvas "Firelight big check, findings and fixes" has the same numbers. Paul agreed to all of them. Paul has one message for all seven chats: put your points on your list, build nothing.
+Ember has answered (`74465da`): 13 doesn't fit as drawn, with large letters word and badge fill the whole key (54 + 2 + 14 = 70). Suggested: the badge goes there, the word stays; waits for Paul.
 The guide's sentence about one licence row for AndroidX waits for his yes to the text.
 Cauldron's own status file says the rows of buttons on its tour cards stay as they are: 23 replaces that.
 

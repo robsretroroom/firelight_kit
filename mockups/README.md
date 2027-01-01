@@ -19,6 +19,12 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. The pictures show w
 
 **From the kit** (kit 44, not built yet): 1, 2, 16, 19 and 22. Wait for it, never build them yourself. Skewer also changes its own `HandWords` for 1.
 
+**Also in kit 44, without a picture here:**
+
+- A tap on a row that Hearth locks says "Hearth sets this" (`onLockedTap` of `FireSettingRow`): every app that matches Hearth. Workarounds for it go out then.
+- The Start menu and the menu on X are blurred glass, 82 % solid, and fully solid on AMOLED, over a game and over a web page: Hearth, Cauldron, Skewer, Woodpile. Paul sees Light first.
+- The open tab is never cut when the row of tabs gets narrower: Hearth, Cauldron. A tile takes smaller letters for a name with a very long word: Hearth. The tree with a flame is one of the kit's icons: Wildfire.
+
 ## The points
 
 | | What | Where in the code | Picture |
