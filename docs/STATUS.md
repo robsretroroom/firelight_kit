@@ -57,7 +57,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
-- **Kit, for the next version (reported by Paul, 1 January, in Woodpile rc31): a Start menu that doesn't fit whole moves down a little right after it opens.** `FireMenuRows` knew its rows' heights only after the first picture, since kit 43, so in every app that uses it. Fixed and tested on the branch `kit-beta` (``), waits for his "build".
+- **Kit, for the next version (reported by Paul, 1 January, in Woodpile rc31): a Start menu that doesn't fit whole moves down a little right after it opens.** `FireMenuRows` knew its rows' heights only after the first picture, since kit 43, so in every app that uses it. Fixed and tested on the branch `kit-beta` (`e8117f2`), waits for his "build".
 - **The blurred glass looks good on his handheld (Paul, 1 January, Woodpile rc31).**
 - **Hearth, Cauldron, Woodpile, after rc31 (Paul's yes, 1 January): one sign for running work,** `mockups/24-work-sign.jpg` and "Work that is counted" in the guide. The loading line and the pill go (Hearth: `Overlays` in `AppRoot.kt`, drawn over the windows; Cauldron: `BusyLine` in `Library.kt`; Woodpile: `Line` in `Root.kt` for counted jobs), in Hearth the card of a download too.
   Perhaps as a part of the kit, from Woodpile's `JobSign`. Pictures in every shape, over tabs, with a window open, and the longest words.
