@@ -21,8 +21,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 ## Next steps
 
 1. All seven are out and checked against their messages (1 January).
-2. **The big check (promised to Paul; next, on his word):** every place and all 355 points of the apps' `docs/GUIDE-CHECK.md` against code and pictures, one by one; every screen of all seven apps side by side in every
-   shape, naming the screens without a picture; whether the new tests fail when the fault is put back; a short list for the G2, app by app; one list of everything found. Until then the files `GUIDE-CHECK.md` stay.
+2. The big check is done (1 January): all 355 points looked up in the code, about 200 pictures compared. What it found waits for Paul's picks, below.
 3. Kit 44, only on "build kit 44", and the next versions with their lists.
 4. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last.
 
@@ -47,7 +46,19 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 - **With kit 44, every app that matches Hearth:** a tap on a row Hearth locks says "Hearth sets this".
 - **The files `docs/GUIDE-CHECK.md` stay in all seven apps** until the big check is done (Wildfire asked to delete its own).
 - Skewer, Wildfire and Woodpile had two chats each on 1 January: one of each stays, as with Ember.
-- Not decided: "STEP 1 OF 4" in the accent is pale on Light (Woodpile's C16).
+
+## Found in the big check, waits for Paul's picks
+
+1. **Cauldron:** beside "About this setting" its rows lose their second line (themes, Controller, updates); the guide wants one line, and for the themes in every app.
+2. **X on a game (Hearth, Cauldron):** the guide wants a card 300 wide beside the item, in the middle where there is no room. Hearth on narrow screens: a wide window. Cauldron: always at the right, 372 wide with a cover, on a phone the whole screen (`GameSheetHost`).
+3. **Cauldron, tests on 4:3:** 29 of them use 1024 x 768, which is 669 x 502 units, a tablet. A handheld has 623 x 467 (960 x 720). There `on43` in `GameMenu.kt` (492 high and more) never holds, so the pause menu scrolls as on 3:2, and no picture shows it.
+4. **Cauldron:** no "Vibration" under "Sound and feel" for the menus.
+5. **Hearth, 3:2:** a game's page keeps a fixed 400 for the hints (`ScreensShowcase.kt`), so the last line may be cut. Read in the code only.
+6. **Words:** Hearth says "Main ROM folder" and "ROM folder", elsewhere "Games folder". The message about a new version differs: Wildfire "Version X is out: Settings, System", the others "<App> X is available", with or without where.
+7. **"›" after a value** that opens a choice: the kit draws it, Hearth and Cauldron don't.
+8. **Licences:** "AndroidX and Jetpack Compose" is one row in Hearth, Cauldron, Ember and Wildfire, single parts in Roost. The guide: one row for each part.
+9. "STEP 1 OF 4" in the accent is pale on Light (kit).
+- Screens without a picture: settings pages on 4:3 and square (Cauldron, Ember, Wildfire, Skewer: most; the cards in Cauldron and Woodpile), Hearth's own page after a crash, and phones held sideways in Cauldron, Ember and Wildfire.
 
 ## Open
 
