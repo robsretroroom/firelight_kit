@@ -11,7 +11,7 @@ Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Hearth | 0.3.0-rc30 (`e9496ff`) | yes | waits; the words for the artwork are on its list |
 | Cauldron | 0.3.0-rc29 (`1f32d89`) | yes | waits; the words for the artwork, and the lowest line of a game's page, are for its list |
 | Skewer | 0.3.0-rc16 (`e6dda7d`) | yes | waits |
-| Ember | 0.3.0-rc24 (`4ecf900`) | yes (rc23 with it) | waits; only kit 44 is on its list |
+| Ember | 0.3.0-rc31 (`973ae14`) | yes: all changes to the code, both test runs on GitHub, about 25 of the 92 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Woodpile | 0.3.0-rc31 (`40766fc`), released | yes, before its release: all changes to the code, GitHub's log, about 30 of the 90 new and changed pictures; the code for copying, moving, backups and the trash is unchanged | Paul tries it, above all the glass; then it gets the message about the sign for running work |
 | Roost | 0.3.0-rc10 (`784ef9a`) | yes | waits |
@@ -57,6 +57,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
+- **Ember:** the quiet line for an empty clipboard history (Paul, 1 January; it is on Ember's own list). Seen here in rc31: on the G2 with large letters the "Y" on the tour's key "Select" all but touches the word (`tour_edit_g2_large_controller`); where there is less than 2 between them it should go, as on the lower keys.
 - **Kit, for the next version (reported by Paul, 1 January, in Woodpile rc31): a Start menu that doesn't fit whole moves down a little right after it opens.** `FireMenuRows` knew its rows' heights only after the first picture, since kit 43, so in every app that uses it. Fixed and tested on the branch `kit-beta` (`e8117f2`), comes with the next version, not rc31 (Paul, 1 January). If an app reports the jump in rc31: known.
 - **The blurred glass looks good on his handheld (Paul, 1 January, Woodpile rc31).**
 - **Hearth, Cauldron, Woodpile, after rc31 (Paul's yes, 1 January): one sign for running work,** `mockups/24-work-sign.jpg` and "Work that is counted" in the guide. The loading line and the pill go (Hearth: `Overlays` in `AppRoot.kt`, drawn over the windows; Cauldron: `BusyLine` in `Library.kt`; Woodpile: `Line` in `Root.kt` for counted jobs), in Hearth the card of a download too.
