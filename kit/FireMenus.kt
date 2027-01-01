@@ -1,5 +1,14 @@
 package app.hearth.firelight
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasurePolicy
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.IntrinsicMeasurable
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.Path
@@ -102,15 +111,46 @@ fun FireMenuScrim(pal: FirePal, opener: Rect?, key: Rect?, modifier: Modifier = 
 fun ColumnScope.FireMenuRows(count: Int, modifier: Modifier = Modifier, scroll: ScrollState = rememberScrollState(), row: @Composable (Int) -> Unit) {
     // as high as each row really is: one with a second line is higher
     val heights = remember { mutableStateMapOf<Int, Int>() }
+    val first = remember { FirstHeights() }
     val gap = 2.dp
     Column(
         modifier.weight(1f, fill = false).layout { m, c ->
-            val room = if (c.hasBoundedHeight) fireMenuHeight(List(count) { heights[it] ?: 0 }, gap.roundToPx(), c.maxHeight) else c.maxHeight
+            val room = if (c.hasBoundedHeight) {
+                // before the first picture no row is measured yet: they tell how high they will be, so the menu stands in its place from the start
+                val known = List(count) { heights[it] ?: 0 }
+                val rows = if (known.none { it <= 0 } || !c.hasBoundedWidth) known else {
+                    first.rows = emptyList()
+                    // a row of the app's own may not be able to tell: then the menu settles one picture later
+                    runCatching { m.maxIntrinsicHeight(c.maxWidth) }
+                    if (first.rows.size == count) first.rows else known
+                }
+                fireMenuHeight(rows, gap.roundToPx(), c.maxHeight)
+            } else c.maxHeight
             val all = m.measure(c.copy(minHeight = 0, maxHeight = room))
             layout(all.width, all.height) { all.place(0, 0) }
         }.fireListFade(scroll).verticalScroll(scroll),
-        verticalArrangement = Arrangement.spacedBy(gap),
-    ) { repeat(count) { i -> Box(Modifier.onSizeChanged { heights[i] = it.height }) { row(i) } } }
+    ) { Layout({ repeat(count) { i -> Box(Modifier.onSizeChanged { heights[i] = it.height }) { row(i) } } }, measurePolicy = remember(first) { MenuRows(first, gap) }) }
+}
+
+/** What the rows said of their heights before they were measured. */
+private class FirstHeights { var rows: List<Int> = emptyList() }
+
+/** The rows below each other with [gap] between them, as a column. Asked for its height it notes each row's in [first]. */
+private class MenuRows(private val first: FirstHeights, private val gap: Dp) : MeasurePolicy {
+    override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
+        val rows = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity)) }
+        val g = gap.roundToPx()
+        return layout(maxOf(constraints.minWidth, rows.maxOfOrNull { it.width } ?: 0), rows.sumOf { it.height } + g * (rows.size - 1).coerceAtLeast(0)) {
+            var y = 0
+            rows.forEach { it.placeRelative(0, y); y += it.height + g }
+        }
+    }
+
+    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int {
+        val rows = measurables.map { it.maxIntrinsicHeight(width) }
+        first.rows = rows
+        return rows.sum() + gap.roundToPx() * (rows.size - 1).coerceAtLeast(0)
+    }
 }
 
 /** How much of the last row shows, in percent: right below its words, so they can still be read under the soft edge. */
