@@ -1,0 +1,57 @@
+# Mockups
+
+What Paul decided on 1 January 2027, after the big check of all seven apps. Each picture shows the page as it is today and, beside it, how it will be.
+**Nothing here starts a build.** An app changes only when Paul says "start", and its message says what goes into that version.
+
+Where a picture and `FIRELIGHT.md` differ, the guide counts. The pictures show what changes, not the exact sizes: those come from the kit. The words in them are meant exactly.
+
+## Your app
+
+| App | Points |
+|---|---|
+| Hearth | 1, 2, 3, 4, 5, 6, 7, 15, 16, 17, 19, 21, 22, 23, the sign after a value |
+| Cauldron | 1, 2, 8, 9, 10, 11, 15, 16, 18, 19, 21, 22, 23, the sign after a value |
+| Skewer | 1, 2, 12, 12b, 19, 20, 21, 22 |
+| Ember | 2, 13, 19, 22 |
+| Wildfire | 2, 14, 17, 19, 21, 22 |
+| Woodpile | 2, 19, 21, 22 |
+| Roost | 2, 19, 21, 22, and the licence row if it likes |
+
+**From the kit** (kit 44, not built yet): 1, 2, 16, 19 and 22. Wait for it, never build them yourself. Skewer also changes its own `HandWords` for 1.
+
+## The points
+
+| | What | Where in the code | Picture |
+|---|---|---|---|
+| 1 | "Starting": a name in two lines is centred, with 24 free at each side | kit `FireStarting`; Skewer `HandWords` | [01](01-starting-name.jpg) |
+| 2 | The accent on Light is darkened by the kit, the same in every app; small text in it has a contrast of 4.5 to 1. Hearth, Cauldron, Skewer, Ember and Wildfire then take out their own darkening (22 %), or it is done twice | kit `FirePalette` | [02](02-accent-on-light.jpg) |
+| 3 | Hearth: shorter second lines in Settings, none is cut | `ScreensSettings.kt` | [03](03-hearth-second-lines.jpg) |
+| 4 | Hearth, view Cards: by touch on 4:3 and square the details fit whole; "Play" has the filled play sign on a phone | `ScreensMain.kt` | [04](04-hearth-view-cards.jpg) |
+| 5 | Hearth, "Order of platforms": the header of every page, with back button, time and battery | | [05](05-hearth-order-of-platforms.jpg) |
+| 6 | Hearth, phone upright: a download is a small sign in the header, not a card over the name and the search | `AppRoot.kt` | [06](06-hearth-download-on-phone.jpg) |
+| 7 | Hearth, 3:2: the last line of a game's page gets all the room beside the hints, else it stands above them. With a picture on 3:2 | `ScreensShowcase.kt` | [07](07-hearth-3-2-last-line.jpg) |
+| 8 | Cauldron: settings rows keep their second line beside "About this setting" | `Kit.kt` | [08](08-cauldron-second-lines.jpg) |
+| 9 | Cauldron, setup on a phone: 9 above and below the text of a row, not 4 | `LocalDenseRows` | [09](09-cauldron-setup-row.jpg) |
+| 10 | Cauldron: the row "Vibration" under "Sound and feel", off at first. The rows about rumble stay under Controls | `Settings.kt` | [10](10-cauldron-vibration.jpg) |
+| 11 | Cauldron: the 4:3 tests use 960 x 720, not 1024 x 768. First, because the new pictures may show more | tests | [11](11-cauldron-4-3-tests.jpg) |
+| 12 | Skewer over a game: 10 between buttons that stand below each other | | [12](12-skewer-over-a-game.jpg) |
+| 12b | Skewer, "Button mapping": the handheld drawn as in Ember, also over a game and with a separate controller. On 4:3, square and upright no picture, so the eight rows have room | `PadMapUi.java`, `HandheldPicture` | [12b](12b-skewer-button-mapping.jpg) |
+| 13 | Ember's tour: on low keys the badge stands beside the word "Select" | `Buttons.kt` | [13](13-ember-tour-select.jpg) |
+| 14 | Wildfire, Settings: six accent colours in a row | `Settings.kt` | [14](14-wildfire-colours.jpg) |
+| 15 | Rows under "Access" as in the other apps: ember or coal, "Allowed" or "Not allowed", the own window first | Hearth, Cauldron | [15](15-access-rows.jpg) |
+| 16 | The menu on X is the kit's small card, 300 wide, beside the game | Hearth, Cauldron | [16](16-menu-on-x.jpg) |
+| 17 | The same words for the same thing | Hearth, Wildfire | [17](17-words.jpg) |
+| 18 | Cauldron, pause menu on Light: a light logo gets a soft dark halo | `GameMenu.kt` | [18](18-cauldron-pause-logo.jpg) |
+| 19 | One second line for each shared setting, from the kit. An app that really differs keeps its own (Ember: vibration on each key) | all | [19](19-shared-second-lines.jpg) |
+| 20 | Skewer, "Join a room" from a game's page: words, no round spinner. Over a game it stays as it is | `RoomsView.java` | [20](20-skewer-join-a-room.jpg) |
+| 21 | The chime is for news: the last column of the table counts. Woodpile and Roost also tell a version they found behind an open window as soon as that window is closed | all but Ember | [21](21-chime.jpg) |
+| 22 | A preview of the theme in "Look and sound" | kit, then all | [22](22-theme-preview.jpg) |
+| 23 | The tour's cards: "Back" with "Skip tour" right beside it, "Next" at the far right; where they don't fit, "Next" alone below at the right. In Cauldron this replaces the earlier decision to leave these rows as they are | Hearth, Cauldron | [23](23-skip-tour.jpg) |
+
+**Three choices:**
+
+- **[The sign after a value](choice-value-sign.jpg):** Hearth and Cauldron show "›" on a row that opens a choice, as the kit draws it.
+- **[The licence row](choice-androidx-licence.jpg):** all parts of AndroidX and Jetpack Compose may share one row. Hearth, Cauldron, Ember and Wildfire have it that way already, so nothing changes there. Roost may shorten its list, it doesn't have to.
+- **[Woodpile's tiles](choice-woodpile-tiles.jpg)** stay 14 apart. Nothing changes.
+
+The folder `canvas` has the same boards as pages for a browser; `main.html` is the overview.

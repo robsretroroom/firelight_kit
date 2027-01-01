@@ -45,9 +45,13 @@ Paul asked for more care on 31 December 2026: most extra test versions of the ki
 3. **Test a kit's edge cases:** nothing in it, very long words, large letters, the smallest screen, a window on top.
 4. **No message for an app that is still building.** First its report, then the check, then the message.
 5. **Say what wasn't checked.** An app's report is not a check. No full version is suggested before the list is empty.
+6. **A report says what was checked:** only the changes, or the whole app (Paul, 1 January 2027, with the next two).
+7. **No point gets lost.** Every point in an app's own list ends up in a message, in a question to Paul, or as "decided".
+8. **Before a full version the whole app is checked once:** every screen in every shape, at a readable size, and against his decisions.
 
 ## Messages for the app chats
 
+- What Paul decided on a mockup stands in `mockups/`, with a list for each app. A message names its points and pictures there. What is built goes out of the list.
 - Complete, in a code block, in Paul's voice, so he can paste them. For a new kit: one message for each app, and one finished picture.
 - Every one ends with: "These instructions come on top of the changes I have already decided with you in this chat; those stay. If
   something here clashes with one of them, stop at that point and ask me before you change anything there."
