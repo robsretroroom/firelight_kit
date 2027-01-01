@@ -41,6 +41,7 @@ Every version is one commit of this repo, and an app links to exactly that commi
 | 41 | `d5612c8` |
 | 42 | `cbb11ad` |
 | 43 | `e81ab4d` |
+| alpha | `0516fda` |
 
 Since January 2027 a kit has a name: kit alpha comes after kit 43, and the next large one is kit beta. In the code alpha is 44.
 

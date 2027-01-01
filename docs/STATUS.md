@@ -2,7 +2,7 @@
 
 Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: 43 (`e81ab4d`).** The guide on `main` is newer than the kit: the sentences since then need no new kit.
+**Newest kit: alpha (`0516fda`), 44 in the code.** The round 0.3.0-rc31 with it: `rounds/rc31.md`. Hearth goes first, alone; Paul tries the glass on his handheld, then the other six start.
 
 ## The apps
 
@@ -22,7 +22,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 1. All seven are out and checked against their messages (1 January).
 2. The big check is done (1 January, three passes). Not proven one by one: hints that change their word with the focus, spacing of tiles, TalkBack. No test was run with its fault put back. Everything it found is decided, below.
-3. Kit 44, only on "build kit 44", and the next versions with their lists.
+3. The round rc31: Hearth first; when Paul likes the glass, the other six. Cauldron and Woodpile stop before the release, and their reports come here.
 4. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last.
 
 ## Kit alpha (Paul said "build" on 1 January; it was "kit 44" before)
@@ -34,9 +34,9 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 - **The glass has 82 % and stronger colours (Paul chose B, 1 January).** The instructions for the round stand in `rounds/rc31.md`.
 - **"Accounts and keys" the same in Hearth and Cauldron** (Paul's yes, 1 January): Hearth's window in both. What Cauldron stores stays as it is.
-- **Every text in "About this setting" fits** (Paul, 1 January; "Private by design" in Ember was cut): the kit fits the letters to the room on a device with large ones, and each app tests every text with `FireAboutFit.cut`. The guide's new sentence about it waits for his yes.
+- **Every text in "About this setting" fits** (Paul, 1 January; "Private by design" in Ember was cut): the kit fits the letters to the room on a device with large ones, and each app tests every text with `FireAboutFit.cut`.
 - **Ember's whole run with it is clean** (404 tests, no old picture changed, run 53168490214). The tests of every app got slower from one to the next, by a thread that Robolectric leaves behind: `testing/QuickClock.kt` cures it.
-- **Next:** his yes, then `main`, the commit in the table of `README.md` and in `rounds/rc31.md` (`KITCOMMIT`), and one message for all seven chats.
+- Done: on `main` on 1 January.
 ## What it contains
 
 - **Point 2, take care:** Hearth hands over its accent darkened on Light already (`accent` of its look, `hearthAccentBase` at a start), old versions too. So `firePal` must not darken by itself: one function of its own for an app's own accent, called once. The contrast for small text is worked out from whatever colour comes, doing it twice changes nothing. The function darkens by the same 22 % as Hearth does today, so a colour taken by its name (Skewer, Woodpile, Roost) is exactly Hearth's. Check Flare. Every app's message gets the twelve accents on Light as fixed values for its test, read from the kit's own run, not worked out by hand (Skewer asked). Test both ways into each app.
