@@ -1288,7 +1288,7 @@ decides where focus is. When a change to the look seems to need a change in beha
 - **Same setting, same name:** a setting that several apps have is called the same in all of them.
   - The themes are "Light", "Dark", "AMOLED" and "Follow system", in the settings, the setup and the quick menu; never
     "Off white", "Dark grey", "Black", "System" or "As in Android". (Cauldron's game border "Black" is not a theme and
-    keeps its name.) An app without one of them doesn't have to add it: Ember has no "Follow system".
+    keeps its name.) Every app has all four.
   - The quick menu is called "Quick menu" everywhere, also in Hearth's settings. The setup says "Confirm button", the settings "Learn the confirm button": that is meant.
   - The switch for the menu sounds is "Interface sounds", never "UI sounds" or "Menu sounds". Ember's "Key click sound"
     keeps its name.
