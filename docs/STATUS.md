@@ -8,7 +8,7 @@ Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was do
 
 | App | Newest test version | Checked here | Now |
 |---|---|---|---|
-| Hearth | 0.3.0-rc30 (`e9496ff`) | yes | waits; the words for the artwork are on its list |
+| Hearth | 0.3.0-rc31 (`b9b16a7`) | yes, the changes | released; the page after a crash waits for Paul's yes |
 | Cauldron | 0.3.0-rc29 (`1f32d89`) | yes | waits; the words for the artwork, and the lowest line of a game's page, are for its list |
 | Skewer | 0.3.0-rc16 (`e6dda7d`) | yes | waits |
 | Ember | 0.3.0-rc31 (`973ae14`) | yes: all changes to the code, both test runs on GitHub, about 25 of the 92 new and changed pictures, the released file; not the whole app | Paul tries it |
@@ -57,6 +57,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
+- **Hearth, seen with rc31, for Paul to answer (suggested: yes to all three):** a page of its own after a crash, as the guide has it for every app (it has none; `rounds/rc31.md` wrongly asked for a picture of it), picture first; the title "Home and layout" gets smaller letters on square with the quick menu; the line under "Simulate screen" is "Shows Hearth as on another screen". Look at Ember and Cauldron for that page too: no code for it found in Ember, in Cauldron only for a game.
 - **Kit: a card of the settings' first page grows with large letters** (Skewer's report of rc31, phone upright): beside a name in two lines its line is cut ("Mods and cheats", "Import, order"). Look at it in all seven apps with large letters.
 - **Kit, the glass of the menus is too light beside the rest (Paul, 1 January, Woodpile in Flare).** It had the colour of the panels, and everything around an open menu is dimmed: 48 beside 34 in Flare. Suggested, with the picture `menu-glass-tone.png`: the colour of a window (`pal.solid`), as dense and as blurred as now: 38. On the branch `kit-beta` (`68b4bd3`), Paul's yes, 1 January: comes with the next version.
 - **Kit and apps, the glass in the quick menus too (Paul, 1 January: Hearth, Wildfire, "maybe Skewer too").** The same colour and blur as the menus; solid on AMOLED. 82 % over an app's own screens, 90 % over a web page or a game (suggested by Wildfire's chat with `mockups/25-wildfire-quick-menu-glass.jpg`, and here too; its drawing still has the lighter colour of the glass). The small menu on a link stays solid. The guide's sentence has his yes (1 January) and goes in with the kit: "The quick menus are the same glass: 82% solid over the app's own screens, 90% over a web page or a game, fully solid on AMOLED. The picture behind stays still while the menu slides." He wants it only where it looks better than before: show him Hearth's and Wildfire's from the kit beside today's before the apps get it.
@@ -71,7 +72,6 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 - **The blurred glass looks good on his handheld (Paul, 1 January, Woodpile rc31).**
 - **Hearth, Cauldron, Woodpile, after rc31 (Paul's yes, 1 January): one sign for running work,** `mockups/24-work-sign.jpg` and "Work that is counted" in the guide. The loading line and the pill go (Hearth: `Overlays` in `AppRoot.kt`, drawn over the windows; Cauldron: `BusyLine` in `Library.kt`; Woodpile: `Line` in `Root.kt` for counted jobs), in Hearth the card of a download too.
   Perhaps as a part of the kit, from Woodpile's `JobSign`. Pictures in every shape, over tabs, with a window open, and the longest words.
-- **Hearth (reported by Paul, 1 January): the window for the artwork is too low,** not even one cover stands whole in it. Since rc27 it leaves the bar free (56 less). Like Cauldron's it may cover the bar (Paul decided that there on 31 December). Message for rc31 given to him.
 - **Every app whose tests are still slow with `QuickClock`:** `testing/FreshFrames.kt` too (found by Woodpile's chat: 3 minutes in place of 22). Not while an app is building.
 - **Wildfire (found in rc31, older):** a permission that is given says "On" in "Access", the other apps say "Allowed" (`Settings.kt`, "Notification access" and the rows of `Ask`). "Default browser" is no permission and keeps "On" and "Off".
 - **Ember: "Follow system"** is in rc31 after all (Paul, 1 January, 19:39); the details stand in `rounds/rc31.md`, and the guide says "Every app has all four".
