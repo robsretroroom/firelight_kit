@@ -3,7 +3,7 @@
 What Paul decided on 1 January 2027, after the big check of all seven apps. Each picture shows the page as it is today and, beside it, how it will be.
 **Nothing here starts a build.** An app changes only when Paul says "start", and its message says what goes into that version.
 
-Where a picture and `FIRELIGHT.md` differ, the guide counts. The pictures show what changes, not the exact sizes: those come from the kit. The words in them are meant exactly.
+Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and the table below differ, the table counts: it has Paul's later answers (2, 13, 15, 17, 19, 21). The pictures show what changes, not the exact sizes: those come from the kit. The words in them are meant exactly.
 
 ## Your app
 
