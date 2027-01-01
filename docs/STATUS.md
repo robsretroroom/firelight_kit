@@ -57,6 +57,8 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
+- **Ember, after rc31 (Paul's yes, 1 January): "Follow system"** as the fourth theme, in the settings and the setup, with `FireTheme.System` (its words and its preview are in the kit). It replaces Ember's "Decided against". It follows while the keyboard is open too; with Match Hearth on, Hearth's theme counts as today. Who has Ember already keeps the theme they chose.
+  The message for Ember waits until its rc31 is out. The guide's "Ember has no "Follow system"" goes out then (text shown to Paul, waits for his yes).
 - **Hearth, Cauldron:** "Artwork and details", "Change artwork", "Download again", "Change name", "Wide cover" (both have the full text on their lists).
 - **Cauldron, 3:2 and 4:3:** with "Continue" the lowest line of a game's page is cut beside the hints, also "Played … · Auto save …" where no core stands below it; the guide says it is always whole. Suggested: where it doesn't fit beside the hints, the words end above them (message given to Paul).
 - **Skewer:** the tour over Showcase on square isn't tested. The window of the session card (`SessionCard`, over a game): its buttons are wider than square and upright screens; it gets fixed (Paul, 1 January; message for its list given to him).
