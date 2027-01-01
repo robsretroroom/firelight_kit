@@ -13,14 +13,14 @@ Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Skewer | 0.3.0-rc16 (`e6dda7d`) | yes | waits |
 | Ember | 0.3.0-rc23 (`f336417`) | **no** | rc24 is being tested: the stick stops when it is let go, smaller buttons on small keys |
 | Wildfire | 0.3.0-rc20 (`d99f1ef`) | **no** (rc19: yes) | waits; rc20 has the bars while scrolling |
-| Woodpile | 0.3.0-rc11 (`bcc7959`) | rc12: yes, before its last points | rc12 is being released |
+| Woodpile | 0.3.0-rc12 (`0a5716e`) | yes | waits, nothing on its list |
 | Roost | 0.3.0-rc10 (`784ef9a`) | yes | waits |
 
-All have kit 43 but Woodpile rc11 (42). All are pre-releases; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
+All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
 
 ## Next steps
 
-1. Check the reports as they come: Wildfire rc20, Ember rc23 and rc24, Cauldron rc29, Woodpile rc12.
+1. Check the reports as they come: Wildfire rc20, Ember rc23 and rc24, Cauldron rc29.
 2. **The big check, when all seven are out (promised to Paul):** every place and all 355 points of the apps' `docs/GUIDE-CHECK.md` against code and pictures, one by one; every screen of all seven apps side by side in every
    shape, naming the screens without a picture; whether the new tests fail when the fault is put back; a short list for the G2, app by app; one list of everything found. Until then the files `GUIDE-CHECK.md` stay.
 3. Kit 44, only on "build kit 44", and the next versions with their lists.
