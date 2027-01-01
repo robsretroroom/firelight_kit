@@ -49,7 +49,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## Found in the big check, waits for Paul's picks
 
-Done on 1 January: all 355 points read against the code, every picture looked at (near-duplicates left out by a script). Nothing is in a message yet.
+Done on 1 January: the 355 points compared with the code (in Wildfire and Woodpile partly by searching, not line by line), about 2,000 pictures looked at, most of them small; near-duplicates, old boards and single parts left out. Nothing is in a message yet.
 
 **To correct:**
 1. **Kit, "Starting":** a name in two lines stands at the left edge, no margin, not centred (`FireStarting`; Skewer's own start too).
