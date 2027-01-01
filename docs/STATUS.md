@@ -52,6 +52,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 - `FireScrollTabs` keeps the open tab whole when the row gets narrower (a sign beside the time). Hearth and Cauldron too.
 - `FireTile` takes a smaller size for a name with a word too long for it. Hearth draws it itself until then (`HearthTileSmallName`).
 - Wildfire's tree with a flame goes into `FireIcons`.
+- With kit beta: the comment at `onLockedTap` says "for A too", that is wrong (A does nothing on a row Hearth sets; Roost's chat found the clash).
 - `FireIcons.jump` and `FireShortcutTile` stay until no app uses them.
 
 ## For the apps' next versions
