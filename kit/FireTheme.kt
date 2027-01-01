@@ -79,7 +79,8 @@ fun FireThemePanel(app: FireApp, theme: FireTheme, accent: Color, pal: FirePal, 
         modifier.width(width).fillMaxHeight().fireGlass(pal, RoundedCornerShape(FireSpec.TILE_RADIUS)).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        BasicText("PREVIEW \u00B7 " + theme.word.uppercase(), style = fireCaps(pal.sub), maxLines = 1)
+        // a second line with large letters, never cut
+        BasicText("PREVIEW \u00B7 " + theme.word.uppercase(), style = fireCaps(pal.sub))
         // on a very low screen the picture gives way, the sentence never does
         FireThemePicture(app, theme, accent, pal, Modifier.weight(1f, fill = false))
         BasicText(theme.about, style = fireText(FireType.BODY, pal.sub).copy(lineHeight = 22.sp))
