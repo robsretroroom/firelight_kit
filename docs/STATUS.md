@@ -43,6 +43,10 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 - **Hearth, Cauldron:** "Artwork and details", "Change artwork", "Download again", "Change name", "Wide cover" (both have the full text on their lists).
 - **Skewer:** the tour over Showcase on square isn't tested. The window of the session card (`SessionCard`, over a game): its buttons are wider than square and upright screens; it gets fixed (Paul, 1 January; message for its list given to him).
 - **Ember:** "Select" in the edit tools is very small on a phone with large letters, the key is too narrow.
+- **Woodpile, Wildfire:** the screen tests take long (22 of 25 minutes allowed; 16 instead of 10.5). Make them quicker or split them, without dropping one.
+- **With kit 44, every app that matches Hearth:** a tap on a row Hearth locks says "Hearth sets this".
+- **The files `docs/GUIDE-CHECK.md` stay in all seven apps** until the big check is done (Wildfire asked to delete its own).
+- Skewer, Wildfire and Woodpile had two chats each on 1 January: one of each stays, as with Ember.
 - Not decided: "STEP 1 OF 4" in the accent is pale on Light (Woodpile's C16).
 
 ## Open
