@@ -12,7 +12,7 @@ Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Cauldron | 0.3.0-rc29 (`1f32d89`) | yes | waits; the words for the artwork, and the lowest line of a game's page, are for its list |
 | Skewer | 0.3.0-rc16 (`e6dda7d`) | yes | waits |
 | Ember | 0.3.0-rc24 (`4ecf900`) | yes (rc23 with it) | waits; only kit 44 is on its list |
-| Wildfire | 0.3.0-rc20 (`d99f1ef`) | yes | waits; rc20 has the bars while scrolling, only Paul can try them |
+| Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Woodpile | 0.3.0-rc12 (`0a5716e`) | yes | waits, nothing on its list |
 | Roost | 0.3.0-rc10 (`784ef9a`) | yes | waits |
 
@@ -57,6 +57,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
+- **Wildfire (found in rc31, older):** a permission that is given says "On" in "Access", the other apps say "Allowed" (`Settings.kt`, "Notification access" and the rows of `Ask`). "Default browser" is no permission and keeps "On" and "Off".
 - **Ember: "Follow system"** is in rc31 after all (Paul, 1 January, 19:39); the details stand in `rounds/rc31.md`, and the guide says "Every app has all four".
 - **Hearth, Cauldron:** "Artwork and details", "Change artwork", "Download again", "Change name", "Wide cover" (both have the full text on their lists).
 - **Cauldron, 3:2 and 4:3:** with "Continue" the lowest line of a game's page is cut beside the hints, also "Played … · Auto save …" where no core stands below it; the guide says it is always whole. Suggested: where it doesn't fit beside the hints, the words end above them (message given to Paul).
