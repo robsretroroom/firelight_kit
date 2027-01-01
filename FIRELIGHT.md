@@ -823,7 +823,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   **What deletes or replaces something for good** has the accent too, with the focus on Cancel: one rule without exceptions. Red stays for switching the device off. Dialogs are solid everywhere. No signs in a button's text (no check mark). A dialog without a main
   action has no button in the accent, and a button that deletes something on the side stays quiet.
 - **Choosing artwork** (Hearth and Cauldron, "Artwork for <game>"): the window opens on the tab "In use", with the cover, the wide
-  capsule, the background and the logo side by side (two by two on a phone held upright) and "None yet" for a missing one; A
+  cover, the background and the logo side by side (two by two on a phone held upright) and "None yet" for a missing one; A
   opens that kind's tab. L1 and R1 switch its tabs from anywhere in the window, round and round, with the quiet badges at both
   ends; the focus goes to the first picture, or stays on the tab while the list is loading. The sources have no button of their
   own. The window stays open after a choice, so all four are set in one go; only Done or B closes it. The
