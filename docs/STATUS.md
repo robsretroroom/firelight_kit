@@ -25,7 +25,15 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 3. Kit 44, only on "build kit 44", and the next versions with their lists.
 4. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last.
 
-## For kit 44
+## Kit alpha (Paul said "build" on 1 January; it was "kit 44" before)
+
+- Written on the branch `kit-alpha` (`bc2a45f`): everything of the list below, the guide and `CHANGES.md` too. Tried in Ember on `kit-alpha-test` (can't release). It compiles with Cauldron's older Compose (BOM 2024.02.02) as well.
+- **Next:** Paul looks at the menus and the theme preview on Light. Then: all of Ember's pictures compared, `main` fast-forwarded, the commit into the table of `README.md`, one message for each app.
+- **All seven apps make 0.3.0-rc31 with it (Paul, 1 January):** from then on a round has one number for all apps.
+- Not provable without a device: that the still is taken before the menu is drawn, and how fast the glass comes. Paul tries it first thing in Hearth.
+- The twelve accents on Light, from the kit's own run: Amber B7803A, Mint 57A08B, Blue 4A78B7, Violet 7562B7, Pink B75982, Red B74B4B, Orange B77335, Yellow AE9533, Lime 76A03E, Cyan 3599A6, Grey 8F9299, Flare B4510A.
+
+## What it contains
 
 - **Point 2, take care:** Hearth hands over its accent darkened on Light already (`accent` of its look, `hearthAccentBase` at a start), old versions too. So `firePal` must not darken by itself: one function of its own for an app's own accent, called once. The contrast for small text is worked out from whatever colour comes, doing it twice changes nothing. The function darkens by the same 22 % as Hearth does today, so a colour taken by its name (Skewer, Woodpile, Roost) is exactly Hearth's. Check Flare. Every app's message gets the twelve accents on Light as fixed values for its test, read from the kit's own run, not worked out by hand (Skewer asked). Test both ways into each app.
 
