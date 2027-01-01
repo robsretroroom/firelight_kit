@@ -21,7 +21,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 ## Next steps
 
 1. All seven are out and checked against their messages (1 January).
-2. The big check is done (1 January): all 355 points read and most of them looked up in the code, about 200 pictures compared. Not proven one by one: hints that change their word with the focus, spacing of tiles, TalkBack. No test was run with its fault put back. What it found waits for Paul's picks, below.
+2. The big check is done (1 January, three passes). Not proven one by one: hints that change their word with the focus, spacing of tiles, TalkBack. No test was run with its fault put back. What it found waits for Paul's picks, below.
 3. Kit 44, only on "build kit 44", and the next versions with their lists.
 4. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last.
 
@@ -49,26 +49,29 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## Found in the big check, waits for Paul's picks
 
-Done twice on 1 January. Second pass: each point against the code, the guide, its "Decided exceptions" and the apps' status files; the fixed sentences of the guide searched in all apps; about 900 pictures again, larger. Nothing is in a message yet.
+Done three times on 1 January; the canvas "Firelight big check, findings and fixes" shows each point with a drawn fix, with the same numbers. Second pass: each point against the code, the guide, its "Decided exceptions" and the apps' status files; the fixed sentences of the guide searched in all apps; about 900 pictures again, larger. Third pass: every point of the apps' own lists once more, and about 380 pictures larger; it found 18 to 20 and the cause of 2. Nothing is in a message yet.
 
 **To correct:**
 1. **Kit, "Starting":** a name in two lines stands at the left edge, no margin, not centred (`FireStarting`; also `HandWords` in Skewer).
-2. **Kit:** "STEP 1 OF 4" is pale on Light.
+2. **Kit, the accent on Light:** five apps make it 22 % darker themselves, Woodpile and Roost don't, so the same accent looks different. As small text ("STEP 1 OF 4") it is pale in all seven (contrast 1.2 to 3.4). Suggested: the kit does it, and gives small text 4.5 to 1.
 3. **Hearth:** second lines in Settings cut with "..." (Start screen, Return to the last game, Icon pack, Interface sounds).
 4. **Hearth, view Cards:** on 4:3 and square by touch the details are cut; on a phone "Play" has no play sign (`ScreensMain.kt` 925; guide: `iconFilled` in every shape).
 5. **Hearth, "Order of platforms":** no back button, no clock.
 6. **Hearth, phone upright:** the card of a download covers the app's name and the search button (`AppRoot.kt`).
 7. **Hearth, 3:2:** a game's page keeps a fixed 400 for the hints, the last line may be cut (code only).
-8. **Access rows:** Hearth's have no ember or coal and no "Allow in Android settings", and say "Granted" and "Off" too; Cauldron's has "Allow in Android settings" as its value and opens Android without the own window first.
-9. **Cauldron, settings on wide screens:** rows lose their second line beside "About this setting" (`Kit.kt` 828).
-10. **Cauldron, setup on phones:** "Match Hearth" with a second line in two rows touches the row's edges (`LocalDenseRows`, 4 instead of 9).
-11. **Cauldron:** no "Vibration" under "Sound and feel" (guide: always there; rumble under Controls is decided and stays).
-12. **Cauldron, 4:3:** 29 tests use 1024 x 768 (669 x 502 units); a handheld has 623 x 467. The pause menu takes another way there (`on43`), which no picture shows.
-13. **Menu on X:** Hearth on narrow screens is a wide window; Cauldron's is always at the right, 372 wide, the whole screen on a phone, with an empty strip on a phone sideways.
-14. **Skewer over a game, phone upright:** buttons below each other touch. "Button mapping" on 4:3 and square shows one and a half of eight rows.
-15. **Ember, tour, large letters, phone sideways:** the word on the key "Select" touches its lower edge.
-16. **Wildfire, Settings:** seven accent colours in the first row, six elsewhere (`Settings.kt` 409, no `most`).
+8. **Cauldron, settings on wide screens:** rows lose their second line beside "About this setting" (`Kit.kt` 828).
+9. **Cauldron, setup on phones:** "Match Hearth" with a second line in two rows touches the row's edges (`LocalDenseRows`, 4 instead of 9).
+10. **Cauldron:** no "Vibration" under "Sound and feel" (guide: always there; rumble under Controls is decided and stays).
+11. **Cauldron, 4:3:** 29 tests use 1024 x 768 (669 x 502 units); a handheld has 623 x 467. The pause menu takes another way there (`on43`), which no picture shows.
+12. **Skewer over a game, phone upright:** buttons below each other touch. "Button mapping" on 4:3 and square shows one and a half of eight rows.
+13. **Ember, tour, large letters, phone sideways:** the word on the key "Select" touches its lower edge.
+14. **Wildfire, Settings:** seven accent colours in the first row, six elsewhere (`Settings.kt` 409, no `most`).
+15. **Access rows:** Hearth's have no ember or coal and no "Allow in Android settings", and say "Granted" and "Off" too; Cauldron's has "Allow in Android settings" as its value and opens Android without the own window first.
+16. **Menu on X:** Hearth on narrow screens is a wide window; Cauldron's is always at the right, 372 wide, the whole screen on a phone, with an empty strip on a phone sideways.
 17. **Words:** Hearth's questions say "Confirm", the others name the action; "Main ROM folder" and "ROM folder" against "Games folder"; Wildfire "Version X is out", the others "<App> X is available".
+18. **Cauldron, pause menu on Light:** a white logo has no halo on the light still and is hard to read (`GameMenu.kt`).
+19. **Shared settings** have other second lines in every app (Interface sounds, Sound volume, Vibration, Animations, What changed, Run the setup again). Suggested: fixed words in the kit.
+20. **Skewer, "Join a room"** from a game's page: Android's round spinner (`RoomsView.java` 155, 277; code only). Over a game it stays as Peanuts has it.
 
 **Paul decides:** "›" after a value (the kit draws it, Hearth and Cauldron don't); "AndroidX and Jetpack Compose" as one licence row; Woodpile's tiles 14 apart (guide 24).
 
