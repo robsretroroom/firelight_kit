@@ -12,7 +12,7 @@ Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Cauldron | 0.3.0-rc29 (`1f32d89`) | yes | waits; the words for the artwork, and the lowest line of a game's page, are for its list |
 | Skewer | 0.3.0-rc16 (`e6dda7d`) | yes | waits |
 | Ember | 0.3.0-rc24 (`4ecf900`) | yes (rc23 with it) | waits; only kit 44 is on its list |
-| Wildfire | 0.3.0-rc20 (`d99f1ef`) | **no** (rc19: yes) | waits; rc20 has the bars while scrolling |
+| Wildfire | 0.3.0-rc20 (`d99f1ef`) | yes | waits; rc20 has the bars while scrolling, only Paul can try them |
 | Woodpile | 0.3.0-rc12 (`0a5716e`) | yes | waits, nothing on its list |
 | Roost | 0.3.0-rc10 (`784ef9a`) | yes | waits |
 
@@ -20,8 +20,8 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## Next steps
 
-1. Check the reports as they come: Wildfire rc20.
-2. **The big check, when all seven are out (promised to Paul):** every place and all 355 points of the apps' `docs/GUIDE-CHECK.md` against code and pictures, one by one; every screen of all seven apps side by side in every
+1. All seven are out and checked against their messages (1 January).
+2. **The big check (promised to Paul; next, on his word):** every place and all 355 points of the apps' `docs/GUIDE-CHECK.md` against code and pictures, one by one; every screen of all seven apps side by side in every
    shape, naming the screens without a picture; whether the new tests fail when the fault is put back; a short list for the G2, app by app; one list of everything found. Until then the files `GUIDE-CHECK.md` stay.
 3. Kit 44, only on "build kit 44", and the next versions with their lists.
 4. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last.
