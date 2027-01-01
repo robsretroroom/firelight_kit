@@ -56,7 +56,8 @@ Paul asked for more care on 31 December 2026: most extra test versions of the ki
 - **It stops before the release** when it changes backups, restoring, saves, or deleting and moving files, or when data could get lost.
   Paul shows that report here first.
 - Every message for a version that changes a screen contains: "Compare every changed screen in 16:9, 4:3, square and on a phone, upright and sideways,
-  also with large letters. If something is cut off, overlaps, or starts to scroll that didn't before, stop and show me the picture."
+  also with large letters. Check all of them to the end first. If something is cut off, overlaps, or starts to scroll
+  that didn't before, stop once and show me all of it together, with a proposal for each." (One stop, not one for every finding: Paul, 1 January 2027.)
 - No extra versions for small things, and nothing is added while one is being built.
 
 ## Building a kit
