@@ -49,16 +49,30 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## Found in the big check, waits for Paul's picks
 
-1. **Cauldron:** beside "About this setting" its rows lose their second line (themes, Controller, updates); the guide wants one line, and for the themes in every app.
-2. **X on a game (Hearth, Cauldron):** the guide wants a card 300 wide beside the item, in the middle where there is no room. Hearth on narrow screens: a wide window. Cauldron: always at the right, 372 wide with a cover, on a phone the whole screen (`GameSheetHost`).
-3. **Cauldron, tests on 4:3:** 29 of them use 1024 x 768, which is 669 x 502 units, a tablet. A handheld has 623 x 467 (960 x 720). There `on43` in `GameMenu.kt` (492 high and more) never holds, so the pause menu scrolls as on 3:2, and no picture shows it.
-4. **Cauldron:** no "Vibration" under "Sound and feel" for the menus.
-5. **Hearth, 3:2:** a game's page keeps a fixed 400 for the hints (`ScreensShowcase.kt`), so the last line may be cut. Read in the code only.
-6. **Words:** Hearth says "Main ROM folder" and "ROM folder", elsewhere "Games folder". The message about a new version differs: Wildfire "Version X is out: Settings, System", the others "<App> X is available", with or without where.
-7. **"›" after a value** that opens a choice: the kit draws it, Hearth and Cauldron don't.
-8. **Licences:** "AndroidX and Jetpack Compose" is one row in Hearth, Cauldron, Ember and Wildfire, single parts in Roost. The guide: one row for each part.
-9. "STEP 1 OF 4" in the accent is pale on Light (kit).
-- Screens without a picture: settings pages on 4:3 and square (Cauldron, Ember, Wildfire, Skewer: most; the cards in Cauldron and Woodpile), Hearth's own page after a crash, and phones held sideways in Cauldron, Ember and Wildfire.
+Done on 1 January: all 355 points read against the code, every picture looked at (near-duplicates left out by a script). Nothing is in a message yet.
+
+**To correct:**
+1. **Kit, "Starting":** a name in two lines stands at the left edge, no margin, not centred (`FireStarting`; Skewer's own start too).
+2. **Cauldron, settings on wide screens:** rows lose their second line beside "About this setting".
+3. **Menu on X:** Hearth on narrow screens is a wide window; Cauldron is always at the right and 372 wide, the whole screen on a phone, and has an empty strip at its end on a phone sideways. Guide: 300 wide, beside the item.
+4. **Cauldron, 4:3:** 29 tests use 1024 x 768 (669 x 502 units); a handheld has 623 x 467 (960 x 720). The pause menu takes another way there (`on43`, 492 high), which no picture shows.
+5. **Cauldron, tour by touch on a narrow card:** "Skip tour" stands alone in the second line; the guide wants "Back" and "Skip tour", then "Next".
+6. **Cauldron:** no "Vibration" under "Sound and feel".
+7. **Hearth:** second lines in Settings are cut with "..." (Start screen, Return to the last game, Icon pack, Interface sounds).
+8. **Hearth, view Cards on 4:3 and square by touch:** the details under the cover are cut.
+9. **Hearth, 3:2:** a game's page keeps a fixed 400 for the hints, the last line may be cut (code only).
+10. **Hearth, "Order of platforms":** no back button and no clock in the header.
+11. **Skewer over a game, phone upright:** buttons below each other touch.
+12. **Skewer:** the quick menu takes focus and buttons while it still slides in (`SidePanel.open`); the guide: only when fully open.
+13. **Ember, tour with large letters, phone sideways:** the word on the key "Select" touches its lower edge.
+14. **Wildfire, Settings:** seven accent colours in the first row, six everywhere else.
+15. **Kit:** "STEP 1 OF 4" is pale on Light; a held hint's touch area is only the hint, not the height of the bar.
+16. **Words:** Hearth's questions have "Confirm", the other apps name the action ("Restore", "Delete"); "Main ROM folder" and "ROM folder" against "Games folder"; Wildfire "Version X is out", the others "<App> X is available".
+
+**Paul decides:** Hearth's tile "Theme" (A changes it at once; guide: a choice of three or more unlocks first); "›" after a value (the kit draws it, Hearth and Cauldron don't); "AndroidX and Jetpack Compose" as one licence row; Woodpile's tiles 14 apart (guide 24).
+
+**No picture:** large letters in Hearth, Cauldron, Wildfire, Woodpile, Roost (Hearth and Wildfire have no test with them either); Light and AMOLED in any shape but 16:9 (a few in Skewer and Ember); settings pages in Cauldron on 4:3, square and phones sideways, in Ember and Wildfire on phones sideways, in Hearth, Ember and Skewer few on 4:3 and square; Hearth's own page after a crash.
+**Not proved:** that each test fails when its fault comes back. That needs a test branch, on his word.
 
 ## Open
 
