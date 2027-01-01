@@ -1,5 +1,12 @@
 package app.hearth.firelight
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -318,16 +325,48 @@ fun FireAboutPanel(
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(FireSpec.TILE_RADIUS)
-    Column(
+    val own = LocalDensity.current
+    val measurer = rememberTextMeasurer(8)
+    val styles = listOf(fireCaps(pal.sub), fireTitle(FireType.CARD_TITLE, pal.text), fireText(FireType.BODY, pal.sub).copy(lineHeight = 24.sp))
+    val texts = listOf(FIRE_ABOUT_HEAD, title, text)
+    SubcomposeLayout(
         modifier.width(width).fillMaxHeight().then(if (solid) Modifier.fireSolid(pal, shape) else Modifier.fireGlass(pal, shape)).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        BasicText("ABOUT THIS SETTING", style = fireCaps(pal.sub))
-        BasicText(title, style = fireTitle(FireType.CARD_TITLE, pal.text))
-        BasicText(text, style = fireText(FireType.BODY, pal.sub).copy(lineHeight = 24.sp))
-        extra?.invoke(this)
+    ) { c ->
+        val gap = 10.dp.roundToPx()
+        val loose = Constraints(maxWidth = c.maxWidth)
+        val under = if (extra == null) null else subcompose("extra") { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { extra() } }.map { it.measure(loose) }
+        val room = if (c.hasBoundedHeight) c.maxHeight - (under?.sumOf { it.height + gap } ?: 0) else Int.MAX_VALUE
+        // the largest letters up to the device's own with which everything can be read, never smaller than the app's normal ones
+        fun fits(d: Density): Boolean {
+            val high = texts.indices.sumOf { i -> measurer.measure(AnnotatedString(texts[i]), styles[i], constraints = loose, density = d).size.height } + 2 * gap
+            val words = title.split(' ', '\n').all { w -> measurer.measure(AnnotatedString(w), styles[1], softWrap = false, maxLines = 1, density = d).size.width <= c.maxWidth }
+            return high <= room && words
+        }
+        var d: Density = own
+        var fits = fits(d)
+        while (!fits && d.fontScale > 1f) {
+            d = Density(own.density, (d.fontScale - 0.05f).coerceAtLeast(1f))
+            fits = fits(d)
+        }
+        if (!fits) FireAboutFit.cut?.invoke(title, text)
+        val words = subcompose("words") {
+            CompositionLocalProvider(LocalDensity provides d) {
+                Column(verticalArrangement = Arrangement.spacedBy(with(own) { gap.toDp() })) { texts.forEachIndexed { i, t -> BasicText(t, style = styles[i]) } }
+            }
+        }.map { it.measure(if (c.hasBoundedHeight) loose.copy(maxHeight = room.coerceAtLeast(0)) else loose) }
+        layout(c.maxWidth, if (c.hasBoundedHeight) c.maxHeight else words.sumOf { it.height } + (under?.sumOf { it.height + gap } ?: 0)) {
+            words.forEach { it.place(0, 0) }
+            var y = words.sumOf { it.height } + gap
+            // after the words for a screen reader and the tests too
+            under?.forEach { it.place(0, y, zIndex = 1f); y += it.height + gap }
+        }
     }
 }
+
+private const val FIRE_ABOUT_HEAD = "ABOUT THIS SETTING"
+
+/** For the apps' tests: [cut] is called with the title and the text of every "About this setting" that doesn't fit its panel. */
+object FireAboutFit { @Volatile var cut: ((title: String, text: String) -> Unit)? = null }
 
 /** How wide "About this setting" is, see [FireAboutPanel]. */
 val FIRE_ABOUT_WIDTH = 244.dp

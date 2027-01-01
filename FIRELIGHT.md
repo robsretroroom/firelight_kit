@@ -503,9 +503,9 @@ settings.
   The panel is 244 wide in every app. A text that doesn't fit is shortened; the panel never gets wider and the letters never get smaller.
   It is there from 760 wide and 400 high; below that a line that matters stands under the row itself. Other panels at the right (`FireQuickPanel` aside) are 280 wide; they may scroll and
   hold buttons for a finger, and the controller reaches the same with X.
-  The panel never takes the focus and doesn't scroll, so its text always has to fit: at most about 170 characters, fewer
-  when buttons stand under it. A test in each app checks every text the panel can show, also one that comes from elsewhere,
-  with its buttons, on the smallest screen that shows the panel. A row is 52 high, 54 with a line under its title, in every app (Hearth's rows; `FireSettingRow` does it). A row with a file is 44,
+  The panel never takes the focus and doesn't scroll, so its text always has to fit: at most about 140 characters, fewer
+  when buttons stand under it. With large letters on the device the kit makes the panel's letters only as large as the whole text has room for, never smaller than the app's normal ones. A test in each app checks every text the panel can show, also one that comes from elsewhere,
+  with its buttons, on the smallest screen that shows the panel, in normal and in large letters (`FireAboutFit.cut` stays silent). A row is 52 high, 54 with a line under its title, in every app (Hearth's rows; `FireSettingRow` does it). A row with a file is 44,
   with two lines 60. The row with Play on a phone is 56. A button that can't be pressed now is drawn at 40 %. Sounds,
   vibration and animations are always under Look and sound.
 - **Switching pages:** L1, R1 or a tap on a tab plays `Tab`. The page changes at once; the tab row slides on from where it
@@ -840,7 +840,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *Settings, Artwork:* ARTWORK with "Get artwork for new games" (a switch), "Get missing artwork", "Preferred source" and "Try the
     other sources too" (a switch); DETAILS with "Get details for new games" (a switch), "Get missing details" and "Sources for
     details" (only read); AGAIN with "Replace artwork and details" (artwork, details or both, and for which platforms); ACCOUNTS
-    AND KEYS last. A key's line says where to get it.
+    AND KEYS last: one row that opens a window, with a row for each part of each key, the same eight in both apps and in the setup. A key's line says where to get it.
   - *New games* get all four kinds of artwork, but only games added from then on: an update starts no search through the whole
     library by itself. For games that are there already there is "Get missing artwork".
   - *One game* (its menu): "Change artwork", "Download again" and "Change name". *One platform* (its page): "Get missing artwork",
@@ -1365,7 +1365,7 @@ Where an app differs from this guide on purpose. Paul decided each one or left i
 - **Tours on 4:3 and square:** Cauldron's card "A game" is narrower, has a shorter text and points at the next cover. Skewer's card "One game" keeps 400 and lies over the upper part of the cover. Woodpile's page scrolls
   first; its card may be 360 wide and stand 4 from the edge. Ember's keys stand in a list beside or below a smaller drawing. Hearth's card "Activity" stands at the top, above the open tab. Roost's cards 4 and 5 may cover the time; its
   card 2 stands below its item with 400.
-- **Hearth:** X does nothing on Recent and Favorites. "Launch method" starts a game at once. "Accounts and keys" is one row that opens a window. Theme in the quick menu goes to the next one with A.
+- **Hearth:** X does nothing on Recent and Favorites. "Launch method" starts a game at once. Theme in the quick menu goes to the next one with A.
 - **Cauldron:** the window "Artwork for" may cover the hint bar. "Fastest" and "New" stay yellow and green. Favorites and Recent have no tab while they are empty. Its rows about rumble stand under Controls. The last tour card
   without games has no "Back".
 - **Skewer:** only square covers, a tab "All", no game logos, areas as rows on the game's page. Android's Back opens the quick menu over a game, whose buttons work while it still moves. Its touch controls and the windows over a game come from Peanuts.
