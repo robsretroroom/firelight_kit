@@ -2,7 +2,7 @@
 
 Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: alpha (`0516fda`), 44 in the code.** The round 0.3.0-rc31 with it: `rounds/rc31.md`. Hearth goes first, alone; Paul tries the glass on his handheld, then the other six start.
+**Newest kit: alpha (`283e6b6`, first `0516fda`), 44 in the code.** The round 0.3.0-rc31 with it: `rounds/rc31.md`. All seven are building since the evening of 1 January; Paul tries the glass in Hearth when it is out.
 
 ## The apps
 
@@ -22,7 +22,7 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 1. All seven are out and checked against their messages (1 January).
 2. The big check is done (1 January, three passes). Not proven one by one: hints that change their word with the focus, spacing of tiles, TalkBack. No test was run with its fault put back. Everything it found is decided, below.
-3. The round rc31: Hearth first; when Paul likes the glass, the other six. Cauldron and Woodpile stop before the release, and their reports come here.
+3. The round rc31: all seven are building. Check each report here. Cauldron and Woodpile stop before the release, and their reports come here.
 4. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last.
 
 ## Kit alpha (Paul said "build" on 1 January; it was "kit 44" before)
