@@ -109,6 +109,8 @@ Cauldron's own status file says the rows of buttons on its tour cards stay as th
 
 ## Later
 
+- **Open topic (Paul, 1 January; nothing decided): the blurred glass for the quick menu too,** only over an app's own screens. Solid over a game or a web page, and on AMOLED. Look at it again once Paul has seen the glass of the menus in Hearth rc31.
+  To solve: the still stands still while the panel slides or is pulled over it, and is taken again when something behind it changes (the theme). Suggested to leave as they are: questions, tour cards, messages, "About this setting", tiles.
 - Android's text size, for all apps together. A search in the settings of the five apps without one (Paul: after 0.3.0).
 - After the final 0.3.0: `firelight-kit` and `skewer-trial` become `next`. Not before everything is merged, because renaming closes the
   open pull requests.
