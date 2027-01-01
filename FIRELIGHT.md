@@ -676,7 +676,7 @@ settings.
 - **The tiles of a quick menu** are 74 high (`fireTileHeight()`, higher only with larger letters). A long name takes two lines.
 - **Quick menus:** a tab that can't work isn't there, and L1 and R1 skip it: Notifications without access, Running apps without root, "This page" on
   the start page. A tab that is only empty stays. If a tab goes away while it is open, the menu moves to Quick settings and
-  the focus stays in the menu. Hearth has Quick settings, Running apps, Activity and Notifications. Wildfire has This page, Wildfire (globe), Quick
+  the focus stays in the menu. Hearth has Quick settings, Running apps, Activity and Notifications. Wildfire has This page, Wildfire (a tree with a flame), Quick
   settings and Notifications. Hearth's opens on Quick settings. Wildfire's opens on a page on "This page" with the focus on Reload, on the start page on "Wildfire" with the focus on Settings.
 - **What a quick menu says and does,** in Hearth, Wildfire and Skewer: L1 and R1 switch the tabs, and the hints show it. B goes
   first to the tab that is open, so the focus never lands on another one, and from there it closes; Select closes at once.
