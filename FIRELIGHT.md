@@ -972,7 +972,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     don't fit in one line it says "Everywhere"). The controller reaches it from the keys as it reaches a result: to the
     right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if
     there is none, back to the letter used last.
-- **The Start menu and the menu on X are the same blurred glass, 82% solid:** a still of the screen behind them, blurred once when they open. They are fully solid on AMOLED, over a game and over a web page.
+- **The Start menu and the menu on X are the same blurred glass, 82% solid:** a still of the screen behind them, blurred once when they open, in stronger colours. They are fully solid on AMOLED, over a game and over a web page.
   The kit does it (`FireMenuPanel`, `FirePopupMenu`): until the still is there the menu is solid in the same colour, so it opens at once. Over a game or a web page the app passes `overContent = true`. An app
   never blurs by itself and never draws a menu's surface itself.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint

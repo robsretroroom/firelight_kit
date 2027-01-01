@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
@@ -45,6 +47,8 @@ class FireTestStill(val screen: Bitmap?)
 object FireStillSpec {
     /** How see-through the glass is over the still, as on a game's page ([onArt]). */
     const val GLASS = 0.82f
+    /** How much stronger the still's colours are than the screen's, so they can be seen through the glass (Paul, 1 January 2027). */
+    const val COLOUR = 1.8f
     /** The still is taken at this part of the screen's size: it is blurred anyway. */
     const val SHRINK = 4
     /** How far the blur reaches, in dp, the same on every screen. */
@@ -92,6 +96,8 @@ private fun blurred(b: Bitmap, view: View): ImageBitmap {
 
 private fun Context.activity(): Activity? { var c: Context? = this; while (c is ContextWrapper) { if (c is Activity) return c; c = c.baseContext }; return null }
 
+private val STRONGER = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(FireStillSpec.COLOUR) })
+
 /** The surface of a menu: blurred glass over the app's own screens, solid with [solid] (over a game or a web page) and on AMOLED. */
 @Composable
 internal fun Modifier.fireMenuSurface(pal: FirePal, shape: Shape, solid: Boolean, animate: Boolean): Modifier {
@@ -102,7 +108,6 @@ internal fun Modifier.fireMenuSurface(pal: FirePal, shape: Shape, solid: Boolean
     val glass = pal.onArt().glass
     val cover by animateFloatAsState(if (still == null) 1f else FireStillSpec.GLASS, tween(if (animate && !given) FireStillSpec.FADE_MS else 0), label = "menuGlass")
     var at by remember { mutableStateOf(Offset.Zero) }
-    val veil = pal.scrim.copy(alpha = pal.scrim.alpha * 0.55f)
     return this
         .onGloballyPositioned {
             // where the menu lies on the still, which is the whole window
@@ -115,9 +120,7 @@ internal fun Modifier.fireMenuSurface(pal: FirePal, shape: Shape, solid: Boolean
         .drawBehind {
             if (still != null) {
                 val w = view.rootView
-                drawImage(still, dstOffset = IntOffset(-Math.round(at.x), -Math.round(at.y)), dstSize = IntSize(w.width, w.height))
-                // dimmed like the page around it
-                drawRect(veil)
+                drawImage(still, dstOffset = IntOffset(-Math.round(at.x), -Math.round(at.y)), dstSize = IntSize(w.width, w.height), colorFilter = STRONGER)
             }
             drawRect(glass.copy(alpha = cover))
         }
