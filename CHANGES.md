@@ -30,6 +30,8 @@ It comes after kit beta and is 46 in the code. Pictures: `mockups/36` to `38`, a
 - **`FireSettingWords.SEE_THROUGH_ABOUT`** is shorter: "The page shows through the menus, blurred. Questions and AMOLED stay solid."
 - Comments that no longer fitted the guide, in five files.
 
+**Corrected on 2 January, after the first commit `a0cf8f7`** (only for Hearth, Cauldron and Woodpile; the others have no sign and stay on the first one): the room of the sign in `FireBottomBar` is the same for the ember alone, for two digits and for "100%". Before, the hints of a full bar moved a little while the ember stood alone.
+
 **What each app does itself**
 - *Hearth, Cauldron, Woodpile:* the sign in its one place, and everything of their own for it out. *Woodpile:* the pill.
 - *Hearth, Cauldron, Skewer, Woodpile:* with the menu on X the page's bar stays, dimmed, with `FireMenuScrim` in place of the scrim and the menu's own hints; X closes it again; both menus on one line.

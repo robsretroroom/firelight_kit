@@ -325,17 +325,15 @@ fun FireBottomBar(
         val at = if (button > 0) button + FIRE_WORK_GAP.roundToPx() - 4.dp.roundToPx() else -4.dp.roundToPx()
         val letters = if (narrow) FireType.SMALL else FireType.BODY
         val sign = if (work == null) emptyList() else subcompose("work") { FireWorkSign(work, letters = letters) }.map { it.measure(loose.copy(maxWidth = (c.maxWidth - stay - at).coerceAtLeast(0))) }
-        val used = when {
-            sign.isNotEmpty() -> at + sign.maxOf { it.width } - 4.dp.roundToPx()
-            // no work: its room is kept as long as no hint has to go for it that would stay without it
-            workRoom -> {
-                val with = at + (subcompose("room") { FireWorkSign(FireWorkNow("", pal, 0f, animate = false), Modifier.clearAndSetSemantics { }, letters) }.maxOfOrNull { it.measure(loose).width } ?: 0) - 4.dp.roundToPx()
-                val left = hints.indices.toMutableList()
-                while (button + least(left) > c.maxWidth) left.remove(left.filter { hints[it].priority > 0 }.maxByOrNull { hints[it].priority } ?: break)
-                if (with + least(left) <= c.maxWidth) with else button
-            }
-            else -> button
+        // where the sign's room is kept it counts as wide as with two digits, whether it runs or not: the ember alone takes no less, and "100%" goes a little into the gap. So nothing in the bar moves.
+        // It is kept as long as no hint has to go for it that would stay without it
+        val kept = if (!workRoom) null else {
+            val with = at + (subcompose("room") { FireWorkSign(FireWorkNow("", pal, 0f, animate = false), Modifier.clearAndSetSemantics { }, letters) }.maxOfOrNull { it.measure(loose).width } ?: 0) - 4.dp.roundToPx()
+            val left = hints.indices.toMutableList()
+            while (button + least(left) > c.maxWidth) left.remove(left.filter { hints[it].priority > 0 }.maxByOrNull { hints[it].priority } ?: break)
+            with.takeIf { it + least(left) <= c.maxWidth }
         }
+        val used = kept ?: if (sign.isNotEmpty()) at + sign.maxOf { it.width } - 4.dp.roundToPx() else button
         val row = subcompose("hints") { FireHintRow(hints, reach = FireSpec.BAR, item = item) }
             .map { it.measure(loose.copy(maxWidth = (c.maxWidth - if (used > 0) used + between else 0).coerceAtLeast(0))) }
         layout(c.maxWidth, c.maxHeight) {
