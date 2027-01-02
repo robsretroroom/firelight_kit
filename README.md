@@ -42,7 +42,7 @@ Every version is one commit of this repo, and an app links to exactly that commi
 | 42 | `cbb11ad` |
 | 43 | `e81ab4d` |
 | alpha | `283e6b6` (first `0516fda`) |
-| beta | `7639e7f` (first `e69be9c`, then `19a7400`, the same code with an older guide) |
+| beta | `d27003c` (before it `e69be9c`, `19a7400` and `7639e7f`; no app has used those) |
 
 Since January 2027 a kit has a name: kit alpha comes after kit 43, then kit beta, then gamma. In the code alpha is 44 and beta 45.
 
