@@ -54,6 +54,8 @@ From the check of the guide against the kit (2 January; the guide itself is put 
 
 ## For the apps after rc32
 
+- **Skewer plays no interface sounds in its quick menu over a game (Paul, 2 January, 08:48).** A fault, read in the code, not tried: the menu asks for them (`MenuFeel`, `SkewerLook.word`), but `FireSounds.init` is only called in the main process (`SkewerPages.attach`, `Layers.cover`), never in the game's (`:game`), so nothing is loaded. The chime stays silent over a game.
+  Suggested to Paul: after Skewer's report on rc32 and before its release, so nothing is added while it builds.
 - **Ember has no page after a crash (Paul, 2 January);** it stands in the guide.
 - **"See-through menus" (Paul, 2 January):** in kit beta and in `rounds/rc32.md`, with a table of what is glass and what is solid. The tabs, the round buttons, "Apps", "Random" and "Builds" stay as they are (Paul, 06:14). Not provable here: how smooth it is on a device, above all Skewer's quick menu over a game and Wildfire's over a web page.
   The apps whose backup holds the settings stop before the release of rc32: read that report here first.
