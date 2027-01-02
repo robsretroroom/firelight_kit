@@ -80,6 +80,8 @@ fun FireDialogCard(
     glass: Boolean = false,
     overContent: Boolean = false,
     animate: Boolean = true,
+    /** In place of the title and [text], where a window has more at its top ([FireShareCard]); [title] is then only read out. */
+    top: (@Composable ColumnScope.() -> Unit)? = null,
     content: (@Composable ColumnScope.() -> Unit)? = null,
     /** Null for a window without any: choosing closes it, and so do B, Back and a tap beside it ([FireViewWindow]). */
     buttons: (@Composable RowScope.() -> Unit)?,
@@ -96,8 +98,8 @@ fun FireDialogCard(
     ) {
         // measured after the buttons: it gets what they leave
         Column(Modifier.fillMaxWidth().weight(1f, fill = false)) {
-            BasicText(title, style = fireTitle(FireType.DIALOG_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (text != null) {
+            if (top != null) top() else BasicText(title, style = fireTitle(FireType.DIALOG_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (text != null && top == null) {
                 Spacer(Modifier.height(10.dp))
                 val scroll = rememberScrollState()
                 BasicText(text, if (content == null) Modifier.weight(1f, fill = false).fireListFade(scroll).verticalScroll(scroll) else Modifier, style = fireText(FireType.BODY, pal.sub))

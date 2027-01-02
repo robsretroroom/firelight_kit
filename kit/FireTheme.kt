@@ -63,7 +63,7 @@ object FireSettingWords {
     const val SEE_THROUGH = "See-through menus"
     const val SEE_THROUGH_SUB = "The page shows through, blurred"
     const val SEE_THROUGH_AMOLED = "AMOLED stays solid"
-    const val SEE_THROUGH_ABOUT = "The page shows through the menus, blurred. Questions stay solid, and so does AMOLED."
+    const val SEE_THROUGH_ABOUT = "The page shows through the menus, blurred. Questions and AMOLED stay solid."
     const val LEARN = "Learn the confirm button"
     const val LEARN_SUB = "Press here, then the button you use"
     const val LETTER = "Letter on the button"

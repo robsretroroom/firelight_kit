@@ -102,7 +102,7 @@ fun FireHints(hints: List<FireHint>, pal: FirePal, modifier: Modifier = Modifier
 /**
  * Whether bottom bars draw their band. True unless an app sets it: Hearth (everywhere) and Cauldron (outside a running
  * game) provide false at their root, so the buttons and hints stand on the background. Over a game, a web page or
- * another app the band stays, because the hints have to be readable there.
+ * another app the band stays, because the hints have to be readable there. Wildfire has no band over a page either: its frame ends the page above the bar.
  */
 val LocalFireBand = staticCompositionLocalOf { true }
 
@@ -294,6 +294,13 @@ fun FireBottomBar(
      * example to give each hint its tour target or make its word tappable. The bar still places and drops the hints.
      */
     item: @Composable (FireHint) -> Unit = { FireHintItem(it, pal) },
+    /**
+     * Work that goes on: its sign stands after [left], or in its place. Null held upright, where the strip has it ([FireCameraStrip]), and while a window's hints stand in the bar: there it leaves
+     * together with the app's own button. Only for the bar of a page, never for a window's.
+     */
+    work: FireWorkNow? = null,
+    /** True on every page where [work] can come, whether it runs or not: the hints then always stand as close together as with the sign, so nothing in the bar moves when it comes. */
+    workRoom: Boolean = false,
     left: @Composable RowScope.() -> Unit = {},
 ) {
     SubcomposeLayout(
@@ -304,17 +311,36 @@ fun FireBottomBar(
             .padding(horizontal = side),
     ) { c ->
         val loose = Constraints(maxWidth = c.maxWidth, maxHeight = c.maxHeight)
-        val between = 20.dp.roundToPx()
-        // only measured, never placed: how much room the hints need that always stay
-        val stay = hints.filter { it.priority <= 0 }.map { it.copy(onFirst = null, onClick = null) }
-        val least = if (stay.isEmpty()) 0 else between + (subcompose("stay") { FireHintRow(stay, Modifier.clearAndSetSemantics { }, spacing = FireSpec.HINT_GAP_LEAST) { FireHintItem(it, pal) } }.maxOfOrNull { it.measure(Constraints(maxHeight = c.maxHeight)).width } ?: 0)
+        val narrow = c.maxWidth + (side * 2).roundToPx() < FireSpec.NARROW.roundToPx()
+        val between = (if (narrow && (workRoom || work != null)) FireSpec.HINT_GAP_LEAST else 20.dp).roundToPx()
+        // only measured, never placed: how much room each hint needs, and some of them together at least
+        val wide = hints.mapIndexed { i, h -> (subcompose("wide$i") { Box(Modifier.clearAndSetSemantics { }) { FireHintItem(h.copy(onFirst = null, onClick = null, onHold = null), pal) } }.maxOfOrNull { it.measure(Constraints(maxHeight = c.maxHeight)).width } ?: 0) }
+        fun least(list: List<Int>) = if (list.isEmpty()) 0 else between + list.sumOf { wide[it] } + FireSpec.HINT_GAP_LEAST.roundToPx() * (list.size - 1)
+        // those that always stay
+        val stay = least(hints.indices.filter { hints[it].priority <= 0 })
         val own = subcompose("left") { Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = left) }
-            .map { it.measure(loose.copy(maxWidth = (c.maxWidth - least).coerceAtLeast(0))) }
-        val used = own.maxOfOrNull { it.width } ?: 0
+            .map { it.measure(loose.copy(maxWidth = (c.maxWidth - stay - if (work == null) 0 else (FIRE_WORK_GAP + 16.dp).roundToPx()).coerceAtLeast(0))) }
+        val button = own.maxOfOrNull { it.width } ?: 0
+        // 4 of room stand at each side of the sign, for a finger
+        val at = if (button > 0) button + FIRE_WORK_GAP.roundToPx() - 4.dp.roundToPx() else -4.dp.roundToPx()
+        val letters = if (narrow) FireType.SMALL else FireType.BODY
+        val sign = if (work == null) emptyList() else subcompose("work") { FireWorkSign(work, letters = letters) }.map { it.measure(loose.copy(maxWidth = (c.maxWidth - stay - at).coerceAtLeast(0))) }
+        val used = when {
+            sign.isNotEmpty() -> at + sign.maxOf { it.width } - 4.dp.roundToPx()
+            // no work: its room is kept as long as no hint has to go for it that would stay without it
+            workRoom -> {
+                val with = at + (subcompose("room") { FireWorkSign(FireWorkNow("", pal, 0f, animate = false), Modifier.clearAndSetSemantics { }, letters) }.maxOfOrNull { it.measure(loose).width } ?: 0) - 4.dp.roundToPx()
+                val left = hints.indices.toMutableList()
+                while (button + least(left) > c.maxWidth) left.remove(left.filter { hints[it].priority > 0 }.maxByOrNull { hints[it].priority } ?: break)
+                if (with + least(left) <= c.maxWidth) with else button
+            }
+            else -> button
+        }
         val row = subcompose("hints") { FireHintRow(hints, reach = FireSpec.BAR, item = item) }
             .map { it.measure(loose.copy(maxWidth = (c.maxWidth - if (used > 0) used + between else 0).coerceAtLeast(0))) }
         layout(c.maxWidth, c.maxHeight) {
             own.forEach { it.place(0, (c.maxHeight - it.height) / 2) }
+            sign.forEach { it.place(at, (c.maxHeight - it.height) / 2) }
             row.forEach { it.place(c.maxWidth - it.width, (c.maxHeight - it.height) / 2) }
         }
     }

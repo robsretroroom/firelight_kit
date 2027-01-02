@@ -68,7 +68,7 @@ Paul asked for more care on 31 December 2026: most extra test versions of the ki
 
 ## Building a kit
 
-1. Kits have names since January 2027 (Paul): alpha came after 43, next are beta, gamma. A branch `kit-<name>` here: raise `VERSION` and change `NAME` in `kit/FireSpec.kt`, change the guide in the same go, write the kit's part of `CHANGES.md`.
+1. Kits have names since January 2027 (Paul): alpha came after 43, then beta, gamma; next is delta. A branch `kit-<name>` here: raise `VERSION` and change `NAME` in `kit/FireSpec.kt`, change the guide in the same go, write the kit's part of `CHANGES.md`.
 2. Try it in Ember on a branch `kit-NN-test`: submodule to the new commit, a test class for the new parts. **Take the workflow from Ember's
    branch `kit-38-test`, which can't release anything.** Never start Ember's normal build by hand on a test branch: it publishes.
 3. Look at the pictures. Every changed one has to be explained. Test the edge cases (see above).

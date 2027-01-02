@@ -6,6 +6,38 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit gamma
+
+It comes after kit beta and is 46 in the code. Pictures: `mockups/36` to `38`, and `33` and `34` for the sign.
+
+**New**
+- **`FireShare.kt`**: the window of "Share" and "Open with", in place of Android's popup, in which a controller can't choose anything. `FireShareCard(kind, name, detail, pal, apps, focused, columns, ...)` draws it, `rememberFireShareColumns(names)` says how many tiles stand in a row (for the way of the focus), `FireShareWords` has the words.
+  The app finds the apps, loads names and icons away from the main thread (`FireShareApp`, both null while they load), puts the one used last first and "Android's menu" last, keeps the focus and hands the file over.
+- **`FireWorkPill`**: the sign for running work where there is neither bar nor strip.
+- **`FireMenuSpec.LOW`** (60): from the screen's lower edge to that of both menus, above a bar with hints.
+- **`FireDialogCard`** has `top`, in place of title and text.
+
+**Changed**
+- **The sign for running work has one fixed place.** `FireHeader` shows nothing any more. Give `LocalFireWork.current` to one of these, never to two:
+  - `FireCameraStrip(work = ...)` on a screen held upright, also with a controller: ember and percent right after the time. Where a camera leaves no room, the ember alone.
+  - `FireBottomBar(work = ..., workRoom = true)` on every other page: after the own button, or in its place. `workRoom` is true on every page where the sign can come, whether work runs or not: its room is kept, so nothing moves. Never on a window's bar.
+  - `FireWorkPill(work)` over a picture or a video, and on a square screen used only by touch.
+  - **Gone:** `longest` of `FireWorkNow`, `FireWorkRoom`, `Modifier.fireWorkRoom`, and the words beside the ember. `FireWorkSign(work, letters = ...)` is the sign alone, for a strip or a bar of the app's own.
+- **`firePopupPlace`**: the lower edge of the menu on X is always the bottom of the `room` it is given, and the menu grows upwards from there. Give it the Start menu's line as bottom: the screen's height less `FireMenuSpec.LOW`. Above the touch bar: `FireSpec.EDGE` over its buttons, as the Start menu.
+- **`FireMenuRows`** measures the rows before the menu is placed, whatever they are made of. Kit beta asked them how high they will be, which rows with `BoxWithConstraints` can't say: there the menu still moved a few pixels right after it opened (Hearth).
+- **`FireMenuScrim`** is for the menu on X too: `opener` is "X Options" in the bar, null where the bar doesn't show it.
+- **`FireQuickTabs`**: L1, R1 and the tabs can be tapped (`onL1`, `onR1`, `onTab`), `keys = false` leaves the keys out. **`FireMediaCard`**: Play in the accent.
+- **`FireSettingWords.SEE_THROUGH_ABOUT`** is shorter: "The page shows through the menus, blurred. Questions and AMOLED stay solid."
+- Comments that no longer fitted the guide, in five files.
+
+**What each app does itself**
+- *Hearth, Cauldron, Woodpile:* the sign in its one place, and everything of their own for it out. *Woodpile:* the pill.
+- *Hearth, Cauldron, Skewer, Wildfire, Woodpile:* with the menu on X the page's bar stays, dimmed, with `FireMenuScrim` in place of the scrim and the menu's own hints; X closes it again; both menus on one line.
+- *Woodpile, Wildfire, Skewer:* the window for "Share", in Woodpile also for "Open with".
+- *Ember, Roost:* nothing from the kit.
+
+**What changes in pictures:** open menus on X (place, and the bar below them), every page while work runs, and the hints of a square screen a little closer together in the three apps with the sign. In Hearth's pictures of the quick menu's sample, L1, R1 and Play. Nothing else.
+
 ## Kit beta
 
 It comes after kit alpha and is 45 in the code.

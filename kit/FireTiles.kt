@@ -206,7 +206,7 @@ fun fireLightOutline(bmp: android.graphics.Bitmap): Boolean = runCatching {
 }.getOrDefault(false)
 
 /**
- * A game cover in a grid, 3 by 4: the picture ([art], the app loads it) with the title on a dark band at the bottom.
+ * A game cover in a grid, in the shape the app gives it (2 by 3 at first, see FIRELIGHT.md): the picture ([art], the app loads it) with the title on a dark band at the bottom.
  * Without a picture, [FireMissingCover] takes its place.
  */
 @Composable

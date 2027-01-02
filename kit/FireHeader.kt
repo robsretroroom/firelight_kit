@@ -20,6 +20,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -79,7 +80,7 @@ import androidx.compose.ui.unit.LayoutDirection
 
 // Firelight kit: the header of every screen and the tab row. Same file in every app, see FireSpec.kt.
 
-/** The header, FireSpec.HEADER high, 28 from the sides: [left] takes the room, [right] sits at the end. Work that goes on ([LocalFireWork]) stands before [right]. */
+/** The header, FireSpec.HEADER high, 28 from the sides: [left] takes the room, [right] sits at the end. Work that goes on never stands in it, see FireWorkSign.kt. */
 @Composable
 fun FireHeader(
     modifier: Modifier = Modifier,
@@ -88,15 +89,12 @@ fun FireHeader(
     right: @Composable RowScope.() -> Unit = {},
     left: @Composable RowScope.() -> Unit,
 ) {
-    val work = LocalFireWork.current
-    val room = remember { FireWorkRoom() }
     Row(
-        modifier.fillMaxWidth().height(FireSpec.HEADER).padding(horizontal = side).fireWorkRoom(room, work != null),
+        modifier.fillMaxWidth().height(FireSpec.HEADER).padding(horizontal = side),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically, content = left)
-        if (work != null) FireWorkSign(work, room)
         right()
     }
 }
@@ -181,7 +179,7 @@ private fun TitleAndWord(title: @Composable () -> Unit, word: (@Composable () ->
     Layout(content = { title(); word?.invoke() }, measurePolicy = TitlePolicy)
 }
 
-/** Asked how wide it wants to be it names the title alone: the word beside it is the first thing that goes, also where running work needs the room ([FireWorkSign]). */
+/** Asked how wide it wants to be it names the title alone: the word beside it is the first thing that goes. */
 private object TitlePolicy : MeasurePolicy {
     override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
         val parts = measurables
@@ -392,6 +390,8 @@ fun FireCameraStrip(
     side: Dp = 28.dp,
     camera: FireCamera? = rememberFireCamera(),
     height: Dp? = null,
+    /** Work that goes on: its sign stands right after the time, on every page held upright, by touch and with a controller. A finger on the time opens its window too. */
+    work: FireWorkNow? = null,
 ) {
     val insets = WindowInsets.displayCutout.union(WindowInsets.statusBars)
     val density = LocalDensity.current
@@ -401,12 +401,16 @@ fun FireCameraStrip(
         // a camera in the left or right quarter pushes the time or the battery past it; one in the middle leaves both
         val start = if (camera != null && camera.left < maxWidth / 4) camera.right + gap else side
         val end = if (camera != null && camera.right > maxWidth * 3 / 4) maxWidth - camera.left + gap else side
-        BasicText(
-            time,
-            Modifier.align(Alignment.CenterStart).padding(start = start),
-            style = fireText(FireType.SMALL, pal.text, FontWeight.SemiBold),
-            maxLines = 1,
-        )
+        // as far as the camera, where that stands further right, else as far as the battery
+        val till = if (camera != null && camera.left > start) camera.left - gap else maxWidth - end - 40.dp
+        Row(
+            Modifier.align(Alignment.CenterStart).fillMaxHeight().then(if (work == null) Modifier else Modifier.fireTap(null, work.onTap)).padding(start = start)
+                .then(if (work == null) Modifier else Modifier.widthIn(max = (till - start).coerceAtLeast(0.dp))),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BasicText(time, style = fireText(FireType.SMALL, pal.text, FontWeight.SemiBold), maxLines = 1, softWrap = false)
+            if (work != null) FireWorkSign(work, Modifier.padding(start = FIRE_WORK_GAP - 4.dp), letters = FireType.SMALL)
+        }
         if (battery != null) BasicText(
             "$battery%",
             Modifier.align(Alignment.CenterEnd).padding(end = end),
@@ -558,7 +562,7 @@ fun FireScrollTabLabel(tab: FireScrollTab, on: Boolean, focused: Boolean, pal: F
 
 /** The quiet L1 or R1 badge beside a tab row, in a touch area of [FireSpec.HINT_KEY] on each side, as Hearth's. It never takes focus. */
 @Composable
-private fun FireTabKey(key: String, pal: FirePal, onTap: (() -> Unit)?) {
+internal fun FireTabKey(key: String, pal: FirePal, onTap: (() -> Unit)?) {
     Box(Modifier.heightIn(min = FireSpec.HINT_KEY).widthIn(min = FireSpec.HINT_KEY).fireTap(key, onTap), contentAlignment = Alignment.Center) {
         FireHintKey(key, pal, dim = true, size = FireSpec.HINT_KEY_COMPACT)
     }

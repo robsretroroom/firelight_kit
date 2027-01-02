@@ -7,8 +7,6 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasurePolicy
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.IntrinsicMeasureScope
-import androidx.compose.ui.layout.IntrinsicMeasurable
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.Path
@@ -33,12 +31,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -48,6 +47,8 @@ import androidx.compose.ui.unit.dp
 // stay each app's own. Put FireRows in them.
 
 object FireMenuSpec {
+    /** From the lower edge of the screen to that of the Start menu and of the menu on X, above a bar with hints. Above the touch bar both stand [FireSpec.EDGE] over its buttons. */
+    val LOW = (FireSpec.BAR + FireSpec.HINT_KEY) / 2 + FireSpec.EDGE
     val PANEL_WIDTH = 360.dp
     val POPUP_WIDTH = 300.dp
 }
@@ -82,10 +83,10 @@ fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, o
 }
 
 /**
- * The dimmed layer behind a Start menu: lighter than behind a dialog, with [opener] ("Start Menu" in the hint bar, or the
- * Menu button) left out, so it stays lit, and a ring around [key] (the Start key, or the button itself). Both are bounds
- * in this layer's own coordinates, in pixels; null while they are not known. The click that closes the menu goes on
- * [modifier]; the panel is never inside.
+ * The dimmed layer behind a Start menu and behind the menu on X. The page's bar stays where it is, dimmed, with [opener] ("Start Menu" or
+ * "X Options" in it, or the button that opened the menu) left out, so it stays lit, and a ring around [key] (the key, or the button itself).
+ * Both are bounds in this layer's own coordinates, in pixels; null while they are not known, or where the bar doesn't show that hint. The
+ * click that closes the menu goes on [modifier]; the panel is never inside.
  */
 @Composable
 fun FireMenuScrim(pal: FirePal, opener: Rect?, key: Rect?, modifier: Modifier = Modifier) {
@@ -105,50 +106,47 @@ fun FireMenuScrim(pal: FirePal, opener: Rect?, key: Rect?, modifier: Modifier = 
 /**
  * The rows of a menu, in [FireMenuPanel] or [FirePopupMenu]. Where not all of the [count] fit, the list ends within a row, right below its words, and the
  * soft edge lies over them: so it shows that it goes on. Between two rows nothing would tell. The app keeps the row with the focus in view, see [fireAirScroll].
+ *
+ * The menu stands in its place from the first picture on, whatever the rows are made of: they are measured first, and then the list gets its height in the same go.
  */
 @Composable
+@Suppress("DEPRECATION")
 fun ColumnScope.FireMenuRows(count: Int, modifier: Modifier = Modifier, scroll: ScrollState = rememberScrollState(), row: @Composable (Int) -> Unit) {
     // as high as each row really is: one with a second line is higher
-    val heights = remember { mutableStateMapOf<Int, Int>() }
-    val first = remember { FirstHeights() }
+    val now = remember { RowHeights() }
     val gap = 2.dp
-    Column(
-        modifier.weight(1f, fill = false).layout { m, c ->
-            val room = if (c.hasBoundedHeight) {
-                // before the first picture no row is measured yet: they tell how high they will be, so the menu stands in its place from the start
-                val known = List(count) { heights[it] ?: 0 }
-                val rows = if (known.none { it <= 0 } || !c.hasBoundedWidth) known else {
-                    first.rows = emptyList()
-                    // a row of the app's own may not be able to tell: then the menu settles one picture later
-                    runCatching { m.maxIntrinsicHeight(c.maxWidth) }
-                    if (first.rows.size == count) first.rows else known
-                }
-                fireMenuHeight(rows, gap.roundToPx(), c.maxHeight)
-            } else c.maxHeight
-            val all = m.measure(c.copy(minHeight = 0, maxHeight = room))
-            layout(all.width, all.height) { all.place(0, 0) }
-        }.fireListFade(scroll).verticalScroll(scroll),
-    ) { Layout({ repeat(count) { i -> Box(Modifier.onSizeChanged { heights[i] = it.height }) { row(i) } } }, measurePolicy = remember(first) { MenuRows(first, gap) }) }
+    // the one layout that may measure the same content twice; a row may be anything, also one that can't say beforehand how high it will be
+    androidx.compose.ui.layout.MultiMeasureLayout(
+        modifier.weight(1f, fill = false),
+        { Column(Modifier.fireListFade(scroll).verticalScroll(scroll)) { Layout({ repeat(count) { i -> Box { row(i) } } }, measurePolicy = remember(now) { MenuRows(now, gap) }) } },
+    ) { parts, c ->
+        now.seen
+        fun high(rows: List<Int>) = if (c.hasBoundedHeight) fireMenuHeight(rows, gap.roundToPx(), c.maxHeight) else c.maxHeight
+        fun measure(room: Int) = parts.map { it.measure(c.copy(minHeight = 0, maxHeight = room)) }
+        // what the rows were the last time is right nearly always; else once more
+        val guess = if (now.rows.size == count) high(now.rows) else c.maxHeight
+        var all = measure(guess)
+        val right = high(now.rows)
+        if (right != guess) all = measure(right)
+        now.told = now.rows
+        layout(all.maxOfOrNull { it.width } ?: 0, all.maxOfOrNull { it.height } ?: 0) { all.forEach { it.place(0, 0) } }
+    }
 }
 
-/** What the rows said of their heights before they were measured. */
-private class FirstHeights { var rows: List<Int> = emptyList() }
+/** How high the rows were when they were measured last. [seen] changes with them, so the list around them, which was [told] the heights before, is measured again when one of them grows while the menu is open. */
+private class RowHeights { var rows: List<Int> = emptyList(); var told: List<Int> = emptyList(); var seen by mutableIntStateOf(0) }
 
-/** The rows below each other with [gap] between them, as a column. Asked for its height it notes each row's in [first]. */
-private class MenuRows(private val first: FirstHeights, private val gap: Dp) : MeasurePolicy {
+/** The rows below each other with [gap] between them, as a column. It notes each row's height in [now]. */
+private class MenuRows(private val now: RowHeights, private val gap: Dp) : MeasurePolicy {
     override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
         val rows = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity)) }
+        now.rows = rows.map { it.height }
         val g = gap.roundToPx()
         return layout(maxOf(constraints.minWidth, rows.maxOfOrNull { it.width } ?: 0), rows.sumOf { it.height } + g * (rows.size - 1).coerceAtLeast(0)) {
+            if (now.told != now.rows) { now.told = now.rows; Snapshot.withoutReadObservation { now.seen++ } }
             var y = 0
             rows.forEach { it.placeRelative(0, y); y += it.height + g }
         }
-    }
-
-    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int {
-        val rows = measurables.map { it.maxIntrinsicHeight(width) }
-        first.rows = rows
-        return rows.sum() + gap.roundToPx() * (rows.size - 1).coerceAtLeast(0)
     }
 }
 
@@ -181,17 +179,15 @@ fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, overContent: Bool
 }
 
 /**
- * Where [FirePopupMenu] stands, its left upper corner: beside its [item], at the right where there is room, else at the left, its top in line with the item's. Without
- * an item, or where neither side has room, in the middle. [menu] is its size; [room] the space it may use (between the header and the bar, [FireSpec.EDGE] from
- * the edges). All in the same unit and place.
+ * Where [FirePopupMenu] stands, its left upper corner. Its lower edge is always on the same line as the Start menu's ([FireMenuSpec.LOW]), and a longer menu grows upwards from there. From side to
+ * side it is beside its [item], at the right where there is room, else at the left; without an item, or where neither side has room, in the middle. [menu] is its size; [room] the space it may use:
+ * its bottom is the Start menu's lower edge, its top the header's lower edge (or the strip's, for a menu too high for that), its sides [FireSpec.EDGE] from the edges. All in the same unit and place.
  */
 fun firePopupPlace(item: Rect?, menu: Size, room: Rect, gap: Float): Offset {
-    val middle = Offset(room.left + (room.width - menu.width) / 2f, room.top + ((room.height - menu.height) / 2f).coerceAtLeast(0f))
-    if (item == null) return middle
     val x = when {
-        item.right + gap + menu.width <= room.right -> item.right + gap
-        item.left - gap - menu.width >= room.left -> item.left - gap - menu.width
-        else -> return middle
+        item != null && item.right + gap + menu.width <= room.right -> item.right + gap
+        item != null && item.left - gap - menu.width >= room.left -> item.left - gap - menu.width
+        else -> room.left + (room.width - menu.width) / 2f
     }
-    return Offset(x, item.top.coerceIn(room.top, (room.bottom - menu.height).coerceAtLeast(room.top)))
+    return Offset(x, (room.bottom - menu.height).coerceAtLeast(room.top))
 }

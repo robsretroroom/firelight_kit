@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 enum class FireButtonStyle {
     /** Over the app's own content. */
     Glass,
-    /** Over the game, a web page, in the keyboard, in dialogs. */
+    /** Over the game, a web page and in the keyboard. In a dialog: [Quiet] and [Accent]. */
     Solid,
     /** The main action of a dialog: Update, Continue, Remove. The accent; focused cream like every button. */
     Accent,

@@ -40,13 +40,14 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireIcons.kt` | `FireIcons` (one shared set: Hearth's icons plus those of the quick menus, games, the browser, files and the player) and `FireIcon`. |
 | `FireButtons.kt` | `FireButton` (Glass, Solid, Quiet, Accent for a dialog's main action, Primary for a page's main action, both in the accent), `FireIconButton`, `FireRow`; `FireWideRow` with `FireWideButton`: the large row at the bottom, in the setup and for the actions of a page. |
 | `FireKeys.kt` | Hearth's key rows and sizes, those of a low screen, `FireKey`. |
-| `FireDialog.kt` | `FireScrim`, `FireDialogCard` (without buttons for a window where choosing closes it). |
+| `FireDialog.kt` | `FireScrim`, `FireDialogCard` (without buttons for a window where choosing closes it; `top` in place of the title where a window has more there). |
+| `FireShare.kt` | `FireShareCard`, the window of "Share" and "Open with", with `FireShareApp`, `FireShareWords` and `rememberFireShareColumns`. The app finds the apps, the kit draws them. |
 | `FireSlider.kt` | `FireSliderDialog`, the window for a value, `fireSliderHints`, `fireSliderStep`, `fireSliderWord`, and `FireSliderBar` alone. |
 | `FireStill.kt` | `fireFloat`: the surface of menus, of the windows that open from them and of quick menus, solid or blurred glass with "See-through menus". `FireStillKeep`, once where the app draws its menus and windows, for as long as any of them is open: all that follow each other show the page, never the window before. `LocalFireSeeThrough`, `LocalFireContent`, `FireStill.test` for tests. |
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
 | `FireStates.kt` | `FireLoadingLine` (`byClock = true` where two apps show it one after the other, so its light doesn't jump), `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimIcon`, `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
-| `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item), `FireMenuRows` (the rows of both, ending within a row where more follow). `firePopupPlace` says where the small menu stands. |
-| `FireWorkSign.kt` | The small sign for running work: `FireWorkNow` in `LocalFireWork`, around all screens; every `FireHeader` shows it by itself. `FireWorkSign` with `fireWorkRoom` for a header of the app's own. With kit gamma it moves to its fixed place, see "Work that is counted". |
+| `FireMenus.kt` | `FireMenuPanel` (Start menu), `FirePopupMenu` (the menu on X), `FireMenuScrim` behind both, `FireMenuSpec.LOW` (the line on which both stand), `FireMenuRows` (the rows of both, ending within a row where more follow). `firePopupPlace` says where the small menu stands. |
+| `FireWorkSign.kt` | The small sign for running work: `FireWorkNow` in `LocalFireWork`, around all screens. `FireCameraStrip` and `FireBottomBar` show it with `work`, `FireWorkPill` where there is no bar, `FireWorkSign` alone for a bar or strip of the app's own. |
 | `FireTheme.kt` | `FireTheme` (the four themes with their words), `FireThemePanel` (their preview beside the settings) and `FireSettingWords` (the second lines of the settings that several apps have). |
 | `FireSetup.kt` | `FireSetupFrame`, `FireSetupBar` and `FireSetupUpright` (its buttons, and the frame held upright, for a step an app draws itself), `FireOptionCard`, `FireSetupRows` (rows in one box), `FireHearthWords`, `fireSetupFlame`. |
 | `FireSplash.kt` | `FireSplashSpec` (Hearth's timing and sizes) and `FireSplashFrame`; each app's logo animation goes inside. |
@@ -231,7 +232,7 @@ Hearth moved first. What it found that holds for every app:
   everything is larger there. Fit sizes to the app's own screen instead of copying the boards.
 - **Fewer columns when narrow:** three tiles in a row below 700 units, so names don't break in the middle of a word.
 - **Nothing covers the content or the hints:** the sign for running work has a fixed place of its own (see "Work that is counted"); a menu next to
-  an item stops above the hint bar.
+  an item ends above the hint bar.
 - **Room to scroll:** a focused item is scrolled into view with 26 units of air (`FireSpec.LIST_AIR`), so its glow isn't cut off.
 - **Background work started while a class is being built waits until it is complete** (a rare crash at launch in
   Hearth's view model).
@@ -287,9 +288,11 @@ Every screen, in every app:
    `onClick`). Nothing looks different. **A tap on the hint "A"** presses the item that had the focus last; if there is none, nothing happens.
    While a window is open, it presses only the item with the focus in that window, never something behind it.
    **An open window shows its own hints in the bar,** bright, in place of the page's: "A Select" and "B Back"; with a single
-   button only "A" and the word on it ("A Close", "A OK"). It says "B Back" also where the button says "Cancel" or "Not now". "B Cancel" stands only where something was already changed or typed and B takes it back: the window for a value, a list where several are chosen, typing a name, a slider in the quick menu. A menu for one thing does the same. The Start menu, the quick menu at the side and a tour keep the page's
-   hints, dimmed; a tap on a dimmed hint only closes the menu; during a tour only the tour's own hints ("A Next", "Start Skip tour") do something. Wildfire's view of its tabs shows its own. Quick menus keep their own rule: "Back" on a row, "Close" on the tabs. Behind a window the page's old hints never stand dimmed, because those buttons do nothing then. The window ends above the bar,
-   but its dimmed layer covers the whole screen, the bar too: no lighter strip stays at the bottom. Only the window's own hints stand bright on top of it. The same goes for a menu for one thing. Menus that open from the bar keep it as it is.
+   button only "A" and the word on it ("A Close", "A OK"). It says "B Back" also where the button says "Cancel" or "Not now". "B Cancel" stands only where something was already changed or typed and B takes it back: the window for a value, a list where several are chosen, typing a name, a slider in the quick menu. The Start menu, the menu on X, the quick menu at the side and a tour keep the page's
+   bar, dimmed; a tap on a dimmed hint only closes the menu; during a tour only the tour's own hints ("A Next", "Start Skip tour") do something. Wildfire's view of its tabs shows its own. Quick menus keep their own rule: "Back" on a row, "Close" on the tabs. Behind a window the page's old hints never stand dimmed, because those buttons do nothing then. The window ends above the bar,
+   but its dimmed layer covers the whole screen, the bar too: no lighter strip stays at the bottom. Only the window's own hints stand bright on top of it.
+   **With the Start menu or the menu on X open** the page's bar stays as it is, all its hints, the app's own button and the sign for running work, dimmed like the page. Only the hint that opened the menu ("X Options", "Start Menu") stays lit, with a ring around its key, and the same button closes the menu again, as B does.
+   Where the bar doesn't show that hint, nothing in it is lit. A tap on the lit hint closes the menu too. Picture: `mockups/36-hints-while-a-menu-is-open.jpg`.
    **A hint is only there while its button does something.** While a button is greyed or a row is locked, its hint leaves
    the bar: no "A Select" on a locked row, no "Undo" while there is nothing to undo. It is back as soon as the button
    works again. The same goes for an empty list, an empty search field (no Delete, Space or Clear), and a line or card that
@@ -339,7 +342,7 @@ Every screen, in every app:
    **With or without the band.** Hearth's bar has no band, line or glow on any screen, and neither has Cauldron's in
    the library, the game page, the settings and the setup. Cauldron keeps the band over a running game (pause menu,
    its pages). Ember's settings and setup have none either; only its keyboard stays as it is. Wildfire has no band at all: the header, the find
-   bar, the sides and the hints are one frame around the page, also with "With the cursor". An app without the band provides
+   bar, the sides and the hints are one frame around the page, also with "With the cursor": there the page ends above the bar, which has its ground, for as long as a menu, a window or the address bar is open (from the version after 0.3.0-rc32 on; `mockups/35-wildfire-hints-over-a-page.jpg`). An app without the band provides
    `LocalFireBand` = false once at its root (`ProvideFire`); a screen that needs the band there passes `band = true`.
    A list that scrolls down to a bar without a band ends in `Modifier.fireBarFade()`, not in a hard cut. The boards
    show it the same way: without the band on these screens, with it only over a game.
@@ -961,8 +964,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Work that is counted, and a download** (from the version after 0.3.0-rc32 on): one small sign with one fixed place, the same on every page of every app: a breathing ember and the percent ("43%"). While the size isn't known, the ember alone. It never stands in a row with a title, tabs or round
   buttons, and nothing in the header moves when it comes or goes. Pictures: `mockups/33-work-sign-one-place.jpg`, `mockups/34-work-sign-over-a-video.jpg`.
   - *Held upright,* by touch and with a controller: in the strip at the top, right after the time.
-  - *On every other screen:* at the left of the bar, after the app's own button, or in its place where a page has none. On a square screen the hints always stand 12 apart, so it has room. Where the bar is still too full, a hint goes first, in the usual order.
+  - *On every other screen:* at the left of the bar, after the app's own button, or in its place where a page has none. Its room is kept all the time, so no hint moves when it comes or goes; on a square screen the hints stand closer together for it, 12 at least. Where the bar is too full for that, its room isn't kept, and a hint goes while the sign is there, in the usual order.
   - *Over a picture or a video on the whole screen* (Woodpile): in a small dark pill under the header at the left. It comes and goes with the bars. Held upright it stands in the strip, as everywhere.
+  - *On a square screen used only by touch,* which has neither strip nor bar: in the same pill at the bottom left, above the buttons.
+  - *With a window open* it leaves the bar together with the app's own button, because the bar shows the window's hints then. With a menu open it stays, dimmed. In the strip it always stays.
 
   Where the app's own button already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign. No line and no card. It stays behind every window. A tap opens a small window that says what is going on ("Artwork 48 of 112"), with "Stop" and then "Close", which has the focus.
   Work that can't be stopped has only "Close". A controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
@@ -1020,7 +1025,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   close))`, with the card or panel beside it in the same parent, not inside it.
 - **Long-press:** each app keeps its own long-press and decides what is in its menu; where long-press already means
   something (Ember's accents, selecting text on a web page) it keeps that meaning. Where an app shows a menu, it uses
-  the shared look: a small card next to the item, 300 wide, with its name, list rows with icons, focus on the first row. Where there is no room beside the item (narrow screens) it stands in the middle (`firePopupPlace`).
+  the shared look: a small card, 300 wide, with the item's name, list rows with icons, focus on the first row. **Its lower edge is on the same line as the Start menu's, right above the bar, and a longer menu grows upwards from there,** at most to the header.
+  From side to side it stands beside the item; where there is no room for that (narrow screens), in the middle (`firePopupPlace`, `FireMenuSpec.LOW`). Picture: `mockups/37-both-menus-on-one-line.jpg`.
+- **"Share" and "Open with"** have a window of their own (`FireShareCard`), because a controller can't choose anything in Android's popup. At the top stands what is shared, below a thin line the apps as tiles: each app's own coloured icon with its name under it. The app used last comes first and has the focus,
+  and "Android's menu" comes last. Five in a row on 16:9, four on 4:3 and square, three on a phone upright. It has no buttons and counts as a list to choose from for "See-through menus".
 - **Find bar (Wildfire):** in the frame, under the header, without a band or a line of its own, the same field as search, "3 of 12",
   up and down, Close.
 - **A download looks the same in every app** (`FireDownloading`; on a settings row `FireSettingRow(download = …)`): the name

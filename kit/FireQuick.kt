@@ -223,11 +223,14 @@ fun BoxScope.FireQuickGrip(slide: FireQuickSlide, upright: Boolean, pal: FirePal
     )
 }
 
-/** The icon tabs at the top of a quick menu, with the quiet L1 and R1 badges at the ends. [labels] are read by TalkBack. */
+/** The icon tabs at the top of a quick menu, with the quiet L1 and R1 badges at the ends, which can be tapped ([onL1], [onR1]); [keys] false leaves them out, on a phone without a controller. [labels] are read by TalkBack. */
 @Composable
-fun FireQuickTabs(icons: List<List<String>>, labels: List<String>, active: Int, pal: FirePal, modifier: Modifier = Modifier) {
+fun FireQuickTabs(
+    icons: List<List<String>>, labels: List<String>, active: Int, pal: FirePal, modifier: Modifier = Modifier,
+    keys: Boolean = true, onL1: (() -> Unit)? = null, onR1: (() -> Unit)? = null, onTab: ((Int) -> Unit)? = null,
+) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        FireHintKey("L1", pal, dim = true, size = FireSpec.HINT_KEY_COMPACT)
+        if (keys) FireTabKey("L1", pal, onL1)
         icons.forEachIndexed { i, ic ->
             val on = i == active
             val shape = RoundedCornerShape(14.dp)
@@ -237,11 +240,12 @@ fun FireQuickTabs(icons: List<List<String>>, labels: List<String>, active: Int, 
                     .height(42.dp)
                     .clip(shape)
                     .then(if (on) Modifier.background(pal.accent.copy(alpha = 0.22f), shape).border(1.dp, pal.accent.copy(alpha = 0.45f), shape) else Modifier)
+                    .fireTap(null, onTab?.let { tap -> { tap(i) } })
                     .semantics { contentDescription = labels.getOrElse(i) { "" } },
                 contentAlignment = Alignment.Center,
             ) { FireIcon(ic, if (on) pal.accent else pal.sub, size = 20.dp, stroke = 2f) }
         }
-        FireHintKey("R1", pal, dim = true, size = FireSpec.HINT_KEY_COMPACT)
+        if (keys) FireTabKey("R1", pal, onR1)
     }
 }
 
@@ -422,7 +426,7 @@ fun FireGameCard(title: String, sub: String, pal: FirePal, modifier: Modifier = 
     }
 }
 
-/** What is playing: its picture, title and app, and back, play or pause, next. [focused]: 0 to 2 for the buttons, or -1. */
+/** What is playing: its picture, title and app, and back, play or pause (the main action, in the accent), next. [focused]: 0 to 2 for the buttons, or -1. */
 @Composable
 fun FireMediaCard(
     title: String,
@@ -445,7 +449,7 @@ fun FireMediaCard(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
             val icons = listOf(listOf("M6 6v12", "M18 6l-9 6 9 6z"), if (playing) listOf("M8 5v14", "M16 5v14") else FireIcons.play, listOf("M18 6v12", "M6 6l9 6-9 6z"))
             val names = listOf("Back", if (playing) "Pause" else "Play", "Next")
-            icons.forEachIndexed { i, ic -> FireIconButton(ic, names[i], pal, focused == i, buttonModifier(i)) }
+            icons.forEachIndexed { i, ic -> FireIconButton(ic, names[i], pal, focused == i, buttonModifier(i), style = if (i == 1) FireButtonStyle.Accent else FireButtonStyle.Glass) }
         }
     }
 }

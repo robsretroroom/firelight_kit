@@ -63,7 +63,10 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 32 | Four places for the sign of running work that were looked at. None of them counts, 33 does | Hearth, Cauldron, Woodpile | [32](32-place-of-the-work-sign.jpg) |
 | 33 | After rc32: the sign for running work has one fixed place, upright after the time, else at the left of the bar. It replaces the place in 24 | Hearth, Cauldron, Woodpile | [33](33-work-sign-one-place.jpg) |
 | 34 | After rc32: the same sign over a picture or a video, in a pill | Woodpile | [34](34-work-sign-over-a-video.jpg) |
-| 35 | After rc32, Paul's yes is open: with "Button hints" on "With the cursor" the page ends above the bar while a window or the address bar is open | Wildfire | [35](35-wildfire-hints-over-a-page.jpg) |
+| 35 | After rc32: with "Button hints" on "With the cursor" the page ends above the bar while a window or the address bar is open | Wildfire | [35](35-wildfire-hints-over-a-page.jpg) |
+| 36 | After rc32: the page's bar stays, dimmed, with the Start menu and with the menu on X; the button that opened it stays lit. A window has its own hints | Hearth, Cauldron, Skewer, Wildfire, Woodpile | [36](36-hints-while-a-menu-is-open.jpg) |
+| 37 | After rc32: the lower edge of both menus is on one line, the menu on X grows upwards (drawn by the kit) | the same five | [37](37-both-menus-on-one-line.jpg) |
+| 38 | Kit gamma: the sign for running work, "Share" and "Open with" (drawn by the kit) | all with these parts | [38](38-kit-gamma.jpg) |
 
 **Three choices:**
 

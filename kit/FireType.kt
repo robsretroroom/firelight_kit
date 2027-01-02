@@ -110,7 +110,7 @@ fun fireCaps(color: Color): TextStyle =
 
 /**
  * Wrap an app's root in this: caps Android's font size setting at [FireType.MAX_FONT_SCALE]. It changes nothing in an app
- * that fixes its font scale at 1.0 (Hearth, Cauldron, Wildfire for now). See FIRELIGHT.md, "Text size".
+ * that fixes its font scale at 1.0 (Hearth, Cauldron, Wildfire, Woodpile and Roost for now). See FIRELIGHT.md, "Text size".
  */
 @Composable
 fun FireFontScale(content: @Composable () -> Unit) {

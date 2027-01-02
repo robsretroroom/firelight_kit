@@ -194,7 +194,7 @@ fun FireMessage(text: String, pal: FirePal, modifier: Modifier = Modifier, ok: B
  * A message that stands out, for a step the person has to finish themselves ("Press B again to close Cauldron"): one
  * line on the solid pill, with the accent ring and the focus glow round it, and [key] drawn inside the text as the hint
  * bar's light key in its compact size, between [before] and [after]. On touch the app passes no [key] and the words
- * alone ("Swipe back again to close Cauldron"). It never takes focus; the app shows it 12 above the hint bar and takes it
+ * alone ("Go back again to close Cauldron"). It never takes focus; the app shows it 12 above the hint bar and takes it
  * away after its time (3 seconds for closing). Leave FireSpec.REACH of room round it for the glow.
  */
 @Composable
