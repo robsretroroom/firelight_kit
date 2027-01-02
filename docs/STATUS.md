@@ -74,7 +74,7 @@ Cauldron's own status file says the rows of buttons on its tour cards stay as th
   restarts. It has to be cleared up before a full release. Nobody may ever be locked out: that is tested first in every version.
 - **Roost's README** on `main` points to `firelight-kit` for the code. With the full 0.3.0 those links change to `main`.
 - **Skewer:** Spyro is too dark (movies and loading screens). The cause isn't found.
-- **Hearth:** the test pictures `real_touch_phone_side`, `flare_showcase_light` and `real_set_update` can wobble by a few pixels. Only watch them; never
+- **Hearth:** the test pictures `real_touch_phone_side`, `flare_showcase_light`, `real_set_update`, `real_art_square_cover` (seen in rc33's last run, 0.2 %) and `real_pictures_in_use_scrolled` can wobble by a few pixels. Only watch them; never
   loosen the check.
 - **Google's check of developers:** from January 2027 it spreads to all countries, over several months, first in seven app stores and then for every
   source, GitHub too. An app that isn't registered then needs Android's longer way to install it, or ADB. Registering for everyone costs 25 dollars
