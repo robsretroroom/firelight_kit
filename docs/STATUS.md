@@ -14,7 +14,7 @@ Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Ember | 0.3.0-rc32 (`b481ebd`), kit beta | yes, the changes and the fix for the stick; not the whole app | released, fine on the G2 so far |
 | Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Woodpile | 0.3.0-rc32 (`c227798`), kit beta | yes, the changes, the backup above all; not the whole app | released, fine; closing to Hearth's "Apps" works |
-| Roost | 0.3.0-rc32 (`36be33a`), kit beta | yes, all changes to the code, GitHub's log with the lockout test, every changed picture by its place; not the whole app | released, fine so far |
+| Roost | 0.3.0-rc32 (`36be33a`), kit beta | yes, all changes to the code, GitHub's log with the lockout test, every changed picture by its place; not the whole app | released, fine; closing to Hearth's "Apps" works |
 
 All are pre-releases with kit alpha, from rc32 on with kit beta; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
 
@@ -24,7 +24,7 @@ All are pre-releases with kit alpha, from rc32 on with kit beta; nothing of 0.3.
    - Hearth's page after a crash is decided as drawn (Paul, 2 January, 07:53); he has the message to paste. Look at in its report: it reads only the look and the buttons, each safely, also with a broken settings file or library; a crash writes only its own small file; once for each real crash;
      never in the way of a start from Roost, and Hearth goes on answering the other apps; no keys, passwords or web addresses in the details; after a second crash it waits again.
    - **Ember, Woodpile and Roost are done:** rc32 is released and "seems fine" to Paul (2 January, 08:30 and 08:33). All three were checked here, only the changes, not the whole app. Ember's is the second build under this number (`b481ebd`, Paul's decision): one push of the stick moves the focus by one key. The 5 between a badge and its word counts only for "Select" in the tour.
-     Woodpile closed with B goes back to Hearth's "Apps", tried by Paul, still with Hearth's rc31: the app's own side is enough. Hearth gets its side all the same.
+     Woodpile and Roost closed with B go back to Hearth's "Apps", tried by Paul, still with Hearth's rc31: the app's own side is enough. Hearth gets its side all the same.
    - Skewer's mockups are checked and decided (Paul, 2 January, 07:19); he has the message to paste. Look at in its report: small embers in place of the checks; the list's panel keeps its edge, only the rows fade; the large row on an upright phone; no text lost ("The room ends for everyone …");
      every row can have the focus; the room's page and the page about playing without Wi-Fi have the same frame (no mockup of them). "Where is that button?" counts for the button that confirms, not always for A: four cases, and changing "Button layout" later doesn't turn the picture round.
      The choices are `FireIconTile`, the window is solid. New row "Place of the button", never locked, in the backup like "Letter on the button": read that code too.
