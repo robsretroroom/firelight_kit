@@ -232,7 +232,7 @@ fun FireSetupFirst(modifier: Modifier = Modifier, count: @Composable () -> Unit,
         val mark = l.map { it.measure(loose) }.takeIf { m -> need + m.sumOf { it.height + gap } <= c.maxHeight }.orEmpty()
         val all = head + mark + words
         layout(c.maxWidth, c.maxHeight) {
-            var y = (c.maxHeight - need - mark.sumOf { it.height + gap }) / 2
+            var y = Alignment.CenterVertically.align(need + mark.sumOf { it.height + gap }, c.maxHeight)
             all.forEach { it.placeRelative(0, y); y += it.height + gap }
         }
     }
