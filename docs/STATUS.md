@@ -39,6 +39,7 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
 - **"See-through menus" (Paul, 2 January):** in kit beta and in `rounds/rc32.md`, with a table of what is glass and what is solid. The tabs, the round buttons, "Apps", "Random" and "Builds" stay as they are (Paul, 06:14). Not provable here: how smooth it is on a device, above all Skewer's quick menu over a game and Wildfire's over a web page.
   The apps whose backup holds the settings stop before the release of rc32: read that report here first.
 - **"B Back" in every window, "B Cancel" only where something changed is taken back (Paul, 2 January).** Lists where several are chosen still say "B Back" in Cauldron, Wildfire and Skewer: in rc32.
+- **The bar behind an open menu or window stays light (Paul, 2 January, 06:38).** The guide let the dimmed layer end above the bar, so the bar's ground looks like a light strip. Suggested to him with a picture: the dimmed layer covers the whole screen, only the hints on it stay bright, in all apps. Waits for his yes; then into the guide and `rounds/rc32.md`. The message for rc32 is with the app chats already, their answers come next.
 
 ## The big check: all decided (Paul, 1 January)
 
