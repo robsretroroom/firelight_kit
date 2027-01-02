@@ -2,7 +2,7 @@
 
 Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: beta (`e69be9c`), 45 in the code,** on `main` since 2 January. **The next round, 0.3.0-rc32, stands ready in `rounds/rc32.md`;** nobody builds it before Paul says "start" in the app's chat.
+**Newest kit: beta (`19a7400`, first `e69be9c`), 45 in the code,** on `main` since 2 January. **The next round, 0.3.0-rc32, stands ready in `rounds/rc32.md`;** nobody builds it before Paul says "start" in the app's chat.
 
 ## The apps
 
@@ -26,7 +26,7 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
 
 ## Kit beta (Paul said "build kit beta" on 2 January, 02:43)
 
-- **In it:** both menus solid, no more glass; a menu stands still when it opens; the settings' cards grow with large letters; the setup's small logo on 4:3 and square goes where the step needs the room; the sign for running work (`FireWorkSign.kt`); "Learn the confirm button" with one second line for all.
+- **In it:** "See-through menus", a switch that is off at first: both menus, the small list windows and the quick menus solid, or blurred glass (picture: `mockups/27-see-through-menus.jpg`); a menu stands still when it opens; the settings' cards grow with large letters; the setup's small logo on 4:3 and square goes where the step needs the room; the sign for running work (`FireWorkSign.kt`); "Learn the confirm button" with one second line for all.
   Picture: `mockups/26-kit-beta.jpg`.
 - **Tried:** 73 tests of its parts; in Ember 338 old pictures, of which only the two that should have changed; compiles with Cauldron's older Compose. Ember's branch `kit-beta-test` can't release anything.
 - **Compared in all seven apps first:** who draws menus, cards, the setup and headers on their own (Hearth: cards, setup, header; Roost: cards; Cauldron: header); "Learn the confirm button" had five different second lines; Wildfire's two points stood on no list of its own.
@@ -36,8 +36,9 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
 ## For the apps after rc32
 
 - **Ember has no page after a crash (Paul, 2 January);** it stands in the guide.
-- **Asked by Paul (2 January, 05:57), nothing decided or built:** the blurred glass of kit alpha as a switch in the settings, for the Start menu, the menu on X, the windows that open from them, and the quick menus. Suggested to him: "See-through menus" in "Look and sound", off at first, in Hearth, Cauldron, Skewer, Wildfire and Woodpile;
-  the glass in the colour of a window, 82 % over the app's own screens, 90 % over a web page or a game; questions, windows for typing and pictures, and AMOLED stay solid. The code is in kit alpha (`FireStill.kt`, `283e6b6`). Paul said yes on 2 January (06:05): built on the branch `kit-beta`, tested, not on `main` yet. The tabs, the round buttons and "Apps", "Random", "Builds" stay as today with the switch on and off (Paul, 06:14). The guide's text, `CHANGES.md` and `rounds/rc32.md` are written on `kit-beta`; the guide's text waits for his yes. Then: fast-forward `main`, the new commit into `README.md` and `rounds/rc32.md`, and he gets the message for all seven apps. Also suggested: with the switch off the quick menus are fully solid, like the menus; today a sharp page shines through them.
+- **"See-through menus" (Paul, 2 January):** in kit beta and in `rounds/rc32.md`, with a table of what is glass and what is solid. The tabs, the round buttons, "Apps", "Random" and "Builds" stay as they are (Paul, 06:14). Not provable here: how smooth it is on a device, above all Skewer's quick menu over a game and Wildfire's over a web page.
+  The apps whose backup holds the settings stop before the release of rc32: read that report here first.
+- **"B Back" in every window, "B Cancel" only where something changed is taken back (Paul, 2 January).** Lists where several are chosen still say "B Back" in Cauldron, Wildfire and Skewer: in rc32.
 
 ## The big check: all decided (Paul, 1 January)
 
