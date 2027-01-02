@@ -188,6 +188,7 @@ No test and no picture is ever dropped to save time (Paul, 2 January 2027).
 - **A run that takes more than 15 minutes** is split over several machines that work at the same time.
 - **The tools come from the kit's repo:** `tools/firelight-pictures.py` (it compares hundreds of pictures in seconds, and with `--show` only the new and changed ones stand in the log) and the helpers in `testing/`:
   `QuickClock.kt` and `FreshFrames.kt`, which belong into every test class that opens screens, and `NoPixelCopy.java` for the real still of the see-through menus. Each app has a copy and changes nothing in it.
+  An app where a run is no quicker with `FreshFrames.kt` leaves it out.
 - **A trouble with a test that another app could have too** is solved once, here. The app writes in its report what it was and how it went away. What is solved stands in `testing/NOTES.md`: look there first.
 
 ## A new or changed screen
