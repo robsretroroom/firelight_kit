@@ -1307,6 +1307,7 @@ decides where focus is. When a change to the look seems to need a change in beha
   - *Hearth:* one group "Hearth": Match Hearth, Use Hearth's button layout, Hearth folder, then the app's own rows.
   - *Look and sound:* Theme with "See-through menus" below it, Accent colour, the app's own groups, then "Sound and feel": Interface sounds, Sound volume, Vibration, Animations.
   - *Controls:* first "Buttons": Controller, Button layout, Learn the confirm button, Letter on the button. The app's own groups follow.
+    Skewer has "Place of the button" below "Letter on the button": where the button that confirms sits, for the picture in "Button mapping". It is never locked.
   - *System:* Updates, Backup, Access, Help, About. Cauldron's "Saves" stands before Backup, Skewer's "For finding faults" before About.
   - *Updates:* the version, Check automatically, Include pre-releases, What changed, and "Updates from" where the address can be changed.
   - *Backup:* Back up now, Weekly backup, Include API keys, Restore. In Hearth it is a card of its own.

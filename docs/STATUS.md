@@ -21,7 +21,10 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
 ## Next steps
 
 1. **rc32:** Paul has sent "start" to all seven chats (2 January, 07:10). No message for any of them before its report. What he reports about an app that is building goes on the list below, not into it.
-   - Hearth (the page after a crash) and Skewer ("Join a room", "Host a room", "Button mapping") show him pictures first.
+   - Hearth (the page after a crash) shows him a picture first.
+   - Skewer's mockups are checked and decided (Paul, 2 January, 07:19); he has the message to paste. Look at in its report: small embers in place of the checks; the list's panel keeps its edge, only the rows fade; the large row on an upright phone; no text lost ("The room ends for everyone …");
+     every row can have the focus; the room's page and the page about playing without Wi-Fi have the same frame (no mockup of them). "Where is that button?" counts for the button that confirms, not always for A: four cases, and changing "Button layout" later doesn't turn the picture round.
+     The choices are `FireIconTile`, the window is solid. New row "Place of the button", never locked, in the backup like "Letter on the button": read that code too.
    - Hearth, Cauldron, Skewer, Wildfire and Woodpile stop before the release, because the new switch goes into the backup. Read that code here first: backup and restore. Ember and Roost release by themselves.
    - In every report look at: what is glass and what is solid, `FireStillKeep`, the bar behind a window, closing with B, the sign in Hearth's and Cauldron's own headers, and in Hearth, Cauldron and Woodpile that work of less than 0.3 seconds shows none: the kit shows the sign at once, so the app has to wait.
 2. Only one chat of each app may build: Woodpile and Ember each saw another one push.
