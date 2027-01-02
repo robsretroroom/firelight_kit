@@ -68,6 +68,15 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 37 | After rc32: the lower edge of both menus is on one line, the menu on X grows upwards (drawn by the kit) | the same four | [37](37-both-menus-on-one-line.jpg) |
 | 38 | Kit gamma: the sign for running work, "Share" and "Open with" (drawn by the kit) | all with these parts | [38](38-kit-gamma.jpg) |
 | 39 | For kit delta: the same animations in every app. "Chosen" counts (Paul, 2 January 2027): the menus out of their button (3), everything else small (1). A page for a browser | all | [39](39-same-animations.html) |
+| 40 | For rc34: movement: a page opens, and going back | all | [40](40-movement-pages.jpg) |
+| 41 | For rc34: movement: the Start menu and the menu on X grow out of their button | all | [41](41-movement-menus.jpg) |
+| 42 | For rc34: movement: windows, messages, one after another, and a list for each app | all | [42](42-movement-windows-messages.jpg) |
+| 43 | For rc34: "Share" and "Open with": more follows, icons from Hearth's pack, "Print" once | Skewer, Wildfire, Woodpile, Hearth | [43](43-share.jpg) |
+| 44 | For rc34: "Share" over a running game | Skewer | [44](44-skewer-share-over-a-game.jpg) |
+| 45 | For rc34: hints that stand still while work runs | Hearth, Cauldron, Woodpile | [45](45-hints-stand-still.jpg) |
+| 46 | For rc34: a long menu on X reaches over the header | Woodpile | [46](46-woodpile-long-menus.jpg) |
+| 47 | For rc34: its own scroll bar | Wildfire | [47](47-wildfire-scroll-bar.jpg) |
+| 48 | For rc34: the list "Controller" on the smallest screen; the text of "Remove image" | Ember, Roost | [48](48-ember-and-roost.jpg) |
 
 **Three choices:**
 
