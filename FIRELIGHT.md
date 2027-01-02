@@ -966,7 +966,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *Held upright,* by touch and with a controller: in the strip at the top, right after the time.
   - *On every other screen:* at the left of the bar, after the app's own button, or in its place where a page has none. Its room is kept all the time, so no hint moves when it comes or goes; on a square screen the hints stand closer together for it, 12 at least. Where the bar is too full for that, its room isn't kept, and a hint goes while the sign is there, in the usual order.
   - *Over a picture or a video on the whole screen* (Woodpile): in a small dark pill under the header at the left. It comes and goes with the bars. Held upright it stands in the strip, as everywhere.
-  - *On a square screen used only by touch,* which has neither strip nor bar: in the same pill at the bottom left, above the buttons.
+  - *Where a screen has neither strip nor bar* (square, 4:3 or another narrow shape, used only by touch): in the same pill at the bottom left, above the buttons, or in the corner on a page without them. A page that scrolls always has that much more room at its end. A page that never scrolls and has something in that corner shows no sign there.
   - *With a window open* it leaves the bar together with the app's own button, because the bar shows the window's hints then. With a menu open it stays, dimmed. In the strip it always stays.
 
   Where the app's own button already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign. No line and no card. It stays behind every window. A tap opens a small window that says what is going on ("Artwork 48 of 112"), with "Stop" and then "Close", which has the focus.
