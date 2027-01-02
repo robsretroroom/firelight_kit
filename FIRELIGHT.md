@@ -968,6 +968,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     On a square screen the app's own button shows only its icon where its word would cost a hint, always, also while no work runs (`short` of `FireBarButton`).
   - *Over a picture or a video on the whole screen* (Woodpile): in a small dark pill under the header at the left. It comes and goes with the bars. Held upright it stands in the strip, as everywhere.
   - *Where a screen has neither strip nor bar* (square, 4:3 or another narrow shape, used only by touch): in the same pill at the bottom left, above the buttons, or in the corner on a page without them. A page that scrolls always has that much more room at its end. A page that never scrolls and has something in that corner shows no sign there.
+  - *A game's page* (Hearth, Cauldron) shows the sign only held upright, in the strip. Sideways its words stand beside the hints, where the sign would be, so it has none there, and no room is kept for it.
   - *With a window open* it leaves the bar together with the app's own button, because the bar shows the window's hints then. With a menu open it stays, dimmed. In the strip it always stays.
 
   Where the app's own button already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign. No line and no card. It stays behind every window. A tap opens a small window that says what is going on ("Artwork 48 of 112"), with "Stop" and then "Close", which has the focus.
@@ -1026,7 +1027,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   close))`, with the card or panel beside it in the same parent, not inside it.
 - **Long-press:** each app keeps its own long-press and decides what is in its menu; where long-press already means
   something (Ember's accents, selecting text on a web page) it keeps that meaning. Where an app shows a menu, it uses
-  the shared look: a small card, 300 wide, with the item's name, list rows with icons, focus on the first row. **The lower edge of the menu on X, also opened with a finger, is on the same line as the Start menu's, right above the bar, and a longer menu grows upwards from there,** at most to the header.
+  the shared look: a small card, 300 wide, with the item's name, list rows with icons, focus on the first row. **The lower edge of the menu on X, also opened with a finger, is on the same line as the Start menu's, right above the bar, and a longer menu grows upwards from there.** One that is too high for the room below the header may reach over it, to 12 from the top or below the strip. Only when that isn't enough does it scroll.
   From side to side it stands beside the item; where there is no room for that (narrow screens), in the middle (`firePopupPlace`, `FireMenuSpec.LOW`). Picture: `mockups/37-both-menus-on-one-line.jpg`.
 - **"Share" and "Open with"** have a window of their own (`FireShareCard`), because a controller can't choose anything in Android's popup. At the top stands what is shared, below a thin line the apps as tiles: each app's own coloured icon with its name under it. The app used last comes first and has the focus,
   and "Android's menu" comes last. Five in a row on 16:9, four on 4:3 and square, three on a phone upright. It has no buttons and counts as a list to choose from for "See-through menus".
