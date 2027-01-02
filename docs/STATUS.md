@@ -2,13 +2,13 @@
 
 Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: beta (`d27003c`), 45 in the code,** on `main` since 2 January. **The next round, 0.3.0-rc32, stands ready in `rounds/rc32.md`;** nobody builds it before Paul says "start" in the app's chat.
+**Newest kit: beta (`d27003c`), 45 in the code,** on `main` since 2 January. **The round 0.3.0-rc32 is released in all seven apps** (2 January; its text: `rounds/rc32.md`). The next one begins when Paul says so.
 
 ## The apps
 
 | App | Newest test version | Checked here | Now |
 |---|---|---|---|
-| Hearth | 0.3.0-rc31 (`b9b16a7`) | yes, the changes | released; rc32 is next |
+| Hearth | 0.3.0-rc32 (`f20b93e`) | yes, the changes, all 464 new and changed pictures small, the release's commit and checksums; not the whole app | released |
 | Cauldron | 0.3.0-rc32 (`44cdf66`) | yes, the changes | released |
 | Skewer | 0.3.0-rc32 (`cb1829b`) | yes, the changes | released |
 | Ember | 0.3.0-rc32 (`b481ebd`), kit beta | yes, the changes and the fix for the stick; not the whole app | released, fine on the G2 so far |
@@ -20,17 +20,8 @@ All are pre-releases with kit alpha, from rc32 on with kit beta; nothing of 0.3.
 
 ## Next steps
 
-1. **rc32:** Paul has sent "start" to all seven chats (2 January, 07:10). No message for any of them before its report. What he reports about an app that is building goes on the list below, not into it.
-   - Hearth's page after a crash is decided as drawn (Paul, 2 January, 07:53); he has the message to paste. Look at in its report: it reads only the look and the buttons, each safely, also with a broken settings file or library; a crash writes only its own small file; once for each real crash;
-     never in the way of a start from Roost, and Hearth goes on answering the other apps; no keys, passwords or web addresses in the details; after a second crash it waits again.
-   - Wildfire's rc32 is released (`5dbac70`) and checked here (2 January, 09:17). The time and the battery are hidden while a long list covers any part of them.
-   - **Ember, Woodpile and Roost are done:** rc32 is released and "seems fine" to Paul (2 January, 08:30 and 08:33). All three were checked here, only the changes, not the whole app. Ember's is the second build under this number (`b481ebd`, Paul's decision): one push of the stick moves the focus by one key. The 5 between a badge and its word counts only for "Select" in the tour.
-     Woodpile and Roost closed with B go back to Hearth's "Apps", tried by Paul, still with Hearth's rc31: the app's own side is enough. Hearth gets its side all the same.
-   - Hearth's rc32 (`1640183`) waits for Paul's "release". Checked here (2 January, 12:38): all changes to the code, the log (955 tests), all 464 new and changed pictures, small; no fault; not the whole app. A full run takes under 12 minutes, was 32.
-   - Cauldron's rc32 is released (`44cdf66`) and checked here (2 January, 12:50): the last changes to the code, the log (672 tests), the 2 changed and 13 new pictures; no fault; not the whole app.
-   - Skewer's rc32 is released (`cb1829b`) and checked here (2 January, 12:45): the last changes to the code, the log, the 34 changed pictures; no fault; its chat checked the whole app, this one only the changes. Open: Paul tries the sounds over a real game.
-   - Hearth, Cauldron, Skewer, Wildfire and Woodpile stop before the release, because the new switch goes into the backup. Read that code here first: backup and restore. Ember and Roost release by themselves.
-   - In every report look at: what is glass and what is solid, `FireStillKeep`, the bar behind a window, closing with B, the sign in Hearth's and Cauldron's own headers, and in Hearth, Cauldron and Woodpile that work of less than 0.3 seconds shows none: the kit shows the sign at once, so the app has to wait.
+1. **rc32 is done.** Every app was checked here, only the changes, never the whole app. Open from it: Paul tries the sounds of Skewer's quick menu over a real game; Cauldron splits its full run over three machines (look at its report: 672 tests in 19 classes, no picture changed).
+   The next round: kit gamma and the list for the apps, both below. Nothing of it is built before Paul says so. Compare all seven apps first (`CLAUDE.md`, "Before anything leaves this chat").
 2. Only one chat of each app may build: Woodpile and Ember each saw another one push.
 3. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Before each one the whole app is checked once.
 
@@ -61,22 +52,12 @@ From the check of the guide against the kit (2 January; the guide itself is put 
 
 - **Skewer: a setting can get lost while a game runs** (found by its chat, read here on 2 January, real but rare; nobody reported it). `SkewerLook.askHearth` also runs in the game's process (`Themes.start` and the observer) and writes the whole file "skewer" from that process's old copy when Hearth's values change. What was changed in the app since the game started goes back. Over a game: use Hearth's answer, write nothing. Read that code here before its release.
 - **Skewer: "Allow alarms"** is the name of two pictures, so one of them is never compared. Each gets its own.
-- **Hearth: the back button keeps its place in the header while a window is open** (suggested by its chat, 2 January; already so in rc31). Today it leaves and the tabs move over. Paul decides. Then the room that `PlatformTabs` and `Frame` lend for it (`BACK_ROOM`) and the tabs' way back after a window can go.
+- **Hearth: the back button keeps its place in the header while a window is open** (Paul, 2 January), dimmed like the rest, and a tap on it does nothing then. Today it leaves and the tabs move over. Then the room that `PlatformTabs` and `Frame` lend for it (`BACK_ROOM`) and the tabs' way back after a window can go.
 - **Woodpile: "Close" in the window of running work (Paul, 2 January, 10:57),** as in Hearth and Cauldron, in place of "Hide" (`JobWindow` in `Windows.kt`: the button, and the hint "B Hide" becomes "B Back"). "Stop" stays first, the focus on "Close". In its next version.
 - **Quicker tests (Paul's yes, 2 January, 09:48; smaller rounds: no).** The rules stand in the guide, "Testing without waiting". Paul has one message for each app. Measured on 2 January: Cauldron 48 minutes a full run (it lacks `FreshFrames.kt`, as Skewer and Roost do), Hearth 35 (21 of them comparing pictures), Roost 25 and Woodpile 7 for testing released code a second time.
   Tried here: `tools/firelight-pictures.py` against the old ones of Hearth and Cauldron, the same result; `tools/already-tested.sh` with Roost's runs. Look at the times in the next reports.
   - *Done:* Ember (`4b8bdda`, checked 2 January, 10:09): the picture tool works on GitHub, 56 seconds are 2 now, a full run 7:09, `[only <class>]` is new there; 472 tests and 354 pictures as before. Wildfire (`7a25623`, checked 10:11): 4.8 minutes, were 5.9; 699 tests and 520 pictures as before. Woodpile (`74e81a8`, checked 10:13): 5:45, were 6:48; 731, 78 and 13 tests and 400 pictures as before; its release without a second test is read closely and right, but first runs with its next version: look at that release. Roost (`3172722`, checked 10:25): pictures 4 minutes, were 16; 462 and 17 tests, the lockout test and 371 pictures as before; its release is read closely and right, first run with its next version. Its lockout test runs in two halves on two machines since `5bebf71` (checked 2 January, 10:58: every step, limit and order as before, 18 of 18 situations in each half, a missing part stops a release): the full check takes 14 minutes, were 24. Hearth (`f20b93e`): under 12 minutes, were 32, with `[only …]`. Skewer: `FreshFrames.kt` didn't help (25 minutes with and without; 17 of a release's 28 are the emulator), so it is out again. Cauldron: 33 minutes, were 42, with 30 tests more; over the guide's 15, so Paul has a message to split the run over three machines. `tools/already-tested.sh` has not run on GitHub yet.
 - **Wildfire: hints over a web page (Paul, 2 January).** With "Button hints" on "With the cursor", a window or the address bar over a page has its hints right on the page. Wildfire's chat has it on its own list, with a proposal; a mockup comes first.
-- **"See-through menus" (Paul, 2 January):** in kit beta and in `rounds/rc32.md`, with a table of what is glass and what is solid. The tabs, the round buttons, "Apps", "Random" and "Builds" stay as they are (Paul, 06:14). Not provable here: how smooth it is on a device, above all Skewer's quick menu over a game and Wildfire's over a web page.
-  The apps whose backup holds the settings stop before the release of rc32: read that report here first.
-- **"B Back" in every window, "B Cancel" only where something changed is taken back (Paul, 2 January).** Lists where several are chosen still say "B Back" in Cauldron, Wildfire and Skewer: in rc32.
-- **The bar behind an open menu or window stays light (Paul, 2 January, 06:38).** The guide let the dimmed layer end above the bar, so the bar's ground looks like a light strip. Decided (06:39): the dimmed layer covers the whole screen, only the hints on it stay bright, in all apps (`mockups/28-bar-behind-menus.jpg`). In the guide and in `rounds/rc32.md`. The app chats got the message for rc32 before that: tell them to read the page again with "start".
-- **Skewer, Roost and Woodpile end on Hearth's Home when closed from "Apps" (Paul, 2 January, 06:50).** Cause, read in the code: the three close while B goes down, and Hearth takes the letting go of B for a press of its own. In `rounds/rc32.md` for both sides. Not tried on a device. The rule stands in the guide under "Closing an app" (Paul, 06:51).
-- **Answers to the message for rc32** (each checked here against the code before "start"): Hearth (`54b94e6`, only its status page changed): its list is complete, also the bar and B. Its six suggestions are good: "Download again", "Emulator", "Add a platform" and "Bring something over" solid; the setup keeps its pill and the download card;
-  "Stop" only where it works, else "Close"; "B Cancel" in "Set up …" and "Match the sticks"; smaller letters for a name that doesn't fit on "Continue"; text size as it is. The crash page is drawn first. Paul has the answer to paste. All seven have answered (07:01), and nothing is missing in any list. The answers stand in each app's part of `rounds/rc32.md` (Paul's yes, 07:07). He has one message "start" for all seven; Hearth and Skewer show pictures first. Woodpile and Ember each saw another chat push to their status page: only one chat of an app may build.
-  Cauldron (`4ee8bee`, only its status page changed): complete, also the bar and B. Advised to Paul: "Download again" solid; the pause menu changes on 4:3 alone; a core's download stays in its row while "Cores and BIOS" is open and shows the sign elsewhere, because today it can't be seen once the page is left.
-- **A fault in kit beta, found by Cauldron and confirmed here in the code (`FireStills.enter`):** a glass menu or list that comes back after a solid window ("Artwork and details" after "Change artwork") takes a new still while the solid window is still on the screen, and shows it blurred. Suggested: the first still is kept as long as any window is open, with one call of the kit around an app's windows.
-  Fixed with `FireStillKeep` (Paul's yes, 07:00), tested: five windows one after the other, one still. The long text of the switch is shorter and names no quick menu. On `main` with two sentences for the guide (Paul, 07:07).
 
 ## The big check: all decided (Paul, 1 January)
 
