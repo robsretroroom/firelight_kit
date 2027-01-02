@@ -42,6 +42,7 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireKeys.kt` | Hearth's key rows and sizes, those of a low screen, `FireKey`. |
 | `FireDialog.kt` | `FireScrim`, `FireDialogCard` (without buttons for a window where choosing closes it). |
 | `FireSlider.kt` | `FireSliderDialog`, the window for a value, `fireSliderHints`, `fireSliderStep`, `fireSliderWord`, and `FireSliderBar` alone. |
+| `FireStill.kt` | `fireFloat`: the surface of menus, of the windows that open from them and of quick menus, solid or blurred glass with "See-through menus". `LocalFireSeeThrough`, `LocalFireContent`, `FireStill.test` for tests. |
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
 | `FireStates.kt` | `FireLoadingLine` (`byClock = true` where two apps show it one after the other, so its light doesn't jump), `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimIcon`, `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
 | `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item), `FireMenuRows` (the rows of both, ending within a row where more follow). `firePopupPlace` says where the small menu stands. |
@@ -974,7 +975,9 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     don't fit in one line it says "Everywhere"). The controller reaches it from the keys as it reaches a result: to the
     right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if
     there is none, back to the letter used last.
-- **The Start menu and the menu on X have the same surface: solid, in the colour of a window,** in every theme. Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`); an app never draws a menu's surface itself.
+- **The Start menu, the menu on X, the small windows that open from those two and the quick menu have the same surface: solid, in the colour of a window.** Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`, `FireDialogCard` with `glass`, `FireQuickPanel`; `fireFloat` for one an app draws itself).
+- **"See-through menus"** in "Look and sound", right below the theme, off at first, makes these four blurred glass in the same colour: 82 % solid over the app's own screens, 90 % over a web page or a game (`LocalFireSeeThrough`, `FireStill.kt`). Hearth, Cauldron, Skewer, Wildfire and Woodpile have it, each app its own.
+  **Always solid:** questions, windows where one types or chooses pictures, messages, tours and everything on AMOLED. Where the app can't get a picture of what lies behind, the menu is solid too. The tabs, the round buttons and the app's button in the bar are glass over the background as before, with the switch on and off.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
   bar, held upright right above the Menu button, 12 from it and in line with the right edge of the content. 360 wide, as
   high as the entries; a longer menu grows upwards, at most to the header, and ends within a row, right below its words, so it shows that it goes on (`FireMenuRows`). A row's value is quiet
@@ -1299,7 +1302,7 @@ decides where focus is. When a change to the look seems to need a change in beha
   - The line under such a setting is the same too (`FireSettingWords`). An app where it does something else keeps its own (Ember's vibration is on each key).
 - **Same order everywhere,** as far as an app has the rows. A group that only one app has stands above the shared ones, unless this list says otherwise.
   - *Hearth:* one group "Hearth": Match Hearth, Use Hearth's button layout, Hearth folder, then the app's own rows.
-  - *Look and sound:* Theme, Accent colour, the app's own groups, then "Sound and feel": Interface sounds, Sound volume, Vibration, Animations.
+  - *Look and sound:* Theme with "See-through menus" below it, Accent colour, the app's own groups, then "Sound and feel": Interface sounds, Sound volume, Vibration, Animations.
   - *Controls:* first "Buttons": Controller, Button layout, Learn the confirm button, Letter on the button. The app's own groups follow.
   - *System:* Updates, Backup, Access, Help, About. Cauldron's "Saves" stands before Backup, Skewer's "For finding faults" before About.
   - *Updates:* the version, Check automatically, Include pre-releases, What changed, and "Updates from" where the address can be changed.
@@ -1325,7 +1328,7 @@ decides where focus is. When a change to the look seems to need a change in beha
   - *Held sideways:* everything on the camera's side starts next to it with a small gap (`FIRE_CAMERA_GAP`, 8):
     header, content and bottom bar move in together, so their edges still line up. Put `Modifier.fireClearOfCamera()`
     once on the column that holds them. Turned the other way, the space moves to the other side by itself.
-  - *Panels at the screen's edge* (the quick menu, `FireQuickPanel`) still reach it: their glass continues to the edge,
+  - *Panels at the screen's edge* (the quick menu, `FireQuickPanel`) still reach it: their surface continues to the edge,
     only what is on them keeps clear, and the panel is wider by the camera's space, so its content keeps its size.
     `FireQuickPanel` does this itself; don't put it inside `fireClearOfCamera`.
   - *Floating cards* (the Start menu, dialogs) move in as a whole: they sit inside the column that keeps clear.

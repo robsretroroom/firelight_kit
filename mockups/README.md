@@ -54,6 +54,7 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 22 | A preview of the theme in "Look and sound" | kit, then all | [22](22-theme-preview.jpg) |
 | 24 | After rc31: one sign for running work in the header, in place of the loading line, the pill and the card of a download | Hearth, Cauldron, Woodpile | [24](24-work-sign.jpg) |
 | 26 | Kit beta, before and after: solid menus, the setup on 4:3, the settings' cards, the sign | everyone | [26](26-kit-beta.jpg) |
+| 27 | "See-through menus", off and on: the Start menu, a window from a menu, the quick menu over a page (Dark, Light) and over a game | Hearth, Cauldron, Skewer, Wildfire, Woodpile | [27](27-see-through-menus.jpg) |
 | 23 | The tour's cards: "Back" with "Skip tour" right beside it, "Next" at the far right; where they don't fit, "Next" alone below at the right. In Cauldron this replaces the earlier decision to leave these rows as they are | Hearth, Cauldron | [23](23-skip-tour.jpg) |
 
 **Three choices:**

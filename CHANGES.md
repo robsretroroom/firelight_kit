@@ -19,18 +19,24 @@ It comes after kit alpha and is 45 in the code.
 - **`FireSettingWords.LEARN`** and **`LEARN_SUB`**: "Learn the confirm button", "Press here, then the button you use".
 
 **Changed**
-- **`FireMenuPanel` and `FirePopupMenu` are solid** in a window's colour, in every theme and over everything. Their parameters `overContent` and `animate` are gone, and so are `FireStill.kt`, `FireStill.test` and `FireTestStill`.
+- **The glass of kit alpha is behind a switch, "See-through menus", off at first** (`FireStill.kt`). `LocalFireSeeThrough provides <the setting>` once, around all screens. Off: `FireMenuPanel`, `FirePopupMenu`, `FireViewWindow` and `FireQuickPanel` are fully solid in a window's colour. On: all four are blurred glass in that colour, 82 % solid, with `overContent` 90 %. Always solid on AMOLED.
+  - **`FireQuickPanel`**: until now a page shone through it sharply; that is gone in both states. It has `animate` too.
+  - **`FireDialogCard(glass = true)`** for a small window that opens from a menu to choose something. Without it a window is solid, as before.
+  - **`Modifier.fireFloat(pal, shape, overContent, animate, edge)`** for a menu, window or quick menu the app draws itself, in place of `fireSolid` or its background; for a quick menu after `fireQuickPlace`, with `edge = false`.
+  - **Over a web page or a game** the still has a hole. `LocalFireContent provides FireContent(place, picture)` tells the kit where it lies and gives a picture of it; without it `overContent` stays solid.
+  - A window that opens from a menu takes over the menu's still. **`fireStillOf`** and the numbers in `FireStillSpec` are for Skewer's quick menu, which is made of Android's own views.
+  - `overContent`, `animate` and `FireStill.test` of kit alpha stay as they are.
 - **`FireMenuRows`** has its height from the first picture: a menu that doesn't fit whole no longer moves a few pixels right after it opened.
 - **`FireCard`, `FireSettingsHome`**: with large letters all cards of the page are as high as the longest words need. With normal letters they are 138 as before.
 - **`FireSetupFrame`** on 4:3 and square: on the first step the small logo goes where the step needs the room.
 
 **What each app does itself**
-- *Hearth, Cauldron, Skewer, Wildfire, Woodpile:* take `overContent`, `animate` and everything of `FireStill` out, in the tests too. A picture test of the glass goes.
+- *Hearth, Cauldron, Skewer, Wildfire, Woodpile:* the row "See-through menus" (`FireSettingWords.SEE_THROUGH`, `SEE_THROUGH_SUB`, on AMOLED `SEE_THROUGH_AMOLED`, and `SEE_THROUGH_ABOUT`), `LocalFireSeeThrough`, `glass = true` for the small windows from a menu, `fireFloat` where they draw such a surface themselves, and `LocalFireContent` in Wildfire. Ember and Roost: nothing.
 - *Hearth, Roost:* `fireCardHeight` in place of 138 in their own grid; Roost also in its own way of scrolling.
 - *Hearth:* `FireSetupFirst` for its first step. *Hearth, Cauldron, Woodpile:* the sign, in place of the loading line, the pill and the card of a download.
 - *Everyone who has the row:* `FireSettingWords.LEARN` and `LEARN_SUB`, also where the row had no second line.
 
-**What changes in pictures:** open menus (not on AMOLED, not over a game), the settings' cards with large letters, the first step of the setup on 4:3 and square where it was too long, the row "Learn the confirm button", and wherever work runs.
+**What changes in pictures:** open menus and quick menus (not on AMOLED), which are solid now, and new ones with the switch on; the settings' cards with large letters, the first step of the setup on 4:3 and square where it was too long, the row "Learn the confirm button", and wherever work runs.
 
 ## Kit alpha
 
