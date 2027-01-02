@@ -920,7 +920,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **A message to finish a step** (`FireKeyMessage`): the same pill with the accent ring and the focus glow round it, and
   the button drawn inside the text as the hint bar's light key, compact. One line, centred, 12 above the hint bar, never
   takes focus. It is the message for closing an app, see the next point.
-- **Closing an app:** B and Android's back (gesture or button) always do the same and go back one step. This holds in Wildfire too, also while
+- **Closing an app:** B and Android's back (gesture or button) always do the same and go back one step. An app that is closed with B leaves only when B is let go,
+  and an app counts B only when the press began in it. So one press never does something in two apps. Going back one step holds in Wildfire too, also while
   a page loads: the hint is always "B Back", and loading is stopped in the quick menu, first tile, or by touch with the button for it.
   - Cauldron, Skewer, Woodpile and Wildfire ask before they close: on the first screen, on the first page of any tab in Wildfire, and on the
     setup's first step at the very first start.
