@@ -274,8 +274,8 @@ Every screen, in every app:
    While a window is open, it presses only the item with the focus in that window, never something behind it.
    **An open window shows its own hints in the bar,** bright, in place of the page's: "A Select" and "B Back"; with a single
    button only "A" and the word on it ("A Close", "A OK"). It says "B Back" also where the button says "Cancel" or "Not now". "B Cancel" stands only where something was already changed or typed and B takes it back: the window for a value, a list where several are chosen, typing a name, a slider in the quick menu. A menu for one thing does the same. The Start menu, the quick menu at the side and a tour keep the page's
-   hints, dimmed; a tap on a dimmed hint only closes the menu; during a tour only the tour's own hints ("A Next", "Start Skip tour") do something. Wildfire's view of its tabs shows its own. Quick menus keep their own rule: "Back" on a row, "Close" on the tabs. Behind a window the page's old hints never stand dimmed, because those buttons do nothing then. The window and its dimmed layer
-   end above the bar. Menus that open from the bar keep it as it is.
+   hints, dimmed; a tap on a dimmed hint only closes the menu; during a tour only the tour's own hints ("A Next", "Start Skip tour") do something. Wildfire's view of its tabs shows its own. Quick menus keep their own rule: "Back" on a row, "Close" on the tabs. Behind a window the page's old hints never stand dimmed, because those buttons do nothing then. The window ends above the bar,
+   but its dimmed layer covers the whole screen, the bar too: no lighter strip stays at the bottom. Only the window's own hints stand bright on top of it. The same goes for a menu for one thing. Menus that open from the bar keep it as it is.
    **A hint is only there while its button does something.** While a button is greyed or a row is locked, its hint leaves
    the bar: no "A Select" on a locked row, no "Undo" while there is nothing to undo. It is back as soon as the button
    works again. The same goes for an empty list, an empty search field (no Delete, Space or Clear), and a line or card that
