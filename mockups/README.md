@@ -67,6 +67,7 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 36 | After rc32: the page's bar stays, dimmed, with the Start menu and with the menu on X; the button that opened it stays lit. A window has its own hints | Hearth, Cauldron, Skewer, Woodpile | [36](36-hints-while-a-menu-is-open.jpg) |
 | 37 | After rc32: the lower edge of both menus is on one line, the menu on X grows upwards (drawn by the kit) | the same four | [37](37-both-menus-on-one-line.jpg) |
 | 38 | Kit gamma: the sign for running work, "Share" and "Open with" (drawn by the kit) | all with these parts | [38](38-kit-gamma.jpg) |
+| 39 | For kit delta: the same animations in every app. "Chosen" counts (Paul, 2 January 2027): the menus out of their button (3), everything else small (1). A page for a browser | all | [39](39-same-animations.html) |
 
 **Three choices:**
 

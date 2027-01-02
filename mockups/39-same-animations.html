@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The same animations in all apps</title>
+<style>
+:root{--bg:#181411;--t:#FFF4DF;--s:#C9B594;--a:#FFB454;--l:#4a3a2b;--card:#20150d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,sans-serif;padding:18px 16px 40px}
+main{max-width:1240px;margin:auto}h1{font:600 26px/1.2 Georgia,serif;margin:0 0 4px}p{margin:0 0 14px;color:var(--s);max-width:70ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.pair{grid-template-columns:1fr}}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;min-height:44px}.top button{padding:0 12px}.top b{color:var(--a);font-weight:600;margin-right:4px}
+select,button{font:500 15px system-ui,sans-serif;color:var(--t);background:#2a1d12;border:1px solid var(--l);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--a)}button:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:2px}button.on{background:var(--t);color:#2b1a0e}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}.note{min-height:3em;margin-top:8px;color:var(--s);font-size:15px}
+.fit{position:relative;width:100%;aspect-ratio:800/480;overflow:hidden;border-radius:14px;border:1px solid var(--l)}
+.scr{position:absolute;left:0;top:0;width:800px;height:480px;transform-origin:0 0;background:radial-gradient(90% 90% at 50% 110%,#4a2c12 0,#2a180c 45%,#150d07 100%);font-family:system-ui,sans-serif;user-select:none}
+.page,.art,.veil{position:absolute;inset:0}.head{position:absolute;left:28px;right:28px;top:0;height:56px;display:flex;align-items:center;gap:14px;font:600 24px Georgia,serif}.head i{margin-left:auto;font:500 14px system-ui;color:var(--s)}
+.tab{font:500 14px system-ui;padding:7px 14px;border-radius:18px;color:var(--t)}.tab{position:relative;z-index:0}.tab.on:before{content:"";position:absolute;inset:0;border-radius:18px;background:#5a4128;z-index:-1}
+.tiles{position:absolute;left:28px;right:28px;top:72px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.tiles div{height:150px;border-radius:14px}.tiles .f{outline:3px solid var(--t);box-shadow:0 0 18px #ffb45488}
+.cards{position:absolute;left:28px;right:28px;top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cards div{height:150px;border-radius:18px;border:1px solid var(--l);background:#21140bcc;padding:84px 18px 0;font:600 18px Georgia,serif}.cards .f{background:var(--t);color:#2b1a0e}
+.bar{position:absolute;left:28px;right:28px;bottom:0;height:56px;display:flex;align-items:center;justify-content:flex-end;gap:18px;font-size:14px;font-weight:500}.bar span{display:flex;align-items:center;gap:8px}.bar em{font-style:normal;font-weight:700;background:#FFF1D2;color:#2b1a0e;min-width:36px;height:36px;border-radius:18px;display:grid;place-items:center;padding:0 8px;font-size:13px}
+.veil{background:#0a0603;opacity:0}.float{position:absolute;background:var(--card);border:1px solid var(--l);border-radius:20px;padding:12px;opacity:0;font-size:15px}
+.float h3{font:600 20px Georgia,serif;margin:6px 14px 10px}.float div.r{height:44px;border-radius:13px;padding:0 16px;display:flex;align-items:center}.float div.r.f{background:var(--t);color:#2b1a0e;outline:2px solid var(--a)}
+.start{right:16px;bottom:60px;width:330px}.x{left:400px;bottom:60px;width:280px}.win{left:180px;top:140px;width:440px;padding:22px}.win p{color:var(--s);margin:0 14px 16px}.win .b{display:flex;justify-content:flex-end;gap:10px}.win .b span{padding:11px 20px;border-radius:22px;border:1px solid var(--l)}.win .b span.f{background:var(--t);color:#2b1a0e}
+.quick{right:0;top:0;bottom:0;width:330px;border-radius:20px 0 0 20px;opacity:1;transform:translateX(104%)}.msg{left:50%;bottom:68px;transform:translateX(-50%);border-radius:24px;padding:11px 20px}
+.msg:before{content:"";display:inline-block;width:8px;height:8px;border-radius:4px;background:var(--a);margin-right:10px;box-shadow:0 0 0 4px #ffb45433}
+table{border-collapse:collapse;width:100%;margin-top:22px;font-size:15px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #33271c;vertical-align:top}th{color:var(--a);font-weight:600}.wrap{overflow-x:auto}
+</style></head><body><main>
+<h1>The same animations in all apps</h1><p>Press a button below: both screens do the same at once. Left is an app as it is today, right is the proposal. "Slow" shows it four times slower.</p>
+<div class="pair"><section><div class="top"><b>Today</b><select id="app" aria-label="App"></select></div><div class="fit"><div class="scr" id="L"></div></div><div class="note" id="nL"></div></section>
+<section><div class="top"><b>Proposal</b><button data-p="m" class="on">Chosen</button><button data-p="1">1 Small</button><button data-p="0">2 Fading</button><button data-p="2">3 Out of button</button><button data-p="3">4 Sliding</button></div><div class="fit"><div class="scr" id="R"></div></div><div class="note" id="nR"></div></section></div>
+<div class="acts" id="acts"></div>
+<div class="wrap"><table><thead><tr><th>What</th><th id="th"></th><th>How long</th></tr></thead><tbody id="tb"></tbody></table></div>
+</main><script>
+const apps={Hearth:{page:'fade',ms:180,msg:220,quick:1,art:1},Cauldron:{page:'cut',art:1},Skewer:{page:'grow',ms:420,quick:1,art:1},Ember:{page:'cut'},Wildfire:{page:'cut',quick:1},Woodpile:{page:'fade',ms:160},Roost:{page:'fade',ms:160}};
+const $=s=>document.querySelector(s),O='cubic-bezier(.22,.8,.3,1)';let slow=1,prop=1,mix=true,cur='Hearth';const P=k=>mix&&(k=='start'||k=='x')?2:prop;
+const cols=[['#3A2050','#1F4038','#6A3018','#20304A','#5A2038'],['#24465a','#5a4a20','#3a2a50','#6a2a30','#204a38']];
+const pages=[()=>`<div class="head">Library <span class="tab on">SNES</span><span class="tab">PSX</span><i>16:48 &nbsp; 82%</i></div><div class="tiles">${cols[0].map((c,i)=>`<div class="${i==2?'f':''}" style="background:${c}"></div>`).join('')}</div>`,
+()=>`<div class="head">Library <span class="tab">SNES</span><span class="tab on">PSX</span><i>16:48 &nbsp; 82%</i></div><div class="tiles">${cols[1].map((c,i)=>`<div class="${i==0?'f':''}" style="background:${c}"></div>`).join('')}</div>`,
+()=>`<div class="head">Settings<i>16:48 &nbsp; 82%</i></div><div class="cards">${['Library','Artwork','Hearth','Look and sound','Controls','System'].map((n,i)=>`<div class="${i==0?'f':''}">${n}</div>`).join('')}</div>`];
+const rows=(h,a)=>`<h3>${h}</h3>`+a.map((t,i)=>`<div class="r ${i==0?'f':''}">${t}</div>`).join('');
+function make(id){const e=$(id);e.innerHTML=`<div class="art" style="background:radial-gradient(60% 70% at 70% 20%,#2c5a6a88,transparent);opacity:0"></div><div class="hold"></div><div class="bar"><span><em>A</em>Open</span><span><em>X</em>Options</span><span><em>B</em>Back</span><span><em>Start</em>Menu</span></div><div class="veil"></div>
+<div class="float start">${rows('Menu',['Settings','View','Sort by','Look for new games'])}</div><div class="float x">${rows('EarthBound',['Play','Favorite','How it plays','Description'])}</div>
+<div class="float win"><h3>Remove SNES?</h3><p>The games stay in their folder.</p><div class="b"><span class="f">Cancel</span><span>Remove</span></div></div><div class="float quick">${rows('Quick menu',['Brightness','Volume','Wi-Fi','Bluetooth'])}</div><div class="float msg">Artwork for 48 games found</div>`;
+const s={e,page:0,open:null,art:0};draw(s);return s}
+function draw(s){s.e.querySelector('.hold').innerHTML=`<div class="page">${pages[s.page]()}</div>`}
+const L=make('#L'),R=make('#R');
+function an(el,from,to,ms,ease=O){el.getAnimations().forEach(a=>a.cancel());Object.assign(el.style,to);if(ms)el.animate([from,to],{duration:ms*slow,easing:ease})}
+function style(s){return s===L?apps[cur]:null}
+function go(s,n,dir){if(s.page==n)return;const t=style(s),tab=n<2&&s.page<2;s.page=n;const h=s.e.querySelector('.hold'),old=h.firstElementChild;draw(s);const p=h.firstElementChild;if(tab){const g=p.querySelector('.tab.on');g.animate([{transform:`translateX(${n?-72:72}px)`},{transform:'none'}],{duration:220*slow,easing:O,pseudoElement:'::before'});return}
+ if(t){if(t.page=='cut')return;if(t.page=='fade'){h.append(old);an(old,{opacity:1},{opacity:0},t.ms,'ease');setTimeout(()=>old.remove(),t.ms*slow);an(p,{opacity:0},{opacity:1},t.ms,'ease')}else an(p,{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'},t.ms,'cubic-bezier(.3,1.4,.5,1)')}
+ else{const T=PAGE[prop],keep=()=>{h.prepend(old);setTimeout(()=>old.remove(),T*slow)};
+  if(prop<2)an(p,{opacity:0,transform:prop?`translateX(${24*dir}px)`:'none'},{opacity:1,transform:'none'},T);
+  else if(prop==2){const o=dir>0?'400px 147px':'133px 147px',c=dir>0?p:old;c.style.transformOrigin=o;
+   if(dir>0)an(p,{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'none'},T);else{h.append(old);setTimeout(()=>old.remove(),T*slow);an(old,{opacity:1,transform:'none'},{opacity:0,transform:'scale(.5)'},T);an(p,{opacity:0},{opacity:1},T,'ease')}}
+  else{keep();an(old,{transform:'none'},{transform:`translateX(${-800*dir}px)`},T);an(p,{transform:`translateX(${800*dir}px)`},{transform:'none'},T)}}}
+const PAGE=[180,180,220,260];
+const Q='translateX(104%)',NO={opacity:1,transform:'none',clipPath:'inset(-8px -8px -8px -8px)'};
+function from(k){const prop=P(k);if(prop==0)return{opacity:0,transform:'none',clipPath:NO.clipPath};
+ if(prop==1)return{opacity:0,transform:k=='win'?'scale(.97)':'translateY(12px)',clipPath:NO.clipPath};
+ if(prop==2)return{opacity:0,transform:k=='win'?'scale(.6)':'scale(.3)',clipPath:NO.clipPath};
+ return k=='win'?{opacity:0,transform:'translateY(120px)',clipPath:NO.clipPath}:{opacity:1,transform:'translateY(100%)',clipPath:'inset(-8px -8px 100% -8px)'}}
+const IN=[140,140,180,200],OUT=[100,100,130,150],ORI={start:'80% 100%',x:'20% 100%',win:'50% 50%'};
+function close(s){const k=s.open;if(!k)return;s.open=null;const el=s.e.querySelector('.'+k),v=s.e.querySelector('.veil'),t=style(s);
+ if(k=='quick'){an(el,{transform:'none'},{transform:Q},240);an(v,{opacity:.5},{opacity:0},240);return}
+ const ms=t?0:OUT[P(k)],f=t?{opacity:0}:from(k);an(el,NO,f,ms,'ease');if(!t&&prop==3&&k!='win'){const e=el.animate([{opacity:1},{opacity:1}],{duration:ms*slow});el.style.opacity=0}an(v,{opacity:k=='win'?.6:.4},{opacity:0},ms,'ease')}
+function open(s,k){const was=s.open;if(was==k){close(s);return}const t=style(s);if(k=='quick'&&t&&!t.quick){if(was)close(s);return}
+ if(was){const o=s.e.querySelector('.'+was);an(o,{},was=='quick'?{transform:Q}:{opacity:0},0)}s.open=k;
+ const el=s.e.querySelector('.'+k),v=s.e.querySelector('.veil'),d=k=='win'?.6:k=='quick'?.5:.4;
+ if(k=='quick'){an(el,{transform:Q},{transform:'none'},240);an(v,{opacity:was?d:0},{opacity:d},240);return}
+ const ms=t?0:IN[P(k)];el.style.transformOrigin=ORI[k];an(el,t?{opacity:0}:from(k),NO,ms);an(v,{opacity:was?d:0},{opacity:d},ms,'ease')}
+function msg(s){const m=s.e.querySelector('.msg'),t=style(s),ms=t?(t.msg||0):180,X='translateX(-50%)';clearTimeout(s.m);an(m,{opacity:0,transform:X+(t||!prop?'':[,' translateY(12px)',' scale(.6)',' translateY(70px)'][prop])},{opacity:1,transform:X},ms);s.m=setTimeout(()=>an(m,{opacity:1},{opacity:0},ms,'ease'),1600+ms*slow)}
+function art(s){const t=style(s),a=s.e.querySelector('.art');s.art^=1;an(a,{opacity:1-s.art},{opacity:s.art},t&&!t.art?0:300,'ease')}
+const acts=[['Open Settings',s=>{close(s);go(s,2,1)}],['Back',s=>{if(s.open)close(s);else go(s,0,-1)}],['Next tab (R1)',s=>{close(s);go(s,s.page==1?0:1,s.page==1?-1:1)}],['Start menu',s=>open(s,'start')],['Menu on X',s=>open(s,'x')],['Window',s=>open(s,'win')],['Message',msg],['Quick menu',s=>open(s,'quick')],['Background',art]];
+for(const [n,f] of acts){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{f(L);f(R)};$('#acts').append(b)}
+const sl=document.createElement('button');sl.textContent='Slow';sl.onclick=()=>{slow=slow==1?4:1;sl.classList.toggle('on',slow==4);sl.setAttribute('aria-pressed',slow==4)};$('#acts').append(sl);
+for(const n in apps)$('#app').add(new Option(n,n));
+const say={fade:t=>`pages fade (${t.ms} ms)`,cut:()=>'pages change at once',grow:()=>'some pages still have the movement from Peanuts, growing with a little spring (read in the code, not seen on a device)'};
+function notes(){const t=apps[cur];$('#nL').textContent=`${cur}: ${say[t.page](t)}, menus and windows are there at once (only the glass behind them fades in), messages ${t.msg?'fade':'are there at once'}${t.quick?'':', no quick menu'}.`;
+ $('#nR').textContent=(mix?'A menu grows out of its button in the bar. Everything else fades and moves a few pixels.':['Nothing moves, everything only fades.','Everything fades and moves a few pixels.','A page grows out of what you pressed, a menu out of its button in the bar. Back shrinks it into its place again.','Pages slide across the whole screen, menus slide up from the bar.'][prop])+' The same in all seven apps.';
+ const W=['only fading','small movement','out of the button','sliding'];$('#th').textContent=mix?'Chosen':'Proposal '+[2,1,3,4][prop]+', '+W[prop];
+ const R=[['A page opens',['fades in','fades in and comes 24 from the right; back: from the left','grows out of the card you pressed; back: shrinks into it','slides in from the right, the old one out to the left; back: the other way'][prop],PAGE[prop]+' ms'],
+ ['Start menu, menu on X',['fades in','fades in and rises 12 from its line','grows out of its button in the bar','slides up from the bar'][P('x')],IN[P('x')]+' ms, closing '+OUT[P('x')]],
+ ['A window',['fades in','fades in and grows from 97 %','fades in and grows from 60 %','fades in and rises 120'][prop],IN[prop]+' ms, closing '+OUT[prop]],
+ ['A message',['fades in','fades in and rises 12','fades in and grows from 60 %','fades in and rises from the lower edge'][prop],'180 ms'],['Focus, tabs, quick menu, backgrounds','as today, they are the same already','']];
+ $('#tb').innerHTML=R.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}
+$('#app').onchange=e=>{cur=e.target.value;close(L);close(R);notes()};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{close(R);close(L);mix=b.dataset.p=='m';prop=mix?1:+b.dataset.p;document.querySelectorAll('[data-p]').forEach(c=>c.classList.toggle('on',c==b));notes()});
+function fit(){document.querySelectorAll('.fit').forEach(f=>f.firstElementChild.style.transform=`scale(${f.clientWidth/800})`)}new ResizeObserver(fit).observe(document.body);fit();notes();
+</script></body></html>
