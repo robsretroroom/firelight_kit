@@ -273,7 +273,7 @@ Every screen, in every app:
    `onClick`). Nothing looks different. **A tap on the hint "A"** presses the item that had the focus last; if there is none, nothing happens.
    While a window is open, it presses only the item with the focus in that window, never something behind it.
    **An open window shows its own hints in the bar,** bright, in place of the page's: "A Select" and "B Back"; with a single
-   button only "A" and the word on it ("A Close", "A OK"). A menu for one thing does the same. The Start menu, the quick menu at the side and a tour keep the page's
+   button only "A" and the word on it ("A Close", "A OK"). It says "B Back" also where the button says "Cancel" or "Not now". "B Cancel" stands only where something was already changed or typed and B takes it back: the window for a value, a list where several are chosen, typing a name, a slider in the quick menu. A menu for one thing does the same. The Start menu, the quick menu at the side and a tour keep the page's
    hints, dimmed; a tap on a dimmed hint only closes the menu; during a tour only the tour's own hints ("A Next", "Start Skip tour") do something. Wildfire's view of its tabs shows its own. Quick menus keep their own rule: "Back" on a row, "Close" on the tabs. Behind a window the page's old hints never stand dimmed, because those buttons do nothing then. The window and its dimmed layer
    end above the bar. Menus that open from the bar keep it as it is.
    **A hint is only there while its button does something.** While a button is greyed or a row is locked, its hint leaves
@@ -977,7 +977,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     there is none, back to the letter used last.
 - **The Start menu, the menu on X, the small windows that open from those two and the quick menu have the same surface: solid, in the colour of a window.** Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`, `FireDialogCard` with `glass`, `FireQuickPanel`; `fireFloat` for one an app draws itself).
 - **"See-through menus"** in "Look and sound", right below the theme, off at first, makes these four blurred glass in the same colour: 82 % solid over the app's own screens, 90 % over a web page or a game (`LocalFireSeeThrough`, `FireStill.kt`). Hearth, Cauldron, Skewer, Wildfire and Woodpile have it, each app its own.
-  **Always solid:** questions, windows where one types or chooses pictures, messages, tours and everything on AMOLED. Where the app can't get a picture of what lies behind, the menu is solid too. The tabs, the round buttons and the app's button in the bar are glass over the background as before, with the switch on and off.
+  A window that only offers a list to choose one thing from ("Sort by", "View") counts as such a small window wherever it opens, also from the settings.
+  **Always solid:** questions, windows with buttons, with a bar for a value, or where one types or chooses pictures, messages, tours and everything on AMOLED. Where the app can't get a picture of what lies behind, the menu is solid too. The tabs, the round buttons and the app's button in the bar are glass over the background as before, with the switch on and off.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
   bar, held upright right above the Menu button, 12 from it and in line with the right edge of the content. 360 wide, as
   high as the entries; a longer menu grows upwards, at most to the header, and ends within a row, right below its words, so it shows that it goes on (`FireMenuRows`). A row's value is quiet

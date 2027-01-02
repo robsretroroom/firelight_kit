@@ -21,7 +21,7 @@ It comes after kit alpha and is 45 in the code.
 **Changed**
 - **The glass of kit alpha is behind a switch, "See-through menus", off at first** (`FireStill.kt`). `LocalFireSeeThrough provides <the setting>` once, around all screens. Off: `FireMenuPanel`, `FirePopupMenu`, `FireViewWindow` and `FireQuickPanel` are fully solid in a window's colour. On: all four are blurred glass in that colour, 82 % solid, with `overContent` 90 %. Always solid on AMOLED.
   - **`FireQuickPanel`**: until now a page shone through it sharply; that is gone in both states. It has `animate` too.
-  - **`FireDialogCard(glass = true)`** for a small window that opens from a menu to choose something. Without it a window is solid, as before.
+  - **`FireDialogCard(glass = true)`** for a small window that opens from a menu to choose something. Without it a window is solid, as before. `overContent = true` over a web page or a game.
   - **`Modifier.fireFloat(pal, shape, overContent, animate, edge)`** for a menu, window or quick menu the app draws itself, in place of `fireSolid` or its background; for a quick menu after `fireQuickPlace`, with `edge = false`.
   - **Over a web page or a game** the still has a hole. `LocalFireContent provides FireContent(place, picture)` tells the kit where it lies and gives a picture of it; without it `overContent` stays solid.
   - A window that opens from a menu takes over the menu's still. **`fireStillOf`** and the numbers in `FireStillSpec` are for Skewer's quick menu, which is made of Android's own views.
