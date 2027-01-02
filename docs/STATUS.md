@@ -35,7 +35,8 @@ All are pre-releases with kit gamma; nothing of 0.3.0 is merged into an app's ma
 
 ## The next round (0.3.0-rc34, kit delta)
 
-**`rounds/rc34.md` is the draft, with pictures 40 to 48 for every point below.** Not built, not sent to the apps yet. Cauldron's pause menu fades in, 140 ms, without growing (his yes, 18:12). The pictures are alright. "Android's menu" gets a small robot of our own with the flame in place of the dots (`mockups/51-androids-menu-icon-robot.jpg`, G: his choice, 18:17). "Print" and the robot take their colours from the accent (`mockups/53-icons-in-the-accent.jpg`, B: his choice, 18:24). Nothing is open; the kit waits for "build kit delta". The guide's lines for the icons, "Print" and the scroll bar come with the kit, for his yes.
+**Kit delta (47) is built on the branch `kit-delta`** (Paul: "build the kit delta", 2 January, 18:25) and tried in Ember's branch `kit-delta-test`: 67 tests of the new parts, also with Cauldron's older Compose; those of gamma, beta and the glass; Ember with the movement in it, all 651 tests; 388 pictures the same to the pixel. Still to do: Paul's yes to the guide's new lines, then fast-forward `main`, the commit into the table, and one message for each app. `rounds/rc34.md` and pictures 40 to 53 have every point.
+**Not provable here:** the picture of a closing menu (`PixelCopy`, only on a device; without it the menu is simply gone), icon packs of real apps, which entries "Print" the G2 really has, and Wildfire's extension.
 
 ## For the apps after rc32
 

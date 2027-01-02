@@ -35,6 +35,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -80,10 +82,10 @@ object FireStillSpec {
 /**
  * The surface of everything that opens on top of a page: solid ([fireSolid]), or the glass with [LocalFireSeeThrough]. [FireMenuPanel], [FirePopupMenu], [FireQuickPanel] and [FireDialogCard] with `glass`
  * have it; for a window or a quick menu that an app draws itself it goes where `fireSolid` or the background stood, after the size and [fireQuickPlace]. [overContent]: over a web page or a game. [edge] false
- * leaves the line around it out. Questions, and windows for typing or for choosing pictures, stay solid.
+ * leaves the line around it out. [comes] and the [radius] of its corners: it moves as [fireComes] says, and the picture behind the glass stands still meanwhile. Questions, and windows for typing or for choosing pictures, stay solid.
  */
 @Composable
-fun Modifier.fireFloat(pal: FirePal, shape: Shape, overContent: Boolean = false, animate: Boolean = true, edge: Boolean = true): Modifier {
+fun Modifier.fireFloat(pal: FirePal, shape: Shape, overContent: Boolean = false, animate: Boolean = true, edge: Boolean = true, comes: FireCome? = null, radius: Dp = 0.dp): Modifier {
     val content = LocalFireContent.current
     val glassy = LocalFireSeeThrough.current && pal.mode != FireMode.Amoled && (!overContent || content != null || FireStill.test != null)
     val view = LocalView.current
@@ -91,21 +93,31 @@ fun Modifier.fireFloat(pal: FirePal, shape: Shape, overContent: Boolean = false,
     val given = FireStill.test != null
     val part = if (overContent) FireStillSpec.GLASS_OVER else FireStillSpec.GLASS
     val cover by animateFloatAsState(if (still == null) 1f else part, tween(if (animate && !given) FireStillSpec.FADE_MS else 0), label = "menuGlass")
-    var at by remember { mutableStateOf(Offset.Zero) }
-    if (!glassy) return if (edge) this.fireSolid(pal, shape) else this.clip(shape).drawBehind { drawRect(pal.solid) }
-    return this
+    var own by remember { mutableStateOf(Offset.Zero) }
+    var shift by remember { mutableStateOf(Offset.Zero) }
+    val move = if (comes == null) null else rememberFireMove(comes, radius)
+    val placed = this.moving(move)
+    if (!glassy) return if (edge) placed.fireSolid(pal, shape) else placed.clip(shape).drawBehind { drawRect(pal.solid) }
+    return placed
         .onGloballyPositioned {
             // where it lies on the still, which is the whole window: the still stands still while a quick menu slides over it
             val mine = IntArray(2); val all = IntArray(2)
             view.getLocationOnScreen(mine)
             view.page().getLocationOnScreen(all)
-            at = it.positionInRoot() + Offset((mine[0] - all[0]).toFloat(), (mine[1] - all[1]).toFloat())
+            own = it.positionInRoot()
+            shift = Offset((mine[0] - all[0]).toFloat(), (mine[1] - all[1]).toFloat())
         }
         .clip(shape)
         .drawBehind {
             if (still != null) {
                 val w = view.page()
-                drawImage(still, dstOffset = IntOffset(-Math.round(at.x), -Math.round(at.y)), dstSize = IntSize(w.width, w.height))
+                // while it moves, its place is where it stands at the end
+                val full = move?.over?.place
+                val at = (full?.topLeft ?: own) + shift
+                // the menu grows, and what it shows of the page doesn't: so it is drawn as much larger as the menu is smaller
+                val k = if (move == null || full == null || move.at >= 1f) 1f else 1f / move.scale
+                val p = if (k == 1f || move == null || full == null) Offset.Zero else move.pivot(full) - full.topLeft
+                scale(k, k, p) { drawImage(still, dstOffset = IntOffset(-Math.round(at.x), -Math.round(at.y)), dstSize = IntSize(w.width, w.height)) }
             }
             drawRect(pal.solid.copy(alpha = cover))
         }

@@ -325,15 +325,16 @@ fun FireBottomBar(
         val at = if (button > 0) button + FIRE_WORK_GAP.roundToPx() - 4.dp.roundToPx() else -4.dp.roundToPx()
         val letters = if (narrow) FireType.SMALL else FireType.BODY
         val sign = if (work == null) emptyList() else subcompose("work") { FireWorkSign(work, letters = letters) }.map { it.measure(loose.copy(maxWidth = (c.maxWidth - stay - at).coerceAtLeast(0))) }
-        // where the sign's room is kept it counts as wide as with two digits, whether it runs or not: the ember alone takes no less, and "100%" goes a little into the gap. So nothing in the bar moves.
-        // It is kept as long as no hint has to go for it that would stay without it
+        // the sign counts as wide as with two digits from the moment it comes, also as the ember alone, and "100%" goes a little into the gap: so the hints never move while work goes on.
+        // Where its room is kept they stand there already before it comes, as long as no hint has to go for it that would stay without it
+        val with = if (!workRoom && sign.isEmpty()) 0 else
+            at + (subcompose("room") { FireWorkSign(FireWorkNow("", pal, 0f, animate = false), Modifier.clearAndSetSemantics { }, letters) }.maxOfOrNull { it.measure(loose).width } ?: 0) - 4.dp.roundToPx()
         val kept = if (!workRoom) null else {
-            val with = at + (subcompose("room") { FireWorkSign(FireWorkNow("", pal, 0f, animate = false), Modifier.clearAndSetSemantics { }, letters) }.maxOfOrNull { it.measure(loose).width } ?: 0) - 4.dp.roundToPx()
             val left = hints.indices.toMutableList()
             while (button + least(left) > c.maxWidth) left.remove(left.filter { hints[it].priority > 0 }.maxByOrNull { hints[it].priority } ?: break)
             with.takeIf { it + least(left) <= c.maxWidth }
         }
-        val used = kept ?: if (sign.isNotEmpty()) at + sign.maxOf { it.width } - 4.dp.roundToPx() else button
+        val used = kept ?: if (sign.isNotEmpty()) with else button
         val row = subcompose("hints") { FireHintRow(hints, reach = FireSpec.BAR, item = item) }
             .map { it.measure(loose.copy(maxWidth = (c.maxWidth - if (used > 0) used + between else 0).coerceAtLeast(0))) }
         layout(c.maxWidth, c.maxHeight) {

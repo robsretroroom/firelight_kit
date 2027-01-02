@@ -30,6 +30,8 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
   - *Tabs* only slide their highlight. What the tab holds is there at once.
 - **Nobody waits for a movement.** The focus is in its new place at once, and every button counts from the first
   moment. Pressed again in the middle, it turns around from where it is. Starting a game and unlocking wait for none.
+  What closes is gone at once, with its focus and its buttons; only a picture of it still goes. A page simply begins its own way.
+- **Cauldron's pause menu** fills the screen over the game, so it only fades in, in 140 ms, without growing. Closing it goes straight back to the game.
 - **These keep their own movement:** splashes, setup, tours, the handover, the quick menu, Ember's keyboard while you
   type, and the card in Roost that glides to the start. Ember's settings move like every other app.
 - With animations off, or with Android's "Remove animations", all of this changes at once.
@@ -39,7 +41,7 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
 
 ## The Firelight kit
 
-34 drawing files, `FireController.kt`, `FireLicenceText.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer, Woodpile and Roost: `firelight` beside their UI code), the same in every app apart
+37 drawing files, `FireController.kt`, `FireIconPack.kt`, `FireLicenceText.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer, Woodpile and Roost: `firelight` beside their UI code), the same in every app apart
 from the package line. Use them; do not rebuild their parts by hand. They only draw: none of them is focusable or
 decides where focus goes. Each app passes `focused` and puts its own focus handling in the modifiers, as today.
 
@@ -56,7 +58,10 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireButtons.kt` | `FireButton` (Glass, Solid, Quiet, Accent for a dialog's main action, Primary for a page's main action, both in the accent), `FireIconButton`, `FireRow`; `FireWideRow` with `FireWideButton`: the large row at the bottom, in the setup and for the actions of a page. |
 | `FireKeys.kt` | Hearth's key rows and sizes, those of a low screen, `FireKey`. |
 | `FireDialog.kt` | `FireScrim`, `FireDialogCard` (without buttons for a window where choosing closes it; `top` in place of the title where a window has more there). |
-| `FireShare.kt` | `FireShareCard`, the window of "Share" and "Open with", with `FireShareApp`, `FireShareWords` and `rememberFireShareColumns`. The app finds the apps, the kit draws them. |
+| `FireShare.kt` | `FireShareCard`, the window of "Share" and "Open with", with `FireShareApp`, `FireShareWords` and `rememberFireShareColumns`. The app finds the apps, the kit draws them. `FireShareIcon` with `FireShareSign`: the kit's own printer and robot. `FirePrint`: "Print" only once. |
+| `FireMotion.kt` | How pages, menus, windows and messages come and go: `FirePages` around the page that shows, `FireOverlays` around everything that opens over it, `FireMessages` where the messages are. `fireComes` for a menu or window an app draws itself, `fireFadesIn` for what fills the screen over a game, `FireMotionSpec` with every time. |
+| `FireScrollBar.kt` | `FireScrollBar` with `FireScrollBarState`: the scroll bar over a web page (only Wildfire). |
+| `FireIconPack.kt` | Not a drawing part: reads an icon pack, for Hearth's list of apps and for "Share" and "Open with"; `fireShareIconOf` says which icon an entry gets there. |
 | `FireSlider.kt` | `FireSliderDialog`, the window for a value, `fireSliderHints`, `fireSliderStep`, `fireSliderWord`, and `FireSliderBar` alone. |
 | `FireStill.kt` | `fireFloat`: the surface of menus, of the windows that open from them and of quick menus, solid or blurred glass with "See-through menus". `FireStillKeep`, once where the app draws its menus and windows, for as long as any of them is open: all that follow each other show the page, never the window before. `LocalFireSeeThrough`, `LocalFireContent`, `FireStill.test` for tests. |
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
@@ -979,7 +984,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Work that is counted, and a download** (from the version after 0.3.0-rc32 on): one small sign with one fixed place, the same on every page of every app: a breathing ember and the percent ("43%"). While the size isn't known, the ember alone. It never stands in a row with a title, tabs or round
   buttons, and nothing in the header moves when it comes or goes. Pictures: `mockups/33-work-sign-one-place.jpg`, `mockups/34-work-sign-over-a-video.jpg`.
   - *Held upright,* by touch and with a controller: in the strip at the top, right after the time.
-  - *On every other screen:* at the left of the bar, after the app's own button, or in its place where a page has none. Its room is kept all the time, so no hint moves when it comes or goes; on a square screen the hints stand closer together for it, 12 at least. Where the bar is too full for that, its room isn't kept, and a hint goes while the sign is there, in the usual order.
+  - *On every other screen:* at the left of the bar, after the app's own button, or in its place where a page has none. Its room is kept all the time, so no hint moves when it comes or goes; on a square screen the hints stand closer together for it, 12 at least. Where the bar is too full for that, its room isn't kept, and a hint goes while the sign is there, in the usual order. From the moment the sign comes it takes the room of two digits, also as the ember alone: so the hints move once when the work starts and once when it is over, never in between.
     On a square screen the app's own button shows only its icon where its word would cost a hint, always, also while no work runs (`short` of `FireBarButton`).
   - *Over a picture or a video on the whole screen* (Woodpile): in a small dark pill under the header at the left. It comes and goes with the bars. Held upright it stands in the strip, as everywhere.
   - *Where a screen has neither strip nor bar* (square, 4:3 or another narrow shape, used only by touch): in the same pill at the bottom left, above the buttons, or in the corner on a page without them. A page that scrolls always has that much more room at its end. A page that never scrolls and has something in that corner shows no sign there.
@@ -1046,6 +1051,11 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   From side to side it stands beside the item; where there is no room for that (narrow screens), in the middle (`firePopupPlace`, `FireMenuSpec.LOW`). Picture: `mockups/37-both-menus-on-one-line.jpg`.
 - **"Share" and "Open with"** have a window of their own (`FireShareCard`), because a controller can't choose anything in Android's popup. At the top stands what is shared, below a thin line the apps as tiles: each app's own coloured icon with its name under it. The app used last comes first and has the focus,
   and "Android's menu" comes last. Five in a row on 16:9, four on 4:3 and square, three on a phone upright. It has no buttons and counts as a list to choose from for "See-through menus".
+  - *More rows than fit:* the list ends within a row, right below the first line of its names, with the soft edge over them, so the icons are whole and one sees that it goes on. Only where a single row fits it stays whole.
+  - *Icons:* while an app matches Hearth, those of the icon pack Hearth uses. The entry's own stays without a pack, where the pack has none for the app, and where the entry has an icon of its own ("Copy to clipboard"), which says what it does. Hearth hands the pack over as `iconPack`, its package, empty without one, beside the theme. An older Hearth without it: no pack. Nowhere else an app uses the pack but Hearth in its list of apps.
+  - *"Print"* stands there once, whatever print services are installed: the one used last, else Android's. The others are in "Android's menu".
+  - *The kit's own icons,* a printer for "Print" and a small robot of our own with the Firelight flame for "Android's menu": lines in the accent, on the window's colour with a little of the text's in it, so they follow the theme and the accent. Never Android's own robot, which is Google's. Picture: `mockups/43-share.jpg`.
+  - *Over a running game* (Skewer) it is the same window, solid, with its own hints. Picture: `mockups/44-skewer-share-over-a-game.jpg`.
 - **Find bar (Wildfire):** in the frame, under the header, without a band or a line of its own, the same field as search, "3 of 12",
   up and down, Close.
 - **A download looks the same in every app** (`FireDownloading`; on a settings row `FireSettingRow(download = …)`): the name
@@ -1425,7 +1435,7 @@ Where an app differs from this guide on purpose. Paul decided each one or left i
   without games has no "Back".
 - **Skewer:** only square covers, a tab "All", no game logos, areas as rows on the game's page. Android's Back opens the quick menu over a game, whose buttons work while it still moves. Its touch controls and the windows over a game come from Peanuts.
   Its row is called "Hearth's game folder", because it takes only the games from it. Its splash has two sounds of its own.
-- **Wildfire:** Bookmarks, History and Downloads are windows with their own hints. Reload, Bookmark, Back and Forward stand in one row where every word fits, else two by two. The bars slide away while a page scrolls. The last tour
+- **Wildfire:** Bookmarks, History and Downloads are windows with their own hints. Reload, Bookmark, Back and Forward stand in one row where every word fits, else two by two. The bars slide away while a page scrolls. The page's scroll bar is Firelight's (`FireScrollBar`): 4 wide in the accent, 6 from the page's right edge and 20 from its upper and lower one, so the round corners never cut it; there while the page moves, gone 0.8 seconds later. It only shows where one is. For it a small extension of our own reads how high the page is and hides the engine's bar, and does nothing else; where that can't run (PDFs, the engine's own pages) the engine's bar stays. Picture: `mockups/47-wildfire-scroll-bar.jpg`. The last tour
   card says "Start browsing".
 - **Woodpile:** none of the four buttons for marked files has the accent. A file opened from another app: the round arrow and B both lead back to that app.
 - **Ember:** "Try it yourself" has no panel and small buttons while the keyboard is open.

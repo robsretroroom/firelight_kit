@@ -59,7 +59,9 @@ object FireDialogSpec {
 fun FireScrim(pal: FirePal, modifier: Modifier = Modifier, light: Boolean = false, content: @Composable BoxScope.() -> Unit = {}) {
     // [light]: about half as dim, behind a small menu that opens beside its item (a game's menu), as Hearth's
     val c = if (light) pal.scrim.copy(alpha = pal.scrim.alpha * 0.55f) else pal.scrim
-    Box(modifier.fillMaxSize().background(c), contentAlignment = Alignment.Center, content = content)
+    // in FireOverlays it comes and goes with what stands over it
+    if (LocalFireMove.current == null) Box(modifier.fillMaxSize().background(c), contentAlignment = Alignment.Center, content = content)
+    else Box(modifier.fillMaxSize().dims(null) { part -> drawRect(c.copy(alpha = c.alpha * part)) }, contentAlignment = Alignment.Center, content = content)
 }
 
 /**
@@ -92,7 +94,10 @@ fun FireDialogCard(
             .padding(FireSpec.EDGE)
             .widthIn(max = maxWidth)
             .heightIn(max = screenH - 16.dp)
-            .then(if (glass) Modifier.fireFloat(pal, RoundedCornerShape(FireSpec.CARD_RADIUS), overContent, animate) else Modifier.fireSolid(pal, RoundedCornerShape(FireSpec.CARD_RADIUS)))
+            .then(
+                if (glass) Modifier.fireFloat(pal, RoundedCornerShape(FireSpec.CARD_RADIUS), overContent, animate, comes = FireCome.Window, radius = FireSpec.CARD_RADIUS)
+                else Modifier.fireComes(FireCome.Window, FireSpec.CARD_RADIUS).fireSolid(pal, RoundedCornerShape(FireSpec.CARD_RADIUS)),
+            )
             .semantics { paneTitle = title }
             .padding(FireDialogSpec.PADDING),
     ) {

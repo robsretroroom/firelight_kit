@@ -120,7 +120,7 @@ data class FirePal(
         var c = accent
         var i = 0
         // against the background, the darkest thing it stands on
-        while (contrast(c, bg) < 4.5f && i++ < 40) c = lerp(c, Color.Black, 0.04f)
+        while (fireContrast(c, bg) < 4.5f && i++ < 40) c = lerp(c, Color.Black, 0.04f)
         return c
     }
 
@@ -137,7 +137,7 @@ data class FirePal(
 }
 
 /** The contrast of two colours, 1 to 21 (WCAG). */
-private fun contrast(a: Color, b: Color): Float { val x = a.luminance() + 0.05f; val y = b.luminance() + 0.05f; return if (x > y) x / y else y / x }
+internal fun fireContrast(a: Color, b: Color): Float { val x = a.luminance() + 0.05f; val y = b.luminance() + 0.05f; return if (x > y) x / y else y / x }
 
 private fun hueOf(c: Color): FloatArray {
     val r = c.red; val g = c.green; val b = c.blue

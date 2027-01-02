@@ -6,6 +6,53 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit delta
+
+It comes after kit gamma and is 47 in the code. Pictures: `mockups/40` to `47`. What each app does with it stands in `rounds/rc34.md`.
+
+**New: `FireMotion.kt`, the same movement in every app**
+
+Three frames that are always there, in this order, and everything in them comes and goes by itself:
+
+```kotlin
+FireBackdrop(pal) {
+    FirePages(page, depth, animate, bottom = if (hints) FireSpec.BAR else 0.dp) { ThePageThatShows() }
+    FireOverlays(open = dialog?.id, animate, from = heldItem, page = page) { DialogHost() }
+    FireMessages(message, animate, Modifier.align(Alignment.BottomCenter).padding(...)) { m -> FireMessage(m.text, pal, ok = m.ok) }
+}
+```
+
+- **`FirePages(page, depth, animate, modifier, bottom, top, arrives)`** goes around the page, over the background. It replaces a `Crossfade` or `AnimatedContent` between pages.
+  - `page` tells one page from another with `==`. Leave out what may change while the page stays: the open tab of the settings, what is searched for, the scroll position.
+  - `depth` says forward or back: 0 for the first page, one more for each page on top. The size of the app's list of pages will do.
+  - `bottom` and `top` stand still: the bar or the row of buttons of the page that **opens**, and the strip beside the camera. 0 where it has none. A background has to lie outside, or it moves along.
+  - It doesn't make the page's state anew. Where the old `Crossfade` or `key` did that, keep a `key(page)` inside.
+  - The first page doesn't move. `arrives = 1` is for a page in an activity of its own, and for one that is drawn in the host of the windows.
+- **`FireOverlays(open, animate, modifier, from, page)`** goes around the place where the app draws its menus and windows, not inside of `if (dialog != null)`: it has to be there also while nothing is open.
+  - `open` tells one menu or window from another with `==`, null for none. It stays the same while the same window is open, also when something in it changes (a slider's value, a progress). A name or a number is best, not the whole state.
+  - The kit's parts inside move by themselves: `FireMenuPanel`, `FirePopupMenu`, `FireDialogCard` and everything built on it (`FireShareCard`, `FireViewWindow`, `FireAboutDialog`, `FireSliderDialog`, `FireUpdateDialog`), and the dimmed layers `FireScrim` and `FireMenuScrim`.
+  - **A dimmed layer of the app's own** (a `background` in `pal.scrim`) doesn't fade: use `FireScrim(pal, light = ...)` there.
+  - **A menu or window the app draws itself** gets `Modifier.fireComes(FireCome.Menu or Window, radius)`, after its place and size and before its background; with glass instead `fireFloat(..., comes = ..., radius = ...)`.
+  - `from` is what opened a menu where `FireMenuScrim` leaves nothing lit: the bounds in the root (`boundsInRoot()`) of the game that was held, or of the button.
+  - `page` is the one of `FirePages`. So nothing of a menu stays over the page that one of its rows opened.
+  - **What closes leaves the screen at once, as without the kit:** focus, buttons, hints and TalkBack are the app's as before. Only a picture of it, copied from the screen in that moment, still shrinks and fades. Where that picture can't be had within 32 ms, it is simply gone.
+  - A dialog in an Android window of its own gets a `FireOverlays` inside. It comes the same way, and is gone at once.
+- **`FireMessages(now, animate, modifier) { }`** in place of `if (message != null)` or `AnimatedVisibility`.
+- **`Modifier.fireFadesIn(animate)`** for Cauldron's pause menu.
+- **Tests:** nothing moves once the clock stands still, so old pictures stay as they are. With `mainClock.autoAdvance = false` a test sees the middle. A test has no screen that could be copied, so a menu is gone at once there, unless `FireMotion.test` gives a picture. Set it back to null afterwards.
+
+**New: the rest**
+- **`FireShareApp` has `sign` in place of `lines`:** `FireShareApp(FireShareWords.ANDROID, sign = FireShareSign.Android)`, and `sign = FireShareSign.Print` for "Print". An app that still passes `lines` doesn't build: that is how it finds the place.
+- **`FireShareCard` ends within a row** where more follow. Nothing of the app's own for that is needed any more (Wildfire).
+- **`FirePrint.once(all, printers, last, pkg, name)`** leaves one "Print", **`FirePrint.of(...)`** says which entries are one and get the printer. `printers` are the packages that answer to `Intent(FirePrint.SERVICE)` with `queryIntentServices`.
+- **`FireIconPack.load(ctx, pkg)`** and **`fireShareIconOf(ctx, pack, activityInfo, px)`**, both away from the main thread. `FireIconPack.COLUMN` is Hearth's column, `FireIconPack.ACTIONS` what the manifest's `queries` have to name.
+- **`FireScrollBar(state, pal, modifier, animate)`** for Wildfire: `state.moved(at, seen)` with every movement, `state.length(whole)` with what the page says about its height, `state.gone()` for a new page; all in one unit.
+
+**Changed**
+- **`FireBottomBar`:** the sign for running work takes the room of two digits from the moment it comes, also as the ember alone and as "100%", and also without `workRoom`.
+
+**What changes in pictures:** the window for "Share" and "Open with" where not every app fits, and its last tile; "Print" in it; the hints of a bar that is too full, while the ember stands alone or at "100%". Nothing else: all 338 pictures of Ember are the same to the pixel.
+
 ## Kit gamma
 
 It comes after kit beta and is 46 in the code. Pictures: `mockups/36` to `38`, and `33` and `34` for the sign.

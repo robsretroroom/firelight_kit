@@ -7,6 +7,7 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasurePolicy
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.Path
@@ -72,7 +73,7 @@ fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, o
             .width(FireMenuSpec.PANEL_WIDTH)
             // as high as its entries; the space it is given caps it, so a long menu grows up to the header and no more
             .wrapContentHeight(Alignment.Bottom, unbounded = false)
-            .fireFloat(pal, shape, overContent, animate)
+            .fireFloat(pal, shape, overContent, animate, comes = FireCome.Menu, radius = FireSpec.TILE_RADIUS)
             .semantics { if (title != null) paneTitle = title }
             .padding(horizontal = 12.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -91,16 +92,20 @@ fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, o
 @Composable
 fun FireMenuScrim(pal: FirePal, opener: Rect?, key: Rect?, modifier: Modifier = Modifier) {
     val veil = pal.scrim.copy(alpha = pal.scrim.alpha * 0.55f)
-    Canvas(modifier.fillMaxSize()) {
-        if (opener == null) { drawRect(veil); return@Canvas }
+    // [part]: in FireOverlays the layer comes and goes with the menu. What stays lit, and its ring, are so from the first picture on
+    val draw: DrawScope.(Float) -> Unit = draw@{ part ->
+        val dark = veil.copy(alpha = veil.alpha * part)
+        if (opener == null) { drawRect(dark); return@draw }
         fun pill(r: Rect) = RoundRect(r, CornerRadius(minOf(r.width, r.height) / 2f))
         drawPath(Path().apply {
             fillType = PathFillType.EvenOdd
             addRect(Rect(0f, 0f, size.width, size.height))
             addRoundRect(pill(opener))
-        }, veil)
-        if (key != null) drawPath(Path().apply { addRoundRect(pill(key)) }, pal.ring, style = Stroke(1.5.dp.toPx()))
+        }, dark)
     }
+    val ring: DrawScope.() -> Unit = { if (opener != null && key != null) drawPath(Path().apply { addRoundRect(RoundRect(key, CornerRadius(minOf(key.width, key.height) / 2f))) }, pal.ring, style = Stroke(1.5.dp.toPx())) }
+    if (LocalFireMove.current == null) Canvas(modifier.fillMaxSize()) { draw(1f); ring() }
+    else Canvas(modifier.fillMaxSize().dims(key ?: opener, draw)) { ring() }
 }
 
 /**
@@ -171,7 +176,7 @@ fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, overContent: Bool
     Column(
         modifier
             .width(FireMenuSpec.POPUP_WIDTH)
-            .fireFloat(pal, RoundedCornerShape(18.dp), overContent, animate)
+            .fireFloat(pal, RoundedCornerShape(18.dp), overContent, animate, comes = FireCome.Menu, radius = 18.dp)
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
         content = content,
