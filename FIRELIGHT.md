@@ -959,7 +959,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   Beside tabs the sign never takes room from them: where there is none to spare, only the ember stands there, in the gap before the time, and on a phone upright beside the battery.
   Where the app's own button in the bar already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign.
   "Settings" beside a title goes first. The kit does it (`FireWorkSign.kt`). No line, no pill and no card; it covers nothing and stays behind every window. Woodpile shows it over a picture or a video too. A tap on it opens a small window with
-  what is going on and "Stop"; a controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
+  what is going on, with "Stop" and then "Close", which has the focus. Work that can't be stopped has only "Close". A controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
 - **Pictures and videos on the whole screen** (Woodpile) are always on black and in the Dark look, with glass on a dark shade. The bars go away by themselves, any button brings them back.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.

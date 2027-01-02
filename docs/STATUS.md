@@ -12,7 +12,7 @@ Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Cauldron | 0.3.0-rc31 (`b0ef6eb`) | yes, the changes | released |
 | Skewer | 0.3.0-rc31 (`9f95be0`) | yes, the changes | released |
 | Ember | 0.3.0-rc32 (`b481ebd`), kit beta | yes, the changes and the fix for the stick; not the whole app | released, fine on the G2 so far |
-| Wildfire | 0.3.0-rc32 (`5dbac70`) | yes: all changes to the code, the backup above all, GitHub's log (699 tests), all 31 new pictures, 24 of the 125 changed ones and the 14 of the last fix, the released file's checksum; not the whole app | Paul tries it on the device: the glass over web pages, A or B held while another app comes over it |
+| Wildfire | 0.3.0-rc32 (`5dbac70`) | yes: all changes to the code, the backup above all, GitHub's log (699 tests), all 31 new pictures, 24 of the 125 changed ones and the 14 of the last fix, the released file's checksum; not the whole app | released |
 | Woodpile | 0.3.0-rc32 (`c227798`), kit beta | yes, the changes, the backup above all; not the whole app | released, fine; closing to Hearth's "Apps" works |
 | Roost | 0.3.0-rc32 (`36be33a`), kit beta | yes, all changes to the code, GitHub's log with the lockout test, every changed picture by its place; not the whole app | released, fine; closing to Hearth's "Apps" works |
 
@@ -91,9 +91,7 @@ Cauldron's own status file says the rows of buttons on its tour cards stay as th
 
 ## Open
 
-- **To try on the device, with Hearth rc26, Roost rc5, Cauldron rc24 and Skewer rc12:** the sound when the power button turns the screen off, also over a game; "Clear all" in the recent apps and then the real Home button while Roost is locked, first without a combination;
-  then a start from Roost ("Hold to play") up to the game, with Roost's card in Cauldron and Skewer; a real restore in Skewer with mods and cheats installed
-  afterwards. The backup before an update first runs with the update after these versions.
+- **The lists "only Paul can try" are closed in all seven apps (Paul, 2 January, 10:57),** also the points of rc32 that were on them. Closed on his word, not reported as tried. What he notices he reports as a fault. Faults stay open. He has one message for the apps; new points of a new version may stand on such a list again.
 - **Wildfire contains Google Play services** (Firefox's engine brings them, for security keys), which are not free software, while Wildfire is under the GPL 3.0.
   Known since 30 December, so since the first version; it doesn't hold up a test version. Before the full 0.3.0 Paul decides: suggested is an extra
   permission for these parts beside the licence (GPL 3.0, section 7), which only he can give for his own code. The other way, a build without them, costs
