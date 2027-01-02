@@ -40,6 +40,7 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
   The apps whose backup holds the settings stop before the release of rc32: read that report here first.
 - **"B Back" in every window, "B Cancel" only where something changed is taken back (Paul, 2 January).** Lists where several are chosen still say "B Back" in Cauldron, Wildfire and Skewer: in rc32.
 - **The bar behind an open menu or window stays light (Paul, 2 January, 06:38).** The guide let the dimmed layer end above the bar, so the bar's ground looks like a light strip. Decided (06:39): the dimmed layer covers the whole screen, only the hints on it stay bright, in all apps (`mockups/28-bar-behind-menus.jpg`). In the guide and in `rounds/rc32.md`. The app chats got the message for rc32 before that: tell them to read the page again with "start".
+- **Skewer, Roost and Woodpile end on Hearth's Home when closed from "Apps" (Paul, 2 January, 06:50).** Cause, read in the code: the three close while B goes down, and Hearth takes the letting go of B for a press of its own. In `rounds/rc32.md` for both sides. Not tried on a device. A sentence for the guide is shown to Paul and waits for his yes.
 
 ## The big check: all decided (Paul, 1 January)
 
