@@ -757,6 +757,8 @@ logo, clock, card and hints are in `FireRoost.kt`.
   minutes "Quarter to ten"; one or two minutes later "Just past quarter to ten"; three or four later "Nearly ten to ten"; on the full
   hour "Ten o'clock", near it without "o'clock": "Just past ten". With words the header shows the exact time and the battery at the right,
   with numbers only the battery, so the time is never there twice.
+- **"Artwork of the last game"** (from the version after 0.3.0-rc32 on), off at first, puts the game's background from Hearth behind the lockscreen, with the same blur and veil as a picture of one's own.
+  Without artwork the own picture shows, else the theme's background. Roost keeps a copy, made when the game changes, so the lockscreen never waits for it.
 - **Holding a button** (`FireHoldHint`): an accent ring goes round the key, 52 across and 3 thick, full after 0.9 seconds and empty again in
   0.3. The word stands 12 from the key, held or not, so nothing moves. A finger on the hint does the same. The app counts by the clock,
   never by frames: right after waking a full hold would count as too short. A short pause of the window doesn't end a hold. Without
@@ -993,7 +995,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if
     there is none, back to the letter used last.
 - **The Start menu, the menu on X, the small windows that open from those two and the quick menu have the same surface: solid, in the colour of a window.** Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`, `FireDialogCard` with `glass`, `FireQuickPanel`; `fireFloat` for one an app draws itself).
-- **"See-through menus"** in "Look and sound", right below the theme, off at first, makes these four blurred glass in the same colour: 82 % solid over the app's own screens, 90 % over a web page or a game (`LocalFireSeeThrough`, `FireStill.kt`). Hearth, Cauldron, Skewer, Wildfire and Woodpile have it, each app its own.
+- **"See-through menus"** in "Look and sound", right below the theme, off at first, makes these four blurred glass in the same colour: 82 % solid over the app's own screens, 90 % over a web page or a game (`LocalFireSeeThrough`, `FireStill.kt`). Hearth, Cauldron, Skewer, Wildfire and Woodpile have it. From the version after 0.3.0-rc32 on:
+  While an app matches Hearth, Hearth's switch counts and the row says "Set in Hearth". Hearth hands it over as `seeThrough`, 0 or 1, beside the theme. An older Hearth without it: the app's own value.
   A window that only offers a list to choose one thing from ("Sort by", "View") counts as such a small window wherever it opens, also from the settings. It is solid when it opens from a window with buttons, and so is "Which letter is on that button?". Everything about backups, restoring, deleting, moving and replacing
   is solid too, also when it is only a list ("Restore a backup").
   **Always solid:** questions, windows with buttons, with a bar for a value, or where one types or chooses pictures, messages, tours and everything on AMOLED. Where the app can't get a picture of what lies behind, the menu is solid too. The tabs, the round buttons and the app's button in the bar are glass over the background as before, with the switch on and off.
