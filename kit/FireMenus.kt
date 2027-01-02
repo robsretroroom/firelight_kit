@@ -57,13 +57,13 @@ object FireMenuSpec {
  * "Start Menu" in the hint bar, held upright right above the Menu button, FireSpec.EDGE from it, in line with the right
  * edge of the content. It is as high as its entries; a longer menu grows upwards, at most to the header. Place it at the
  * bottom end (Alignment.BottomEnd) of the space between the header and the top of what opened it; its own padding of
- * FireSpec.EDGE is the gap. The layer behind it is [FireMenuScrim]. Solid in the colour of a window, in every theme and over everything.
+ * FireSpec.EDGE is the gap. The layer behind it is [FireMenuScrim]. Solid in the colour of a window, or glass with "See-through menus" ([fireFloat]); [overContent] over a game or a web page.
  *
  * It sets a paneTitle: never put the click that closes the menu on this panel or on a box around it. The dimmed
  * layer that closes it is a box of its own behind the panel ([FireMenuScrim]).
  */
 @Composable
-fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, overContent: Boolean = false, animate: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(FireSpec.TILE_RADIUS)
     Column(
         modifier
@@ -71,7 +71,7 @@ fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, c
             .width(FireMenuSpec.PANEL_WIDTH)
             // as high as its entries; the space it is given caps it, so a long menu grows up to the header and no more
             .wrapContentHeight(Alignment.Bottom, unbounded = false)
-            .fireSolid(pal, shape)
+            .fireFloat(pal, shape, overContent, animate)
             .semantics { if (title != null) paneTitle = title }
             .padding(horizontal = 12.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -169,11 +169,11 @@ fun fireMenuHeight(rows: List<Int>, gap: Int, room: Int): Int {
  * surface as [FireMenuPanel].
  */
 @Composable
-fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, overContent: Boolean = false, animate: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier
             .width(FireMenuSpec.POPUP_WIDTH)
-            .fireSolid(pal, RoundedCornerShape(18.dp))
+            .fireFloat(pal, RoundedCornerShape(18.dp), overContent, animate)
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
         content = content,

@@ -76,6 +76,9 @@ fun FireDialogCard(
     text: String? = null,
     maxWidth: Dp = FireDialogSpec.MAX_WIDTH,
     buttonsTop: Dp = 24.dp,
+    /** True for a window that opens from a menu to choose something: glass with "See-through menus" ([fireFloat]). Questions, and windows for typing or pictures, stay solid. */
+    glass: Boolean = false,
+    animate: Boolean = true,
     content: (@Composable ColumnScope.() -> Unit)? = null,
     /** Null for a window without any: choosing closes it, and so do B, Back and a tap beside it ([FireViewWindow]). */
     buttons: (@Composable RowScope.() -> Unit)?,
@@ -86,7 +89,7 @@ fun FireDialogCard(
             .padding(FireSpec.EDGE)
             .widthIn(max = maxWidth)
             .heightIn(max = screenH - 16.dp)
-            .fireSolid(pal, RoundedCornerShape(FireSpec.CARD_RADIUS))
+            .then(if (glass) Modifier.fireFloat(pal, RoundedCornerShape(FireSpec.CARD_RADIUS), animate = animate) else Modifier.fireSolid(pal, RoundedCornerShape(FireSpec.CARD_RADIUS)))
             .semantics { paneTitle = title }
             .padding(FireDialogSpec.PADDING),
     ) {

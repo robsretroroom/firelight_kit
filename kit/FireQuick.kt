@@ -84,8 +84,8 @@ object FireQuickSpec {
 }
 
 /**
- * The quick menu: a panel at the right edge, the full height. Over the app's own screens it is dark glass; [overContent]
- * true (over a game or a web page) makes it solid. [title] in the serif, [status] at the right of the title.
+ * The quick menu: a panel at the right edge, the full height. Solid, or glass with "See-through menus"
+ * ([fireFloat]); [overContent] over a game or a web page. [title] in the serif, [status] at the right of the title.
  */
 @Composable
 fun FireQuickPanel(
@@ -97,19 +97,15 @@ fun FireQuickPanel(
     status: String? = null,
     /** The camera's space on the panel's side, when held sideways: the glass reaches the edge, the content keeps clear. */
     camera: androidx.compose.ui.unit.Dp = fireCameraEnd(),
+    animate: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val fill = when {
-        overContent || pal.mode == FireMode.Amoled -> pal.solid
-        pal.mode == FireMode.Light -> pal.tint(Color(0xEBFBF4EC))
-        else -> pal.tint(Color(0xDB1E0F09))
-    }
     Column(
         modifier
             // wider by the camera's space, so the glass still reaches the screen's edge and the content keeps its size
             .width(FireQuickSpec.PANEL_WIDTH + camera)
             .fillMaxHeight()
-            .background(fill)
+            .fireFloat(pal, androidx.compose.ui.graphics.RectangleShape, overContent, animate, edge = false)
             .drawBehind { drawRect(pal.line, size = androidx.compose.ui.geometry.Size(1.dp.toPx(), size.height)) }
             .padding(start = FireQuickSpec.CONTENT_START, end = 20.dp + camera, top = 18.dp, bottom = 18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),

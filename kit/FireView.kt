@@ -36,7 +36,7 @@ fun FireViewWindow(
     rowModifier: (Int) -> Modifier = { Modifier },
     onPick: ((FireView) -> Unit)? = null,
 ) {
-    FireDialogCard("View", pal, modifier, content = {
+    FireDialogCard("View", pal, modifier, glass = true, animate = animate, content = {
         val scroll = rememberScrollState()
         Column(Modifier.weight(1f, fill = false).fireListFade(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             views.forEachIndexed { i, v ->
