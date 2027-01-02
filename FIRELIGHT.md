@@ -46,7 +46,7 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
 | `FireStates.kt` | `FireLoadingLine` (`byClock = true` where two apps show it one after the other, so its light doesn't jump), `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimIcon`, `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
 | `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item), `FireMenuRows` (the rows of both, ending within a row where more follow). `firePopupPlace` says where the small menu stands. |
-| `FireWorkSign.kt` | The small sign for running work: `FireWorkNow` in `LocalFireWork`, around all screens; every `FireHeader` shows it by itself. `FireWorkSign` with `fireWorkRoom` for a header of the app's own. |
+| `FireWorkSign.kt` | The small sign for running work: `FireWorkNow` in `LocalFireWork`, around all screens; every `FireHeader` shows it by itself. `FireWorkSign` with `fireWorkRoom` for a header of the app's own. With kit gamma it moves to its fixed place, see "Work that is counted". |
 | `FireTheme.kt` | `FireTheme` (the four themes with their words), `FireThemePanel` (their preview beside the settings) and `FireSettingWords` (the second lines of the settings that several apps have). |
 | `FireSetup.kt` | `FireSetupFrame`, `FireSetupBar` and `FireSetupUpright` (its buttons, and the frame held upright, for a step an app draws itself), `FireOptionCard`, `FireSetupRows` (rows in one box), `FireHearthWords`, `fireSetupFlame`. |
 | `FireSplash.kt` | `FireSplashSpec` (Hearth's timing and sizes) and `FireSplashFrame`; each app's logo animation goes inside. |
@@ -230,7 +230,7 @@ Hearth moved first. What it found that holds for every app:
 - **Boards are not real size.** They are drawn at 1280 × 720; a handheld gives the apps about 830 × 467 units, so
   everything is larger there. Fit sizes to the app's own screen instead of copying the boards.
 - **Fewer columns when narrow:** three tiles in a row below 700 units, so names don't break in the middle of a word.
-- **Nothing covers the content or the hints:** the sign for running work sits in the header (see "Work that is counted"); a menu next to
+- **Nothing covers the content or the hints:** the sign for running work has a fixed place of its own (see "Work that is counted"); a menu next to
   an item stops above the hint bar.
 - **Room to scroll:** a focused item is scrolled into view with 26 units of air (`FireSpec.LIST_AIR`), so its glow isn't cut off.
 - **Background work started while a class is being built waits until it is complete** (a rare crash at launch in
@@ -335,7 +335,7 @@ Every screen, in every app:
    Hint keys are 40 (`FireSpec.HINT_KEY`, letter 14), a comfortable finger target; 28 (`HINT_KEY_COMPACT`, letter 12)
    only inside Ember's keyboard, for the L1/R1 keys beside tabs and inside a message (`FireKeyMessage`).
   In Ember's keyboard a controller's button stands on its key as the small quiet badge. From the version after 0.3.0-rc32 on:
-  The key's own letter or sign always stays in the middle of the key. Where the badge would touch it, the bar says that button instead. Else the bar keeps only what has no key.
+  The key's own letter or sign always stays in the middle of the key. Where the badge would touch it, the bar says that button instead. Else the bar keeps only what has no key. Picture: `mockups/30-ember-centred-keys.jpg`, B.
    **With or without the band.** Hearth's bar has no band, line or glow on any screen, and neither has Cauldron's in
    the library, the game page, the settings and the setup. Cauldron keeps the band over a running game (pause menu,
    its pages). Ember's settings and setup have none either; only its keyboard stays as it is. Wildfire has no band at all: the header, the find
@@ -759,7 +759,7 @@ logo, clock, card and hints are in `FireRoost.kt`.
   hour "Ten o'clock", near it without "o'clock": "Just past ten". With words the header shows the exact time and the battery at the right,
   with numbers only the battery, so the time is never there twice.
 - **"Artwork of the last game"** (from the version after 0.3.0-rc32 on), off at first, puts the game's background from Hearth behind the lockscreen, with the same blur and veil as a picture of one's own.
-  Without artwork the own picture shows, else the theme's background. Roost keeps a copy, made when the game changes, so the lockscreen never waits for it.
+  Without artwork the own picture shows, else the theme's background. Roost keeps a copy, made when the game changes, so the lockscreen never waits for it. Picture: `mockups/29-last-artwork-and-match-hearth.jpg`.
 - **Holding a button** (`FireHoldHint`): an accent ring goes round the key, 52 across and 3 thick, full after 0.9 seconds and empty again in
   0.3. The word stands 12 from the key, held or not, so nothing moves. A finger on the hint does the same. The app counts by the clock,
   never by frames: right after waking a full hold would count as too short. A short pause of the window doesn't end a hold. Without
@@ -958,12 +958,14 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   opens with the focus on the row that was found, scrolled into view. Back from a window or from a page inside a page, the focus is on the row that
   was left.
 - **A tip** stands 12 above the bar, at most 640 wide, solid, with "Later" and one main button. The page's hints stay.
-- **Work that is counted, and a download** (from the version after 0.3.0-rc31 on): one small sign in the header, the same in every app and shape: a breathing ember with a few words ("Artwork 48 of 112", "Copying 45%"), beside the search and the time.
-  Where the words don't fit beside the title or the tabs, and on a phone held upright, only the ember and "43%"; where that would still cut a title, the ember alone.
-  Beside tabs the sign never takes room from them: where there is none to spare, only the ember stands there, in the gap before the time, and on a phone upright beside the battery.
-  Where the app's own button in the bar already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign.
-  "Settings" beside a title goes first. The kit does it (`FireWorkSign.kt`). No line, no pill and no card; it covers nothing and stays behind every window. Woodpile shows it over a picture or a video too. A tap on it opens a small window with
-  what is going on, with "Stop" and then "Close", which has the focus. Work that can't be stopped has only "Close". A controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
+- **Work that is counted, and a download** (from the version after 0.3.0-rc32 on): one small sign with one fixed place, the same on every page of every app: a breathing ember and the percent ("43%"). While the size isn't known, the ember alone. It never stands in a row with a title, tabs or round
+  buttons, and nothing in the header moves when it comes or goes. Pictures: `mockups/33-work-sign-one-place.jpg`, `mockups/34-work-sign-over-a-video.jpg`.
+  - *Held upright,* by touch and with a controller: in the strip at the top, right after the time.
+  - *On every other screen:* at the left of the bar, after the app's own button, or in its place where a page has none. On a square screen the hints always stand 12 apart, so it has room. Where the bar is still too full, a hint goes first, in the usual order.
+  - *Over a picture or a video on the whole screen* (Woodpile): in a small dark pill under the header at the left. It comes and goes with the bars. Held upright it stands in the strip, as everywhere.
+
+  Where the app's own button already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign. No line and no card. It stays behind every window. A tap opens a small window that says what is going on ("Artwork 48 of 112"), with "Stop" and then "Close", which has the focus.
+  Work that can't be stopped has only "Close". A controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
 - **Pictures and videos on the whole screen** (Woodpile) are always on black and in the Dark look, with glass on a dark shade. The bars go away by themselves, any button brings them back.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
@@ -997,7 +999,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     there is none, back to the letter used last.
 - **The Start menu, the menu on X, the small windows that open from those two and the quick menu have the same surface: solid, in the colour of a window.** Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`, `FireDialogCard` with `glass`, `FireQuickPanel`; `fireFloat` for one an app draws itself).
 - **"See-through menus"** in "Look and sound", right below the theme, off at first, makes these four blurred glass in the same colour: 82 % solid over the app's own screens, 90 % over a web page or a game (`LocalFireSeeThrough`, `FireStill.kt`). Hearth, Cauldron, Skewer, Wildfire and Woodpile have it. From the version after 0.3.0-rc32 on:
-  While an app matches Hearth, Hearth's switch counts and the row says "Set in Hearth". Hearth hands it over as `seeThrough`, 0 or 1, beside the theme. An older Hearth without it: the app's own value.
+  While an app matches Hearth, Hearth's switch counts and the row says "Set in Hearth". Hearth hands it over as `seeThrough`, 0 or 1, beside the theme. An older Hearth without it: the app's own value. Picture: `mockups/29-last-artwork-and-match-hearth.jpg`, 3.
   A window that only offers a list to choose one thing from ("Sort by", "View") counts as such a small window wherever it opens, also from the settings. It is solid when it opens from a window with buttons, and so is "Which letter is on that button?". Everything about backups, restoring, deleting, moving and replacing
   is solid too, also when it is only a list ("Restore a backup").
   **Always solid:** questions, windows with buttons, with a bar for a value, or where one types or chooses pictures, messages, tours and everything on AMOLED. Where the app can't get a picture of what lies behind, the menu is solid too. The tabs, the round buttons and the app's button in the bar are glass over the background as before, with the switch on and off.
@@ -1032,7 +1034,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *Copying and moving files* (Woodpile): "Copying 12 of 340", under it "1.2 GB of 4 GB" and the name of the file. A single
     file has its name in the title: "Copying Speedrun.mp4". The bar and the percentage count the whole job, and are full only
     when the copies have been compared. "Stop" is always beside it.
-  - *Not downloads,* and so not drawn like this: jobs that are counted ("12 of 340": the small sign in the header, see "Work that is counted"),
+  - *Not downloads,* and so not drawn like this: jobs that are counted ("12 of 340": the small sign, see "Work that is counted"),
     except copying and moving files in Woodpile,
     the start of a game, the loading of a web page, and Skewer's builds.
 - **Downloads (Wildfire):** list rows, each running one drawn as above; a lit ember when done; a message when one

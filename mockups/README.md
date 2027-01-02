@@ -52,11 +52,17 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 20 | Skewer, "Join a room" from a game's page: words, no round spinner. Over a game it stays as it is | `RoomsView.java` | [20](20-skewer-join-a-room.jpg) |
 | 21 | The chime is for news: the last column of the table counts. Every other message: with an ember or a coal it chimes, in place of the sound of the press; without one it is silent right after a press ("Hearth sets this") and chimes when it comes later (a search that found nothing). Updates themselves stay as they are. Woodpile and Roost also tell a version they found behind a window, a video, the setup or the tour as soon as that is over. No chime while the app is not on the screen: in Woodpile and Roost a message or question waits then and comes with its chime once the player is back | all but Ember | [21](21-chime.jpg) |
 | 22 | A preview of the theme in "Look and sound" | kit, then all | [22](22-theme-preview.jpg) |
-| 24 | After rc31: one sign for running work in the header, in place of the loading line, the pill and the card of a download | Hearth, Cauldron, Woodpile | [24](24-work-sign.jpg) |
+| 24 | After rc31 (since rc32 replaced by 33): one sign for running work in the header, in place of the loading line, the pill and the card of a download | Hearth, Cauldron, Woodpile | [24](24-work-sign.jpg) |
 | 26 | Kit beta, before and after: solid menus, the setup on 4:3, the settings' cards, the sign | everyone | [26](26-kit-beta.jpg) |
 | 27 | "See-through menus", off and on: the Start menu, a window from a menu, the quick menu over a page (Dark, Light) and over a game | Hearth, Cauldron, Skewer, Wildfire, Woodpile | [27](27-see-through-menus.jpg) |
 | 28 | The bar behind an open menu or window: dimmed with the rest, only its own hints bright | everyone | [28](28-bar-behind-menus.jpg) |
 | 23 | The tour's cards: "Back" with "Skip tour" right beside it, "Next" at the far right; where they don't fit, "Next" alone below at the right. In Cauldron this replaces the earlier decision to leave these rows as they are | Hearth, Cauldron | [23](23-skip-tour.jpg) |
+| 29 | After rc32: Roost's background from the last game, and its switch; "See-through menus" locked by Match Hearth | Roost; Cauldron, Skewer, Wildfire, Woodpile | [29](29-last-artwork-and-match-hearth.jpg) |
+| 30 | After rc32: every sign in the middle of its key. A is today, B counts | Ember | [30](30-ember-centred-keys.jpg) |
+| 31 | For later, don't build: blurred glass around the keys | Ember | [31](31-ember-glass-later.jpg) |
+| 32 | Four places for the sign of running work that were looked at. None of them counts, 33 does | Hearth, Cauldron, Woodpile | [32](32-place-of-the-work-sign.jpg) |
+| 33 | After rc32: the sign for running work has one fixed place, upright after the time, else at the left of the bar. It replaces the place in 24 | Hearth, Cauldron, Woodpile | [33](33-work-sign-one-place.jpg) |
+| 34 | After rc32: the same sign over a picture or a video, in a pill | Woodpile | [34](34-work-sign-over-a-video.jpg) |
 
 **Three choices:**
 
