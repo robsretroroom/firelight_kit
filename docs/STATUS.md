@@ -37,7 +37,7 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
 
 - **Ember has no page after a crash (Paul, 2 January);** it stands in the guide.
 - **Asked by Paul (2 January, 05:57), nothing decided or built:** the blurred glass of kit alpha as a switch in the settings, for the Start menu, the menu on X, the windows that open from them, and the quick menus. Suggested to him: "See-through menus" in "Look and sound", off at first, in Hearth, Cauldron, Skewer, Wildfire and Woodpile;
-  the glass in the colour of a window, 82 % over the app's own screens, 90 % over a web page or a game; questions, windows for typing and pictures, and AMOLED stay solid. The code is in kit alpha (`FireStill.kt`, `283e6b6`). It needs a change to the kit and a picture first.
+  the glass in the colour of a window, 82 % over the app's own screens, 90 % over a web page or a game; questions, windows for typing and pictures, and AMOLED stay solid. The code is in kit alpha (`FireStill.kt`, `283e6b6`). Pictures of both states in Dark, Light and Flare are shown to him (2 January); they wait for his word. Also suggested: with the switch off the quick menus are fully solid, like the menus; today a sharp page shines through them.
 
 ## The big check: all decided (Paul, 1 January)
 
