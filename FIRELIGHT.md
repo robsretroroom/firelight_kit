@@ -541,7 +541,7 @@ settings.
   row of embers. The words and the cards stand right above the buttons, near the thumb, with one card per row. Where a step needs the room,
   the logo gets smaller first, then it goes; only then does the step scroll.
   **On 4:3 and square screens** there is no panel either, and the logo stays small (64), above the title of the first step only, where it is
-  the whole logo. There are two cards per row, as on a wide screen, and the setup shows no time and no battery.
+  the whole logo. Where a step needs the room, the logo goes; only then does the step scroll. There are two cards per row, as on a wide screen, and the setup shows no time and no battery.
   **Space between the cards of the setup:** two cards beside each other stand 24 apart. Rows of cards stand 12 apart, in every app and every shape.
   **A message in the setup** stands 12 above the large buttons, also the message for closing the app. That is 84 above the lower edge
   where the buttons stand in one row, and more where they need two.

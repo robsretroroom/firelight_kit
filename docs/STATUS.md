@@ -9,12 +9,12 @@ Up to date on 1 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | App | Newest test version | Checked here | Now |
 |---|---|---|---|
 | Hearth | 0.3.0-rc31 (`b9b16a7`) | yes, the changes | released; three points for the next version are decided |
-| Cauldron | 0.3.0-rc29 | rc31 (`b0ef6eb`) before its release: the code for backup and keys is read, good | its last check runs; released after Paul's word |
+| Cauldron | 0.3.0-rc31 (`b0ef6eb`) | yes, the changes | released |
 | Skewer | 0.3.0-rc31 (`9f95be0`) | yes, the changes | released |
 | Ember | 0.3.0-rc31 (`973ae14`) | yes: all changes to the code, both test runs on GitHub, about 25 of the 92 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Woodpile | 0.3.0-rc31 (`40766fc`), released | yes, before its release: all changes to the code, GitHub's log, about 30 of the 90 new and changed pictures; the code for copying, moving, backups and the trash is unchanged | Paul tries it, above all the glass; then it gets the message about the sign for running work |
-| Roost | 0.3.0-rc10 (`784ef9a`) | yes | waits |
+| Roost | 0.3.0-rc31 (`9f876cf`) | yes, the changes | released |
 
 All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
 
@@ -57,8 +57,10 @@ All have kit 43 and are pre-releases; nothing of 0.3.0 is merged into an app's m
 
 ## For the apps' next versions
 
-- **Cauldron on a real 4:3 screen (960 x 720), seen with rc31, the same in rc29; the message for its list is given to Paul (1 January):** the pause menu like the one on 3:2 (`on32`: saves at the left, one column that scrolls; its gaps, not 4); the "Continue" row lower, so about a quarter of the next covers shows, as on square.
-- **Kit, setup on 4:3 and square, waits for Paul's yes:** where a step needs the room the small logo above the title goes (Cauldron's first step with Hearth: the last line is cut). The guide has that for upright already. Sentence: "Where a step needs the room, the logo goes; only then does the step scroll."
+- **Compare in all apps before the next round:** the second line of "Learn the confirm button". Cauldron has one, Roost none.
+- **Cauldron on a real 4:3 screen (960 x 720), seen with rc31, the same in rc29; the message for its list is given to Paul (1 January):** only at the handheld size (larger 4:3 screens keep theirs, where all seven rows fit; suggested, waits for Paul): the pause menu like the one on 3:2 (`on32`: saves at the left, one column that scrolls; its gaps, not 4); the "Continue" row lower, so about a quarter of the next covers shows, as on square.
+- **Kit beta is not being built: only when Paul says "build kit beta" (again 1 January, 23:08).** Until then points are only collected here.
+- **Kit, setup on 4:3 and square (Paul's yes; the sentence stands in the guide, the kit does it with beta):** where a step needs the room the small logo above the title goes (Cauldron's first step with Hearth: the last line is cut). The guide has that for upright already. Sentence: "Where a step needs the room, the logo goes; only then does the step scroll."
 - **Skewer, seen in the first pictures of "Join a room" (rc31), Paul's yes (1 January), the message for its list is given to him:** the page still has Peanuts' frame: no time and battery, no hints, a grey scroll bar over the rows, a list that ends hard, no gap below the header, a check on every room as if it were chosen, a long room name cut on 4:3 and phones. Suggested: the guide's frame, picture first, in the next version. Look at "Host a room" with it.
 - **The blurred glass goes again (Paul, 1 January, 22:17).** The first point was only that the Start menu (95 %) and the menu on X (solid) looked different. So with kit beta both are the same solid surface, a window's (`fireSolid`), in every theme; no still, no blur, `FireStill.kt` and its tests go. The quick menus stay as they are: nothing planned for Hearth, Wildfire and Skewer any more, and none of it for small windows. rc31 keeps the glass until then; nobody builds an extra version for it. **His yes (22:20):** everything that opens on top of a page is solid, both menus and all windows; no 95 % anywhere. The guide's text, approved, goes in with the kit in place of the three lines about the glass: "**The Start menu and the menu on X have the same surface: solid, in the colour of a window,** in every theme. Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`); an app never draws a menu's surface itself." The apps' messages: `FireStill.test` goes out of their picture tests, and the line about the glass out of Cauldron's list. On `kit-beta` the fix for the menu that moves stays, the commit `68b4bd3` (colour of the glass) is replaced by this.
 - **Hearth, seen with rc31, Paul's yes to all three (1 January); the message for its list is given to him:** a page of its own after a crash, as the guide has it for every app (it has none; `rounds/rc31.md` wrongly asked for a picture of it), picture first; the title "Home and layout" gets smaller letters on square with the quick menu; the line under "Simulate screen" is "Shows Hearth as on another screen". Look at Ember and Cauldron for that page too: no code for it found in Ember, in Cauldron only for a game.
