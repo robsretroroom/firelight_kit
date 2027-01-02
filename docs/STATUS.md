@@ -2,13 +2,13 @@
 
 Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: gamma (`3246816`, first `a0cf8f7`), 46 in the code,** on `main` since 2 January. **0.3.0-rc32 is released in all seven apps; the next round is 0.3.0-rc33** (`rounds/rc33.md`): Paul has the messages and says "start" in each chat himself.
+**Newest kit: gamma (`3246816`, first `a0cf8f7`), 46 in the code,** on `main` since 2 January. **0.3.0-rc33 is released in five apps** (`rounds/rc33.md`); Skewer and Cauldron are still building it.
 
 ## The apps
 
 | App | Newest test version | Checked here | Now |
 |---|---|---|---|
-| Hearth | 0.3.0-rc32 (`f20b93e`) | yes, the changes, all 464 new and changed pictures small, the release's commit and checksums; not the whole app | released |
+| Hearth | 0.3.0-rc33 (`2eadd03`), kit gamma `3246816` | yes: the changes to the code, GitHub's log, all 99 new and 303 changed pictures small, commit and both checksums; not the whole app | released |
 | Cauldron | 0.3.0-rc32 (`44cdf66`) | yes, the changes | released |
 | Skewer | 0.3.0-rc32 (`cb1829b`) | yes, the changes | released |
 | Ember | 0.3.0-rc33 (`7063232`), kit gamma | yes: the changes to the code, GitHub's log (480 tests), all 5 new and 107 changed pictures small, the G2's keyboard at full size, commit and checksum; not the whole app | released |
@@ -37,15 +37,12 @@ All are pre-releases with kit alpha, from rc32 on with kit beta; nothing of 0.3.
 
 Everything that stood here is in `rounds/rc33.md`, with pictures 29, 30 and 33 to 38.
 
-- **Hearth: a change can get lost during an import** (read here on 2 January, real but rare; nobody reported it). `importFrom` in `AppViewModel.kt` (ES-DE, Pegasus, a folder of pictures) works on a copy of everything and writes it back whole at the end (`store.replace`): a favorite or a played game from that moment is gone. It has to put only what was imported into what is there then. Not in rc33 unless Paul says so; it makes Hearth stop before its release.
-- **Hearth, rc33, waits for Paul's yes (2 January, 13:56):** Start closes the Start menu (the guide says so already); X, Y, L1, R1 and Start work while work runs, as in Cauldron, but not while something is imported or files are moved or copied; "How it plays" and "Artwork and details" stand on the line of the menu they come from.
 - **Roost, next version:** the long text of "Remove image" isn't true while the last game's artwork shows. Suggested to Paul: "Takes your image off the lockscreen. The picture itself stays where it is." (his yes is open).
+- **Hearth, its next version: a change can get lost during an import** (read here on 2 January, real but rare). `importFrom` in `AppViewModel.kt` works on a copy of everything and writes it back whole (`store.replace`): a favorite or a played game from that moment is gone. It has to put only what was imported into what is there then. It makes Hearth stop before that release. Until then X, Y, L1, R1 and Start are blocked during an import.
 - **Woodpile, next version:** only the long menus on X (below). Its release step without a second test run worked (rc33, 15:51).
-- **rc33, Hearth stopped before its release (2 January, 15:10), answer suggested to Paul:** "Apps" shows only its icon on a square screen, on every page (`short = true`). Tried in the kit: then "X Options" stays on Home, and nothing moves, with a percent and with the ember alone. Read at `4f07a99`: the buttons while work runs, the held import, `seeThrough`, the menus, the sign; no fault.
 - **The sign's room with the ember alone** is put right in kit gamma (`3246816`, Paul's yes 15:31; 128 tests, no other picture changed). Woodpile and Cauldron take it in rc33 if their full run hasn't begun; Hearth took it in rc33 by itself (`ae093bf`). The other four have no sign and stay on `a0cf8f7`.
-- **Not released yet (16:06):** Hearth puts the sign on a game's page right in rc33 itself (`c3e5f9c`); Skewer builds the long menus (`824eacc`); Cauldron had Paul's message to come. Look at their reports.
+- **Not released yet (16:24):** Skewer and Cauldron. Look at their reports.
 - **rc33, Cauldron stopped before its full run (2 January, 15:59), answers suggested to Paul:** a game's page shows the sign only held upright; "L1/R1 Page" may go on the first page of the settings on a square screen while work runs.
-- **Hearth, being put right in rc33, a fault found here:** with a background picture on a wide screen the last line of a game's page ("Played … · Cauldron") stands beside the hints (`lower`, 36, in `ScreensShowcase.kt`), and the sign lies over it while work runs. The same answer as for Cauldron: no sign on a game's page except upright, and no room kept for it (`HintBar` with `page = false` there, or a switch of its own). It was seen while rc33 (`ef5094e`) was being released.
 - **rc33, Skewer stopped before its release as planned (2 January, 16:01); read closely at `0a28c33`, no fault:** only the app's own process writes "skewer" (`SkewerPrefs.kt`); every other write was looked at, and nothing that a player sets over a game goes through it (sounds, animations and vibration have their own file there). Its 82 new pictures seen small. Answers suggested to Paul: a menu on X too high for the room below the header may reach over it, as in Hearth; "Share" waits for the next kit.
 - **For the next kit (delta):** in a bar too full for the sign's room, the hints still move once when the number takes the place of the ember alone (Woodpile's rc33: marked files and archives on square, search results on 4:3, search results and a song on the smallest 16:9). There the sign has to count with the width of two digits too, from the moment it comes.
 - **For the next kit (delta):** the tiles of `FireShareCard` end within a row where more follow, as `FireMenuRows` does (Skewer, 16:9: nothing shows the third row). Wildfire does it itself since rc33 (`ShareView` in `Share.kt`: the edge goes through the names of a row, a tile counted to the first line of its name); that goes again with the kit.
