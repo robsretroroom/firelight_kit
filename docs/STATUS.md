@@ -2,7 +2,7 @@
 
 Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: gamma (`3246816`, first `a0cf8f7`), 46 in the code,** on `main` since 2 January. **0.3.0-rc33 is released in six apps** (`rounds/rc33.md`); Skewer's report is still to come.
+**Newest kit: gamma (`3246816`, first `a0cf8f7`), 46 in the code,** on `main` since 2 January. **0.3.0-rc33 is released in all seven apps** (2 January, 17:09; `rounds/rc33.md`). The next one begins when Paul says so.
 
 ## The apps
 
@@ -10,18 +10,18 @@ Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was do
 |---|---|---|---|
 | Hearth | 0.3.0-rc33 (`2eadd03`), kit gamma `3246816` | yes: the changes to the code, GitHub's log, all 99 new and 303 changed pictures small, commit and both checksums; not the whole app | released |
 | Cauldron | 0.3.0-rc33 (`ea54b3f5`), kit gamma `3246816` | yes: the changes to the code, GitHub's log (704 tests), all 27 new and 39 changed pictures small, the new release step, commit and checksum; not the whole app | released |
-| Skewer | 0.3.0-rc32 (`cb1829b`) | yes, the changes | released |
+| Skewer | 0.3.0-rc33 (`96d2990`), kit gamma | yes: the lost setting read closely, the other changes, GitHub's runs, all 82 new and the 27 last changed pictures small (not the 73 changed before), commit and checksum; not the whole app | released |
 | Ember | 0.3.0-rc33 (`7063232`), kit gamma | yes: the changes to the code, GitHub's log (480 tests), all 5 new and 107 changed pictures small, the G2's keyboard at full size, commit and checksum; not the whole app | released |
 | Wildfire | 0.3.0-rc33 (`78190b4`), kit gamma | yes: the changes to the code, GitHub's log (750 tests), all 31 new and 4 changed pictures small, commit and checksum; not the whole app | released |
 | Woodpile | 0.3.0-rc33 (`1677c7b`), kit gamma `3246816` | yes: the changes to the code, GitHub's log (805, 78 and twice 14 tests), all 150 new and changed pictures small, the release step, commit and checksum; not the whole app | released |
 | Roost | 0.3.0-rc33 (`0d38f3b`), kit gamma | yes: all changes to the code, GitHub's log (492 and 17 tests, both halves of the lockout test), all 23 new and 39 changed pictures small, the release step, commit and checksum; not the whole app | released |
 
-All are pre-releases with kit alpha, from rc32 on with kit beta; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
+All are pre-releases with kit gamma; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
 
 ## Next steps
 
-1. **rc33:** look at each report: the code of the changes, GitHub's log, the changed pictures. Skewer stops before its release: read its fix for the lost setting closely (`SkewerLook.askHearth`). In Hearth, Cauldron and Woodpile put the same page with running work side by side, in every shape; that was missed in rc32.
-   Open from rc32: Paul tries the sounds of Skewer's quick menu over a real game; look at Cauldron's next release, the first with its new step that refuses a commit without a full check (`tools/firelight-checked.sh`). Its three machines are checked (`5c8bbd1`, 14:00): 672 tests in 19 classes, each once, no picture changed, 13 minutes, were 33; the app's code is unchanged.
+1. **rc33 is done.** Every app was checked here, only the changes, never the whole app, and nothing on a device. Paul uses the seven versions; what he notices goes into the next round, with the list below. Still to try from rc32: the sounds of Skewer's quick menu over a real game.
+   For sure in the next round: a new kit (delta) for Woodpile and Skewer, and Hearth's lost change during an import.
 2. Only one chat of each app may build: Woodpile and Ember each saw another one push.
 3. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Before each one the whole app is checked once.
 
@@ -41,8 +41,6 @@ Everything that stood here is in `rounds/rc33.md`, with pictures 29, 30 and 33 t
 - **Hearth, its next version: a change can get lost during an import** (read here on 2 January, real but rare). `importFrom` in `AppViewModel.kt` works on a copy of everything and writes it back whole (`store.replace`): a favorite or a played game from that moment is gone. It has to put only what was imported into what is there then. It makes Hearth stop before that release. Until then X, Y, L1, R1 and Start are blocked during an import.
 - **Woodpile, next version:** only the long menus on X (below). Its release step without a second test run worked (rc33, 15:51).
 - **The sign's room with the ember alone** is put right in kit gamma (`3246816`, Paul's yes 15:31; 128 tests, no other picture changed). Woodpile and Cauldron take it in rc33 if their full run hasn't begun; Hearth took it in rc33 by itself (`ae093bf`). The other four have no sign and stay on `a0cf8f7`.
-- **Skewer's rc33:** look at its report, above all the long menus on X.
-- **rc33, Skewer stopped before its release as planned (2 January, 16:01); read closely at `0a28c33`, no fault:** only the app's own process writes "skewer" (`SkewerPrefs.kt`); every other write was looked at, and nothing that a player sets over a game goes through it (sounds, animations and vibration have their own file there). Its 82 new pictures seen small. Answers suggested to Paul: a menu on X too high for the room below the header may reach over it, as in Hearth; "Share" waits for the next kit.
 - **For the next kit (delta):** in a bar too full for the sign's room, the hints still move once when the number takes the place of the ember alone (Woodpile's rc33: marked files and archives on square, search results on 4:3, search results and a song on the smallest 16:9). There the sign has to count with the width of two digits too, from the moment it comes.
 - **For the next kit (delta):** the tiles of `FireShareCard` end within a row where more follow, as `FireMenuRows` does (Skewer, 16:9: nothing shows the third row). Wildfire does it itself since rc33 (`ShareView` in `Share.kt`: the edge goes through the names of a row, a tile counted to the first line of its name); that goes again with the kit.
 - **Woodpile, with its next version** (Hearth, Skewer and Cauldron have it in rc33): a menu on X that is too high: it may reach over the header, to 12 from the top or below the strip. In the guide, with the sign on a game's page (his yes, 16:03).
