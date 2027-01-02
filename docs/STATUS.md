@@ -8,30 +8,34 @@ Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was do
 
 | App | Newest test version | Checked here | Now |
 |---|---|---|---|
-| Hearth | 0.3.0-rc31 (`b9b16a7`) | yes, the changes | released; three points for the next version are decided |
+| Hearth | 0.3.0-rc31 (`b9b16a7`) | yes, the changes | released; rc32 is next |
 | Cauldron | 0.3.0-rc31 (`b0ef6eb`) | yes, the changes | released |
 | Skewer | 0.3.0-rc31 (`9f95be0`) | yes, the changes | released |
 | Ember | 0.3.0-rc31 (`973ae14`) | yes: all changes to the code, both test runs on GitHub, about 25 of the 92 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | Paul tries it |
-| Woodpile | 0.3.0-rc31 (`40766fc`), released | yes, before its release: all changes to the code, GitHub's log, about 30 of the 90 new and changed pictures; the code for copying, moving, backups and the trash is unchanged | Paul tries it, above all the glass; then it gets the message about the sign for running work |
+| Woodpile | 0.3.0-rc31 (`40766fc`), released | yes, before its release: all changes to the code, GitHub's log, about 30 of the 90 new and changed pictures; the code for copying, moving, backups and the trash is unchanged | Paul tries it |
 | Roost | 0.3.0-rc31 (`9f876cf`) | yes, the changes | released |
 
 All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
 
 ## Next steps
 
-1. Paul tries rc31 on his devices. What he reports goes into `rounds/rc32.md` as long as the app hasn't started, else on the list below.
-2. He sends the seven messages for rc32 when he wants. Check each report here. Woodpile, Cauldron and the others stop before the release when something touches backups, restoring, saves, deleting or moving.
+1. **rc32:** on 2 January (07:08) Paul got one message "start" for all seven apps. Ask him which ones he has sent. What he reports about an app that is building goes on the list below, not into it.
+   - Hearth (the page after a crash) and Skewer ("Join a room", "Host a room", "Button mapping") show him pictures first.
+   - Hearth, Cauldron, Skewer, Wildfire and Woodpile stop before the release, because the new switch goes into the backup. Read that code here first: backup and restore. Ember and Roost release by themselves.
+   - In every report look at: what is glass and what is solid, `FireStillKeep`, the bar behind a window, closing with B, the sign in Hearth's and Cauldron's own headers.
+2. Only one chat of each app may build: Woodpile and Ember each saw another one push.
 3. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Before each one the whole app is checked once.
 
 ## Kit beta (Paul said "build kit beta" on 2 January, 02:43)
 
 - **In it:** "See-through menus", a switch that is off at first: both menus, the small list windows and the quick menus solid, or blurred glass (picture: `mockups/27-see-through-menus.jpg`); a menu stands still when it opens; the settings' cards grow with large letters; the setup's small logo on 4:3 and square goes where the step needs the room; the sign for running work (`FireWorkSign.kt`); "Learn the confirm button" with one second line for all.
   Picture: `mockups/26-kit-beta.jpg`.
-- **Tried:** 73 tests of its parts; in Ember 338 old pictures, of which only the two that should have changed; compiles with Cauldron's older Compose. Ember's branch `kit-beta-test` can't release anything.
+- **Tried:** 73 tests of its parts, and those of the glass (`KitGlassTest`), all on Ember's branch `kit-beta-test`; in Ember 338 old pictures, of which only the two that should have changed; compiles with Cauldron's older Compose. Ember's branch `kit-beta-test` can't release anything.
 - **Compared in all seven apps first:** who draws menus, cards, the setup and headers on their own (Hearth: cards, setup, header; Roost: cards; Cauldron: header); "Learn the confirm button" had five different second lines; Wildfire's two points stood on no list of its own.
 - **With `testing/FreshFrames.kt` beside `QuickClock.kt`** Ember's run on GitHub takes 4 minutes in place of more than 60. Both belong into every test class, also into those of a test branch here.
 - **Not provable here:** how the sign feels with real work, and that Hearth's and Cauldron's own headers take it well. Look at it in their reports.
+- **A kit can be tried in a chat's own workspace,** without GitHub: clone Ember, check out `kit-beta-test` and copy the kit's `kit/` over the one in the submodule, then run the test class as Ember's `CLAUDE.md` says under "Here". The pictures land in `app/build/screens`. `*.FirelightShotsTest` draws Ember's 338 old ones in 2 minutes, to compare with `docs/firelight-pictures`.
 
 ## For the apps after rc32
 
