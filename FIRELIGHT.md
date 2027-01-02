@@ -942,6 +942,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **A tip** stands 12 above the bar, at most 640 wide, solid, with "Later" and one main button. The page's hints stay.
 - **Work that is counted, and a download** (from the version after 0.3.0-rc31 on): one small sign in the header, the same in every app and shape: a breathing ember with a few words ("Artwork 48 of 112", "Copying 45%"), beside the search and the time.
   Where the words don't fit beside the title or the tabs, and on a phone held upright, only the ember and "43%"; where that would still cut a title, the ember alone.
+  Beside tabs the sign never takes room from them: where there is none to spare, only the ember stands there, in the gap before the time, and on a phone upright beside the battery.
   Where the app's own button in the bar already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign.
   "Settings" beside a title goes first. The kit does it (`FireWorkSign.kt`). No line, no pill and no card; it covers nothing and stays behind every window. Woodpile shows it over a picture or a video too. A tap on it opens a small window with
   what is going on and "Stop"; a controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
