@@ -2,7 +2,7 @@
 
 Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: beta (`19a7400`, first `e69be9c`), 45 in the code,** on `main` since 2 January. **The next round, 0.3.0-rc32, stands ready in `rounds/rc32.md`;** nobody builds it before Paul says "start" in the app's chat.
+**Newest kit: beta (`7639e7f`, the same code as `19a7400`), 45 in the code,** on `main` since 2 January. **The next round, 0.3.0-rc32, stands ready in `rounds/rc32.md`;** nobody builds it before Paul says "start" in the app's chat.
 
 ## The apps
 
