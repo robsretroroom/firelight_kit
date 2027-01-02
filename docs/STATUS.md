@@ -11,12 +11,12 @@ Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Hearth | 0.3.0-rc31 (`b9b16a7`) | yes, the changes | released; rc32 is next |
 | Cauldron | 0.3.0-rc31 (`b0ef6eb`) | yes, the changes | released |
 | Skewer | 0.3.0-rc31 (`9f95be0`) | yes, the changes | released |
-| Ember | 0.3.0-rc31 (`973ae14`) | yes: all changes to the code, both test runs on GitHub, about 25 of the 92 new and changed pictures, the released file; not the whole app | rc32 is built, its release comes next; Paul tries rc31 |
+| Ember | 0.3.0-rc32 (`9081872`), kit beta | yes, the changes; not the whole app | a fix for the stick in "Try it" is being built |
 | Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | Paul tries it |
 | Woodpile | 0.3.0-rc31 (`40766fc`), released | yes, before its release: all changes to the code, GitHub's log, about 30 of the 90 new and changed pictures; the code for copying, moving, backups and the trash is unchanged | rc32 is built, its release comes next; Paul tries rc31 |
 | Roost | 0.3.0-rc31 (`9f876cf`) | yes, the changes | released |
 
-All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
+All are pre-releases with kit alpha, from rc32 on with kit beta; nothing of 0.3.0 is merged into an app's main branch. Nothing was tried on a device by this chat.
 
 ## Next steps
 
@@ -24,7 +24,8 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
    - Hearth's page after a crash is decided as drawn (Paul, 2 January, 07:53); he has the message to paste. Look at in its report: it reads only the look and the buttons, each safely, also with a broken settings file or library; a crash writes only its own small file; once for each real crash;
      never in the way of a start from Roost, and Hearth goes on answering the other apps; no keys, passwords or web addresses in the details; after a second crash it waits again.
    - Woodpile may release (Paul, 08:13): built and tested (`c227798`), checked here: all changes to the app's code, the backup above all, GitHub's log, the 13 new pictures and 18 headers with the sign; the other 252 picture files of the commit are the same pixel for pixel; not the whole app. Look whether the release is there.
-   - Ember may release (Paul, 07:53): built and tested (`20a8718`), checked here: almost all changes to the code, GitHub's log, 16 of the 23 new and changed pictures; not the whole app. The 5 between a badge and its word counts only for "Select" in the tour. Look whether the release is there.
+   - Ember's rc32 is released (`9081872`): the code is the checked one (`20a8718`), only version, changelog and build file differ. Checked here: almost all changes to the code, GitHub's log, 16 of the 23 new and changed pictures; not the whole app. The 5 between a badge and its word counts only for "Select" in the tour.
+     Paul found on the G2: in "Try it" the focus jumps two keys for one push of the stick. Its chat has a fix on `firelight-kit` (`e436e27`); not checked here yet: wait for its report. A fix gets a new number, the released rc32 is never replaced.
    - Skewer's mockups are checked and decided (Paul, 2 January, 07:19); he has the message to paste. Look at in its report: small embers in place of the checks; the list's panel keeps its edge, only the rows fade; the large row on an upright phone; no text lost ("The room ends for everyone …");
      every row can have the focus; the room's page and the page about playing without Wi-Fi have the same frame (no mockup of them). "Where is that button?" counts for the button that confirms, not always for A: four cases, and changing "Button layout" later doesn't turn the picture round.
      The choices are `FireIconTile`, the window is solid. New row "Place of the button", never locked, in the backup like "Letter on the button": read that code too.
