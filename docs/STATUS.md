@@ -2,7 +2,7 @@
 
 Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: gamma (`a0cf8f7`), 46 in the code,** on `main` since 2 January. **0.3.0-rc32 is released in all seven apps; the next round is 0.3.0-rc33** (`rounds/rc33.md`): Paul has the messages and says "start" in each chat himself.
+**Newest kit: gamma (`3246816`, first `a0cf8f7`), 46 in the code,** on `main` since 2 January. **0.3.0-rc32 is released in all seven apps; the next round is 0.3.0-rc33** (`rounds/rc33.md`): Paul has the messages and says "start" in each chat himself.
 
 ## The apps
 
@@ -44,7 +44,8 @@ Everything that stood here is in `rounds/rc33.md`, with pictures 29, 30 and 33 t
 - **rc33, Woodpile stopped before its release (2 January, 15:08), answers suggested to Paul:** on a square screen "Trash" shows only its icon (`short = true`); the lit hint as the kit draws it (the ring around the key alone, soft ground behind the word, 10 of air), not Woodpile's ring around both. Read at `ea28fea`: the share code, settings, trash page and manifest, no fault; copying, moving, deleting and the backup's code are unchanged.
   Cauldron's "Random" will have the same trouble on a square screen: the same answer. The rule for the own button on a square screen is in the guide (his yes, 15:10).
 - **rc33, Hearth stopped before its release (2 January, 15:10), answer suggested to Paul:** "Apps" shows only its icon on a square screen, on every page (`short = true`). Tried in the kit: then "X Options" stays on Home, and nothing moves, with a percent and with the ember alone. Read at `4f07a99`: the buttons while work runs, the held import, `seeThrough`, the menus, the sign; no fault.
-- **For the next kit (delta):** `FireBottomBar` keeps the sign's room only for one with a percent. While the ember stands alone, the hints take the room behind it and move a little, where they stand closer than 20 apart (seen in Hearth on a square screen; proven in a test here). It has to count as wide as with a percent, as long as no hint has to go for it.
+- **The sign's room with the ember alone** is put right in kit gamma (`3246816`, Paul's yes 15:31; 128 tests, no other picture changed). Woodpile and Cauldron take it in rc33 if their full run hasn't begun; **Hearth takes it with its next version.** The other four have no sign and stay on `a0cf8f7`.
+- **Released as rc33, not checked here yet:** Wildfire and Roost (14:49); their reports are still to come.
 - **rc33, Ember stopped before its release (2 January, 15:24), answers suggested to Paul:** the tour's card 2 keeps the keyboard and its sentence when only "Select" has no badge, because card 3 is about Select (so it was on 4:3 and square in rc32); the list only when another button has none. A badge that has no room in one state of its key (caps lock) has none in any. The size "Small" keeps its third row of hints. Code read at `f7e1acc`, no fault; its pictures aren't saved yet: look at the keyboards with the release.
 - **Quicker tests (Paul's yes, 2 January, 09:48; smaller rounds: no).** The rules stand in the guide, "Testing without waiting". Paul has one message for each app. Measured on 2 January: Cauldron 48 minutes a full run (it lacks `FreshFrames.kt`, as Skewer and Roost do), Hearth 35 (21 of them comparing pictures), Roost 25 and Woodpile 7 for testing released code a second time.
   Tried here: `tools/firelight-pictures.py` against the old ones of Hearth and Cauldron, the same result; `tools/already-tested.sh` with Roost's runs. Look at the times in the next reports.
