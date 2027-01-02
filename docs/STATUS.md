@@ -20,10 +20,10 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
 
 ## Next steps
 
-1. **rc32:** on 2 January (07:08) Paul got one message "start" for all seven apps. Ask him which ones he has sent. What he reports about an app that is building goes on the list below, not into it.
+1. **rc32:** Paul has sent "start" to all seven chats (2 January, 07:10). No message for any of them before its report. What he reports about an app that is building goes on the list below, not into it.
    - Hearth (the page after a crash) and Skewer ("Join a room", "Host a room", "Button mapping") show him pictures first.
    - Hearth, Cauldron, Skewer, Wildfire and Woodpile stop before the release, because the new switch goes into the backup. Read that code here first: backup and restore. Ember and Roost release by themselves.
-   - In every report look at: what is glass and what is solid, `FireStillKeep`, the bar behind a window, closing with B, the sign in Hearth's and Cauldron's own headers.
+   - In every report look at: what is glass and what is solid, `FireStillKeep`, the bar behind a window, closing with B, the sign in Hearth's and Cauldron's own headers, and in Hearth, Cauldron and Woodpile that work of less than 0.3 seconds shows none: the kit shows the sign at once, so the app has to wait.
 2. Only one chat of each app may build: Woodpile and Ember each saw another one push.
 3. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Before each one the whole app is checked once.
 
@@ -36,6 +36,12 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
 - **With `testing/FreshFrames.kt` beside `QuickClock.kt`** Ember's run on GitHub takes 4 minutes in place of more than 60. Both belong into every test class, also into those of a test branch here.
 - **Not provable here:** how the sign feels with real work, and that Hearth's and Cauldron's own headers take it well. Look at it in their reports.
 - **A kit can be tried in a chat's own workspace,** without GitHub: clone Ember, check out `kit-beta-test` and copy the kit's `kit/` over the one in the submodule, then run the test class as Ember's `CLAUDE.md` says under "Here". The pictures land in `app/build/screens`. `*.FirelightShotsTest` draws Ember's 338 old ones in 2 minutes, to compare with `docs/firelight-pictures`.
+
+## For kit gamma
+
+From the check of the guide against the kit (2 January; the guide itself is put right, Paul's yes 07:16):
+- **Old comments:** `FireButtons.kt` (Solid "in dialogs"), `FireStates.kt` ("Swipe back again", now "Go back again"), `FireTiles.kt` (covers "3 by 4"), `FireBar.kt` (the band over a web page), `FireType.kt` (Woodpile and Roost have a fixed text size too).
+- **`FireMediaCard` and `FireQuickTabs`** stand only in Hearth's test pictures and don't follow the guide: Play isn't in the accent, L1 and R1 can't be tapped or left out. Put right, or out of the kit.
 
 ## For the apps after rc32
 

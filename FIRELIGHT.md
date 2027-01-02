@@ -24,7 +24,7 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
 
 ## The Firelight kit
 
-31 drawing files, `FireController.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer, Woodpile and Roost: `firelight` beside their UI code), the same in every app apart
+34 drawing files, `FireController.kt`, `FireLicenceText.kt`, `FireSounds.kt` and `HearthFolder.kt` in `ui/firelight` (Ember, Wildfire, Skewer, Woodpile and Roost: `firelight` beside their UI code), the same in every app apart
 from the package line. Use them; do not rebuild their parts by hand. They only draw: none of them is focusable or
 decides where focus goes. Each app passes `focused` and puts its own focus handling in the modifiers, as today.
 
@@ -42,7 +42,7 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireKeys.kt` | Hearth's key rows and sizes, those of a low screen, `FireKey`. |
 | `FireDialog.kt` | `FireScrim`, `FireDialogCard` (without buttons for a window where choosing closes it). |
 | `FireSlider.kt` | `FireSliderDialog`, the window for a value, `fireSliderHints`, `fireSliderStep`, `fireSliderWord`, and `FireSliderBar` alone. |
-| `FireStill.kt` | `fireFloat`: the surface of menus, of the windows that open from them and of quick menus, solid or blurred glass with "See-through menus". `LocalFireSeeThrough`, `LocalFireContent`, `FireStill.test` for tests. |
+| `FireStill.kt` | `fireFloat`: the surface of menus, of the windows that open from them and of quick menus, solid or blurred glass with "See-through menus". `FireStillKeep`, once where the app draws its menus and windows, for as long as any of them is open: all that follow each other show the page, never the window before. `LocalFireSeeThrough`, `LocalFireContent`, `FireStill.test` for tests. |
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
 | `FireStates.kt` | `FireLoadingLine` (`byClock = true` where two apps show it one after the other, so its light doesn't jump), `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimIcon`, `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
 | `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item), `FireMenuRows` (the rows of both, ending within a row where more follow). `firePopupPlace` says where the small menu stands. |
@@ -76,7 +76,7 @@ Hearth: `firelight/hearth`, `firelight/cauldron`, `firelight/ember`, `firelight/
 Fraunces (`HearthFraunces`, `HearthFireType` and so on: wrap the app's root in it), its three settings cards, its
 setup steps and its own screens.
 
-**Only in the picture tests so far:** `FireGamePage`, `FireBigCover`, `FireSliderCard` and `FireSwatches`. No app shows them on a real
+**Only in the picture tests so far:** `FireGamePage`, `FireBigCover`, `FireSliderCard`, `FireSwatches`, `FireMediaCard` and `FireQuickTabs`. No app shows them on a real
 screen; the apps build those places from the smaller parts.
 
 ## From the canvas to the code
@@ -316,7 +316,7 @@ Every screen, in every app:
    a button in the bottom bar; only Ember's keyboard, which has no header, has its "Close" there. In the setup "Back" stands
    beside "Next". Wildfire's bar over a web page keeps its "Back", which goes to the previous web page.
    A bar that would hold nothing, no hints and no touch buttons, can be left out, so the content gets its room (`bar = false`
-   on `FireSettingsPage`, `FireSettingsHome`, `FireSetupFrame` and `FireLicences`).
+   on `FireSettingsPage`, `FireSettingsHome`, `FireLicences` and `FireLicencePage`). The setup never has one.
    Hint keys are 40 (`FireSpec.HINT_KEY`, letter 14), a comfortable finger target; 28 (`HINT_KEY_COMPACT`, letter 12)
    only inside Ember's keyboard, for the L1/R1 keys beside tabs and inside a message (`FireKeyMessage`).
   In Ember's keyboard a controller's button stands on its key as the small quiet badge. The bar keeps only what has no key.
@@ -387,7 +387,8 @@ Every screen, in every app:
 ## Surfaces
 
 - **Glass** (`fireGlass`): tiles, panels and bars over content the app draws itself.
-- **Solid** (`fireSolid`): over the game, over a web page, inside the keyboard, and for tour cards. Never glass there.
+- **Solid** (`fireSolid`): over the game, over a web page, inside the keyboard, and for tour cards. Never glass there. The one exception
+  is "See-through menus" (see "Shared parts"): with it on, menus over a game or a web page are blurred glass, 90 % solid.
 - **Background** (`FireBackdrop`): always the whole screen. Artwork is blurred the way Hearth does it, with `fireBlur` (or Coil's
   `BlurTransformation`, which gives the same picture) and the Background blur setting (0 to 30, 12 at first, the same slider in every app), never with
   `Modifier.blur`. While an app matches Hearth, Hearth's blur counts there too and the slider says "Set in Hearth"; Hearth hands it over as
@@ -440,8 +441,7 @@ settings.
 - **Home and lists:** as today, in Firelight's surfaces and focus. Hearth's Continue tile is the focused one at start. In every list of games and files the name with the
   focus is in the serif, in every shape; the results of a search stay plain.
 - **Covers** stand 24 apart, because they grow; on a phone and a square screen 16 side by side. Small tiles that grow little may stand 14 apart. The star of a favourite (`pal.star`; 18, in a row 15) and the sign
-  "Last played" stand on every cover, in every view; while the name lies over a cover, the sign goes. Corners: 14 in the grid, in Showcase and on Continue, 18 for the
-  big one, 8 for small ones.
+  "Last played" stand on every cover, in every view; while the name lies over a cover, the sign goes. Corners: see "The same everywhere", 7.
 - **On 4:3 a game's page has the layout of 16:9:** the words stand low, the facts beside each other, two by two where they don't fit, with the time and the hints.
 - **Game page:** artwork sharp, the game's logo (or the serif title), details, Play, Options, Favorite. No cover when
   there is artwork; the cover only stands in when there is none. The picture keeps its own colours and is a
@@ -805,7 +805,7 @@ Eight rules for every screen. Each app checks its own screens against them.
    (`FireCover`'s own); 22 for the one big cover held upright (Showcase, the game page); 18 for the big cover beside the
    list; 6 for the small covers of the list on a phone; 8 for search results and other small covers beside text.
 8. **The favourite star and "Last played"**, on every cover of both apps: the star always at the top right, 18 big
-   and 8 from the edges (`FavStar`'s look: `#F2D14B` on dark, `#D99A00` on Light); the "Last played" chip always at the
+   and 8 from the edges (`pal.star`, the same with every theme and accent); the "Last played" chip always at the
    bottom left, 8 from the edges. Never both in one corner, never the star inside the chip. The last-played game held
    sideways in Showcase is Hearth's wide card with both on it.
 
@@ -823,7 +823,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   setup. Only the red button that switches the device off is different. B always cancels. Focus starts
   on the main action, and on Cancel when the action deletes something, or when the text has to be read first (something
   from the internet). The window of an update is the exception: its focus starts on "Update", because nothing is lost by updating and Android asks again.
-  **What deletes or replaces something for good** has the accent too, with the focus on Cancel: one rule without exceptions. Red stays for switching the device off. Dialogs are solid everywhere. No signs in a button's text (no check mark). A dialog without a main
+  **What deletes or replaces something for good** has the accent too, with the focus on Cancel: one rule without exceptions. Red stays for switching the device off. Dialogs are solid everywhere; only a window that is just a list to choose from is glass with "See-through menus" on. No signs in a button's text (no check mark). A dialog without a main
   action has no button in the accent, and a button that deletes something on the side stays quiet.
 - **Choosing artwork** (Hearth and Cauldron, "Artwork for <game>"): the window opens on the tab "In use", with the cover, the wide
   cover, the background and the logo side by side (two by two on a phone held upright) and "None yet" for a missing one; A
@@ -914,9 +914,10 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   along with the caret and fades out softly where more follows. Only there the keys have "Enter", beside the last symbols
   (`FireKeyGrid(enter = true)`), and a real keyboard's Enter makes a new line. Start stays "Done". L2 and R2 move the caret,
   and a finger puts it where it taps. A long text without line breaks (a launch command) uses the same field without Enter.
-- **Messages at the bottom:** one line on a solid pill, centred, 12 above the hint bar, 3 seconds, never takes focus,
-  only one at a time (a new one replaces the old). A lit ember for done, a coal for failed. One that says what to do may
-  stay for 5 seconds. Never show one right before another app takes over the screen: nobody can read it.
+- **Messages at the bottom:** always `FireMessage`, never Android's own grey ones. One line, two on a narrow screen, on a solid pill, centred, 12 above
+  whatever bar is there, 3 seconds, never takes focus, only one at a time (a new one replaces the old). A lit ember for what is done, a coal for
+  what failed, nothing where it only explains. One that says what to do may stay for 5 seconds. Never a raw error: it says what to do instead,
+  and the raw text goes into the log. Never show one right before another app takes over the screen: nobody can read it.
 - **A message to finish a step** (`FireKeyMessage`): the same pill with the accent ring and the focus glow round it, and
   the button drawn inside the text as the hint bar's light key, compact. One line, centred, 12 above the hint bar, never
   takes focus. It is the message for closing an app, see the next point.
@@ -939,8 +940,6 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   opens with the focus on the row that was found, scrolled into view. Back from a window or from a page inside a page, the focus is on the row that
   was left.
 - **A tip** stands 12 above the bar, at most 640 wide, solid, with "Later" and one main button. The page's hints stay.
-- **Messages at the bottom:** a lit ember for what is done, a coal for what failed, nothing where it only explains. One line, two on a narrow screen, 12 above whatever bar is there. Always
-  `FireMessage`, never Android's own grey ones, and never a raw error: it says what to do instead, and the raw text goes into the log.
 - **Work that is counted, and a download** (from the version after 0.3.0-rc31 on): one small sign in the header, the same in every app and shape: a breathing ember with a few words ("Artwork 48 of 112", "Copying 45%"), beside the search and the time.
   Where the words don't fit beside the title or the tabs, and on a phone held upright, only the ember and "43%"; where that would still cut a title, the ember alone.
   Where the app's own button in the bar already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign.
@@ -950,12 +949,12 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
   "Loading…". No spinners.
 - **Empty screens** (`FireStateScreen`, every empty page; only a small window keeps just a sentence): centred: an icon that fits the page, such as a trash can on the empty trash, else the app's logo; both dim and equally large
-  (`FireDimIcon`, `FireDimMark`). Then a serif title, one sentence, and one button that fixes it (it takes focus, `Grow`), optionally a second one, never three. The search
+  (`FireDimIcon`, `FireDimMark`). Then a serif title, one sentence, and one button that fixes it (it takes focus, `Grow`), optionally a second one, never three (an error page may have a third, see below). The search
   pages keep the logo in every app.
   Favorites and Recent without a game say the same in Hearth and Skewer: "No favorites yet", "Press [Y] on a game to add it." with the printed
   letter, by touch "Hold a game, then tap Favorite." in both; "Nothing played yet", "Games you play show up here."
 - **Errors:** the same layout, also with a fitting icon or the logo, never a coal. The title says what happened, the sentence what to do; buttons Try
-  again and Back. The raw error only behind a Details button. Never a stack trace on screen.
+  again and Back. The raw error only behind a third one, "Details". Never a stack trace on screen.
 - **Search (Hearth, Cauldron, Skewer, Woodpile):** the field takes the header's place. Hearth's own keys, shared by all four:
   keys on the left, results beside them (below them on a screen held upright
   and below 600 wide, such as a square one: `fireSearchBelow`). On a low screen the row of rare signs goes and the keys get lower, so that three results stand below them in full
@@ -979,7 +978,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     there is none, back to the letter used last.
 - **The Start menu, the menu on X, the small windows that open from those two and the quick menu have the same surface: solid, in the colour of a window.** Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`, `FireDialogCard` with `glass`, `FireQuickPanel`; `fireFloat` for one an app draws itself).
 - **"See-through menus"** in "Look and sound", right below the theme, off at first, makes these four blurred glass in the same colour: 82 % solid over the app's own screens, 90 % over a web page or a game (`LocalFireSeeThrough`, `FireStill.kt`). Hearth, Cauldron, Skewer, Wildfire and Woodpile have it, each app its own.
-  A window that only offers a list to choose one thing from ("Sort by", "View") counts as such a small window wherever it opens, also from the settings. It is solid when it opens from a window with buttons, and so is "Which letter is on that button?".
+  A window that only offers a list to choose one thing from ("Sort by", "View") counts as such a small window wherever it opens, also from the settings. It is solid when it opens from a window with buttons, and so is "Which letter is on that button?". Everything about backups, restoring, deleting, moving and replacing
+  is solid too, also when it is only a list ("Restore a backup").
   **Always solid:** questions, windows with buttons, with a bar for a value, or where one types or chooses pictures, messages, tours and everything on AMOLED. Where the app can't get a picture of what lies behind, the menu is solid too. The tabs, the round buttons and the app's button in the bar are glass over the background as before, with the switch on and off.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
   bar, held upright right above the Menu button, 12 from it and in line with the right edge of the content. 360 wide, as
@@ -1012,7 +1012,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   - *Copying and moving files* (Woodpile): "Copying 12 of 340", under it "1.2 GB of 4 GB" and the name of the file. A single
     file has its name in the title: "Copying Speedrun.mp4". The bar and the percentage count the whole job, and are full only
     when the copies have been compared. "Stop" is always beside it.
-  - *Not downloads,* and so not drawn like this: jobs that are counted ("12 of 340", with the loading line under the header),
+  - *Not downloads,* and so not drawn like this: jobs that are counted ("12 of 340": the small sign in the header, see "Work that is counted"),
     except copying and moving files in Woodpile,
     the start of a game, the loading of a web page, and Skewer's builds.
 - **Downloads (Wildfire):** list rows, each running one drawn as above; a lit ember when done; a message when one
@@ -1175,7 +1175,7 @@ mute them; the app's own sounds setting does.
 - **Sound volume.** Every app that plays sounds has a "Sound volume" slider under its sounds setting, from 0 to 100 %,
   60 % at first (`FireSounds.DEFAULT_VOLUME`), set with `FireSounds.volume`. The volume keys set how loud everything is;
   the slider sets how loud the menu sounds are next to the games and videos, as on a console. At 0 % no sound plays.
-  Cauldron, Wildfire and Skewer follow Hearth's value only while Match Hearth is on and Hearth is installed, as they
+  Cauldron, Wildfire, Skewer, Woodpile and Roost follow Hearth's value only while Match Hearth is on and Hearth is installed, as they
   follow its look; their own slider then says "Set in Hearth". With Match Hearth off they use their own value.
   Ember is different: every Ember sound, its key sounds and the menu
   sounds of its settings, setup and tour (Move, Edge, Tab, Select, Back), plays at Android's media volume, without
@@ -1239,7 +1239,7 @@ make one.
 - **Splashes have their own character.** Each app's splash keeps its own animation and timing and gets one sound of its
   own, in the marimba voice and in D major, played when the animation starts; its notes are timed to the picture. Hearth is calm and
   grounded: five low, even taps as the stones are set, a deep chord that glows up as the flame lights. Wildfire is wide
-  and open: an open fifth for each peak of the W, a wide sweep up as the fire opens, three high notes drifting away with the
+  and open: an open fifth for each of the two pines and for the spark between them, a wide sweep up as the fire opens, three high notes drifting away with the
   embers. Cauldron is playful: bubbles pop with a little lift in their note, and the flare is a bubbling run into a
   bright chord. Woodpile is light: its five logs knock a little tune as they land, and the fire is a bright chord with sparks
   that go on crackling. Roost is short and clear: three rising notes, as the eye opens, the comb grows and the rooster crows once. The previews are the artifacts "The Firelight splashes" and "The Firelight handover".

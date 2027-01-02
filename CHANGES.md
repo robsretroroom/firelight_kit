@@ -32,7 +32,7 @@ It comes after kit alpha and is 45 in the code.
 - **`FireSetupFrame`** on 4:3 and square: on the first step the small logo goes where the step needs the room.
 
 **What each app does itself**
-- *Hearth, Cauldron, Skewer, Wildfire, Woodpile:* the row "See-through menus" (`FireSettingWords.SEE_THROUGH`, `SEE_THROUGH_SUB`, on AMOLED `SEE_THROUGH_AMOLED`, and `SEE_THROUGH_ABOUT`), `LocalFireSeeThrough`, `glass = true` for the small windows from a menu, `fireFloat` where they draw such a surface themselves, and `LocalFireContent` in Wildfire. Ember and Roost: nothing.
+- *Hearth, Cauldron, Skewer, Wildfire, Woodpile:* the row "See-through menus" (`FireSettingWords.SEE_THROUGH`, `SEE_THROUGH_SUB`, on AMOLED `SEE_THROUGH_AMOLED`, and `SEE_THROUGH_ABOUT`), `LocalFireSeeThrough`, `glass = true` for the small windows from a menu, `fireFloat` where they draw such a surface themselves, `FireStillKeep` once where they draw their menus and windows, and `LocalFireContent` in Wildfire. Ember and Roost: nothing.
 - *Hearth, Roost:* `fireCardHeight` in place of 138 in their own grid; Roost also in its own way of scrolling.
 - *Hearth:* `FireSetupFirst` for its first step. *Hearth, Cauldron, Woodpile:* the sign, in place of the loading line, the pill and the card of a download.
 - *Everyone who has the row:* `FireSettingWords.LEARN` and `LEARN_SUB`, also where the row had no second line.
