@@ -63,6 +63,7 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 32 | Four places for the sign of running work that were looked at. None of them counts, 33 does | Hearth, Cauldron, Woodpile | [32](32-place-of-the-work-sign.jpg) |
 | 33 | After rc32: the sign for running work has one fixed place, upright after the time, else at the left of the bar. It replaces the place in 24 | Hearth, Cauldron, Woodpile | [33](33-work-sign-one-place.jpg) |
 | 34 | After rc32: the same sign over a picture or a video, in a pill | Woodpile | [34](34-work-sign-over-a-video.jpg) |
+| 35 | After rc32, Paul's yes is open: with "Button hints" on "With the cursor" the page ends above the bar while a window or the address bar is open | Wildfire | [35](35-wildfire-hints-over-a-page.jpg) |
 
 **Three choices:**
 
