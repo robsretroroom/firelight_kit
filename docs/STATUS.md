@@ -35,7 +35,7 @@ All are pre-releases with kit gamma; nothing of 0.3.0 is merged into an app's ma
 
 ## The next round (0.3.0-rc34, kit delta)
 
-**`rounds/rc34.md` is the draft, with pictures 40 to 48 for every point below.** Not built, not sent to the apps yet. Open: how Cauldron's pause menu comes (asked, 2 January; suggested: as a window without growing, 140 ms), and Paul's look at the pictures. The guide's lines for the icons, "Print" and the scroll bar come with the kit, for his yes.
+**`rounds/rc34.md` is the draft, with pictures 40 to 48 for every point below.** Not built, not sent to the apps yet. Cauldron's pause menu fades in, 140 ms, without growing (his yes, 18:12). The pictures are alright except the three dots of "Android's menu": a new icon is shown to him (`mockups/49-androids-menu-icon.jpg`, A suggested), his choice is open; then 43 and 44 get it. The guide's lines for the icons, "Print" and the scroll bar come with the kit, for his yes.
 
 ## For the apps after rc32
 
