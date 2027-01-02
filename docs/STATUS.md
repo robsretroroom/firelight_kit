@@ -2,7 +2,7 @@
 
 Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was done before is in git.
 
-**Newest kit: gamma (`3246816`, first `a0cf8f7`), 46 in the code,** on `main` since 2 January. **0.3.0-rc33 is released in all seven apps** (2 January, 17:09; `rounds/rc33.md`). The next one begins when Paul says so.
+**Newest kit: delta (`c9d77cb`), 47 in the code,** on `main` since 2 January, with its lines in the guide (Paul's yes, 19:40). No app has it yet. **0.3.0-rc33 is released in all seven apps** (2 January, 17:09; `rounds/rc33.md`). The next one, rc34, begins with Skewer.
 
 ## The apps
 
@@ -35,7 +35,7 @@ All are pre-releases with kit gamma; nothing of 0.3.0 is merged into an app's ma
 
 ## The next round (0.3.0-rc34, kit delta)
 
-**Kit delta (47) is built on the branch `kit-delta`** (Paul: "build the kit delta", 2 January, 18:25) and tried in Ember's branch `kit-delta-test`: 70 tests of the new parts, also with Cauldron's older Compose; those of gamma, beta and the glass; Ember with the movement in it, all 651 tests; 388 pictures the same to the pixel; on GitHub too (run 53336554246), with the release build. **Corrected on 2 January in the evening,** after Paul asked whether the usual mistakes are gone: the kit was held against the code of the other six apps. Pages that draw their own background (Skewer, Wildfire, parts of Hearth and Cauldron) would have moved it along or let what lies below shine through. Now it stands still, and `ground` covers what lies below; Ember's whole run, 654 tests. The places in each app's code are named in the round. Still to do: Paul's yes to the guide's new lines, then fast-forward `main`, the commit into the table, and one message for each app. `rounds/rc34.md` and pictures 40 to 53 have every point.
+**Kit delta (47) is on `main`, built on the branch `kit-delta`** (Paul: "build the kit delta", 2 January, 18:25) and tried in Ember's branch `kit-delta-test`: 70 tests of the new parts, also with Cauldron's older Compose; those of gamma, beta and the glass; Ember with the movement in it, all 651 tests; 388 pictures the same to the pixel; on GitHub too (run 53336554246), with the release build. **Corrected on 2 January in the evening,** after Paul asked whether the usual mistakes are gone: the kit was held against the code of the other six apps. Pages that draw their own background (Skewer, Wildfire, parts of Hearth and Cauldron) would have moved it along or let what lies below shine through. Now it stands still, and `ground` covers what lies below; Ember's whole run, 654 tests. The places in each app's code are named in the round. **Skewer goes first, alone (Paul, 2 January, 19:40),** because it differs most from Ember; it has its message. Its report is checked here; then the other six get theirs, each held against its newest code first. `rounds/rc34.md` and pictures 40 to 53 have every point.
 **Not provable here:** the picture of a closing menu (`PixelCopy`, only on a device; without it the menu is simply gone), icon packs of real apps, which entries "Print" the G2 really has, and Wildfire's extension.
 
 ## For the apps after rc32
