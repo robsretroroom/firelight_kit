@@ -6,3 +6,7 @@ What one app found and another could run into. New ones come from the apps' repo
 - **Every test is slower than the one before:** `QuickClock.kt` and `FreshFrames.kt` in this folder (Ember).
 - **`performScrollToNode` never ends, until the memory is full:** a list that shifts itself when it comes to rest undoes the scrolling each time. Give the row the focus directly, without that call (Wildfire).
 - **Only some classes, `[only WaysTest]` in the message of the commit:** the step "Which tests" in Wildfire's `.github/workflows/build.yml` can be copied.
+- **The line for Pillow breaks the build file** when it stands on one line after `run:`, because of `:all: `. Put it below `run: |` (Woodpile).
+- **Tests that open the real window disturb each other:** they can share one app object. Clear it before each test (Woodpile).
+- **`NoPixelCopy.java` in a Kotlin project** belongs in `src/test/java` (Woodpile).
+- **A release without a second test:** the jobs "tested" and "release" in Woodpile's `.github/workflows/build.yml` can be copied. Checks that were left out count only when "tested" itself passed and said yes.
