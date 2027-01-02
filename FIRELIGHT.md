@@ -18,6 +18,21 @@ smoked glass, a cream glow on the focused item, lit and unlit embers for on and 
 
 - Nothing moves on its own in the background. Animation only answers something the player does or marks a moment:
   focus, page changes, splash, setup, tours, the handover from Hearth to Cauldron or Skewer.
+- **The same movement in every app** (from kit delta on; picture: `mockups/39-same-animations.html`, "Chosen"). The kit draws it; no app has its own for these:
+  - *A page* fades in and comes 24 from the right. Going back, it comes 24 from the left. 180 ms. The hint bar
+    and the background stay where they are.
+  - *The Start menu and the menu on X* grow out of the button in the bar that opened them, and shrink back into it:
+    180 ms, closing 130. Where that button isn't on the screen, they grow out of what was pressed: the round
+    button, or the game or file that was held with a finger.
+  - *A window* fades in and grows from 97 %: 140 ms, closing 100.
+  - *A message* fades in and rises 12: 180 ms, and fades out in 180.
+  - *One menu or window after another* ("View" from the Start menu): the page stays dimmed, only the new one moves.
+  - *Tabs* only slide their highlight. What the tab holds is there at once.
+- **Nobody waits for a movement.** The focus is in its new place at once, and every button counts from the first
+  moment. Pressed again in the middle, it turns around from where it is. Starting a game and unlocking wait for none.
+- **These keep their own movement:** splashes, setup, tours, the handover, the quick menu, Ember's keyboard while you
+  type, and the card in Roost that glides to the start. Ember's settings move like every other app.
+- With animations off, or with Android's "Remove animations", all of this changes at once.
 - Firelight changes the look. Elements stay where each app has them, except where this guide gives one place or one way for
   all apps; then the guide counts.
 - The seven apps look like one family: same header, same hint bar, same focus, same settings layout, same setup.
