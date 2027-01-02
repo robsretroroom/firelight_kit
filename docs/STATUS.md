@@ -12,7 +12,7 @@ Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Cauldron | 0.3.0-rc31 (`b0ef6eb`) | yes, the changes | released |
 | Skewer | 0.3.0-rc31 (`9f95be0`) | yes, the changes | released |
 | Ember | 0.3.0-rc32 (`b481ebd`), kit beta | yes, the changes and the fix for the stick; not the whole app | released, fine on the G2 so far |
-| Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | Paul tries it |
+| Wildfire | 0.3.0-rc31 (`21fc295`) | yes: all changes to the code, GitHub's log, about 40 of the 88 new and changed pictures, the released file; not the whole app | rc32 is built and checked; it hides the time behind long lists, then releases |
 | Woodpile | 0.3.0-rc32 (`c227798`), kit beta | yes, the changes, the backup above all; not the whole app | released, fine; closing to Hearth's "Apps" works |
 | Roost | 0.3.0-rc32 (`36be33a`), kit beta | yes, all changes to the code, GitHub's log with the lockout test, every changed picture by its place; not the whole app | released, fine; closing to Hearth's "Apps" works |
 
@@ -23,6 +23,8 @@ All are pre-releases with kit alpha, from rc32 on with kit beta; nothing of 0.3.
 1. **rc32:** Paul has sent "start" to all seven chats (2 January, 07:10). No message for any of them before its report. What he reports about an app that is building goes on the list below, not into it.
    - Hearth's page after a crash is decided as drawn (Paul, 2 January, 07:53); he has the message to paste. Look at in its report: it reads only the look and the buttons, each safely, also with a broken settings file or library; a crash writes only its own small file; once for each real crash;
      never in the way of a start from Roost, and Hearth goes on answering the other apps; no keys, passwords or web addresses in the details; after a second crash it waits again.
+   - Wildfire's rc32 is built and tested (`fee2e3e`) and checked here (2 January, 08:48): all changes to the code, the backup above all, GitHub's log, all 31 new pictures and 24 of the 125 changed ones; not the whole app. One fault: a long list ("Downloads", "Bookmarks", "History") covers a part of the clock, also on 16:9 at 830 wide ("16:48" reads "6:48").
+     Paul has the message to paste: the time and the battery are hidden while such a window covers any part of them, in every shape; then Wildfire releases by itself if only the pictures of these windows change. Look at those pictures and at the release.
    - **Ember, Woodpile and Roost are done:** rc32 is released and "seems fine" to Paul (2 January, 08:30 and 08:33). All three were checked here, only the changes, not the whole app. Ember's is the second build under this number (`b481ebd`, Paul's decision): one push of the stick moves the focus by one key. The 5 between a badge and its word counts only for "Select" in the tour.
      Woodpile and Roost closed with B go back to Hearth's "Apps", tried by Paul, still with Hearth's rc31: the app's own side is enough. Hearth gets its side all the same.
    - Skewer's mockups are checked and decided (Paul, 2 January, 07:19); he has the message to paste. Look at in its report: small embers in place of the checks; the list's panel keeps its edge, only the rows fade; the large row on an upright phone; no text lost ("The room ends for everyone …");
@@ -48,6 +50,7 @@ All are pre-releases with kit alpha, from rc32 on with kit beta; nothing of 0.3.
 From the check of the guide against the kit (2 January; the guide itself is put right, Paul's yes 07:16):
 - **Old comments:** `FireButtons.kt` (Solid "in dialogs"), `FireStates.kt` ("Swipe back again", now "Go back again"), `FireTiles.kt` (covers "3 by 4"), `FireBar.kt` (the band over a web page), `FireType.kt` (Woodpile and Roost have a fixed text size too).
 - **`FireMediaCard` and `FireQuickTabs`** stand only in Hearth's test pictures and don't follow the guide: Play isn't in the accent, L1 and R1 can't be tapped or left out. Put right, or out of the kit.
+- **A shorter long text for "See-through menus"** (Paul's yes, 2 January, 08:48): "The page shows through the menus, blurred. Questions and AMOLED stay solid." (`FireSettingWords.SEE_THROUGH_ABOUT`). Today's is one line too long for "About this setting" at 800 x 400. Check that the new one fits there; then Wildfire's own shortening (`Settings.kt`) goes.
 
 ## For the apps after rc32
 
