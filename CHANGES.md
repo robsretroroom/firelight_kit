@@ -32,9 +32,9 @@ It comes after kit beta and is 46 in the code. Pictures: `mockups/36` to `38`, a
 
 **What each app does itself**
 - *Hearth, Cauldron, Woodpile:* the sign in its one place, and everything of their own for it out. *Woodpile:* the pill.
-- *Hearth, Cauldron, Skewer, Wildfire, Woodpile:* with the menu on X the page's bar stays, dimmed, with `FireMenuScrim` in place of the scrim and the menu's own hints; X closes it again; both menus on one line.
+- *Hearth, Cauldron, Skewer, Woodpile:* with the menu on X the page's bar stays, dimmed, with `FireMenuScrim` in place of the scrim and the menu's own hints; X closes it again; both menus on one line.
 - *Woodpile, Wildfire, Skewer:* the window for "Share", in Woodpile also for "Open with".
-- *Ember, Roost:* nothing from the kit.
+- *Ember, Roost:* nothing from the kit. Small menus beside a button (Cauldron's saves, Skewer's round buttons) and beside a held link (Wildfire) stay as they are.
 
 **What changes in pictures:** open menus on X (place, and the bar below them), every page while work runs, and the hints of a square screen a little closer together in the three apps with the sign. In Hearth's pictures of the quick menu's sample, L1, R1 and Play. Nothing else.
 

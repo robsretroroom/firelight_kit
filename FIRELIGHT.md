@@ -292,7 +292,7 @@ Every screen, in every app:
    bar, dimmed; a tap on a dimmed hint only closes the menu; during a tour only the tour's own hints ("A Next", "Start Skip tour") do something. Wildfire's view of its tabs shows its own. Quick menus keep their own rule: "Back" on a row, "Close" on the tabs. Behind a window the page's old hints never stand dimmed, because those buttons do nothing then. The window ends above the bar,
    but its dimmed layer covers the whole screen, the bar too: no lighter strip stays at the bottom. Only the window's own hints stand bright on top of it.
    **With the Start menu or the menu on X open** the page's bar stays as it is, all its hints, the app's own button and the sign for running work, dimmed like the page. Only the hint that opened the menu ("X Options", "Start Menu") stays lit, with a ring around its key, and the same button closes the menu again, as B does.
-   Where the bar doesn't show that hint, nothing in it is lit. A tap on the lit hint closes the menu too. Picture: `mockups/36-hints-while-a-menu-is-open.jpg`.
+   Where the bar doesn't show that hint, nothing in it is lit. A tap on the lit hint closes the menu too. A small menu that opens from a button on the page, or from a held link in Wildfire, is no menu on X: it stays beside what it belongs to, and the bar shows its own hints, as for a window. Picture: `mockups/36-hints-while-a-menu-is-open.jpg`.
    **A hint is only there while its button does something.** While a button is greyed or a row is locked, its hint leaves
    the bar: no "A Select" on a locked row, no "Undo" while there is nothing to undo. It is back as soon as the button
    works again. The same goes for an empty list, an empty search field (no Delete, Space or Clear), and a line or card that
@@ -1025,7 +1025,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   close))`, with the card or panel beside it in the same parent, not inside it.
 - **Long-press:** each app keeps its own long-press and decides what is in its menu; where long-press already means
   something (Ember's accents, selecting text on a web page) it keeps that meaning. Where an app shows a menu, it uses
-  the shared look: a small card, 300 wide, with the item's name, list rows with icons, focus on the first row. **Its lower edge is on the same line as the Start menu's, right above the bar, and a longer menu grows upwards from there,** at most to the header.
+  the shared look: a small card, 300 wide, with the item's name, list rows with icons, focus on the first row. **The lower edge of the menu on X, also opened with a finger, is on the same line as the Start menu's, right above the bar, and a longer menu grows upwards from there,** at most to the header.
   From side to side it stands beside the item; where there is no room for that (narrow screens), in the middle (`firePopupPlace`, `FireMenuSpec.LOW`). Picture: `mockups/37-both-menus-on-one-line.jpg`.
 - **"Share" and "Open with"** have a window of their own (`FireShareCard`), because a controller can't choose anything in Android's popup. At the top stands what is shared, below a thin line the apps as tiles: each app's own coloured icon with its name under it. The app used last comes first and has the focus,
   and "Android's menu" comes last. Five in a row on 16:9, four on 4:3 and square, three on a phone upright. It has no buttons and counts as a list to choose from for "See-through menus".
