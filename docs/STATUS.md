@@ -12,7 +12,7 @@ Up to date on 2 January 2027. How this chat works is in `CLAUDE.md`. What was do
 | Cauldron | 0.3.0-rc31 (`b0ef6eb`) | yes, the changes | released |
 | Skewer | 0.3.0-rc31 (`9f95be0`) | yes, the changes | released |
 | Ember | 0.3.0-rc32 (`b481ebd`), kit beta | yes, the changes and the fix for the stick; not the whole app | released, fine on the G2 so far |
-| Wildfire | 0.3.0-rc32 (`5dbac70`) | yes: all changes to the code, the backup above all, GitHub's log (699 tests), all 31 new pictures and 38 of the changed ones, the released file's checksum; not the whole app | Paul tries it on the device: the glass over web pages, A or B held while another app comes over it |
+| Wildfire | 0.3.0-rc32 (`5dbac70`) | yes: all changes to the code, the backup above all, GitHub's log (699 tests), all 31 new pictures, 24 of the 125 changed ones and the 14 of the last fix, the released file's checksum; not the whole app | Paul tries it on the device: the glass over web pages, A or B held while another app comes over it |
 | Woodpile | 0.3.0-rc32 (`c227798`), kit beta | yes, the changes, the backup above all; not the whole app | released, fine; closing to Hearth's "Apps" works |
 | Roost | 0.3.0-rc32 (`36be33a`), kit beta | yes, all changes to the code, GitHub's log with the lockout test, every changed picture by its place; not the whole app | released, fine; closing to Hearth's "Apps" works |
 
