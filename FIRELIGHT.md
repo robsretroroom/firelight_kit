@@ -310,7 +310,8 @@ Every screen, in every app:
    **The ember in Wildfire's address bar** means that the page loads, on every screen. A download never shows there.
    **When hints show:** while a controller is in use, and always on a wide screen, where they are touch buttons too. On a
    narrow screen without a controller there are none: touch buttons do their work. The L1 and R1 keys beside tabs follow
-   the same rule (`fireShowsHints`; `keys` of `FireTabs` and `FireSettingsPage`). Narrow means narrower than 640 units,
+   the same rule (`fireShowsHints`; `keys` of `FireTabs` and `FireSettingsPage`). Where the open tab would have no room between the
+   L1 and R1 keys, both are left out. That is decided once for the screen, with the longest name and the widest time, so they never come and go. Narrow means narrower than 640 units,
    whichever way the device is held. A controller is in use when one is built in or connected, or when a controller's button
    was pressed, until it is disconnected; a touch doesn't change that (`FireController`). Settings, Controls has
    "Controller" with Auto, On and Off. The line under it is short, "Shows button hints or touch buttons"; the rest stands
