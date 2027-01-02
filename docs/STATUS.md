@@ -20,8 +20,12 @@ All are pre-releases with kit gamma; nothing of 0.3.0 is merged into an app's ma
 
 ## Next steps
 
-1. **rc33 is done.** Every app was checked here, only the changes, never the whole app, and nothing on a device. Paul uses the seven versions; what he notices goes into the next round, with the list below. Still to try from rc32: the sounds of Skewer's quick menu over a real game.
-   For sure in the next round: a new kit (delta) for Woodpile and Skewer, and Hearth's lost change during an import.
+1. **rc34 is running (2 January, 20:46).** Paul has two messages, for Skewer and for Wildfire's trial; both reports are open.
+   - **Skewer's report:** read the code against `rounds/rc34.md`: both kinds of pages (one `Layer` for the main screen, one for each activity), nothing of Peanuts' screen shining through, every way out of "Share" over a game, and the new entry on the list of what stays out of the backup. Then the log, the changed pictures, and what it says was wrong in the kit or its instructions. Paul releases it on his word and tries it on the G2.
+   - **Wildfire's report** (`scroll-bar-test`): the extension's rights, that nothing of it is in `firelight-kit`, and its list for Paul. He tries the alpha; then in or out.
+   - **Then Hearth and Cauldron:** correct the kit and the round first if anything came up, look for the same in all seven, hold each message against the app's newest code. Hearth hands over its icon pack, which Wildfire and Woodpile need for their tests.
+   - Every message ends and is built as `CLAUDE.md` says; each app stops before its release in this round.
+   - Still to try from rc32: the sounds of Skewer's quick menu over a real game.
 2. Only one chat of each app may build: Woodpile and Ember each saw another one push.
 3. The full versions, each on Paul's word: Ember, Wildfire and Woodpile; then Cauldron and Skewer; then Hearth; Roost last. Before each one the whole app is checked once.
 
