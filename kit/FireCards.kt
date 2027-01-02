@@ -16,16 +16,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 
 // Firelight kit: settings as cards, the first page of Settings in every app. Same file in every
 // app, see FireSpec.kt. First what the app does (its own cards, as many as it has), then the same three in every app.
@@ -62,8 +64,7 @@ fun FireCard(spec: FireCardSpec, pal: FirePal, focused: Boolean, modifier: Modif
     ) {
         val narrow = maxWidth < NARROW_CARD
         val room = if (narrow) 16.dp else 22.dp
-        // a name that still doesn't fit a narrow card takes a second line, and the line under it then only one
-        var lines by remember(spec.title, narrow) { mutableIntStateOf(1) }
+        // a name that doesn't fit takes a second line, and so does the line under it: the card is as high as they need ([fireCardHeight])
         Column(Modifier.fillMaxSize().padding(room), verticalArrangement = Arrangement.SpaceBetween) {
             val ink = fireInk(focused, pal.onFocusAccent, pal.text, animate)
             if (spec.logo != null) spec.logo.invoke(pal.markAsIcon(ink))
@@ -72,9 +73,9 @@ fun FireCard(spec: FireCardSpec, pal: FirePal, focused: Boolean, modifier: Modif
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 BasicText(
                     spec.title, style = fireTitle(if (narrow) FireType.CARD_TITLE_NARROW else FireType.CARD_TITLE, fireInk(focused, pal.onFocus, pal.text, animate)),
-                    maxLines = if (narrow) 2 else 1, overflow = TextOverflow.Ellipsis, onTextLayout = { lines = it.lineCount },
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
                 )
-                BasicText(spec.sub, style = fireText(FireType.BODY, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = if (lines > 1) 1 else 2, overflow = TextOverflow.Ellipsis)
+                BasicText(spec.sub, style = fireText(FireType.BODY, fireInk(focused, pal.onFocusSub, pal.sub, animate)), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         if (spec.badge != null) {
@@ -85,6 +86,30 @@ fun FireCard(spec: FireCardSpec, pal: FirePal, focused: Boolean, modifier: Modif
         }
     }
 }
+
+/**
+ * How high the cards of a page are, all of them the same: [FireSettingsHomeSpec.CARD_HEIGHT], and more only where the words of one of them need it (Android's large letters), so
+ * nothing is ever cut. [width] is one card's. [FireSettingsHome] does it by itself; an app with a grid of its own takes it for its rows, and for its own way of scrolling.
+ */
+@Composable
+fun fireCardHeight(cards: List<FireCardSpec>, width: Dp): Dp {
+    val measure = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val narrow = width < NARROW_CARD
+    val pad = if (narrow) 16.dp else 22.dp
+    val title = fireTitle(if (narrow) FireType.CARD_TITLE_NARROW else FireType.CARD_TITLE, Color.Unspecified)
+    val sub = fireText(FireType.BODY, Color.Unspecified)
+    return remember(cards.map { it.title to it.sub }, width, density, title, sub, measure) {
+        with(density) {
+            val room = Constraints(maxWidth = (width - pad * 2).roundToPx().coerceAtLeast(1))
+            val words = cards.maxOfOrNull { measure.measure(it.title, title, maxLines = 2, constraints = room).size.height + measure.measure(it.sub, sub, maxLines = 2, constraints = room).size.height } ?: 0
+            maxOf(FireSettingsHomeSpec.CARD_HEIGHT, pad * 2 + 28.dp + CARD_AIR + 6.dp + (words + 1).toDp())
+        }
+    }
+}
+
+/** At least this much between a card's icon and its name. */
+private val CARD_AIR = 4.dp
 
 /** Sizes of the first page of Settings, as Hearth's. */
 object FireSettingsHomeSpec {
@@ -99,7 +124,7 @@ object FireSettingsHomeSpec {
  * The first page of Settings, as Hearth's: the back button and "Settings" in the header (clock and battery through
  * headerRight), then every card in a grid that scrolls: the app's own pages ([topRow], as many as it has) first, then
  * the shared three (Look and sound, Controls, System). Three columns from 800 wide, else two; each card
- * [FireSettingsHomeSpec.CARD_HEIGHT] high. [focusedCard] counts the cards in that order (-1: none); [cardModifier] is
+ * [FireSettingsHomeSpec.CARD_HEIGHT] high, or more with large letters ([fireCardHeight]). [focusedCard] counts the cards in that order (-1: none); [cardModifier] is
  * where the app puts its own focus handling for each card.
  */
 @Composable
@@ -130,6 +155,7 @@ fun FireSettingsHome(
     BoxWithConstraints(modifier.fillMaxSize()) {
         val columns = if (maxWidth >= FireSettingsHomeSpec.WIDE) 3 else 2
         val side = if (maxWidth < FireSettingsHomeSpec.COMPACT) 16.dp else 28.dp
+        val high = fireCardHeight(cards, (maxWidth - side * 2 - FireSpec.GAP * (columns - 1)) / columns)
         Column(Modifier.fillMaxSize()) {
             FireHeader(side = side, right = { headerRight() }) { FireScreenTitle("Settings", pal, onBack = onBack, backFocused = backFocused, backModifier = backModifier, animate = animate) }
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -139,7 +165,7 @@ fun FireSettingsHome(
                     verticalArrangement = Arrangement.spacedBy(FireSpec.GAP),
                 ) {
                     cards.chunked(columns).forEachIndexed { r, row ->
-                        Row(Modifier.fillMaxWidth().height(FireSettingsHomeSpec.CARD_HEIGHT), horizontalArrangement = Arrangement.spacedBy(FireSpec.GAP)) {
+                        Row(Modifier.fillMaxWidth().height(high), horizontalArrangement = Arrangement.spacedBy(FireSpec.GAP)) {
                             row.forEachIndexed { c, spec ->
                                 val i = r * columns + c
                                 FireCard(spec, pal, focusedCard == i, cardModifier(i).weight(1f).fillMaxSize(), animate, onCard?.let { { it(i) } })

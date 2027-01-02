@@ -56,6 +56,12 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasurePolicy
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -73,7 +79,7 @@ import androidx.compose.ui.unit.LayoutDirection
 
 // Firelight kit: the header of every screen and the tab row. Same file in every app, see FireSpec.kt.
 
-/** The header, FireSpec.HEADER high, 28 from the sides: [left] takes the room, [right] sits at the end. */
+/** The header, FireSpec.HEADER high, 28 from the sides: [left] takes the room, [right] sits at the end. Work that goes on ([LocalFireWork]) stands before [right]. */
 @Composable
 fun FireHeader(
     modifier: Modifier = Modifier,
@@ -82,12 +88,15 @@ fun FireHeader(
     right: @Composable RowScope.() -> Unit = {},
     left: @Composable RowScope.() -> Unit,
 ) {
+    val work = LocalFireWork.current
+    val room = remember { FireWorkRoom() }
     Row(
-        modifier.fillMaxWidth().height(FireSpec.HEADER).padding(horizontal = side),
+        modifier.fillMaxWidth().height(FireSpec.HEADER).padding(horizontal = side).fireWorkRoom(room, work != null),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically, content = left)
+        if (work != null) FireWorkSign(work, room)
         right()
     }
 }
@@ -169,7 +178,14 @@ fun fireShortName(name: String, fits: (String) -> Boolean): String {
 /** [title] and, 14 beside it at the bottom, [word]: only where the whole word has room. */
 @Composable
 private fun TitleAndWord(title: @Composable () -> Unit, word: (@Composable () -> Unit)?) {
-    Layout(content = { title(); word?.invoke() }) { parts, room ->
+    Layout(content = { title(); word?.invoke() }, measurePolicy = TitlePolicy)
+}
+
+/** Asked how wide it wants to be it names the title alone: the word beside it is the first thing that goes, also where running work needs the room ([FireWorkSign]). */
+private object TitlePolicy : MeasurePolicy {
+    override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
+        val parts = measurables
+        val room = constraints
         val loose = room.copy(minWidth = 0, minHeight = 0)
         val t = parts[0].measure(loose)
         val gap = 14.dp.roundToPx()
@@ -177,11 +193,13 @@ private fun TitleAndWord(title: @Composable () -> Unit, word: (@Composable () ->
         val w = parts.getOrNull(1)?.takeIf { !room.hasBoundedWidth || t.width + gap + it.maxIntrinsicWidth(Constraints.Infinity) <= room.maxWidth }?.measure(loose)
         val width = t.width + if (w != null) gap + w.width else 0
         val height = maxOf(t.height, w?.height ?: 0)
-        layout(room.constrainWidth(width), room.constrainHeight(height)) {
+        return layout(room.constrainWidth(width), room.constrainHeight(height)) {
             t.placeRelative(0, height - t.height)
             w?.placeRelative(t.width + gap, height - w.height)
         }
     }
+
+    override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int): Int = measurables[0].maxIntrinsicWidth(height)
 }
 
 /**

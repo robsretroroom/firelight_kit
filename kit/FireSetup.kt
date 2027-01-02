@@ -129,7 +129,7 @@ fun FireSetupFrame(
     /** A narrow screen (a phone held upright, 4:3): no panel at the left and less room beside the words. */
     compact: Boolean,
     /** Held upright: the logo and the steps at the top, the words and the step near the thumb. Not on 4:3, where the logo stands small
-     *  ([FireSetupSpec.LOGO_COMPACT]) above the title of the first step only. An open keyboard doesn't change it. */
+     *  ([FireSetupSpec.LOGO_COMPACT]) above the title of the first step only, and goes where that step needs the room. An open keyboard doesn't change it. */
     upright: Boolean,
     modifier: Modifier = Modifier,
     text: String? = null,
@@ -146,15 +146,13 @@ fun FireSetupFrame(
     content: @Composable ColumnScope.() -> Unit,
     buttons: @Composable () -> Unit,
 ) {
-    val words: @Composable ColumnScope.() -> Unit = {
-        BasicText(count, style = fireCaps(pal.accentText))
-        // on 4:3: the logo small, above the title of the first step only (Hearth's own setup). It never grows there, so it is the whole logo
-        if (compact && !upright && step == 0) {
-            if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO_COMPACT), contentAlignment = Alignment.Center) { mark(1f) }
-            else FireMark(app, pal, FireSetupSpec.LOGO_COMPACT)
-        }
+    val heading: @Composable ColumnScope.() -> Unit = {
         BasicText(title, style = fireTitle(FireType.SETUP_TITLE, pal.text), maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (text != null) BasicText(text, Modifier.padding(top = 2.dp, bottom = 10.dp), style = fireText(FireType.SETUP_TEXT, pal.sub, FontWeight.Normal).copy(lineHeight = 24.sp))
+    }
+    val words: @Composable ColumnScope.() -> Unit = {
+        BasicText(count, style = fireCaps(pal.accentText))
+        heading()
         content()
     }
     val logo: @Composable (Dp) -> Unit = { size ->
@@ -198,12 +196,44 @@ fun FireSetupFrame(
         }
         val side = if (compact) FireSetupSpec.WORDS_COMPACT else FireSetupSpec.WORDS
         Column(Modifier.weight(1f).fillMaxHeight()) {
-            Column(
+            // on 4:3: the logo small, above the title of the first step only. It never grows there, so it is the whole logo
+            if (compact && step == 0) FireSetupFirst(
+                Modifier.weight(1f).fillMaxWidth().padding(start = side, end = side, top = 14.dp),
+                count = { BasicText(count, style = fireCaps(pal.accentText)) },
+                logo = {
+                    if (mark != null) Box(Modifier.size(FireSetupSpec.LOGO_COMPACT), contentAlignment = Alignment.Center) { mark(1f) }
+                    else FireMark(app, pal, FireSetupSpec.LOGO_COMPACT)
+                },
+                step = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { heading(); content() } },
+            ) else Column(
                 Modifier.weight(1f).fillMaxWidth().padding(start = side, end = side, top = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
                 content = words,
             )
             FireSetupBar(start = side, end = side, buttons = buttons)
+        }
+    }
+}
+
+/**
+ * The first step on 4:3 and square screens, in the middle of its room: [count], the small [logo], and the [step] below it, with its title. Where the step needs the room the logo goes, and only
+ * then does the step scroll. [step] is a `Column` whose scrolling part has `Modifier.weight(1f, fill = false)`. [FireSetupFrame] draws it by itself; an app with a frame of its own (Hearth) uses it.
+ */
+@Composable
+fun FireSetupFirst(modifier: Modifier = Modifier, count: @Composable () -> Unit, logo: @Composable () -> Unit, step: @Composable () -> Unit) {
+    Layout(contents = listOf<@Composable () -> Unit>(count, logo, step), modifier = modifier) { (n, l, s), c ->
+        val loose = c.copy(minWidth = 0, minHeight = 0)
+        val gap = 8.dp.roundToPx()
+        val head = n.map { it.measure(loose) }
+        val above = head.sumOf { it.height + gap }
+        // the step gets all the room there is; what it leaves decides about the logo
+        val words = s.map { it.measure(loose.copy(maxHeight = (c.maxHeight - above).coerceAtLeast(0))) }
+        val need = above + words.sumOf { it.height }
+        val mark = l.map { it.measure(loose) }.takeIf { m -> need + m.sumOf { it.height + gap } <= c.maxHeight }.orEmpty()
+        val all = head + mark + words
+        layout(c.maxWidth, c.maxHeight) {
+            var y = (c.maxHeight - need - mark.sumOf { it.height + gap }) / 2
+            all.forEach { it.placeRelative(0, y); y += it.height + gap }
         }
     }
 }

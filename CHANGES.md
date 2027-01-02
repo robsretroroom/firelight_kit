@@ -6,6 +6,32 @@ skips a kit reads every section from its old one up. The commit of each kit is i
 In every app, with every kit: check out the kit's commit in the submodule, name it in the changelog, and compare the pictures. A
 picture that changes without being named here is a fault: stop and tell Paul.
 
+## Kit beta
+
+It comes after kit alpha and is 45 in the code.
+
+**New**
+- **`FireWorkSign.kt`**: the small sign for running work. The app names its work once, around all its screens: `CompositionLocalProvider(LocalFireWork provides FireWorkNow(words, pal, share, longest, animate, onTap))`, null for none. Every `FireHeader` shows it by itself,
+  left of the search and the time: the words, else the ember and "43%", else the ember alone. A header of the app's own: `val room = remember { FireWorkRoom() }`, `Modifier.fireWorkRoom(room, work != null)` on its row after the height and the room at the sides, and
+  `FireWorkSign(work, room)` in the row, before the search and the time. `longest` ("Artwork 112 of 112") keeps the sign's size while it counts.
+- **`fireCardHeight`**: how high the settings' cards are, for an app with a grid of its own.
+- **`FireSetupFirst`**: the first step on 4:3 and square, for an app with a setup frame of its own.
+- **`FireSettingWords.LEARN`** and **`LEARN_SUB`**: "Learn the confirm button", "Press here, then the button you use".
+
+**Changed**
+- **`FireMenuPanel` and `FirePopupMenu` are solid** in a window's colour, in every theme and over everything. Their parameters `overContent` and `animate` are gone, and so are `FireStill.kt`, `FireStill.test` and `FireTestStill`.
+- **`FireMenuRows`** has its height from the first picture: a menu that doesn't fit whole no longer moves a few pixels right after it opened.
+- **`FireCard`, `FireSettingsHome`**: with large letters all cards of the page are as high as the longest words need. With normal letters they are 138 as before.
+- **`FireSetupFrame`** on 4:3 and square: on the first step the small logo goes where the step needs the room.
+
+**What each app does itself**
+- *Hearth, Cauldron, Skewer, Wildfire, Woodpile:* take `overContent`, `animate` and everything of `FireStill` out, in the tests too. A picture test of the glass goes.
+- *Hearth, Roost:* `fireCardHeight` in place of 138 in their own grid; Roost also in its own way of scrolling.
+- *Hearth:* `FireSetupFirst` for its first step. *Hearth, Cauldron, Woodpile:* the sign, in place of the loading line, the pill and the card of a download.
+- *Everyone who has the row:* `FireSettingWords.LEARN` and `LEARN_SUB`, also where the row had no second line.
+
+**What changes in pictures:** open menus (not on AMOLED, not over a game), the settings' cards with large letters, the first step of the setup on 4:3 and square where it was too long, the row "Learn the confirm button", and wherever work runs.
+
 ## Kit alpha
 
 It comes after kit 43 and is 44 in the code (`FireSpec.VERSION`, with its name in `FireSpec.NAME`). What Paul decided, with pictures and a list for each app, stands in `mockups/README.md`.

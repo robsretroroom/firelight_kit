@@ -190,7 +190,7 @@ private fun FireLock(pal: FirePal, focused: Boolean, animate: Boolean) =
  * [locked]: a row that can't be changed here ("Set in Hearth"): a focus stop on which A does nothing. Without the focus it is
  * greyed; with it everything stands at full strength, so it can be read. [lock]: the small lock at its right end, only for what
  * Hearth sets; false where a row is locked for another reason ("No SD card found"). A row that is only read is not locked.
- * [onLockedTap]: what a tap on a locked row says ("Hearth sets this. See Settings, Hearth"); without it a tap does nothing. The app shows the message, for A too.
+ * [onLockedTap]: what a tap on a locked row says ("Hearth sets this. See Settings, Hearth"); without it a tap does nothing. Only a finger gets it: A does nothing on such a row.
  * [shown]: the row whose content stands beside the list while the focus is elsewhere: a quiet fill, as the open tab's.
  * [mark]: the logo of the app this row leads to ("Connect Hearth"), in the colour of an icon, also where the other rows have none.
  * [download]: what the row stands for is being downloaded (an update): the percentage takes the place of [right], with the

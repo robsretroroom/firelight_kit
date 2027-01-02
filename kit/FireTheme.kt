@@ -60,6 +60,8 @@ object FireSettingWords {
     const val ANIMATIONS_SUB = "The splash and everything that moves"
     const val LAYOUT = "Button layout"
     const val LAYOUT_SUB = "Which button confirms"
+    const val LEARN = "Learn the confirm button"
+    const val LEARN_SUB = "Press here, then the button you use"
     const val LETTER = "Letter on the button"
     const val LETTER_SUB = "The letter printed on the button"
     const val CHANGED = "What changed"

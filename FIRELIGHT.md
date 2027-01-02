@@ -45,7 +45,7 @@ decides where focus goes. Each app passes `focused` and puts its own focus handl
 | `FireView.kt` | `FireView` (the views of a library with their words and icons) and `FireViewWindow`, the window "View". |
 | `FireStates.kt` | `FireLoadingLine` (`byClock = true` where two apps show it one after the other, so its light doesn't jump), `FireDownloading` with `FireDownload` and `fireDownloadPercent` (a download that runs), `FireMessage`, `FireKeyMessage`, `FireStateScreen` (empty and error), `FireDimIcon`, `FireDimMark`, `FireCoal`, `FireWorkEmber` with `FireWork` and `rememberFireWork` (the ember that works). |
 | `FireMenus.kt` | `FireMenuPanel` (Start menu) with `FireMenuScrim` behind it, `FirePopupMenu` (the small menu next to an item), `FireMenuRows` (the rows of both, ending within a row where more follow). `firePopupPlace` says where the small menu stands. |
-| `FireStill.kt` | The blurred glass of both menus: one still of the screen behind, blurred once. `FireStill.test` makes it the same in every picture test. |
+| `FireWorkSign.kt` | The small sign for running work: `FireWorkNow` in `LocalFireWork`, around all screens; every `FireHeader` shows it by itself. `FireWorkSign` with `fireWorkRoom` for a header of the app's own. |
 | `FireTheme.kt` | `FireTheme` (the four themes with their words), `FireThemePanel` (their preview beside the settings) and `FireSettingWords` (the second lines of the settings that several apps have). |
 | `FireSetup.kt` | `FireSetupFrame`, `FireSetupBar` and `FireSetupUpright` (its buttons, and the frame held upright, for a step an app draws itself), `FireOptionCard`, `FireSetupRows` (rows in one box), `FireHearthWords`, `fireSetupFlame`. |
 | `FireSplash.kt` | `FireSplashSpec` (Hearth's timing and sizes) and `FireSplashFrame`; each app's logo animation goes inside. |
@@ -488,8 +488,8 @@ settings.
   (a focus stop, as Hearth's header buttons: the app makes it one through `backModifier`), "Settings" on the cards and the page's name with "Settings" beside it on a page (`FireScreenTitle`; the word is left out where it doesn't fit in full), and
   the clock and battery at the right, except in Ember, which keeps Android's status bar. A page's hints say A Select; the cards say A Open. The
   tabs are all of the app's own pages, a line, then the shared three (`fireSettingsTabs`). The cards stand in Hearth's
-  grid that scrolls, every card in it, the app's own first: three in a row from 800 wide, else two, each 138 high
-  (`FireSettingsHome`), 28 from the sides, 16 on compact screens. A card narrower than 220 (two side by side on a phone held
+  grid that scrolls, every card in it, the app's own first: three in a row from 800 wide, else two, each 138 high, and all of them
+  higher where Android's large letters need it, so no name and no line is cut (`FireSettingsHome`; `fireCardHeight` for an app with a grid of its own), 28 from the sides, 16 on compact screens. A card narrower than 220 (two side by side on a phone held
   upright) has 16 inside instead of 22 and its title at 18 instead of 24, so the whole name fits; one that still doesn't
   takes a second line. `FireCard` does this itself: no shorter names or smaller letters in the apps. The shared three keep their titles everywhere; an app whose pages hold other things gives them
   its own lines (`FireSettingsHome(shared = …)`, the same list to `fireSettingsTabs`). The licences page has the same
@@ -541,7 +541,7 @@ settings.
   row of embers. The words and the cards stand right above the buttons, near the thumb, with one card per row. Where a step needs the room,
   the logo gets smaller first, then it goes; only then does the step scroll.
   **On 4:3 and square screens** there is no panel either, and the logo stays small (64), above the title of the first step only, where it is
-  the whole logo. Where a step needs the room, the logo goes; only then does the step scroll. There are two cards per row, as on a wide screen, and the setup shows no time and no battery.
+  the whole logo. Where a step needs the room, the logo goes; only then does the step scroll (`FireSetupFirst`, in `FireSetupFrame` by itself). There are two cards per row, as on a wide screen, and the setup shows no time and no battery.
   **Space between the cards of the setup:** two cards beside each other stand 24 apart. Rows of cards stand 12 apart, in every app and every shape.
   **A message in the setup** stands 12 above the large buttons, also the message for closing the app. That is 84 above the lower edge
   where the buttons stand in one row, and more where they need two.
@@ -940,7 +940,8 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
 - **Messages at the bottom:** a lit ember for what is done, a coal for what failed, nothing where it only explains. One line, two on a narrow screen, 12 above whatever bar is there. Always
   `FireMessage`, never Android's own grey ones, and never a raw error: it says what to do instead, and the raw text goes into the log.
 - **Work that is counted, and a download** (from the version after 0.3.0-rc31 on): one small sign in the header, the same in every app and shape: a breathing ember with a few words ("Artwork 48 of 112", "Copying 45%"), beside the search and the time.
-  Where the words don't fit beside the title or the tabs, and on a phone held upright, only the ember and "43%". No line, no pill and no card; it covers nothing and stays behind every window. Woodpile shows it over a picture or a video too. A tap on it opens a small window with
+  Where the words don't fit beside the title or the tabs, and on a phone held upright, only the ember and "43%"; where that would still cut a title, the ember alone.
+  "Settings" beside a title goes first. The kit does it (`FireWorkSign.kt`). No line, no pill and no card; it covers nothing and stays behind every window. Woodpile shows it over a picture or a video too. A tap on it opens a small window with
   what is going on and "Stop"; a controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
 - **Pictures and videos on the whole screen** (Woodpile) are always on black and in the Dark look, with glass on a dark shade. The bars go away by themselves, any button brings them back.
 - **Loading:** a 3 high accent line under the header (a web page in Wildfire: see "Embers"). A whole-screen load shows the app's logo in `markDim` with
@@ -973,15 +974,13 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     don't fit in one line it says "Everywhere"). The controller reaches it from the keys as it reaches a result: to the
     right, held upright downwards. R1 goes there too, and its hint says "Everywhere". After the press the focus goes to the first result; if
     there is none, back to the letter used last.
-- **The Start menu and the menu on X are the same blurred glass, 82% solid:** a still of the screen behind them, blurred once when they open, in stronger colours. They are fully solid on AMOLED, over a game and over a web page.
-  The kit does it (`FireMenuPanel`, `FirePopupMenu`): until the still is there the menu is solid in the same colour, so it opens at once. Over a game or a web page the app passes `overContent = true`. An app
-  never blurs by itself and never draws a menu's surface itself.
+- **The Start menu and the menu on X have the same surface: solid, in the colour of a window,** in every theme. Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`); an app never draws a menu's surface itself.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
   bar, held upright right above the Menu button, 12 from it and in line with the right edge of the content. 360 wide, as
   high as the entries; a longer menu grows upwards, at most to the header, and ends within a row, right below its words, so it shows that it goes on (`FireMenuRows`). A row's value is quiet
   and stands at the right, never under the name (`FireMenuPanel` at the bottom end of that
   space). `FireMenuScrim` dims the rest and leaves "Start Menu" or the button lit, with a ring around the key or button.
-  Glass over the app's own screens, solid over a game or a web page. List rows with an icon. Start or B closes it.
+  List rows with an icon. Start or B closes it.
 - **Icons in rows** (menus, lists, settings), in every row or in none, have the colour of the row's words, and the accent's dark tone with the focus
   (`pal.onFocusAccent`), as `FireRow` draws them. They never have the accent colour without the focus.
 - **A sheet over other apps** that lets touches through is made 20 % see-through by Android. One that has to hide what is behind it takes the

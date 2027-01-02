@@ -57,14 +57,13 @@ object FireMenuSpec {
  * "Start Menu" in the hint bar, held upright right above the Menu button, FireSpec.EDGE from it, in line with the right
  * edge of the content. It is as high as its entries; a longer menu grows upwards, at most to the header. Place it at the
  * bottom end (Alignment.BottomEnd) of the space between the header and the top of what opened it; its own padding of
- * FireSpec.EDGE is the gap. The layer behind it is [FireMenuScrim]. Blurred glass over the app's own screens (see FireStill.kt), solid on AMOLED;
- * [overContent] true (over a game or a web page) makes it solid too.
+ * FireSpec.EDGE is the gap. The layer behind it is [FireMenuScrim]. Solid in the colour of a window, in every theme and over everything.
  *
  * It sets a paneTitle: never put the click that closes the menu on this panel or on a box around it. The dimmed
  * layer that closes it is a box of its own behind the panel ([FireMenuScrim]).
  */
 @Composable
-fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, overContent: Boolean = false, animate: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(FireSpec.TILE_RADIUS)
     Column(
         modifier
@@ -72,7 +71,7 @@ fun FireMenuPanel(title: String?, pal: FirePal, modifier: Modifier = Modifier, o
             .width(FireMenuSpec.PANEL_WIDTH)
             // as high as its entries; the space it is given caps it, so a long menu grows up to the header and no more
             .wrapContentHeight(Alignment.Bottom, unbounded = false)
-            .fireMenuSurface(pal, shape, overContent, animate)
+            .fireSolid(pal, shape)
             .semantics { if (title != null) paneTitle = title }
             .padding(horizontal = 12.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -166,15 +165,15 @@ fun fireMenuHeight(rows: List<Int>, gap: Int, room: Int): Int {
 }
 
 /**
- * The small menu next to an item (X): its name, then list rows, focus on the first row (the app sets it). [firePopupPlace] says where it stands. The same blurred
- * glass as [FireMenuPanel], solid on AMOLED and with [overContent] (over a game or a web page).
+ * The small menu next to an item (X): its name, then list rows, focus on the first row (the app sets it). [firePopupPlace] says where it stands. The same solid
+ * surface as [FireMenuPanel].
  */
 @Composable
-fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, overContent: Boolean = false, animate: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+fun FirePopupMenu(pal: FirePal, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier
             .width(FireMenuSpec.POPUP_WIDTH)
-            .fireMenuSurface(pal, RoundedCornerShape(18.dp), overContent, animate)
+            .fireSolid(pal, RoundedCornerShape(18.dp))
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
         content = content,
