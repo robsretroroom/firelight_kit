@@ -78,7 +78,7 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 47 | For rc34: its own scroll bar | Wildfire | [47](47-wildfire-scroll-bar.jpg) |
 | 48 | For rc34: the list "Controller" on the smallest screen; the text of "Remove image" | Ember, Roost | [48](48-ember-and-roost.jpg) |
 | 49 to 51 | For rc34: an icon for "Android's menu" in place of the three dots. G in 51 counts (Paul, 2 January 2027) | Skewer, Wildfire, Woodpile | [49](49-androids-menu-icon.jpg), [50](50-androids-menu-icon-more.jpg), [51](51-androids-menu-icon-robot.jpg) |
-| 52 | For rc34: "Print" and "Android's menu" with other accent colours. Paul's choice is open | Skewer, Wildfire, Woodpile | [52](52-icons-and-the-accent.jpg) |
+| 52, 53 | For rc34: "Print" and "Android's menu" with other accent colours. Paul's choice is open | Skewer, Wildfire, Woodpile | [52](52-icons-and-the-accent.jpg), [53](53-icons-in-the-accent.jpg) |
 
 **Three choices:**
 

@@ -35,7 +35,7 @@ All are pre-releases with kit gamma; nothing of 0.3.0 is merged into an app's ma
 
 ## The next round (0.3.0-rc34, kit delta)
 
-**`rounds/rc34.md` is the draft, with pictures 40 to 48 for every point below.** Not built, not sent to the apps yet. Cauldron's pause menu fades in, 140 ms, without growing (his yes, 18:12). The pictures are alright. "Android's menu" gets a small robot of our own with the flame in place of the dots (`mockups/51-androids-menu-icon-robot.jpg`, G: his choice, 18:17). Open: whether "Print" and the robot follow the accent (`mockups/52-icons-and-the-accent.jpg`; 2 suggested, as `pal.tint` does it for everything the kit draws). Then the kit waits for "build kit delta". The guide's lines for the icons, "Print" and the scroll bar come with the kit, for his yes.
+**`rounds/rc34.md` is the draft, with pictures 40 to 48 for every point below.** Not built, not sent to the apps yet. Cauldron's pause menu fades in, 140 ms, without growing (his yes, 18:12). The pictures are alright. "Android's menu" gets a small robot of our own with the flame in place of the dots (`mockups/51-androids-menu-icon-robot.jpg`, G: his choice, 18:17). Open: how "Print" and the robot follow the accent - yes (18:21), but made from the accent, not brown with a tone over it: `mockups/53-icons-in-the-accent.jpg`, A to C, A suggested -. Then the kit waits for "build kit delta". The guide's lines for the icons, "Print" and the scroll bar come with the kit, for his yes.
 
 ## For the apps after rc32
 
