@@ -334,7 +334,8 @@ Every screen, in every app:
    on `FireSettingsPage`, `FireSettingsHome`, `FireLicences` and `FireLicencePage`). The setup never has one.
    Hint keys are 40 (`FireSpec.HINT_KEY`, letter 14), a comfortable finger target; 28 (`HINT_KEY_COMPACT`, letter 12)
    only inside Ember's keyboard, for the L1/R1 keys beside tabs and inside a message (`FireKeyMessage`).
-  In Ember's keyboard a controller's button stands on its key as the small quiet badge. The bar keeps only what has no key.
+  In Ember's keyboard a controller's button stands on its key as the small quiet badge. From the version after 0.3.0-rc32 on:
+  The key's own letter or sign always stays in the middle of the key. Where the badge would touch it, the bar says that button instead. Else the bar keeps only what has no key.
    **With or without the band.** Hearth's bar has no band, line or glow on any screen, and neither has Cauldron's in
    the library, the game page, the settings and the setup. Cauldron keeps the band over a running game (pause menu,
    its pages). Ember's settings and setup have none either; only its keyboard stays as it is. Wildfire has no band at all: the header, the find
