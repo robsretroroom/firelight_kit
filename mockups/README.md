@@ -53,6 +53,7 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 21 | The chime is for news: the last column of the table counts. Every other message: with an ember or a coal it chimes, in place of the sound of the press; without one it is silent right after a press ("Hearth sets this") and chimes when it comes later (a search that found nothing). Updates themselves stay as they are. Woodpile and Roost also tell a version they found behind a window, a video, the setup or the tour as soon as that is over. No chime while the app is not on the screen: in Woodpile and Roost a message or question waits then and comes with its chime once the player is back | all but Ember | [21](21-chime.jpg) |
 | 22 | A preview of the theme in "Look and sound" | kit, then all | [22](22-theme-preview.jpg) |
 | 24 | After rc31: one sign for running work in the header, in place of the loading line, the pill and the card of a download | Hearth, Cauldron, Woodpile | [24](24-work-sign.jpg) |
+| 26 | Kit beta, before and after: solid menus, the setup on 4:3, the settings' cards, the sign | everyone | [26](26-kit-beta.jpg) |
 | 23 | The tour's cards: "Back" with "Skip tour" right beside it, "Next" at the far right; where they don't fit, "Next" alone below at the right. In Cauldron this replaces the earlier decision to leave these rows as they are | Hearth, Cauldron | [23](23-skip-tour.jpg) |
 
 **Three choices:**
