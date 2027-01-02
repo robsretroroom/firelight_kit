@@ -63,6 +63,7 @@ Paul asked for more care on 31 December 2026: most extra test versions of the ki
   also with large letters. Check all of them to the end first. If something is cut off, overlaps, or starts to scroll
   that didn't before, stop once and show me all of it together, with a proposal for each." (One stop, not one for every finding: Paul, 1 January 2027.)
 - No extra versions for small things, and nothing is added while one is being built.
+- **No waiting for nothing (Paul, 2 January 2027):** the guide's "Testing without waiting" counts for every app. What a report says about a test that another app could have trouble with too goes into `testing/` or `tools/` here, and into the next messages.
 - **One number for all apps (Paul, 1 January 2027):** the test versions of a round have the same number in every app, from 0.3.0-rc31 on. An app that sits a round out skips the number.
 
 ## Building a kit
@@ -86,6 +87,7 @@ Paul asked for more care on 31 December 2026: most extra test versions of the ki
   and its forks) are only read.
 - GitHub sorts releases by the day of the commit and then by name: rc9 can stand before rc10.
 - Commits here: `git -c user.name="Claude" -c user.email="noreply@anthropic.com"`.
+- `tools/` and `testing/` are shared, but the apps have copies. After a change there, the apps get it with the next message.
 
 ## Keeping it current
 

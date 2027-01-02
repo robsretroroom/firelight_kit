@@ -177,6 +177,19 @@ of pixels.
   docs/firelight-pictures`. Copy only the pictures that were meant to change.
 - New pictures (a screen drawn for the first time) are added the same way.
 
+## Testing without waiting
+
+No test and no picture is ever dropped to save time (Paul, 2 January 2027).
+
+- **After a run that failed,** first find everything that is wrong, in the whole log and in the code around it, and put it all right in one go. Then run only the classes that failed (`[only <class>]` in the
+  message of the commit). The full run comes once, at the end, when those have passed.
+- **The same code is tested once.** When its full check has passed, the release only builds, signs and publishes. Only `docs/` may have changed since. `tools/already-tested.sh` of the kit's repo says so;
+  when it isn't sure, the full check runs.
+- **A run that takes more than 15 minutes** is split over several machines that work at the same time.
+- **The tools come from the kit's repo:** `tools/firelight-pictures.py` (it compares hundreds of pictures in seconds, and with `--show` only the new and changed ones stand in the log) and the helpers in `testing/`:
+  `QuickClock.kt` and `FreshFrames.kt`, which belong into every test class that opens screens, and `NoPixelCopy.java` for the real still of the see-through menus. Each app has a copy and changes nothing in it.
+- **A trouble with a test that another app could have too** is solved once, here. The app writes in its report what it was and how it went away.
+
 ## A new or changed screen
 
 - **A picture for every screen.** When a screen is new, add it to `FirelightShotsTest` in the
