@@ -22,10 +22,12 @@ FireBackdrop(pal) {
 }
 ```
 
-- **`FirePages(page, depth, animate, modifier, bottom, top, arrives)`** goes around the page, over the background. It replaces a `Crossfade` or `AnimatedContent` between pages.
+- **`FirePages(page, depth, animate, modifier, bottom, top, arrives, ground)`** goes around the page, over the background. It replaces a `Crossfade` or `AnimatedContent` between pages.
   - `page` tells one page from another with `==`. Leave out what may change while the page stays: the open tab of the settings, what is searched for, the scroll position.
   - `depth` says forward or back: 0 for the first page, one more for each page on top. The size of the app's list of pages will do.
-  - `bottom` and `top` stand still: the bar or the row of buttons of the page that **opens**, and the strip beside the camera. 0 where it has none. A background has to lie outside, or it moves along.
+  - `bottom` and `top` stand still: the bar or the row of buttons of the page that **opens**, and the strip beside the camera. 0 where it has none.
+  - **The background stands still,** outside of `FirePages` or inside. Inside it has to be drawn with `FireBackdrop`, a picture in its `art`; a picture drawn beside it moves along.
+  - **`ground = pal`** where the pages bring their own background and something else lies below them (a web page, another app's screen, black): a plain background then lies there while a page comes. Otherwise the thing below shows through for 180 ms.
   - It doesn't make the page's state anew. Where the old `Crossfade` or `key` did that, keep a `key(page)` inside.
   - The first page doesn't move. `arrives = 1` is for a page in an activity of its own, and for one that is drawn in the host of the windows.
 - **`FireOverlays(open, animate, modifier, from, page)`** goes around the place where the app draws its menus and windows, not inside of `if (dialog != null)`: it has to be there also while nothing is open.

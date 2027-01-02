@@ -21,6 +21,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
@@ -88,7 +90,11 @@ object FireMotionSpec {
 
 // ---- pages
 
-private class PageMove(val way: Int, start: Float) { var at by mutableFloatStateOf(start) }
+private class PageMove(val way: Int, start: Float) {
+    var at by mutableFloatStateOf(start)
+    /** While the part of the page that moves is being drawn. */
+    var drawn = false
+}
 private class PageLast { var page: Any? = null; var depth = 0 }
 
 /**
@@ -97,10 +103,11 @@ private class PageLast { var page: Any? = null; var depth = 0 }
  * opens, and the strip beside the camera. 0 where the page has none.
  *
  * [page] is what tells one page from another, compared with `==`: of the settings without the tab that is open, of a game's page with the game. [content] draws the page as before; whether its state is
- * made anew (`key`) stays the app's. The first page an app shows doesn't move, unless it [arrives]: 1 for a page in an activity of its own that opened from another one, -1 for one gone back to.
+ * made anew (`key`) stays the app's. **The background** stands still: outside of this, as in most apps, or inside, drawn with [FireBackdrop] and its art. Where the pages bring their own, [ground] is the
+ * palette: a plain background lies under the page while it comes, so nothing else shows through (a web page, the screens of another app, black). The first page an app shows doesn't move, unless it [arrives]: 1 for a page in an activity of its own that opened from another one, -1 for one gone back to.
  */
 @Composable
-fun FirePages(page: Any, depth: Int, animate: Boolean, modifier: Modifier = Modifier, bottom: Dp = FireSpec.BAR, top: Dp = 0.dp, arrives: Int = 0, content: @Composable BoxScope.() -> Unit) {
+fun FirePages(page: Any, depth: Int, animate: Boolean, modifier: Modifier = Modifier, bottom: Dp = FireSpec.BAR, top: Dp = 0.dp, arrives: Int = 0, ground: FirePal? = null, content: @Composable BoxScope.() -> Unit) {
     val last = remember { PageLast() }
     val move = remember(page) {
         val first = last.page == null
@@ -108,16 +115,31 @@ fun FirePages(page: Any, depth: Int, animate: Boolean, modifier: Modifier = Modi
     }
     SideEffect { last.page = page; last.depth = depth }
     LaunchedEffect(move) { if (move.at < 1f) run(move.at, 1f, animationSpec = tween(FireMotionSpec.PAGE, easing = FireMotionSpec.EASE)) { v, _ -> move.at = v } }
-    Box(modifier.fillMaxSize().drawWithContent { comes(move.at, move.way, top.toPx(), bottom.toPx()) }, content = content)
+    val moving by remember(move) { derivedStateOf { move.at < 1f } }
+    val far = with(LocalDensity.current) { FireMotionSpec.PAGE_WAY.toPx() }
+    // how far to the right of its place the page is drawn right now; its bar and its strip aren't moved
+    val way = remember(move, far) { { if (move.drawn) move.way * (1f - move.at) * far else 0f } }
+    Box(modifier.fillMaxSize()) {
+        if (ground != null && moving) FireBackdrop(ground)
+        Box(Modifier.fillMaxSize().drawWithContent { comes(move, top.toPx(), bottom.toPx()) }) {
+            CompositionLocalProvider(LocalFirePageWay provides way) { content() }
+        }
+    }
 }
 
+/** How far the page is drawn from its place, in pixels, for a background inside of it, which stands still ([FireBackdrop]). Null outside of [FirePages]. */
+internal val LocalFirePageWay = staticCompositionLocalOf<(() -> Float)?> { null }
+
 /** The page [at] of its way: what moves in a layer of its own, what stands still as it is. At its end it is drawn as if nothing of this were there. */
-private fun ContentDrawScope.comes(at: Float, way: Int, top: Float, bottom: Float) {
+private fun ContentDrawScope.comes(move: PageMove, top: Float, bottom: Float) {
+    val at = move.at
     if (at >= 1f) { drawContent(); return }
     val low = size.height - bottom
     if (at > 0f) clipRect(0f, top, size.width, low) {
         drawIntoCanvas { it.saveLayer(Rect(0f, top, size.width, low), Paint().apply { alpha = at }) }
-        translate(left = way * (1f - at) * FireMotionSpec.PAGE_WAY.toPx()) { this@comes.drawContent() }
+        move.drawn = true
+        translate(left = move.way * (1f - at) * FireMotionSpec.PAGE_WAY.toPx()) { this@comes.drawContent() }
+        move.drawn = false
         drawIntoCanvas { it.restore() }
     }
     if (top > 0f) clipRect(0f, 0f, size.width, top) { this@comes.drawContent() }

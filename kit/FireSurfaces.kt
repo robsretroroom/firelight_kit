@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -36,7 +38,7 @@ fun Modifier.fireSolid(pal: FirePal, shape: Shape): Modifier =
  *
  * Always give it the whole screen (it fills its parent), never a part of one: the warm light is placed relative to its
  * own size, so Hearth's, Cauldron's and Skewer's Starting screens line up exactly at the handover only when each covers the full
- * screen.
+ * screen. Inside of [FirePages] it stands still while its page comes, with its [art].
  *
  * [art] is drawn as given. Blur it before, with [fireBlur] and the Background blur setting (0 to 30), never Modifier.blur, which left dark bands and edges on some devices. A game's own page held
  * sideways passes none: its sharp picture is a FireBanner on top.
@@ -48,19 +50,22 @@ fun FireBackdrop(
     art: (@Composable BoxScope.() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit = {},
 ) {
-    Box(modifier.fillMaxSize().background(pal.bg)) {
+    // in a page that comes ([FirePages]) the background stands still: it is drawn as far back as the page has moved
+    val way = LocalFirePageWay.current
+    val still = if (way == null) Modifier else Modifier.drawWithContent { translate(left = -way()) { this@drawWithContent.drawContent() } }
+    Box(if (way == null) modifier.fillMaxSize().background(pal.bg) else modifier.fillMaxSize().drawBehind { drawRect(pal.bg, Offset(-way(), 0f)) }) {
         if (art != null) {
-            Box(Modifier.fillMaxSize()) { art() }
+            Box(Modifier.fillMaxSize().then(still)) { art() }
             // the top of the artwork darkens, so the header always reads
             Box(
-                Modifier.fillMaxSize().background(
+                Modifier.fillMaxSize().then(still).background(
                     Brush.verticalGradient(0f to pal.bg.copy(alpha = 0.85f), 0.4f to Color.Transparent),
                 ),
             )
         }
         if (pal.warmth > 0f) {
             Box(
-                Modifier.fillMaxSize().drawBehind {
+                Modifier.fillMaxSize().then(still).drawBehind {
                     val w = size.width
                     val h = size.height
                     drawRect(
