@@ -1086,6 +1086,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   is "Continue" and has the focus, then "Copy details". B does the same as the first button; the hints are "A Select" and "B Continue". In Cauldron it is a game that
   stops: "The game stopped", "Back to library", "B Back to library". Wildfire adds "Report on
   GitHub", which copies the details and opens a new issue. The raw error never shows. Nothing is ever sent by itself.
+  Ember has none: a keyboard comes back by itself, and its details must never hold what was typed.
 
 ## The Hearth folder
 
