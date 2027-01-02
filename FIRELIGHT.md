@@ -943,6 +943,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
   `FireMessage`, never Android's own grey ones, and never a raw error: it says what to do instead, and the raw text goes into the log.
 - **Work that is counted, and a download** (from the version after 0.3.0-rc31 on): one small sign in the header, the same in every app and shape: a breathing ember with a few words ("Artwork 48 of 112", "Copying 45%"), beside the search and the time.
   Where the words don't fit beside the title or the tabs, and on a phone held upright, only the ember and "43%"; where that would still cut a title, the ember alone.
+  Where the app's own button in the bar already shows the work with its percent (Skewer's builds, Wildfire's downloads), there is no sign.
   "Settings" beside a title goes first. The kit does it (`FireWorkSign.kt`). No line, no pill and no card; it covers nothing and stays behind every window. Woodpile shows it over a picture or a video too. A tap on it opens a small window with
   what is going on and "Stop"; a controller stops it in the menu. Only where a page itself is loading and shows nothing yet stands the thin line (see "Loading").
 - **Pictures and videos on the whole screen** (Woodpile) are always on black and in the Dark look, with glass on a dark shade. The bars go away by themselves, any button brings them back.
@@ -978,7 +979,7 @@ Decided for every app. Mockups: the canvas section "The parts every app shares".
     there is none, back to the letter used last.
 - **The Start menu, the menu on X, the small windows that open from those two and the quick menu have the same surface: solid, in the colour of a window.** Nothing shines through. The kit draws it (`FireMenuPanel`, `FirePopupMenu`, `FireDialogCard` with `glass`, `FireQuickPanel`; `fireFloat` for one an app draws itself).
 - **"See-through menus"** in "Look and sound", right below the theme, off at first, makes these four blurred glass in the same colour: 82 % solid over the app's own screens, 90 % over a web page or a game (`LocalFireSeeThrough`, `FireStill.kt`). Hearth, Cauldron, Skewer, Wildfire and Woodpile have it, each app its own.
-  A window that only offers a list to choose one thing from ("Sort by", "View") counts as such a small window wherever it opens, also from the settings.
+  A window that only offers a list to choose one thing from ("Sort by", "View") counts as such a small window wherever it opens, also from the settings. It is solid when it opens from a window with buttons, and so is "Which letter is on that button?".
   **Always solid:** questions, windows with buttons, with a bar for a value, or where one types or chooses pictures, messages, tours and everything on AMOLED. Where the app can't get a picture of what lies behind, the menu is solid too. The tabs, the round buttons and the app's button in the bar are glass over the background as before, with the switch on and off.
 - **Start menus** open where they are opened from, at the bottom right: held sideways right above "Start Menu" in the hint
   bar, held upright right above the Menu button, 12 from it and in line with the right edge of the content. 360 wide, as

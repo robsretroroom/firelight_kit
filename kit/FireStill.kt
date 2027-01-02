@@ -132,6 +132,22 @@ private fun rememberFireStill(on: Boolean, solid: Color, content: FireContent?):
     return if (job.solid == solid && job.w == root.width && job.h == root.height) job.image else null
 }
 
+/**
+ * Keeps the still of the page while one window follows another. Call it once where the app draws its menus and windows, for as long as any of them is open, solid ones and a page for typing too:
+ * `if (window != null) FireStillKeep()`. Without it a list that comes back after a solid window ("Artwork and details" after "Change artwork") would take its still while the solid one is still on the
+ * screen, and show that. It draws nothing, and does nothing while the menus are solid. [overContent]: while a web page is open. It has to come before the window in the code, or around it.
+ */
+@Composable
+fun FireStillKeep(pal: FirePal, overContent: Boolean = false) {
+    val content = LocalFireContent.current
+    val on = LocalFireSeeThrough.current && pal.mode != FireMode.Amoled && FireStill.test == null && (!overContent || content != null)
+    val view = LocalView.current
+    DisposableEffect(view, on) {
+        val job = if (on) FireStills.enter(view, pal.solid, if (overContent) content else null) else null
+        onDispose { if (job != null) FireStills.leave(job) }
+    }
+}
+
 /** The stills that are in use. One is taken for the first menu on a page, and what opens from that menu takes it over: on the screen stands the menu by then, not the page. */
 internal object FireStills {
     class Job(val window: Window, val solid: Color, val w: Int, val h: Int) { var image by mutableStateOf<ImageBitmap?>(null); var users = 1 }
@@ -144,7 +160,11 @@ internal object FireStills {
         val window = view.context.activity()?.window ?: return null
         val root = window.peekDecorView() ?: return null
         if (!root.isAttachedToWindow || root.width <= 0 || root.height <= 0) return null
-        now?.let { if (it.window === window && it.solid == solid && it.w == root.width && it.h == root.height) { it.users++; return it } }
+        now?.let {
+            if (it.window === window && it.solid == solid && it.w == root.width && it.h == root.height) { it.users++; return it }
+            // another theme or a turned screen while something is still open: that would be in the picture, so this one stays solid
+            if (it.window === window && it.users > 0) return null
+        }
         val job = Job(window, solid, root.width, root.height)
         now = job
         take(job, root.wide(), content)

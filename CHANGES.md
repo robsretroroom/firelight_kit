@@ -24,6 +24,7 @@ It comes after kit alpha and is 45 in the code.
   - **`FireDialogCard(glass = true)`** for a small window that opens from a menu to choose something. Without it a window is solid, as before. `overContent = true` over a web page or a game.
   - **`Modifier.fireFloat(pal, shape, overContent, animate, edge)`** for a menu, window or quick menu the app draws itself, in place of `fireSolid` or its background; for a quick menu after `fireQuickPlace`, with `edge = false`.
   - **Over a web page or a game** the still has a hole. `LocalFireContent provides FireContent(place, picture)` tells the kit where it lies and gives a picture of it; without it `overContent` stays solid.
+  - **`FireStillKeep(pal, overContent)`**, once where the app draws its menus and windows, for as long as any of them is open, solid ones too: all that follow each other have the still of the page from before the first. Without it a list that comes back after a solid window would show that window, blurred.
   - A window that opens from a menu takes over the menu's still. **`fireStillOf`** and the numbers in `FireStillSpec` are for Skewer's quick menu, which is made of Android's own views.
   - `overContent`, `animate` and `FireStill.test` of kit alpha stay as they are.
 - **`FireMenuRows`** has its height from the first picture: a menu that doesn't fit whole no longer moves a few pixels right after it opened.
