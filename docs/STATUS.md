@@ -41,6 +41,8 @@ All have kit alpha and are pre-releases; nothing of 0.3.0 is merged into an app'
 - **"B Back" in every window, "B Cancel" only where something changed is taken back (Paul, 2 January).** Lists where several are chosen still say "B Back" in Cauldron, Wildfire and Skewer: in rc32.
 - **The bar behind an open menu or window stays light (Paul, 2 January, 06:38).** The guide let the dimmed layer end above the bar, so the bar's ground looks like a light strip. Decided (06:39): the dimmed layer covers the whole screen, only the hints on it stay bright, in all apps (`mockups/28-bar-behind-menus.jpg`). In the guide and in `rounds/rc32.md`. The app chats got the message for rc32 before that: tell them to read the page again with "start".
 - **Skewer, Roost and Woodpile end on Hearth's Home when closed from "Apps" (Paul, 2 January, 06:50).** Cause, read in the code: the three close while B goes down, and Hearth takes the letting go of B for a press of its own. In `rounds/rc32.md` for both sides. Not tried on a device. The rule stands in the guide under "Closing an app" (Paul, 06:51).
+- **Answers to the message for rc32** (each checked here against the code before "start"): Hearth (`54b94e6`, only its status page changed): its list is complete, also the bar and B. Its six suggestions are good: "Download again", "Emulator", "Add a platform" and "Bring something over" solid; the setup keeps its pill and the download card;
+  "Stop" only where it works, else "Close"; "B Cancel" in "Set up …" and "Match the sticks"; smaller letters for a name that doesn't fit on "Continue"; text size as it is. The crash page is drawn first. Paul has the answer to paste. Open: Cauldron, Skewer, Ember, Wildfire, Woodpile, Roost.
 
 ## The big check: all decided (Paul, 1 January)
 
