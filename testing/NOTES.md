@@ -10,3 +10,5 @@ What one app found and another could run into. New ones come from the apps' repo
 - **Tests that open the real window disturb each other:** they can share one app object. Clear it before each test (Woodpile).
 - **`NoPixelCopy.java` in a Kotlin project** belongs in `src/test/java` (Woodpile).
 - **A release without a second test:** the jobs "tested" and "release" in Woodpile's `.github/workflows/build.yml` can be copied. Checks that were left out count only when "tested" itself passed and said yes.
+- **`FreshFrames.kt` doesn't help everywhere:** where every test class has a process of its own, a run takes as long with it as without. Measure once, and take it out again if it is no quicker (Skewer, Robolectric 4.14.1).
+- **Something that asks every few milliseconds comes late in a test, now and then:** Compose's `delay` counts real time, also when the test moves its own clock. Let the test wait in real time until it shows (Skewer).
