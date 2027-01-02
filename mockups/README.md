@@ -79,6 +79,7 @@ Where a picture and `FIRELIGHT.md` differ, the guide counts. Where a picture and
 | 48 | For rc34: the list "Controller" on the smallest screen; the text of "Remove image" | Ember, Roost | [48](48-ember-and-roost.jpg) |
 | 49 to 51 | For rc34: an icon for "Android's menu" in place of the three dots. G in 51 counts (Paul, 2 January 2027) | Skewer, Wildfire, Woodpile | [49](49-androids-menu-icon.jpg), [50](50-androids-menu-icon-more.jpg), [51](51-androids-menu-icon-robot.jpg) |
 | 52, 53 | For rc34: "Print" and "Android's menu" with other accent colours. B in 53 counts (Paul, 2 January 2027); the brown ones in 49 to 52 don't | Skewer, Wildfire, Woodpile | [52](52-icons-and-the-accent.jpg), [53](53-icons-in-the-accent.jpg) |
+| 54 | Kit delta, drawn by the finished kit: "Share" in every shape, the two icons in every theme, the movement, the hints, the scroll bar | all | [54](54-kit-delta.jpg) |
 
 **Three choices:**
 
